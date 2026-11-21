@@ -78,9 +78,10 @@ export function AiProcess({ chip, heading, intro, items }: { chip?: string; head
 // the slider graph: where the chosen dot sits on each row (0 to 4) and the geometry of the picture (px)
 const PICK = [3, 4, 1, 0, 2];
 const SW = 560;
-const RH = 96;
+const RH0 = 96;
 const sx = (k: number) => 40 + k * 120;
-const sy = (r: number) => RH / 2 + r * RH;
+/** a row is 96px; a long reason (the right column is about 34 characters wide) makes every row taller so that the text never runs into the next one */
+const rowHeight = (items: { description: string }[]) => Math.max(RH0, Math.ceil(Math.max(0, ...items.map((i) => i.description.length)) / 32) * 25 + 24);
 
 /** "Why We3vision": every reason is a row of a slider; a soft light runs through the chosen dots, from the first reason to the last */
 export function AiWhy({ chip, heading, intro, items }: { chip?: string; heading: string; intro?: string; items: { title: string; description: string }[] }) {
@@ -95,6 +96,8 @@ export function AiWhy({ chip, heading, intro, items }: { chip?: string; heading:
   }, []);
 
   const rows = items.slice(0, 5);
+  const RH = rowHeight(rows);
+  const sy = (r: number) => RH / 2 + r * RH;
   const pts = rows.map((_, r) => ({ x: sx(PICK[r % PICK.length]), y: sy(r) }));
   const path = pts.map((p, i) => (i === 0 ? `M${p.x} ${p.y}` : `C ${pts[i - 1].x} ${pts[i - 1].y + RH / 2} ${p.x} ${p.y - RH / 2} ${p.x} ${p.y}`)).join(" ");
   return (

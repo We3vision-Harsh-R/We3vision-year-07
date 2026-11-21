@@ -108,7 +108,7 @@ function Viz({ i }: { i: number }) {
 }
 
 /** "What we build": the four kinds of AI work as cards, each with a small living picture, what it is, and when it is the right choice */
-export function AiServices({ data }: { data: SectionData<"services"> }) {
+export function AiServices({ data, pictures = true }: { data: SectionData<"services">; pictures?: boolean }) {
   return (
     <section id="services" className="aip aip-sec">
       <div className="aip-wrap">
@@ -118,7 +118,7 @@ export function AiServices({ data }: { data: SectionData<"services"> }) {
         <div className="aip-svc">
           {data.cards.map((c, i) => (
             <Reveal key={c.title} className="aip-card">
-              <Viz i={i} />
+              {pictures && <Viz i={i} />}
               <p className="aip-n">{String(i + 1).padStart(2, "0")}</p>
               <h3>{c.title.split("\n").join(" ")}</h3>
               <p className="aip-d">{c.description}</p>
@@ -137,7 +137,7 @@ export function AiServices({ data }: { data: SectionData<"services"> }) {
 }
 
 /** "what is AI development": the first paragraph as a large statement, the key phrases as pills, the rest of the text on the right */
-export function AiStory({ body }: { body: string }) {
+export function AiStory({ body, label = "What is AI development" }: { body: string; label?: string }) {
   const paras = paragraphs(body);
   const phrases = [...new Set(paras.flatMap((p) => [...p.matchAll(/\*([^*]+)\*/g)].map((m) => m[1].trim())))].slice(0, 8);
   return (
@@ -146,7 +146,7 @@ export function AiStory({ body }: { body: string }) {
         <Reveal>
           <p className="aip-chip">
             <i />
-            What is AI development
+            {label}
           </p>
           <div className="aip-story">
             <p className="aip-lead">

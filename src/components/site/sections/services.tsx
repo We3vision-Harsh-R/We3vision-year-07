@@ -1,4 +1,5 @@
 import { RelatedLinks } from "../modern/related-links";
+import { aiLook } from "../modern/ai-look";
 import { RelatedVariant } from "../modern/related-variants";
 import { variantOf } from "../modern/variant-table";
 import { ServiceStage, AiServices } from "../lazy";
@@ -11,8 +12,8 @@ import type { SectionComponent } from "./shared";
 const BODY = ["stage", "canvas", "phone", "pipeline", "layers", "palette", "serp"] as const;
 
 export const Services: SectionComponent<"services"> = ({ data, sectionId, skin, page }) => (
-  page === "ai" && sectionId !== "related-services" ? (
-    <AiServices data={data} />
+  aiLook(page) && sectionId !== "related-services" ? (
+    <AiServices data={data} pictures={page === "ai"} />
   ) : skin === "modern" && sectionId === "related-services" ? (
     <section id="related-services" className="py-24 sm:py-32">
       <Wide>

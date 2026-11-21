@@ -1,5 +1,6 @@
 import { GlowEdge } from "../glow-edge";
 import { ContactFlow, AiHead } from "../lazy";
+import { aiLook } from "../modern/ai-look";
 import { Reveal } from "../reveal";
 import { SectionHead, Wide } from "../ui";
 import type { SectionComponent } from "./shared";
@@ -18,7 +19,7 @@ function Line({ text }: { text: string }) {
 export const Contact: SectionComponent<"contact"> = ({ data, site, page }) => (
   <section id="contact" className="py-24 sm:py-32">
     <Wide>
-      {page === "ai" ? <AiHead chip={data.chip} heading={data.heading} intro={data.text} /> : <SectionHead chip={data.chip} heading={data.heading} intro={data.text} />}
+      {aiLook(page) ? <AiHead chip={data.chip} heading={data.heading} intro={data.text} /> : <SectionHead chip={data.chip} heading={data.heading} intro={data.text} />}
     </Wide>
     {/* a short conversation (what, when, who) with a brief that fills in on the side; no box: it is part of the page. It is wider than the other
         blocks (up to the width of a laptop screen), so that it is not so high */}
