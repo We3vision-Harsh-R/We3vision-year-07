@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "perf:audit": "node tools/perf-audit.mjs",
     "speed:check": "node tools/speed-check.mjs",
+    "guard": "node tools/security-guard.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",

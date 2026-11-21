@@ -97,6 +97,9 @@ function push() {
   if (!message && dirty().length) stop('A message is needed:  npm run git:push -- "what I changed"');
   save();
   pull();
+  say("security guard on the new code (secrets, eval, unsafe HTML, bad packages)");
+  const g = run("node", ["tools/security-guard.mjs"]);
+  if (g.status !== 0) stop("The security guard found a problem in the new code, so nothing was pushed. Fix it (see above), then run push again.");
   say("checking the types before the push (a push deploys the site)");
   const t = run("npx", ["tsc", "--noEmit"]);
   if (t.status !== 0) stop("The type check failed, so nothing was pushed. Fix the errors above, then run push again.");

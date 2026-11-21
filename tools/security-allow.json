@@ -1,0 +1,8 @@
+{
+  "_about": "Known high/critical dependency holes that cannot be fixed yet. Each needs a reason and is re-checked when packages are updated. Remove an entry as soon as a fix exists.",
+  "packages": {
+    "effect": "ReDoS in Schema.TemplateLiteral, pulled in only by the Prisma CLI config (@prisma/config) at build/migrate time, not by the running site; the only fix is a breaking Prisma downgrade (2026-11-21)",
+    "@prisma/config": "depends on effect (see above)",
+    "prisma": "depends on @prisma/config (see above); CLI only"
+  }
+}

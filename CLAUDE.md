@@ -13,3 +13,6 @@
 
 ## Git (two people on main)
 - Read `brain/21-git-workflow.md`. Use `npm run git:status` / `git:pull` / `git:push -- "message"` (tools/git-sync.mjs): it merges the team code safely, never forces. Pull before work.
+
+## Every new piece of code (owner, 2026-11-21)
+- New code must be fast AND safe before it is pushed: `npm run guard` (tools/security-guard.mjs: secrets, eval, unsafe HTML, child_process, bad packages; `git:push` runs it) and `node tools/perf-budget.mjs` after a build. Server actions/API routes check the admin session and validate input (zod); never trust form data; no secret in `NEXT_PUBLIC_*`; heavy client code goes through `lazy.tsx`. Fix what the guard says; never switch it off.
