@@ -1,5 +1,6 @@
 "use client";
 
+import { Linked } from "@/components/site/linked";
 import "@/styles/careers.css";
 
 
@@ -59,7 +60,7 @@ export function CareerDestination({ chip, heading, text, station, address, butto
           {text && <p>{text}</p>}
           <div className="cj-station-card">
             <b>{station}</b>
-            <p>{address}</p>
+            <p><Linked text={address} /></p>
           </div>
 
           {jobsHeading && (

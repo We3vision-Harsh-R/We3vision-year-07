@@ -16,6 +16,18 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 212,
+    date: "2026-11-29",
+    title: "Website polish: contact links, titles, favicon, error colours, touch sizes",
+    notes: [
+      "Every e-mail address and phone number written inside a sentence (FAQs, privacy pages, careers) is now a tappable link.",
+      "Long page titles are cut at a whole word (under 60 characters); portfolio pages with the same summary get a different description.",
+      "New white favicon on the dark brand colour, also as the phone home-screen icon.",
+      "Error messages and fields with a problem follow the colour theme of the site; the copyright year is always the current year.",
+      "Links and buttons on phone and tablet are at least 44 px high.",
+    ],
+  },
+  {
     v: 211,
     date: "2026-11-29",
     title: "Same type and spacing system on phone and tablet",

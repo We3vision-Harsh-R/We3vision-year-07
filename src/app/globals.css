@@ -8046,3 +8046,76 @@ html[data-lite] .pd-service-options {
 :where(p, li, figcaption) {
   text-wrap: pretty;
 }
+
+/* lkc- (owner, 2026-11-29): an e-mail address or phone number inside a sentence is a link (components/site/linked.tsx) */
+.lkc {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+}
+.lkc:hover,
+.lkc:focus-visible {
+  color: var(--a, currentColor);
+}
+
+/* msg- (owner, 2026-11-29): error lines and fields with a problem use the colour theme of the site (a rose that follows --th and --ts, same lightness
+   so the contrast stays), not a fixed red. Success screens already use the theme (cf-done, tk-ok, hb2-ct-ok, jb-sent). */
+:root {
+  --msg-err: hsl(calc(var(--th) + 66) calc(90% * var(--ts)) 80%);
+  --msg-err-line: hsl(calc(var(--th) + 66) calc(85% * var(--ts)) 70% / 0.7);
+  --msg-err-bg: hsl(calc(var(--th) + 66) calc(70% * var(--ts)) 60% / 0.12);
+}
+:root:root .cfx-err,
+:root:root .cf-err,
+:root:root .tk-err,
+:root:root .hb2-ct-fail,
+:root:root .cj-ferr,
+:root:root .cj-err,
+:root:root .cj-err-s {
+  color: var(--msg-err);
+}
+:root:root .cfx-bad,
+:root:root .cfx-bad:focus,
+:root:root .cj-in[aria-invalid="true"] {
+  border-color: var(--msg-err-line) !important;
+  box-shadow: 0 0 0 1px var(--msg-err-line);
+}
+:root:root .cf-err,
+:root:root .tk-err,
+:root:root .hb2-ct-fail {
+  padding: 12px 16px;
+  border: 1px solid var(--msg-err-line);
+  border-radius: 12px;
+  background: var(--msg-err-bg);
+}
+
+/* tap- (owner, 2026-11-29): on a phone or tablet every link and button is at least 44 px high (the footer lists, the "See ..." links, the service
+   chips, the contact links); the small dots get a bigger hit area without changing how they look. */
+@media (max-width: 1023px) {
+  .hb2-f-col li a,
+  .hb2-f-legal a,
+  .hfq-more,
+  .hba-more,
+  .hbd-more,
+  .svx-card h3 a,
+  .svx-with a,
+  .svx-jr a,
+  a[href^="tel:"]:not(.lkc),
+  a[href^="mailto:"]:not(.lkc) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .ma-ap-dots button,
+  .mp-seo-sw-r button {
+    position: relative;
+  }
+  .ma-ap-dots button::after,
+  .mp-seo-sw-r button::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+}

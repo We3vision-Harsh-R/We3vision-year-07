@@ -307,7 +307,7 @@ export function CareerJourney({
                         inputMode="email"
                         value={email}
                         maxLength={200}
-                        placeholder="you@example.com"
+                        placeholder="you@company.com"
                         autoComplete="email"
                         autoFocus
                         aria-invalid={Boolean(email && emailProblem(email))}

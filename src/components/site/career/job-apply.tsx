@@ -176,7 +176,7 @@ export function JobApply({
               value={f.email ?? ""}
               maxLength={200}
               autoComplete="email"
-              placeholder="you@example.com"
+              placeholder="you@company.com"
               {...aria("jb-email-err", prob("email"))}
               onChange={(e) => set("email", e.target.value)}
             />

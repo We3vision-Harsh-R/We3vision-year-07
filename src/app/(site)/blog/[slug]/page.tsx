@@ -1,3 +1,4 @@
+import { clampTitle } from "@/lib/seo/title";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPost } from "@/components/site/blog-post";
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const path = `/blog/${post.slug}`;
   return {
     // search results cut a title at about 60 characters: the brand name is added only when it still fits
-    title: `${post.title} | We3vision`.length <= 60 ? `${post.title} | We3vision` : post.title,
-    description: post.summary,
+    title: `${post.title} | We3vision`.length <= 60 ? `${post.title} | We3vision` : clampTitle(post.title),
+    description: post.summary.length <= 160 ? post.summary : `${post.summary.slice(0, 157).replace(/s+S*$/, "")}...`,
     alternates: { canonical: path },
     openGraph: { type: "article", url: path, locale: "en_IN", siteName: "We3vision Private Limited", title: post.title, description: post.summary, publishedTime: post.date, images: [post.image || SHARE_IMAGE] },
     twitter: { card: "summary_large_image", title: post.title, description: post.summary, images: [post.image || SHARE_IMAGE.url] },

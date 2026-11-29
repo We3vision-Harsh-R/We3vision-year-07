@@ -56,10 +56,13 @@ export async function getDraftPage(slug: PageSlug) {
   };
 }
 
+/** The copyright line always shows the year of today (a year typed once in the admin panel would be old after New Year). */
+const withCurrentYear = (site: SiteSettings): SiteSettings => ({ ...site, copyright: site.copyright.replace(/©s*d{4}/, `© ${new Date().getFullYear()}`) });
+
 export async function getSiteSettings(): Promise<SiteSettings> {
-  if (!hasDb) return SITE_DEFAULTS;
+  if (!hasDb) return withCurrentYear(SITE_DEFAULTS);
   const row = await retryOnce(() => db.setting.findUnique({ where: { key: "site" } }));
-  return row ? normalizeSite(row.value) : SITE_DEFAULTS;
+  return withCurrentYear(row ? normalizeSite(row.value) : SITE_DEFAULTS);
 }
 
 export type PageStatus = "demo" | "published" | "changes";
