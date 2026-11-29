@@ -16,6 +16,17 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 210,
+    date: "2026-11-29",
+    title: "One type and spacing system on the whole site",
+    notes: [
+      "Text now sits on one size scale (14, 16, 17, 18, 20, 22, 24 px): no text is smaller than 14 px, and the many in-between sizes are gone.",
+      "No font is heavier than semi-bold, and small labels are written in normal sentence case instead of wide-spaced capitals.",
+      "Padding and gaps follow a 4 px grid; headings break in balanced lines and paragraphs avoid a single word on the last line.",
+      "Colours, pictures and page layouts are unchanged.",
+    ],
+  },
+  {
     v: 209,
     date: "2026-11-28",
     title: "Glass dropdowns, interview slot picker, admin access updates",

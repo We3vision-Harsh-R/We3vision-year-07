@@ -26,8 +26,8 @@
   margin: 0 0 22px;
   padding: 8px 16px 8px 14px;
   font-size: 14px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--pln-ink);
   border: 1px solid var(--pln-line);
   border-radius: 999px;
@@ -104,7 +104,7 @@
   letter-spacing: 0.04em;
 }
 .pln-badge {
-  padding: 5px 12px;
+  padding: 4px 12px;
   font-size: 14px;
   font-style: normal;
   font-weight: 500;
@@ -153,7 +153,7 @@
   padding: 18px 0 0;
   list-style: none;
   display: grid;
-  gap: 11px;
+  gap: 12px;
   border-top: 1px dashed currentColor;
   border-top-color: var(--pln-rule);
 }

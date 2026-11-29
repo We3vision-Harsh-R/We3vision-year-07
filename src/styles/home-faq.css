@@ -34,7 +34,7 @@
   border-top: 1px solid var(--line);
 }
 .hfq-n {
-  padding-top: 5px;
+  padding-top: 4px;
   font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--v1);
@@ -175,7 +175,7 @@
   }
   .hfq-body p {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
   }
 }
@@ -250,7 +250,7 @@
     font-size: 14px;
   }
   .hfq-body h3 {
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.4;
   }
   .hfq-q {

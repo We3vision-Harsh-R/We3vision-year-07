@@ -21,7 +21,7 @@
 }
 .sd-chip {
   display: inline-block;
-  padding: 0.4rem 1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--rd-hair);
   border-radius: 999px;
   color: var(--rd-a);
@@ -84,7 +84,7 @@
   outline-offset: 2px;
 }
 .sd-m {
-  padding: 0 0 1.4rem 3.2rem;
+  padding: 0 0 1.5rem 3.25rem;
 }
 .sd-m[hidden] {
   display: none;
@@ -104,7 +104,7 @@
   list-style: none;
 }
 .sd-m li {
-  padding: 0.35rem 0.85rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid var(--rd-hair);
   border-radius: 999px;
   color: #fff;
@@ -113,7 +113,7 @@
 .sd-go {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
   margin-top: 1.2rem;
   color: var(--rd-a);
   font-size: 1rem;
@@ -222,13 +222,13 @@
   .sd-subs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
+    gap: 0.75rem;
     margin: 1.6rem 0 0;
     padding: 0;
     list-style: none;
   }
   .sd-subs li {
-    padding: 0.85rem 1rem;
+    padding: 0.75rem 1rem;
     border: 1px solid var(--rd-hair);
     border-radius: 16px;
     background: rgb(255 255 255 / 0.03);
@@ -334,8 +334,8 @@
 .tb-tabs {
   display: flex;
   flex-wrap: nowrap;
-  gap: 0.35rem;
-  padding: 0.35rem;
+  gap: 0.25rem;
+  padding: 0.25rem;
   overflow-x: auto;
   border: 1px solid var(--rd-hair);
   border-radius: 999px;
@@ -347,13 +347,13 @@
 }
 .tb-tabs button {
   flex: none;
-  padding: 0.55rem 1.05rem;
+  padding: 0.5rem 1rem;
   border: 0;
   border-radius: 999px;
   background: none;
   color: var(--rd-soft);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -364,7 +364,7 @@
 .tb-tabs button sup {
   margin-left: 0.35rem;
   color: var(--rd-dim);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .tb-tabs button:hover {
   color: #fff;
@@ -387,7 +387,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -406,9 +406,9 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
   overflow: hidden;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--rd-hair);
   border-radius: 16px;
   background: rgb(255 255 255 / 0.025);
@@ -475,7 +475,7 @@
 .tb-detail {
   position: relative;
   overflow: hidden;
-  padding: 1.4rem;
+  padding: 1.5rem;
   border: 1px solid hsl(calc(var(--th) + 340) calc(80% * var(--ts)) 88% / 0.2);
   border-radius: 26px;
   background: var(--rd-glass);
@@ -487,7 +487,7 @@
   right: 1.2rem;
   color: transparent;
   font-size: 8rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 1;
   -webkit-text-stroke: 1px hsl(calc(var(--th) + 354) calc(80% * var(--ts)) 85% / 0.2);
@@ -515,8 +515,8 @@
   margin: 0;
   color: var(--rd-a);
   font-size: 0.875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .tb-detail h3 {
   margin: 0.5rem 0 0;
@@ -536,8 +536,8 @@
   color: var(--rd-dim);
   font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .tb-builds {
   margin: 0.5rem 0 0;
@@ -547,7 +547,7 @@
 }
 .tb-builds li {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.75rem;
   padding: 0.45rem 0;
   border-bottom: 1px solid var(--rd-hair);
   color: #fff;
@@ -563,11 +563,11 @@
 .tb-inds {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin: 0.55rem 0 0;
 }
 .tb-inds span {
-  padding: 0.3rem 0.8rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid var(--rd-hair);
   border-radius: 999px;
   color: var(--rd-soft);
@@ -590,39 +590,39 @@
     max-width: 100%;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.2rem;
+    gap: 0.25rem;
     margin-inline: auto;
-    padding: 0.3rem;
+    padding: 0.25rem;
     overflow: visible;
     border-radius: 26px;
   }
   .tb-tabs button {
-    padding: 0.4rem 0.85rem;
+    padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
   }
   .tb-tabs button sup {
     margin-left: 0.25rem;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .tb-body {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 1.6rem;
+    gap: 1.5rem;
     margin-top: 1.8rem;
   }
   .tb-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.8rem;
+    gap: 0.75rem;
   }
   .tb-tiles button {
-    gap: 0.65rem;
-    padding: 0.6rem 0.8rem;
-    font-size: 0.9375rem;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
   }
   .tb-tiles i {
     width: 2rem;
     height: 2rem;
     border-radius: 10px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .tb-detail {
     position: sticky;
@@ -683,13 +683,13 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--rd-hair);
   border-radius: 999px;
   background: none;
   color: var(--rd-soft);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -702,7 +702,7 @@
 }
 .gr-list em {
   color: var(--rd-a);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-style: normal;
 }
 .gr-list li[data-on="true"] button {
@@ -717,12 +717,12 @@
   align-items: center;
   margin: 0.6rem 0 0;
   color: var(--rd-dim);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   text-align: center;
 }
 .gr-now b {
   color: #fff;
-  font-size: 1.4rem;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -758,7 +758,7 @@
   .gr-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 1.6rem;
+    gap: 0 1.5rem;
     margin-top: clamp(1.4rem, 4vh, 2.6rem);
     border-top: 1px solid var(--rd-hair);
   }
@@ -767,7 +767,7 @@
   }
   .gr-list .gr-row {
     width: 100%;
-    gap: 0.8rem;
+    gap: 0.75rem;
     padding: clamp(0.4rem, 1.2vh, 0.7rem) 0;
     border: 0;
     border-radius: 0;
@@ -862,8 +862,8 @@
 .ap-head {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 1.1rem 1.3rem 0.9rem;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1rem;
 }
 .ap-face {
   display: grid;
@@ -884,7 +884,7 @@
 .ap-head span:not(.ap-face) {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   color: var(--rd-soft);
   font-size: 0.875rem;
 }
@@ -910,9 +910,9 @@
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.75rem;
   overflow-y: auto;
-  padding: 0.4rem 1.3rem 0.8rem;
+  padding: 0.5rem 1.25rem 0.75rem;
   scrollbar-color: rgb(255 255 255 / 0.25) transparent;
   scrollbar-width: thin;
 }
@@ -931,7 +931,7 @@
 }
 .ap-hello ul {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -942,7 +942,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 1.1rem;
+  padding: 0.75rem 1rem;
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 16px;
   background: rgb(255 255 255 / 0.04);
@@ -988,13 +988,13 @@
 }
 .ap-msg[data-role="user"] {
   align-self: flex-end;
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: 18px 18px 4px 18px;
   background: linear-gradient(120deg, hsl(calc(var(--th) + 354) calc(85% * var(--ts)) 58%), hsl(calc(var(--th) + 336) calc(75% * var(--ts)) 44%));
 }
 .ap-msg[data-role="assistant"] {
   align-self: flex-start;
-  padding: 0.65rem 1rem;
+  padding: 0.75rem 1rem;
   border: 1px solid rgb(255 255 255 / 0.09);
   border-radius: 18px 18px 18px 4px;
   background: rgb(255 255 255 / 0.05);
@@ -1010,7 +1010,7 @@
 .ap-msg ul,
 .ap-msg ol {
   margin-bottom: 0;
-  padding-left: 1.2rem;
+  padding-left: 1.25rem;
 }
 .ap-msg a {
   color: var(--ap-a);
@@ -1026,24 +1026,24 @@
   font-weight: 600;
 }
 .ap-msg code {
-  padding: 0.1rem 0.35rem;
+  padding: 0.1rem 0.25rem;
   border-radius: 6px;
   background: rgb(255 255 255 / 0.1);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 .ap-msg table {
   display: block;
   overflow-x: auto;
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .ap-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin-top: 0.6rem;
 }
 .ap-links a {
-  padding: 0.3rem 0.8rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78% / 0.4);
   border-radius: 999px;
   font-size: 0.875rem;
@@ -1051,7 +1051,7 @@
 }
 .ap-dots {
   display: inline-flex;
-  gap: 5px;
+  gap: 4px;
   padding: 0.35rem 0;
 }
 .ap-dots i {
@@ -1076,9 +1076,9 @@
 
 .ap-topics {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.5rem;
   overflow-x: auto;
-  padding: 0.3rem 1.3rem 0.7rem;
+  padding: 0.25rem 1.25rem 0.75rem;
   scrollbar-width: none;
 }
 .ap-topics::-webkit-scrollbar {
@@ -1086,7 +1086,7 @@
 }
 .ap-topics button {
   flex: none;
-  padding: 0.3rem 0.85rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 999px;
   background: none;
@@ -1112,9 +1112,9 @@
 .ap-bar {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin: 0 0.9rem 0.9rem;
-  padding: 0.35rem 0.4rem 0.35rem 1.2rem;
+  padding: 0.25rem 0.5rem 0.25rem 1.25rem;
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.06);

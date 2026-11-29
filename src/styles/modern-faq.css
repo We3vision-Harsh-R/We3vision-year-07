@@ -39,16 +39,16 @@
 .vf-sk-item button span {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.55);
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .vf-sk-item[data-open="true"] button span {
   color: var(--a);
 }
 .vf-sk-item button b {
   flex: 1;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.35;
 }
 .vf-sk-item button i {
@@ -106,10 +106,10 @@
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.18);
   color: var(--a);
   font-size: 1.0625rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .vf-cd h3 {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.3;
@@ -198,7 +198,7 @@
 .vf-ch-msg {
   max-width: 88%;
   margin: 0;
-  padding: 13px 18px;
+  padding: 12px 18px;
   font-size: 1.0625rem;
   line-height: 1.6;
 }
@@ -218,7 +218,7 @@
 }
 .vf-ch-dots {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   animation: vf-dots 0.9s ease both;
   animation-delay: 0.25s;
 }
@@ -328,13 +328,13 @@
   right: 24px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.12);
   font-size: 11rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 .vf-tb-no {
   color: var(--a);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
 }
 .vf-tb-panel h3 {
@@ -353,7 +353,7 @@
 .vf-fl-hint {
   margin: -22px 0 0;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   text-align: center;
 }
 .vf-fl-grid {
@@ -406,11 +406,11 @@
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.5);
   font-size: 2rem;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
 }
 .vf-fl-front b {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -424,13 +424,13 @@
 .vf-fl-back small {
   color: var(--a);
   font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .vf-fl-back span {
   color: hsl(calc(var(--th) + 354) calc(40% * var(--ts)) 96% / 0.92);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 .vf-ed-list {
@@ -446,12 +446,12 @@
 .vf-ed-row span {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.45);
   font-size: 2.25rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
 }
 .vf-ed-row h3 {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.3;

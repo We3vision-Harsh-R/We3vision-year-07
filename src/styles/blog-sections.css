@@ -56,7 +56,7 @@
 .bx-top-body { display: flex; flex-direction: column; gap: 14px; }
 .bx-top-title { font-size: clamp(28px, 3vw, 44px); line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; }
 .bx-top-sum { max-width: 640px; font-size: 17px; line-height: 1.6; color: hsl(calc(var(--th) + 350) calc(30% * var(--ts)) 84%); }
-.bx-top-btn { margin-top: 6px; font-size: 15px; font-weight: 600; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82%); transition: transform 0.3s; }
+.bx-top-btn { margin-top: 6px; font-size: 16px; font-weight: 600; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82%); transition: transform 0.3s; }
 .bx-top:hover .bx-top-btn { transform: translateX(4px); }
 .bx-top-wide { min-height: 560px; }
 .bx-top-wide .bx-top-pic { position: absolute; inset: 0; }

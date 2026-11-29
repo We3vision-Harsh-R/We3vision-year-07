@@ -20,11 +20,11 @@
 .tr-chip {
   display: inline-block;
   margin: 0;
-  padding: 7px 18px;
+  padding: 8px 18px;
   border: 1px solid hsl(calc(var(--th) + 0) calc(90% * var(--ts)) 76% / 0.3);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 0) calc(90% * var(--ts)) 76% / 0.08);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--tr-v);
 }
 .tr-hero h1 {
@@ -42,7 +42,7 @@
 .tr-lede {
   margin: 22px 0 0;
   max-width: 720px;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.6;
   color: var(--tr-mute);
 }
@@ -102,9 +102,9 @@
 }
 .tr-label {
   margin: 0;
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tr-mute);
 }
 .tr-sec h2 {
@@ -127,10 +127,10 @@
 }
 .tr-h3 {
   margin: 44px 0 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tr-mute);
 }
 
@@ -167,7 +167,7 @@
 .tr-no,
 .tr-m {
   display: block;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--tr-v);
 }
 .tr-cards h3,
@@ -191,7 +191,7 @@
 .tr-here {
   display: inline-block;
   margin-top: 14px;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--tr-v);
 }
 .tr-cards .tr-link {
@@ -282,13 +282,13 @@
 }
 .tr-area {
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tr-v);
 }
 .tr-dom h3 {
   margin: 6px 0 0;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 500;
 }
 .tr-dom p {
@@ -403,7 +403,7 @@
     border-radius: 18px;
   }
   .tr-pick a {
-    padding: 9px 18px;
+    padding: 8px 18px;
   }
   .tr-cta {
     gap: 14px 22px;

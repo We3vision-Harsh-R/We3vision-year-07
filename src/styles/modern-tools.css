@@ -23,8 +23,8 @@
   border-radius: 16px;
   background: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 70% / 0.16);
   color: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 84%);
-  font-size: 1.3125rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 .vt-tag {
@@ -45,8 +45,8 @@
   color: var(--a);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .vt-facts ul {
   display: grid;
@@ -82,7 +82,7 @@
   border: 1px solid var(--hair);
   border-radius: 999px;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .vt-why {
   margin: 18px 0 0;
@@ -104,7 +104,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 20px;
+  padding: 12px 20px;
   border: 1px solid var(--hair);
   border-radius: 999px;
   background: var(--card);
@@ -116,7 +116,7 @@
   transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
 .vt-tb-cats button small {
-  padding: 1px 9px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.16);
   font-size: 0.875rem;
@@ -180,7 +180,7 @@
   list-style: none;
 }
 .vt-tb-card li {
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 70% / 0.14);
   color: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 86%);
@@ -201,13 +201,13 @@
 .vt-sh-cat b {
   display: block;
   color: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 84%);
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.25;
 }
 .vt-sh-cat small {
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .vt-sh-view {
   overflow: hidden;
@@ -310,16 +310,16 @@
 .vt-ac-item > button span {
   color: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 80%);
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .vt-ac-item > button b {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 .vt-ac-item > button em {
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-style: normal;
 }
 .vt-ac-item > button i {
@@ -409,8 +409,8 @@
   border-radius: 50%;
   background: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 70% / 0.22);
   color: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 86%);
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
 }
 .vt-mx-card h3 {
   font-size: 1.25rem;
@@ -423,13 +423,13 @@
   gap: 8px;
 }
 .vt-mx-chips button {
-  padding: 7px 14px;
+  padding: 8px 14px;
   border: 1px solid var(--hair);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.06);
   color: var(--soft);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: background 0.25s, border-color 0.25s, color 0.25s;
 }
@@ -473,8 +473,8 @@
   color: var(--a);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .vt-dt-list ul {
   display: flex;
@@ -485,7 +485,7 @@
   list-style: none;
 }
 .vt-dt-list button {
-  padding: 9px 18px;
+  padding: 8px 18px;
   border: 1px solid var(--hair);
   border-radius: 14px;
   background: var(--card);
@@ -523,7 +523,7 @@
 }
 .vt-dt-top small {
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .vt-dt-panel .vt-facts {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -555,11 +555,11 @@
 .vt-ly-no {
   color: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 84%);
   font-size: 1.875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
 }
 .vt-ly h3 {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -602,7 +602,7 @@
   background: none;
   color: var(--soft);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: default;
 }
@@ -652,12 +652,12 @@
 .vt-pt-sym {
   color: hsl(var(--ch, calc(var(--th) + 354)) calc(100% * var(--ts)) 86%);
   font-size: 2.125rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
 }
 .vt-pt-tile b {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -697,7 +697,7 @@
 }
 .vt-pt-bar-h small {
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .vt-pt-bar .vt-facts {
   grid-template-columns: minmax(0, 1fr);

@@ -172,7 +172,7 @@
 }
 .hb2 .svx-with a {
   display: inline-block;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 70% / 0.3);
   border-radius: 999px;
   font-size: 14px;

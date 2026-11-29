@@ -257,7 +257,7 @@
   left: -110px;
   top: 74px;
   width: 220px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   text-align: center;
   color: #fff;
@@ -317,8 +317,8 @@
   align-items: center;
   gap: 8px;
   height: 26px;
-  padding: 0 12px 0 9px;
-  font-size: 15px;
+  padding: 0 12px 0 8px;
+  font-size: 16px;
   white-space: nowrap;
   color: hsl(var(--th) 0% 100% / 0.5);
   border-radius: 999px;
@@ -373,9 +373,9 @@
 .aih-pk {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: hsl(calc(var(--th) + 0) calc(95% * var(--ts)) 82%);
 }
@@ -389,7 +389,7 @@
 }
 .aih-pq {
   margin: 14px 0 0;
-  padding: 11px 14px;
+  padding: 12px 14px;
   font-size: 16px;
   line-height: 1.4;
   color: #fff;
@@ -434,7 +434,7 @@
   list-style: none;
 }
 .aih-panel li {
-  padding: 5px 12px;
+  padding: 4px 12px;
   font-size: 14px;
   color: #fff;
   border-radius: 999px;
@@ -448,7 +448,7 @@
   justify-content: space-between;
   margin-top: 16px;
   padding: 10px 12px 10px 16px;
-  font-size: 15px;
+  font-size: 16px;
   color: hsl(var(--th) 0% 100% / 0.55);
   border-radius: 999px;
   border: 1px solid hsl(calc(var(--th) + 0) calc(60% * var(--ts)) 80% / 0.22);
@@ -466,10 +466,10 @@
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   height: 32px;
-  padding: 0 14px 0 11px;
-  font-size: 15px;
+  padding: 0 14px 0 12px;
+  font-size: 16px;
   white-space: nowrap;
   color: hsl(var(--th) 0% 100% / 0.55);
   border-radius: 10px;
@@ -507,7 +507,7 @@
 }
 .aih-steps {
   display: grid;
-  gap: 9px;
+  gap: 8px;
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
@@ -515,8 +515,8 @@
 .aih-steps li {
   display: flex;
   align-items: center;
-  gap: 11px;
-  font-size: 15px;
+  gap: 12px;
+  font-size: 16px;
   color: hsl(var(--th) 0% 100% / 0.4);
   animation: aih-step 0.5s ease calc(1.4s + var(--n) * 0.5s) both;
 }
@@ -566,9 +566,9 @@
   margin: 0;
   padding-top: 12px;
   font-size: 14px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   color: hsl(calc(var(--th) + 6) calc(22% * var(--ts)) 76%);
   border-top: 1px solid hsl(calc(var(--th) + 0) calc(35% * var(--ts)) 68% / 0.2);
 }

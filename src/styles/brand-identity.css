@@ -102,8 +102,8 @@
   color: #fff;
   font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -123,7 +123,7 @@
   margin: 10px 0 0;
   max-width: 44ch;
   color: hsl(calc(var(--th) + 347.11) calc(62.79% * var(--ts)) 91.57%);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 @keyframes arch-slide {
@@ -289,8 +289,8 @@
   left: 16px;
   bottom: 14px;
   font-size: 0.875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: hsl(calc(var(--th) + 358) calc(100% * var(--ts)) 92.16% / 0.6);
 }
 .bb-ring {
@@ -581,8 +581,8 @@
   margin: 0 0 14px;
   padding-left: 40px;
   font-size: 0.875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: hsl(calc(var(--th) + 358) calc(100% * var(--ts)) 92.16% / 0.55);
 }
 .bb-items {
@@ -681,7 +681,7 @@
   min-width: 0;
 }
 .bb-p {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -716,7 +716,7 @@
   height: 48px;
   padding: 0 26px;
   border-radius: 10px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   opacity: 0.55;
   transition: opacity 0.6s, transform 0.5s, box-shadow 0.6s, filter 0.3s;
@@ -754,7 +754,7 @@
     font-size: 1.6rem;
   }
 .bb-body {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 .bb-pin {
     height: 250vh;
@@ -847,8 +847,8 @@
   z-index: 1;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84% / 0.7);
   font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   pointer-events: none;
 }
 .sk-empty {
@@ -916,12 +916,12 @@
   transform: scale(1.16);
 }
 .sk-chip {
-  padding: 0.45rem 1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.35);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 349) calc(46% * var(--ts)) 16% / 0.7);
   color: #fff;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: background 0.25s, color 0.25s, transform 0.25s, opacity 0.25s;
 }
@@ -946,7 +946,7 @@
   gap: 0.5rem;
   padding: 0 1.5rem;
   border-radius: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.3s, filter 0.3s, opacity 0.3s, background 0.3s;
@@ -969,7 +969,7 @@
 }
 .sk-step {
   height: 100%;
-  padding: 1.5rem 1.5rem 1.6rem;
+  padding: 1.5rem 1.5rem 1.5rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.16);
   border-radius: 22px;
   background: linear-gradient(160deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.08), hsl(calc(var(--th) + 346) calc(60% * var(--ts)) 8% / 0.7));
@@ -977,14 +977,14 @@
 }
 .sk-step-no {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.9);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.08em;
 }
 .sk-step h3 {
   margin: 0.6rem 0 0;
   color: #fff;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -1023,7 +1023,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--hair);
   background: hsl(calc(var(--th) + 347) calc(40% * var(--ts)) 11%);
 }
@@ -1038,7 +1038,7 @@
   background: hsl(calc(var(--th) + 354) calc(40% * var(--ts)) 60% / 0.35);
 }
 .kit-file {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 .kit-ok {
@@ -1078,7 +1078,7 @@
   background: hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 7%);
   color: #fff;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   outline: none;
 }
 .kit-f input:focus {
@@ -1086,7 +1086,7 @@
 }
 .kit-sw {
   display: flex;
-  gap: 7px;
+  gap: 8px;
 }
 .kit-sw button {
   width: 28px;
@@ -1104,7 +1104,7 @@
   gap: 6px;
 }
 .kit-pill button {
-  padding: 5px 11px;
+  padding: 4px 12px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3);
   border-radius: 999px;
   background: none;
@@ -1143,7 +1143,7 @@
   fill: hsl(calc(var(--th) + 347.58) calc(76% * var(--ts)) 6%);
   font-family: var(--kit-font);
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .kit-mark path,
 .kit-mark rect,

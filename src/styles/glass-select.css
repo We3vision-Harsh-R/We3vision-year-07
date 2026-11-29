@@ -29,10 +29,10 @@
 @keyframes gsel-in { from { opacity: 0; transform: scale(0.92) translateY(-8px); } }
 .gsel-menu.is-up { animation-name: gsel-in-up; }
 @keyframes gsel-in-up { from { opacity: 0; transform: scale(0.92) translateY(8px); } }
-.gsel-group { display: block; padding: 10px 14px 4px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.9); }
+.gsel-group { display: block; padding: 10px 14px 4px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.9); }
 .gsel-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px; padding: 8px 14px; border: 0; border-radius: 14px; background: none; color: #fff; font: inherit; font-size: 1rem; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.15s; }
 .gsel-menu li + li > .gsel-opt { border-top: 1px solid hsl(0 0% 100% / 0.1); border-top-left-radius: 0; border-top-right-radius: 0; }
 .gsel-opt:hover, .gsel-opt:focus-visible { background: hsl(0 0% 100% / 0.14); outline: none; border-radius: 14px; }
-.gsel-opt.is-on { font-weight: 700; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%); }
+.gsel-opt.is-on { font-weight: 600; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%); }
 .gsel-opt svg { flex: none; width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) { .gsel-menu { animation: none; } }

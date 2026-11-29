@@ -144,7 +144,7 @@ html.chx-lock {
 }
 .chx-topics button {
   flex: none;
-  padding: 7px 15px;
+  padding: 8px 16px;
   font: inherit;
   font-size: 14px;
   color: var(--mute, hsl(300 15% 72%));
@@ -246,7 +246,7 @@ html.chx-lock {
 }
 .chx-md code {
   padding: 1px 6px;
-  font-size: 15px;
+  font-size: 16px;
   border-radius: 6px;
   background: hsl(0 0% 100% / 0.08);
 }
@@ -254,7 +254,7 @@ html.chx-lock {
   margin: 8px 0 12px;
   padding: 12px 14px;
   overflow-x: auto;
-  font-size: 15px;
+  font-size: 16px;
   border-radius: 12px;
   background: hsl(0 0% 0% / 0.35);
 }
@@ -281,7 +281,7 @@ html.chx-lock {
   margin-top: 14px;
 }
 .chx-links a {
-  padding: 6px 15px;
+  padding: 6px 16px;
   font-size: 14px;
   color: var(--chx-pink);
   text-decoration: none;

@@ -390,3 +390,7 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - The HR questions of Admin > Careers > Setup and the fields skills / experience / salaries are no longer asked on the journey (only first name, e-mail, phone, city, status, position, date, notice, resume, slot). They still apply on the job page (/careers/[slug]) and the mobile form. Tell the owner if HR still wants them.
 - The job page apply form (job-apply.tsx, "Apply now" on a job row) still asks the full name again: the owner said ask the name once; decide whether it should read the name given on the Careers journey.
 - The name is a first name only now, so Admin > Careers shows first names for applications made on the journey.
+
+## Open after v210 (type and spacing)
+- Tailwind-sized text inside TSX (none found on the site pages) and the phone/tablet CSS files were not changed; run `node tools/tidy-css.mjs . --write` on them only if the owner asks.
+- The footer legal line is 14 px (a paragraph under 16 px); the blog masonry padding is 7 px (read by JS).

@@ -51,11 +51,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 18px 9px 10px;
+  padding: 8px 18px 8px 10px;
   border: 1px solid var(--pvp-line);
   border-radius: 999px;
   background: hsl(0 0% 100% / 0.03);
-  font-size: 15px;
+  font-size: 16px;
   color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 90%);
   transition: border-color 0.25s, background 0.25s, color 0.25s;
 }
@@ -159,8 +159,8 @@
 .pvp-toc p {
   margin: 0 0 12px;
   font-size: 14px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--pvp-mute);
 }
 .pvp-toc ol {
@@ -173,8 +173,8 @@
 .pvp-toc a {
   display: flex;
   gap: 10px;
-  padding: 7px 0;
-  font-size: 15px;
+  padding: 8px 0;
+  font-size: 16px;
   line-height: 1.35;
   color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 84%);
   transition: color 0.2s;
@@ -242,7 +242,7 @@
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.08);
 }
 .pvp mark {
-  padding: 0 3px;
+  padding: 0 4px;
   border-radius: 4px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 70% / 0.45);
   color: #fff;
@@ -317,7 +317,7 @@
   margin: -20px 0 28px;
 }
 .pvp-lang button {
-  padding: 9px 22px;
+  padding: 8px 22px;
   border: 1px solid var(--pvp-line);
   border-radius: 999px;
   background: hsl(0 0% 100% / 0.03);

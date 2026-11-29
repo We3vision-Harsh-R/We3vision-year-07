@@ -100,14 +100,14 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 4px;
     min-width: 0;
     border: 0;
     border-radius: 999px;
     background: none;
     color: rgba(255, 255, 255, 0.58);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
     -webkit-tap-highlight-color: transparent;
@@ -224,7 +224,7 @@
     background: rgba(255, 255, 255, 0.08);
     color: rgba(255, 255, 255, 0.78);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
@@ -417,7 +417,7 @@
   }
   /* the names of the services: smaller */
   :root .sw-t {
-    font-size: 15px;
+    font-size: 16px;
   }
   :root .sw-ic {
     height: 38px;
@@ -468,12 +468,12 @@
     position: relative;
     height: 34px;
     padding: 0;
-    gap: 5px;
+    gap: 4px;
     border: 0;
     background: none;
     color: rgba(255, 255, 255, 0.5);
-    font-size: 15px;
-    letter-spacing: -0.01em;
+    font-size: 16px;
+    letter-spacing: 0;
   }
   :root .sw-chip i {
     color: rgba(255, 255, 255, 0.38);
@@ -511,7 +511,7 @@
     height: 62px;
     margin: 6px 20px 0 94px;
     padding: 0 18px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   /* the bar folds to the Home icon, at the left, while the wheel is open (a width + position change, once) */

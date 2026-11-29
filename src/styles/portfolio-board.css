@@ -27,21 +27,21 @@
 .pfb-chip {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 16px;
+  gap: 8px;
+  padding: 8px 16px;
   border: 1px solid var(--pf-line);
   border-radius: 999px;
   background: transparent;
   color: var(--pf-mute);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
 }
 .pfb-chip b {
   min-width: 24px;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.12);
   font-size: 0.875rem;
@@ -119,7 +119,7 @@
   background: none;
   color: var(--pf-a);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: border-color 0.25s, background 0.25s;
 }
@@ -203,7 +203,7 @@
   background: radial-gradient(90% 90% at 20% 10%, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 62% / 0.45), transparent 62%), radial-gradient(90% 90% at 90% 100%, hsl(calc(var(--th) + 326) calc(85% * var(--ts)) 56% / 0.4), transparent 64%), var(--pf-dk);
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.5);
   font-size: 6rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 .pfb-shade {
@@ -263,7 +263,7 @@
 }
 .pfb-cat {
   justify-self: start;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.45);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 347) calc(58% * var(--ts)) 8% / 0.6);

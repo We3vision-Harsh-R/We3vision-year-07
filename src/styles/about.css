@@ -80,13 +80,13 @@
 .ac-no {
   color: var(--a);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
 }
 .ac-item h3 {
   margin: 8px 0 0;
   color: #fff;
-  font-size: 1.4rem;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -134,7 +134,7 @@
   border-radius: 16px;
   background: hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 8% / 0.9);
   color: #fff;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.45;
   text-align: center;
   animation: vq-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -189,7 +189,7 @@
 .ac-big {
   display: flex;
   align-items: flex-end;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 .ac-big-n {
   display: block;
@@ -199,7 +199,7 @@
   -webkit-text-stroke: 1.5px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.85);
   color: transparent;
   font-size: clamp(6rem, 10vw, 9rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 0.88;
   font-variant-numeric: tabular-nums;
@@ -283,12 +283,12 @@
 }
 .ac-meet {
   margin-top: clamp(4.5rem, 8vw, 7rem);
-  padding: 2rem 1.6rem;
+  padding: 2rem 1.5rem;
 }
 @media (min-width: 768px) {
 .ac-meet {
-    gap: 3.2rem;
-    padding: 2.4rem 2.8rem;
+    gap: 3.25rem;
+    padding: 2.5rem 2.75rem;
   }
 }
 .ac-meet-chat {
@@ -409,9 +409,9 @@
   height: 3rem;
   align-items: center;
   justify-content: center;
-  padding: 0 1.6rem;
+  padding: 0 1.5rem;
   border-radius: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   color: hsl(calc(var(--th) + 347) calc(60% * var(--ts)) 6%);
   cursor: pointer;
@@ -436,7 +436,7 @@
   top: 50%;
   left: max(1.25rem, calc((100vw - 1240px) / 2 + 1rem));
   width: min(470px, 44vw);
-  padding: 1.7rem 1.8rem 1.9rem;
+  padding: 1.75rem 1.75rem 2rem;
   translate: 0 -50%;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.22);
   border-radius: 28px;
@@ -450,7 +450,7 @@
 }
 .aw-no {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.9);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.1em;
 }
@@ -476,7 +476,7 @@
   display: inline-block;
   max-width: 24rem;
   margin: 1.6rem 0 0;
-  padding: 0.85rem 1.2rem;
+  padding: 0.75rem 1.25rem;
   border-radius: 20px 20px 20px 6px;
   background: rgba(255, 255, 255, 0.96);
   color: hsl(calc(var(--th) + 349) calc(58% * var(--ts)) 14%);
@@ -496,7 +496,7 @@
   display: block;
   margin-top: 1rem;
   color: hsl(calc(var(--th) + 352) calc(40% * var(--ts)) 78%);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .aw-dots {
   position: absolute;
@@ -592,7 +592,7 @@
     margin-top: 1rem;
   }
 .aw-btn {
-    padding: 0 1.1rem;
+    padding: 0 1rem;
   }
 .aw-card {
     top: auto;
@@ -600,7 +600,7 @@
     bottom: 104px;
     left: 1.1rem;
     width: auto;
-    padding: 1.2rem 1.3rem 1.3rem;
+    padding: 1.25rem 1.25rem 1.25rem;
     border-radius: 24px;
     translate: none;
   }
