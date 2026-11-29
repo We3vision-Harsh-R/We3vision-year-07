@@ -3,7 +3,7 @@
 /* SEO: rankings. Rising bars before the label, the heading carries a small "position 1" medal */
 .ma-root[data-page="seo"] .ma-chip::before { content: ""; width: 14px; height: 12px; margin-right: 9px; background: linear-gradient(var(--ma-tint), var(--ma-tint)) 0 100% / 3px 4px no-repeat, linear-gradient(var(--ma-tint), var(--ma-tint)) 5px 100% / 3px 8px no-repeat, linear-gradient(var(--ma-tint), var(--ma-tint)) 10px 100% / 3px 12px no-repeat; }
 .ma-root[data-page="seo"] .ma-sec-head { padding-top: 4px; padding-bottom: 16px; border-bottom: 1px solid hsl(var(--ma-h) calc(60% * var(--ts)) 72% / 0.22); }
-.ma-root[data-page="seo"] .ma-sec-head > .ma-h2::after { content: "#1"; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 10px; border-radius: 50%; vertical-align: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: hsl(var(--ma-h) calc(50% * var(--ts)) 8%); background: var(--ma-tint); }
+.ma-root[data-page="seo"] .ma-sec-head > .ma-h2::after { content: "#1"; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 10px; border-radius: 50%; vertical-align: 4px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: hsl(var(--ma-h) calc(50% * var(--ts)) 8%); background: var(--ma-tint); }
 
 /* Meta Marketing: a social post. A round profile picture and a three-dot menu on the label row, the heading is the caption */
 .ma-root[data-page="meta-marketing"] .ma-sec-head { position: relative; padding-left: 46px; }
@@ -27,6 +27,6 @@
 
 /* Software: an editor. A comment mark in front of the label, a line-number gutter on the left of the heading */
 .ma-root[data-page="software"] .ma-chip { border-radius: 4px; border-top: 2px solid var(--ma-tint); }
-.ma-root[data-page="software"] .ma-chip::before { content: "//"; margin-right: 8px; color: var(--ma-tint); font-weight: 700; }
+.ma-root[data-page="software"] .ma-chip::before { content: "//"; margin-right: 8px; color: var(--ma-tint); font-weight: 600; }
 .ma-root[data-page="software"] .ma-sec-head > .ma-h2 { position: relative; padding-left: 34px; border-radius: 4px; background: linear-gradient(to right, hsl(var(--ma-h) calc(40% * var(--ts)) 10% / 0.9) 0 24px, transparent 24px); }
-.ma-root[data-page="software"] .ma-sec-head > .ma-h2::before { content: "1\A 2\A 3"; position: absolute; left: 0; top: 4px; width: 24px; white-space: pre; text-align: center; font-size: 11px; line-height: 1.6; font-weight: 500; color: var(--ma-text3); }
+.ma-root[data-page="software"] .ma-sec-head > .ma-h2::before { content: "1\A 2\A 3"; position: absolute; left: 0; top: 4px; width: 24px; white-space: pre; text-align: center; font-size: 14px; line-height: 1.6; font-weight: 500; color: var(--ma-text3); }

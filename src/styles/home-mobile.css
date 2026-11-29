@@ -94,7 +94,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1.3rem 1.2rem 1.1rem;
+    padding: 1.25rem 1.25rem 1rem;
     overflow: hidden;
     border: 1px solid var(--hm-hair);
     border-radius: 22px;
@@ -130,7 +130,7 @@
   .hm-card-t {
     margin: 1rem 0 0;
     color: #fff;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -153,11 +153,11 @@
   .hm-card-subs li {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
     padding: 0.5rem 0;
     border-top: 1px solid var(--hm-hair);
     color: rgb(255 255 255 / 0.9);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.35;
   }
   .hm-card-subs li::before {
@@ -172,11 +172,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem;
+    gap: 0.5rem;
     margin-top: auto;
     padding-top: 1rem;
     color: var(--ac);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
   }
@@ -247,12 +247,12 @@
   }
   :root .hx-panel {
     min-height: calc(100svh - 12px);
-    gap: 1.6rem;
-    padding: 5.2rem 1.15rem 5.8rem;
+    gap: 1.5rem;
+    padding: 5.25rem 1.25rem 5.75rem;
     border-radius: 22px;
   }
   :root .hx-top {
-    gap: 1.1rem;
+    gap: 1rem;
   }
   :root .hx-title {
     font-size: clamp(2rem, 8.8vw, 2.6rem);
@@ -264,7 +264,7 @@
   }
   :root .hx-cta {
     flex-wrap: nowrap;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
   :root .hx-btn {
     height: 3rem;
@@ -274,14 +274,14 @@
     white-space: nowrap;
   }
   :root .hx-bottom {
-    gap: 1.2rem;
+    gap: 1.25rem;
   }
   :root .hx-list {
     flex-direction: row;
     gap: 0.5rem;
   }
   :root .hx-list li {
-    padding: 0.35rem 0.8rem;
+    padding: 0.25rem 0.75rem;
     border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: 999px;
     font-size: 0.875rem;
@@ -294,7 +294,7 @@
     font-size: 0.875rem;
   }
   :root .hx-rec ul {
-    gap: 0.8rem 1.6rem;
+    gap: 0.75rem 1.5rem;
   }
   :root .hx-rec img {
     height: 2.3rem;
@@ -307,7 +307,7 @@
   }
   :root .hy-facts > div,
   :root .hy-facts > div + div {
-    gap: 0.4rem;
+    gap: 0.5rem;
     padding: 1rem 0.5rem 1rem 0;
     border-left: 0;
   }
@@ -325,12 +325,12 @@
   }
   :root .hx-panel {
     min-height: min(calc(100svh - 20px), 62rem);
-    padding: 6.2rem 2.2rem 6.6rem;
+    padding: 6.25rem 2.25rem 6.5rem;
   }
   :root .hx-top,
   :root .hx-bottom {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.6rem;
+    gap: 1.5rem;
   }
   :root .hx-title {
     max-width: 18em;
@@ -360,10 +360,10 @@
   .hx ~ #industries,
   .hx ~ #advantages,
   .hx ~ #contact {
-    padding-block: 2.4rem 2rem;
+    padding-block: 2.5rem 2rem;
   }
   .hx ~ #reach {
-    padding-block: 2rem 1.6rem;
+    padding-block: 2rem 1.5rem;
   }
   .hx ~ section .text-center,
   .hx ~ section .sh-center,
@@ -423,8 +423,8 @@
   .hx ~ #industries .cm-list > li:last-child {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: 0.8rem;
-    padding: 1.1rem 1.1rem 1.2rem;
+    gap: 0.75rem;
+    padding: 1rem 1rem 1.25rem;
     border: 1px solid var(--hm-hair);
     border-radius: 20px;
     background: var(--hm-card);
@@ -465,13 +465,13 @@
   }
   .hx ~ #tools .ts-system {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
+    gap: 0.5rem;
     margin-top: 1.2rem;
   }
   .hx ~ #tools .ts-planet {
     min-height: 3.75rem;
-    gap: 0.7rem;
-    padding: 0.7rem 0.75rem;
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem;
     border-radius: 16px;
   }
   .hx ~ #tools .ts-sphere {
@@ -479,7 +479,7 @@
     height: 2.1rem;
   }
   .hx ~ #tools .ts-pl-name b {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.25;
   }
   .hx ~ #tools .ts-pl-name small {
@@ -489,14 +489,14 @@
 @media (min-width: 700px) and (max-width: 1023.98px) {
   .hx ~ #tools .ts-system {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.8rem;
+    gap: 0.75rem;
   }
 }
 
 /* ---------- 6. why choose us (reasons-stack.tsx): the reasons in one row to swipe ---------- */
 @media (max-width: 1023.98px) {
   .hx ~ #advantages .rs {
-    gap: 1.3rem;
+    gap: 1.25rem;
     padding-inline: 0;
   }
   .hx ~ #advantages .rs-side {
@@ -531,13 +531,13 @@
     display: none;
   }
   .hx ~ #advantages .rs-card {
-    padding: 1.2rem 1.15rem 1.4rem;
+    padding: 1.25rem 1.25rem 1.5rem;
     border-radius: 22px;
     scroll-snap-align: start;
   }
   .hx ~ #advantages .rs-card h3 {
     margin-top: 1rem;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
   .hx ~ #advantages .rs-card p {
     margin-top: 0.5rem;
@@ -589,15 +589,15 @@
     padding-inline: var(--hm-pad);
   }
   .hx ~ #contact .cf {
-    gap: 1.4rem;
+    gap: 1.5rem;
   }
   .hx ~ #contact .cf-tiles {
-    gap: 0.6rem;
+    gap: 0.5rem;
     margin-top: 1.1rem;
   }
   .hx ~ #contact .cf-tile {
     gap: 0.5rem;
-    padding: 0.85rem 0.85rem 0.9rem;
+    padding: 0.75rem 0.75rem 1rem;
     border-radius: 16px;
     font-size: 1rem;
   }
@@ -626,7 +626,7 @@
     scroll-snap-align: start;
   }
   .hx ~ #contact .hm-addr address {
-    padding: 1.15rem 1.1rem;
+    padding: 1.25rem 1rem;
   }
   .hx ~ #contact > div:last-child {
     padding-inline: var(--hm-pad);
@@ -662,7 +662,7 @@
     padding-inline: var(--hm-pad);
   }
   :root .ft-top-row {
-    gap: 1.2rem;
+    gap: 1.25rem;
     padding-bottom: 2rem;
   }
   :root .ft-big {
@@ -671,7 +671,7 @@
   }
   :root .ft-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.8rem 1.2rem;
+    gap: 1.75rem 1.25rem;
     margin-top: 2rem;
   }
   :root .ft-brand {
@@ -679,7 +679,7 @@
     grid-column: 1 / -1;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 0.8rem 1.1rem;
+    gap: 0.75rem 1rem;
   }
   :root .ft-brand img {
     width: 5.4rem;
@@ -705,7 +705,7 @@
   }
   :root .ft-link {
     padding: 0.42rem 0;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
   :root .ft-note {
     margin-top: 0.6rem;
@@ -790,7 +790,7 @@
     margin-left: auto;
     color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82%);
     content: "›";
-    font-size: 1.4rem;
+    font-size: 1.375rem;
     line-height: 1;
   }
   .hx ~ #tools .ts-planet:active {
@@ -804,7 +804,7 @@
   .hx ~ #tools .ts-planet {
     flex-direction: column;
     align-items: flex-start;
-    padding: 0.9rem;
+    padding: 1rem;
   }
   .hx ~ #tools .ts-planet::after {
     display: none;
@@ -815,11 +815,11 @@
 @media (max-width: 699.98px) {
   .hx ~ #tools .ts-system {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
   .hx ~ #tools .ts-planet {
     min-height: 4rem;
-    gap: 0.9rem;
+    gap: 1rem;
     padding: 0.75rem 1rem;
   }
   .hx ~ #tools .ts-sphere {
@@ -873,7 +873,7 @@
     margin: 0;
     background: none;
     color: inherit;
-    font-size: 1.2rem;
+    font-size: 1.125rem;
   }
   :root:root :is(.hx-go, .rp-cta, .hx-btn, .ft-top):active {
     transform: scale(0.97);
@@ -894,8 +894,8 @@
   /* first screen: the AI card is hidden here, so the panel is only as tall as its words (no empty hole above the dock) */
   :root .hx-panel {
     min-height: 0;
-    gap: 1.2rem;
-    padding: 5rem 1.15rem 6.6rem;
+    gap: 1.25rem;
+    padding: 5rem 1.25rem 6.5rem;
   }
   :root .hx-tag {
     font-size: 0.875rem;
@@ -928,7 +928,7 @@
   }
   .hx ~ section .text-center p,
   .hx ~ #tools .ts-head p {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.55;
   }
 
@@ -938,7 +938,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
     gap: 0.75rem;
-    padding: 0.9rem 0.95rem;
+    padding: 1rem 1rem;
     border-radius: 18px;
   }
   .hx ~ #industries .cm-l-ico {
@@ -952,13 +952,13 @@
   }
   .hx ~ #industries .cm-list p {
     margin-top: 0.25rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.45;
   }
 
   /* contact: address cards */
   .hx ~ #contact .hm-addr address {
-    padding: 0.95rem 1rem;
+    padding: 1rem 1rem;
     border-radius: 18px;
   }
   .hx ~ #contact .hm-addr address > p:first-of-type {
@@ -966,7 +966,7 @@
   }
   .hx ~ #contact .hm-addr address > div {
     margin-top: 0.45rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
   .hx ~ #contact .hm-addr address > div > p {
@@ -978,7 +978,7 @@
 @media (max-width: 699.98px) {
   :root:root .hx-panel {
     min-height: 0;
-    padding: 4.8rem 1.15rem 6.2rem;
+    padding: 4.75rem 1.25rem 6.25rem;
   }
   :root:root .hx-title {
     font-size: clamp(1.7rem, 7.4vw, 2.1rem);
@@ -988,7 +988,7 @@
     line-height: 1.55;
   }
   :root:root .hx-rec ul {
-    gap: 0.6rem 1.2rem;
+    gap: 0.5rem 1.25rem;
   }
 
   /* technologies: the groups and the tiles are each ONE row you swipe, the card of the chosen one sits right under them */
@@ -996,16 +996,16 @@
     margin-top: 1.4rem;
   }
   .hx ~ #tools .tb-tabs button {
-    padding: 0.45rem 0.85rem;
+    padding: 0.5rem 0.75rem;
   }
   .hx ~ #tools .tb-body {
-    gap: 0.8rem;
+    gap: 0.75rem;
     margin-top: 0.8rem;
   }
   .hx ~ #tools .tb-tiles {
     display: flex;
     margin-inline: -1rem;
-    padding: 0.2rem 1rem 0.4rem;
+    padding: 0.25rem 1rem 0.5rem;
     overflow-x: auto;
     gap: 0.5rem;
     overscroll-behavior-x: contain;
@@ -1023,20 +1023,20 @@
   .hx ~ #tools .tb-tiles button {
     width: auto;
     gap: 0.5rem;
-    padding: 0.45rem 0.8rem 0.45rem 0.45rem;
+    padding: 0.5rem 0.75rem 0.5rem 0.5rem;
     border-radius: 14px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     white-space: nowrap;
   }
   .hx ~ #tools .tb-tiles i {
     width: 1.9rem;
     height: 1.9rem;
     border-radius: 10px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .hx ~ #tools .tb-detail {
     min-height: 0;
-    padding: 1.1rem;
+    padding: 1rem;
     border-radius: 18px;
   }
   .hx ~ #tools .tb-ghost {
@@ -1050,25 +1050,25 @@
 /* ---------- 14. phone: tighter services list, global reach and contact (owner, 2026-11-06) ---------- */
 @media (max-width: 699.98px) {
   :root:root .sd-btn {
-    padding-block: 0.7rem;
+    padding-block: 0.75rem;
     font-size: 1.125rem;
   }
   :root:root .sd-btn span {
     font-size: 1.125rem;
   }
   :root:root .sd-m {
-    padding: 0 0 0.9rem 2.6rem;
+    padding: 0 0 1rem 2.5rem;
   }
   :root:root .sd-m p {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
   :root:root .gr-sticky {
-    gap: 1.1rem;
+    gap: 1rem;
     padding: 2.2rem var(--hm-pad, 1.15rem) 2rem;
   }
   :root:root .gr-text {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.55;
   }
   .hx ~ #contact .mt-14 {
@@ -1088,8 +1088,8 @@
 @media (max-width: 699.98px) {
   /* first screen */
   :root:root .hx-panel {
-    gap: 0.9rem;
-    padding: 4.4rem 1.15rem 5.4rem;
+    gap: 1rem;
+    padding: 4.5rem 1.25rem 5.5rem;
   }
   :root:root .hx-title {
     font-size: clamp(1.55rem, 6.8vw, 1.85rem);
@@ -1098,13 +1098,13 @@
   :root:root .hx-text {
     margin-top: 0.8rem;
     color: rgb(255 255 255 / 0.68);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.55;
   }
   :root:root .hx-head .hx-go {
     height: 2.8rem;
     margin-top: 1.1rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
   :root:root .hx-rec {
     margin-top: 1.2rem;
@@ -1130,7 +1130,7 @@
   }
   :root:root .sd-list {
     display: flex;
-    gap: 0.7rem;
+    gap: 0.75rem;
     padding: 0.2rem var(--hm-pad) 0.4rem;
     overflow-x: auto;
     border-top: 0;
@@ -1147,7 +1147,7 @@
     width: min(78%, 17rem);
     flex: none;
     flex-direction: column;
-    padding: 1rem 1.05rem 1.05rem;
+    padding: 1rem 1rem 1rem;
     border: 1px solid var(--hm-hair);
     border-radius: 20px;
     background: var(--hm-card);
@@ -1161,7 +1161,7 @@
   }
   :root:root .sd-btn i {
     color: var(--ac);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
   :root:root .sd-btn span {
     font-size: 1.0625rem;
@@ -1171,13 +1171,13 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0.75rem;
     padding: 0.6rem 0 0;
   }
   :root:root .sd-m p {
     margin: 0;
     color: rgb(255 255 255 / 0.66);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5;
     display: -webkit-box;
     -webkit-line-clamp: 4;
@@ -1189,7 +1189,7 @@
   }
   :root:root .sd-go {
     margin-top: auto;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
   :root:root .sd-go span {
     display: none;
@@ -1200,7 +1200,7 @@
 
   /* industries: one row of small cards */
   .hx ~ #industries {
-    padding-block: 2.2rem 1.6rem;
+    padding-block: 2.25rem 1.5rem;
   }
   .hx ~ #industries .cm-list {
     grid-template-rows: auto;
@@ -1212,8 +1212,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1rem 1.05rem 1.1rem;
+    gap: 0.5rem;
+    padding: 1rem 1rem 1rem;
     border-radius: 20px;
     counter-increment: ind;
   }
@@ -1223,7 +1223,7 @@
     right: 1.05rem;
     color: rgb(255 255 255 / 0.28);
     content: "0" counter(ind);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.08em;
   }
@@ -1231,7 +1231,7 @@
     display: -webkit-box;
     margin: 0.3rem 0 0;
     color: rgb(255 255 255 / 0.62);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -1241,7 +1241,7 @@
   /* quieter sections: a little more air between them, smaller headings */
   .hx ~ #advantages,
   .hx ~ #contact {
-    padding-block: 2.2rem 1.6rem;
+    padding-block: 2.25rem 1.5rem;
   }
 }
 
@@ -1255,7 +1255,7 @@
     height: calc(100svh - 6.6rem);
     min-height: 31rem;
     gap: 0;
-    padding: 6.4rem 1.2rem 1.3rem;
+    padding: 6.5rem 1.25rem 1.25rem;
   }
   :root:root .hx-head {
     display: flex;
@@ -1264,7 +1264,7 @@
   }
   :root:root .hx-tag {
     margin: auto 0 0;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
   :root:root .hx-title {
     margin: 0.9rem 0 0;
@@ -1273,7 +1273,7 @@
   }
   :root:root .hx-text {
     margin: 0.8rem 0 0;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.55;
   }
   :root:root .hx-head .hx-go {
@@ -1287,7 +1287,7 @@
   }
   :root:root .hx-rec p {
     margin-bottom: 0.5rem;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   :root:root .hx-rec img {
     height: 1.8rem;
@@ -1299,30 +1299,30 @@
   :root:root .sd-row {
     width: min(80%, 18rem);
     gap: 0;
-    padding: 1.1rem 1.15rem 1.15rem;
+    padding: 1rem 1.25rem 1.25rem;
   }
   :root:root .sd-btn {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.35rem;
+    gap: 0.25rem;
   }
   :root:root .sd-btn i {
     width: auto;
     letter-spacing: 0.12em;
   }
   :root:root .sd-btn span {
-    font-size: 1.1875rem;
+    font-size: 1.125rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   :root:root .sd-m,
   :root:root .sd-m[hidden] {
-    gap: 0.9rem;
-    padding-top: 0.7rem;
+    gap: 1rem;
+    padding-top: 0.75rem;
     border-top: 0;
   }
   :root:root .sd-go {
-    padding-top: 0.2rem;
+    padding-top: 0.25rem;
     font-weight: 500;
   }
 }
@@ -1331,7 +1331,7 @@
 @media (max-width: 699.98px) {
   :root:root section.sd .sd-sticky,
   :root:root .hx ~ #industries {
-    padding-block: 2.4rem 1.4rem;
+    padding-block: 2.5rem 1.5rem;
   }
   :root:root .sd-head h2,
   :root:root .hx ~ #industries h2 {
@@ -1342,7 +1342,7 @@
   }
   :root:root .hx ~ #industries .cm-head p {
     margin-top: 0.6rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.55;
   }
   :root:root .sd-body,
@@ -1354,7 +1354,7 @@
   :root:root .hx ~ #industries .cm-list > li:last-child {
     width: min(80%, 18rem);
     min-height: 11.5rem;
-    padding: 1.1rem 1.15rem 1.15rem;
+    padding: 1rem 1.25rem 1.25rem;
     border: 1px solid var(--hm-hair);
     border-radius: 20px;
     background: var(--hm-card);
@@ -1362,7 +1362,7 @@
   :root:root .hx ~ #industries .cm-list > li {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.25rem;
   }
   :root:root .hx ~ #industries .cm-l-ico {
     display: none;
@@ -1371,16 +1371,16 @@
   :root:root .hx ~ #industries .cm-list > li::before {
     color: var(--ac, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78%));
     content: "0" counter(ind);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     letter-spacing: 0.12em;
   }
   :root:root .hx ~ #industries .cm-list > li::after {
     display: none;
   }
   :root:root .hx ~ #industries .cm-list h3 {
-    font-size: 1.1875rem;
+    font-size: 1.125rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   :root:root .hx ~ #industries .cm-list p {
     margin: 0.2rem 0 0;
@@ -1412,7 +1412,7 @@
     position: relative;
     display: grid;
     grid-template-columns: 2rem minmax(0, 1fr) 1.6rem;
-    column-gap: 0.4rem;
+    column-gap: 0.5rem;
     align-items: center;
     width: auto;
     min-height: 0;
@@ -1431,8 +1431,8 @@
     grid-column: 1;
     grid-row: 1 / span 2;
     align-self: start;
-    padding-top: 0.2rem;
-    font-size: 0.75rem;
+    padding-top: 0.25rem;
+    font-size: 0.875rem;
   }
   :root:root .sd-btn span {
     grid-column: 2;
@@ -1440,7 +1440,7 @@
     color: #fff;
     font-size: 1.125rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     line-height: 1.25;
   }
   :root:root .sd-m p {
@@ -1490,7 +1490,7 @@
   :root:root .sd-list {
     display: block;
     margin-inline: var(--hm-pad);
-    padding: 0.3rem 1rem;
+    padding: 0.25rem 1rem;
     overflow: hidden;
     border: 1px solid var(--hm-hair);
     border-radius: 22px;
@@ -1515,7 +1515,7 @@
     width: 100%;
     flex-direction: row;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.75rem;
     padding: 0.85rem 0;
     pointer-events: auto;
     text-align: left;
@@ -1525,7 +1525,7 @@
     width: 1.5rem;
     padding: 0;
     color: rgb(255 255 255 / 0.4);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     transition: color 0.4s ease;
   }
   :root:root .sd-btn span {
@@ -1538,7 +1538,7 @@
   :root:root .sd-btn::after {
     color: rgb(255 255 255 / 0.45);
     content: "+";
-    font-size: 1.4rem;
+    font-size: 1.375rem;
     font-weight: 300;
     line-height: 1;
     transition:
@@ -1560,7 +1560,7 @@
   :root:root .sd-m[hidden] {
     display: block;
     max-height: 0;
-    padding: 0 0 0 2.3rem;
+    padding: 0 0 0 2.25rem;
     overflow: hidden;
     opacity: 0;
     transition:
@@ -1577,19 +1577,19 @@
     display: block;
     margin: 0;
     color: rgb(255 255 255 / 0.66);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
   :root:root .sd-m ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.5rem;
     margin: 0.75rem 0 0;
     padding: 0;
     list-style: none;
   }
   :root:root .sd-m li {
-    padding: 0.2rem 0.7rem;
+    padding: 0.25rem 0.75rem;
     border: 1px solid var(--hm-hair);
     border-radius: 999px;
     color: rgb(255 255 255 / 0.78);
@@ -1599,11 +1599,11 @@
     position: static;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
     margin: 0.85rem 0 0;
     padding: 0;
     color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78%);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
   }
   :root:root .sd-go::before,
@@ -1658,15 +1658,15 @@
   }
   :root:root .hx ~ #contact .cf-step {
     margin: 0.8rem 0 0.3rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
   :root:root .hx ~ #contact .cf-q {
-    font-size: 1.4rem;
+    font-size: 1.375rem;
     line-height: 1.2;
   }
   :root:root .hx ~ #contact .cf-hint {
     margin: 0.3rem 0 0.8rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
   :root:root .hx ~ #contact .cf-tiles {
     gap: 0.5rem;
@@ -1677,12 +1677,12 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 0.55rem;
+    gap: 0.5rem;
     min-height: 0;
     height: 3.1rem;
-    padding: 0 0.7rem;
+    padding: 0 0.75rem;
     border-radius: 14px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.15;
     text-align: left;
   }
@@ -1694,7 +1694,7 @@
   :root:root .hx ~ #contact .cf-tile > span {
     min-width: 0;
     flex: 1;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
   }
   :root:root .hx ~ #contact .cf-tick {
@@ -1769,7 +1769,7 @@
     box-shadow: 0 0 26px hsl(calc(var(--th) + 0) calc(95% * var(--ts)) 60% / 0.35);
   }
   .hb2 .hb2-go em {
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 
@@ -1796,15 +1796,15 @@
   }
   .hb2 .hb2-wish span,
   .hb2 .hb2-kick {
-    font-size: 11.7px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
     font-style: normal;
     color: var(--mute);
   }
   .hb2 .hb2-wish strong,
   .hb2 .hb2-copy h1 {
-    font-size: 19.8px;
+    font-size: 20px;
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.01em;
@@ -1817,7 +1817,7 @@
   }
   .hb2 .hb2-lede {
     margin: 10px 0 0;
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.55;
   }
   .hb2 .hb2-ph-row {
@@ -1829,7 +1829,7 @@
   .hb2 .hb2-ph-cta {
     height: 46px;
     padding: 0 22px;
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 
@@ -2043,7 +2043,7 @@
     list-style: none;
   }
   .hph-tags li {
-    padding: 11px 22px;
+    padding: 12px 22px;
     border-radius: 999px;
     border: 1px solid var(--pgl-edge);
     background: hsl(calc(var(--th) + 354) calc(90% * var(--ts)) 70% / 0.12);

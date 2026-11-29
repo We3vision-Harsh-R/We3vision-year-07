@@ -17,15 +17,15 @@ html div.mp-crm-tabs > button { position: relative; }
 html div.mp-crm-tabs > button::after { content: ""; position: absolute; inset: -2px -0px; }
 html div.mp-crm-track > button::after { content: ""; position: absolute; inset: -2px -2px; }
 html div.mp-seo-sw-r > button::after { content: ""; position: absolute; inset: -9px -0px; }
-html div.mp-seo-sw-r > span > small { font-size: 15px; line-height: 1.5; }
+html div.mp-seo-sw-r > span > small { font-size: 16px; line-height: 1.5; }
 html div.mp-seo-tabs > button { position: relative; }
 html div.mp-seo-tabs > button::after { content: ""; position: absolute; inset: -2px -0px; }
-html dl.mp-ai-io > div > dt { font-size: 15px; }
+html dl.mp-ai-io > div > dt { font-size: 16px; }
 html nav.mp-team-index > a { position: relative; }
 html nav.mp-team-index > a::after { content: ""; position: absolute; inset: -2px -0px; }
-html p.ma-ia-foot { font-size: 15px; }
-html p.ma-ia-lab { font-size: 15px; }
-html p.mp-sm-foot { font-size: 15px; }
-html p.mp-vr-per { font-size: 15px; }
-html span.ma-ap-rt > small { font-size: 15px; }
-html span.ma-chip { font-size: 15px; }
+html p.ma-ia-foot { font-size: 16px; }
+html p.ma-ia-lab { font-size: 16px; }
+html p.mp-sm-foot { font-size: 16px; }
+html p.mp-vr-per { font-size: 16px; }
+html span.ma-ap-rt > small { font-size: 16px; }
+html span.ma-chip { font-size: 16px; }

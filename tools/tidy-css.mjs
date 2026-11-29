@@ -1,11 +1,13 @@
 // Type and spacing normaliser used once on 2026-11-29 (owner: "same spacing and fonts on the whole site, colours untouched").
-// node tools/tidy-css.mjs . --write   (scans src/app/globals.css and src/styles/*.css, not admin / phone / mobile files; safe to run again)
+// node tools/tidy-css.mjs . --write   (scans src/app/globals.css and src/styles/*.css, not admin files; the phone and mobile files only with --phone; safe to run again)
 import fs from "node:fs";
 import path from "node:path";
 const repo = process.argv[2];
 const WRITE = process.argv.includes("--write");
-const files = [path.join(repo, "src/app/globals.css"), ...fs.readdirSync(path.join(repo, "src/styles")).filter((f) => f.endsWith(".css")).map((f) => path.join(repo, "src/styles", f))].filter((f) => !/admin|gta|phone|mobile/i.test(path.basename(f)));
+const files = [path.join(repo, "src/app/globals.css"), ...fs.readdirSync(path.join(repo, "src/styles")).filter((f) => f.endsWith(".css")).map((f) => path.join(repo, "src/styles", f))].filter((f) => !/admin|gta/i.test(path.basename(f)) && (process.argv.includes("--phone") ? /phone|mobile/i.test(path.basename(f)) : !/phone|mobile/i.test(path.basename(f))));
 
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".css") ? [path.join(d, e.name)] : []));
+if (process.argv.includes("--phone")) files.push(...walk(path.join(repo, "src/app/(m)")));
 const snapFont = (px) => {
   if (px > 24.5) return px;
   if (px < 14.5) return 14;

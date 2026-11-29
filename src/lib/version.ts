@@ -16,6 +16,15 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 211,
+    date: "2026-11-29",
+    title: "Same type and spacing system on phone and tablet",
+    notes: [
+      "Phone and tablet pages now use the same text size scale, weights and 4 px spacing grid as the laptop site.",
+      "Small text on phone is no longer wide-spaced capitals or tightly squeezed; colours and layouts are unchanged.",
+    ],
+  },
+  {
     v: 210,
     date: "2026-11-29",
     title: "One type and spacing system on the whole site",

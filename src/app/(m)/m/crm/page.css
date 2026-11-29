@@ -2,8 +2,8 @@
    Problems / What you get switch), one glass stage (the pipeline you tap through), FAQ as an open list. Kit tokens only (--ma-*). */
 
 .ma-root[data-page="crm"] .ma-h2 { font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: 0.36px; text-wrap: balance; }
-.ma-root[data-page="crm"] .ma-intro { font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; font-weight: 400; color: var(--ma-text2); text-wrap: pretty; }
-.ma-root[data-page="crm"] .ma-chip { font-size: 13px; font-weight: 500; letter-spacing: -0.08px; }
+.ma-root[data-page="crm"] .ma-intro { font-size: 17px; line-height: 1.45; letter-spacing: 0; font-weight: 400; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root[data-page="crm"] .ma-chip { font-size: 14px; font-weight: 500; letter-spacing: 0; }
 .ma-root[data-page="crm"] .ma-sec { margin-top: 72px; }
 .ma-root[data-page="crm"] .ma-sec-head { margin-bottom: 28px; }
 
@@ -21,10 +21,10 @@
 .ma-root .mp-crm-hero > :nth-child(3) { animation-delay: 0.12s; }
 .ma-root .mp-crm-hero > :nth-child(4) { animation-delay: 0.18s; }
 .ma-root .mp-crm-hero > :nth-child(5) { animation-delay: 0.24s; }
-.ma-root .mp-crm-chip { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.24px; color: var(--ma-tint); }
+.ma-root .mp-crm-chip { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--ma-tint); }
 .ma-root .mp-crm-h { margin: 12px 0 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: 0.37px; text-wrap: balance; overflow-wrap: anywhere; }
 .ma-root .mp-crm-h span + span { color: var(--ma-tint); }
-.ma-root .mp-crm-t { margin: 18px 0 0; max-width: 38ch; font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-crm-t { margin: 18px 0 0; max-width: 38ch; font-size: 17px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 .ma-root .mp-crm-btns { display: flex; gap: 10px; margin-top: 28px; }
 .ma-root .mp-crm-btns .ma-btn { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 12px 10px; font-size: 16px; font-weight: 500; white-space: normal; text-align: center; transition: transform 0.3s var(--ma-spring); }
 .ma-root .mp-crm-btns .ma-btn:active { transform: scale(0.96); }
@@ -39,28 +39,28 @@
 
 /* ---- story ---- */
 .ma-root .mp-crm-story { display: grid; gap: 16px; }
-.ma-root .mp-crm-story p { margin: 0; font-size: 17px; line-height: 1.5; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-crm-story p { margin: 0; font-size: 17px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 .ma-root .mp-crm-story em { font-style: normal; font-weight: 500; color: var(--ma-text); }
 
 /* ---- services: the CRM picker ---- */
 .ma-root .mp-crm-tabs { display: flex; gap: 8px; margin: 0 calc(-1 * var(--ma-gut)); padding: 2px var(--ma-gut) 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
 .ma-root .mp-crm-tabs::-webkit-scrollbar { display: none; }
-.ma-root .mp-crm-tabs button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 400; letter-spacing: -0.24px; white-space: nowrap; color: var(--ma-text2); cursor: pointer; scroll-snap-align: center; background: hsl(240 6% 50% / 0.2); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.1); transition: background-color 0.35s var(--ma-ease), color 0.3s, transform 0.3s var(--ma-spring); }
+.ma-root .mp-crm-tabs button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 400; letter-spacing: 0; white-space: nowrap; color: var(--ma-text2); cursor: pointer; scroll-snap-align: center; background: hsl(240 6% 50% / 0.2); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.1); transition: background-color 0.35s var(--ma-ease), color 0.3s, transform 0.3s var(--ma-spring); }
 .ma-root .mp-crm-tabs button:active { transform: scale(0.95); }
 .ma-root .mp-crm-tabs button.is-on { color: #fff; font-weight: 500; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 4) calc(88% * var(--ts)) 58%), var(--ma-tint-bg)); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.2), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, inset 0 1px 0 hsl(0 0% 100% / 0.3); }
 .ma-root .mp-crm-panel { margin-top: 24px; animation: mp-crm-in 0.5s var(--ma-ease) backwards; }
 .ma-root .mp-crm-panel h3 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: 0.35px; text-wrap: balance; }
-.ma-root .mp-crm-lead { margin: 10px 0 0; font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
-.ma-root .mp-crm-fit { margin: 20px 0 0; padding-left: 14px; border-left: 2px solid var(--ma-tint-bg); font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text); }
-.ma-root .mp-crm-fit span { display: block; margin-bottom: 2px; font-size: 13px; letter-spacing: -0.08px; color: var(--ma-text3); }
+.ma-root .mp-crm-lead { margin: 10px 0 0; font-size: 17px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-crm-fit { margin: 20px 0 0; padding-left: 14px; border-left: 2px solid var(--ma-tint-bg); font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text); }
+.ma-root .mp-crm-fit span { display: block; margin-bottom: 2px; font-size: 14px; letter-spacing: 0; color: var(--ma-text3); }
 
 /* the two-way switch (iOS segmented control) */
 .ma-root .mp-crm-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; padding: 2px; border-radius: 999px; background: hsl(240 6% 50% / 0.22); }
-.ma-root .mp-crm-seg button { position: relative; z-index: 1; min-height: 40px; padding: 0 8px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; letter-spacing: -0.24px; color: var(--ma-text2); cursor: pointer; transition: color 0.3s; }
+.ma-root .mp-crm-seg button { position: relative; z-index: 1; min-height: 40px; padding: 0 8px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 16px; letter-spacing: 0; color: var(--ma-text2); cursor: pointer; transition: color 0.3s; }
 .ma-root .mp-crm-seg button.is-on { color: var(--ma-text); font-weight: 500; }
 .ma-root .mp-crm-seg i { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 999px; background: linear-gradient(180deg, hsl(0 0% 100% / 0.2), hsl(0 0% 100% / 0.1)); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.22), inset 0 1px 0 hsl(0 0% 100% / 0.28), 0 3px 8px hsl(0 0% 0% / 0.18); transform: translate3d(calc(var(--x) * 100%), 0, 0); transition: transform 0.45s var(--ma-spring); }
 .ma-root .mp-crm-chk { display: grid; margin: 12px 0 0; padding: 0; list-style: none; }
-.ma-root .mp-crm-chk li { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; font-size: 17px; line-height: 1.4; letter-spacing: -0.43px; animation: mp-crm-in 0.45s var(--ma-ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+.ma-root .mp-crm-chk li { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; font-size: 17px; line-height: 1.4; letter-spacing: 0; animation: mp-crm-in 0.45s var(--ma-ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
 .ma-root .mp-crm-chk li > span:last-child { min-width: 0; }
 .ma-root .mp-crm-chk li + li { border-top: 1px solid var(--ma-line); }
 .ma-root .mp-crm-chk:not(.is-done) li > span:last-child { color: var(--ma-text2); }
@@ -71,25 +71,25 @@
 .ma-root .mp-crm-more a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; color: inherit; text-decoration: none; transition: opacity 0.2s; }
 .ma-root .mp-crm-more a:active { opacity: 0.6; }
 .ma-root .mp-crm-more a > span { display: grid; gap: 2px; min-width: 0; }
-.ma-root .mp-crm-more b { font-size: 17px; font-weight: 500; letter-spacing: -0.43px; }
-.ma-root .mp-crm-more small { font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text3); }
+.ma-root .mp-crm-more b { font-size: 17px; font-weight: 500; letter-spacing: 0; }
+.ma-root .mp-crm-more small { font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text3); }
 .ma-root .mp-crm-more svg { flex: none; width: 18px; height: 18px; color: var(--ma-text3); }
 
 /* ---- process: the pipeline ---- */
 .ma-root .mp-crm-track { position: relative; display: flex; justify-content: space-between; gap: 6px; padding: 4px 0; }
 .ma-root .mp-crm-rail { position: absolute; left: 22px; right: 22px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--ma-line); }
 .ma-root .mp-crm-rail i { display: block; height: 100%; border-radius: inherit; background: var(--ma-tint-bg); transform-origin: left center; transform: scaleX(var(--p)); transition: transform 0.55s var(--ma-ease); }
-.ma-root .mp-crm-track button { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ma-text2); cursor: pointer; background: var(--ma-bg); box-shadow: inset 0 0 0 1.5px var(--ma-line); transition: background-color 0.3s, color 0.3s, transform 0.35s var(--ma-spring), box-shadow 0.3s; }
+.ma-root .mp-crm-track button { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ma-text2); cursor: pointer; background: var(--ma-bg); box-shadow: inset 0 0 0 1.5px var(--ma-line); transition: background-color 0.3s, color 0.3s, transform 0.35s var(--ma-spring), box-shadow 0.3s; }
 .ma-root .mp-crm-track button:active { transform: scale(0.92); }
 .ma-root .mp-crm-track button.is-past { color: var(--ma-tint); box-shadow: inset 0 0 0 1.5px var(--ma-tint-bg); }
 .ma-root .mp-crm-track button.is-on { color: #fff; font-weight: 500; background: var(--ma-tint-bg); box-shadow: 0 0 0 5px var(--ma-wash); transform: scale(1.08); }
 .ma-root .mp-crm-stage { margin-top: 20px; padding: 22px 20px 20px; border-radius: 28px; background: linear-gradient(180deg, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.06)); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.22), inset 0 1px 0 hsl(0 0% 100% / 0.28), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, 0 10px 30px hsl(0 0% 0% / 0.22); }
 .ma-root .mp-crm-stage-in { animation: mp-crm-in 0.45s var(--ma-ease) backwards; }
-.ma-root .mp-crm-n { margin: 0; font-size: 13px; letter-spacing: -0.08px; color: var(--ma-tint); font-variant-numeric: tabular-nums; }
+.ma-root .mp-crm-n { margin: 0; font-size: 14px; letter-spacing: 0; color: var(--ma-tint); font-variant-numeric: tabular-nums; }
 .ma-root .mp-crm-stage h3 { margin: 6px 0 0; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: 0.38px; text-wrap: balance; }
-.ma-root .mp-crm-st { margin: 8px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-crm-st { margin: 8px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 .ma-root .mp-crm-sub { display: grid; margin: 12px 0 0; padding: 0; list-style: none; }
-.ma-root .mp-crm-sub li { position: relative; padding: 10px 0 10px 18px; font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text); }
+.ma-root .mp-crm-sub li { position: relative; padding: 10px 0 10px 18px; font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text); }
 .ma-root .mp-crm-sub li + li { border-top: 1px solid var(--ma-line); }
 .ma-root .mp-crm-sub li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--ma-tint-bg); }
 .ma-root .mp-crm-nav { display: flex; gap: 10px; margin-top: 20px; }
@@ -99,7 +99,7 @@
 
 /* ---- tools: quiet capsules ---- */
 .ma-root .mp-crm-caps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ma-root .mp-crm-caps li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 15px; letter-spacing: -0.24px; color: var(--ma-text); background: hsl(240 6% 50% / 0.2); }
+.ma-root .mp-crm-caps li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 16px; letter-spacing: 0; color: var(--ma-text); background: hsl(240 6% 50% / 0.2); }
 
 /* ---- kinds of CRM + advantages: open lists ---- */
 .ma-root .mp-crm-rows { margin: 0; padding: 0; list-style: none; }
@@ -107,13 +107,13 @@
 .ma-root .mp-crm-rows li:first-child { padding-top: 0; }
 .ma-root .mp-crm-rows li + li { border-top: 1px solid var(--ma-line); }
 .ma-root .mp-crm-rows li > div { min-width: 0; }
-.ma-root .mp-crm-rows b { display: block; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
-.ma-root .mp-crm-rows p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-crm-rows b { display: block; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.ma-root .mp-crm-rows p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 
 /* ---- FAQ: an open list, + turns into − ---- */
 .ma-root .mp-crm-qa { margin: 0; padding: 0; list-style: none; }
 .ma-root .mp-crm-qa li + li { border-top: 1px solid var(--ma-line); }
-.ma-root .mp-crm-qa summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; list-style: none; cursor: pointer; font-size: 17px; line-height: 1.35; font-weight: 400; letter-spacing: -0.43px; }
+.ma-root .mp-crm-qa summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; list-style: none; cursor: pointer; font-size: 17px; line-height: 1.35; font-weight: 400; letter-spacing: 0; }
 .ma-root .mp-crm-qa summary::-webkit-details-marker { display: none; }
 .ma-root .mp-crm-qa summary > span { min-width: 0; }
 .ma-root .mp-crm-qa summary i { flex: none; position: relative; width: 14px; height: 14px; margin-top: 5px; color: var(--ma-text3); transition: transform 0.45s var(--ma-spring), color 0.3s; }
@@ -122,7 +122,7 @@
 .ma-root .mp-crm-qa details[open] summary { font-weight: 500; }
 .ma-root .mp-crm-qa details[open] summary i { transform: rotate(180deg); color: var(--ma-tint); }
 .ma-root .mp-crm-qa details[open] summary i::after { transform: rotate(0); }
-.ma-root .mp-crm-qa details p { margin: 0 0 18px; max-width: 42ch; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); animation: mp-crm-in 0.5s var(--ma-ease) backwards; }
+.ma-root .mp-crm-qa details p { margin: 0 0 18px; max-width: 42ch; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); animation: mp-crm-in 0.5s var(--ma-ease) backwards; }
 
 /* tablet: a little more room, the pipeline stage keeps a readable width */
 @media (min-width: 700px) {
@@ -141,7 +141,7 @@
 .ma-root .mp-crm-nav a.ma-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 
 /* ==== CRM: a pipeline. Labels are arrow-shaped stage tags, every heading has a funnel of three narrowing bars on its left, a pipeline line with stage dots joins the sections ==== */
-.ma-root[data-page="crm"] .ma-chip { min-height: 28px; padding: 2px 22px 2px 14px; border: 0; border-radius: 0; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); font-size: 13px; font-weight: 600; background: hsl(var(--ma-h) calc(70% * var(--ts)) 40% / 0.4); }
+.ma-root[data-page="crm"] .ma-chip { min-height: 28px; padding: 2px 22px 2px 14px; border: 0; border-radius: 0; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); font-size: 14px; font-weight: 600; background: hsl(var(--ma-h) calc(70% * var(--ts)) 40% / 0.4); }
 .ma-root[data-page="crm"] .ma-sec-head .ma-h2 { position: relative; padding-left: 22px; }
 .ma-root[data-page="crm"] .ma-sec-head .ma-h2::before { content: ""; position: absolute; left: 0; top: 0.2em; bottom: 0.2em; width: 10px; background:
   linear-gradient(var(--ma-tint), var(--ma-tint)) 0 0 / 10px 4px no-repeat, linear-gradient(var(--ma-tint), var(--ma-tint)) 1px 8px / 8px 4px no-repeat, linear-gradient(var(--ma-tint), var(--ma-tint)) 2px 16px / 6px 4px no-repeat; opacity: 0.9; }

@@ -2,8 +2,8 @@
    the title as a selected object on a dotted canvas, one glass board with the wireframe-to-design switch, colour swatches. Kit tokens only. */
 /* ==== shared open layout (iOS 27): no boxes, hairlines, Apple type scale (Title 28, Headline 17, Body 17, Subheadline 15, Footnote 13) ==== */
 .ma-root[data-page="ui-ux-design"] .ma-h2 { font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: 0.36px; text-wrap: balance; }
-.ma-root[data-page="ui-ux-design"] .ma-intro { font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; font-weight: 400; color: var(--ma-text2); text-wrap: pretty; }
-.ma-root[data-page="ui-ux-design"] .ma-chip { font-size: 13px; font-weight: 500; letter-spacing: -0.08px; }
+.ma-root[data-page="ui-ux-design"] .ma-intro { font-size: 17px; line-height: 1.45; letter-spacing: 0; font-weight: 400; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root[data-page="ui-ux-design"] .ma-chip { font-size: 14px; font-weight: 500; letter-spacing: 0; }
 .ma-root[data-page="ui-ux-design"] .ma-sec { margin-top: 72px; }
 .ma-root[data-page="ui-ux-design"] .ma-sec-head { margin-bottom: 28px; }
 .ma-root[data-page="ui-ux-design"] .ma-pts li { font-size: 16px; line-height: 1.45; }
@@ -11,15 +11,15 @@
 /* hero: title, text, two buttons side by side */
 .ma-root .mp-ux-h { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: 0.37px; text-wrap: balance; overflow-wrap: anywhere; }
 .ma-root .mp-ux-h span + span { color: var(--ma-tint); }
-.ma-root .mp-ux-t { margin: 18px 0 0; max-width: 36ch; font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-ux-t { margin: 18px 0 0; max-width: 36ch; font-size: 17px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 .ma-root .mp-ux-btns { display: flex; gap: 10px; margin-top: 28px; }
-.ma-root .mp-ux-btns .ma-btn { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 12px 10px; font-size: 15px; font-weight: 500; white-space: nowrap; transition: transform 0.3s var(--ma-spring); }
+.ma-root .mp-ux-btns .ma-btn { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 12px 10px; font-size: 16px; font-weight: 500; white-space: nowrap; transition: transform 0.3s var(--ma-spring); }
 .ma-root .mp-ux-btns .ma-btn:active { transform: scale(0.96); }
 @keyframes mp-ux-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
 
 /* story: plain open text */
 .ma-root .mp-ux-story { display: grid; gap: 16px; }
-.ma-root .mp-ux-story p { margin: 0; font-size: 17px; line-height: 1.5; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-ux-story p { margin: 0; font-size: 17px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 .ma-root .mp-ux-story em, .ma-root .mp-ux-story strong, .ma-root .mp-ux-story b { font-style: normal; font-weight: 500; color: var(--ma-text); }
 
 /* services: an open list that opens */
@@ -28,13 +28,13 @@
 .ma-root .mp-ux-list summary { display: flex; align-items: flex-start; gap: 14px; min-height: 56px; padding: 16px 0; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ma-root .mp-ux-list summary::-webkit-details-marker, .ma-root .mp-ux-qa summary::-webkit-details-marker { display: none; }
 .ma-root .mp-ux-row { flex: 1; min-width: 0; display: grid; gap: 4px; }
-.ma-root .mp-ux-row b, .ma-root .mp-ux-links b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
+.ma-root .mp-ux-row b, .ma-root .mp-ux-links b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
 .ma-root .mp-ux-row b span, .ma-root .mp-ux-links b span { display: inline; }
 .ma-root .mp-ux-row b span + span::before, .ma-root .mp-ux-links b span + span::before { content: " "; }
-.ma-root .mp-ux-row small, .ma-root .mp-ux-links small { font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text2); }
+.ma-root .mp-ux-row small, .ma-root .mp-ux-links small { font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text2); }
 .ma-root .mp-ux-more { padding: 0 0 22px; animation: mp-ux-in 0.5s var(--ma-ease) backwards; }
-.ma-root .mp-ux-more > p:not(.mp-ux-lab) { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text); }
-.ma-root .mp-ux-lab { margin: 20px 0 6px; font-size: 13px; letter-spacing: -0.08px; color: var(--ma-text3); }
+.ma-root .mp-ux-more > p:not(.mp-ux-lab) { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text); }
+.ma-root .mp-ux-lab { margin: 20px 0 6px; font-size: 14px; letter-spacing: 0; color: var(--ma-text3); }
 .ma-root .mp-ux-more > .mp-ux-lab:first-child { margin-top: 4px; }
 
 /* the + that turns into − */
@@ -51,29 +51,29 @@
 .ma-root .mp-ux-links svg { flex: none; width: 18px; height: 18px; color: var(--ma-text3); }
 
 /* tools: one line of text */
-.ma-root .mp-ux-stack { margin: 0; font-size: 19px; line-height: 1.7; letter-spacing: -0.3px; color: var(--ma-text2); }
+.ma-root .mp-ux-stack { margin: 0; font-size: 18px; line-height: 1.7; letter-spacing: 0; color: var(--ma-text2); }
 .ma-root .mp-ux-stack span { white-space: nowrap; }
 .ma-root .mp-ux-stack span + span::before { content: "·"; margin: 0 10px; color: var(--ma-text3); }
 
 /* industries: open list */
 .ma-root .mp-ux-ind li { display: flex; gap: 14px; padding: 16px 0; }
 .ma-root .mp-ux-ind li > div { min-width: 0; }
-.ma-root .mp-ux-ind b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
-.ma-root .mp-ux-ind p { margin: 2px 0 0; font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text2); }
+.ma-root .mp-ux-ind b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.ma-root .mp-ux-ind p { margin: 2px 0 0; font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text2); }
 
 /* why: title and one line */
 .ma-root .mp-ux-why { display: grid; }
 .ma-root .mp-ux-why section { padding: 18px 0; }
 .ma-root .mp-ux-why section:first-child { padding-top: 0; }
 .ma-root .mp-ux-why section + section { border-top: 1px solid var(--ma-line); }
-.ma-root .mp-ux-why h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
-.ma-root .mp-ux-why p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; letter-spacing: -0.24px; color: var(--ma-text2); }
+.ma-root .mp-ux-why h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.ma-root .mp-ux-why p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); }
 
 /* FAQ: open list */
-.ma-root .mp-ux-qa summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; list-style: none; cursor: pointer; font-size: 17px; line-height: 1.35; font-weight: 400; letter-spacing: -0.43px; -webkit-tap-highlight-color: transparent; }
+.ma-root .mp-ux-qa summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; list-style: none; cursor: pointer; font-size: 17px; line-height: 1.35; font-weight: 400; letter-spacing: 0; -webkit-tap-highlight-color: transparent; }
 .ma-root .mp-ux-qa summary > span { min-width: 0; }
 .ma-root .mp-ux-qa details[open] summary { font-weight: 500; }
-.ma-root .mp-ux-qa details p { margin: 0 0 18px; max-width: 40ch; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); animation: mp-ux-in 0.5s var(--ma-ease) backwards; }
+.ma-root .mp-ux-qa details p { margin: 0 0 18px; max-width: 40ch; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); animation: mp-ux-in 0.5s var(--ma-ease) backwards; }
 
 /* glass recipe (the one tool of the page) */
 .ma-root .mp-ux-glass { background: linear-gradient(180deg, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.06)); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.22), inset 0 1px 0 hsl(0 0% 100% / 0.28), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, 0 10px 30px hsl(0 0% 0% / 0.22); }
@@ -86,7 +86,7 @@
 .ma-root .mp-ux-hero::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--ma-gut)) -24px; z-index: -1; background: radial-gradient(hsl(0 0% 100% / 0.12) 1px, transparent 1.3px) 0 0 / 20px 20px; -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); pointer-events: none; }
 .ma-root .mp-ux-hero > * { animation: mp-ux-in 0.7s var(--ma-ease) backwards; }
 .ma-root .mp-ux-hero > :nth-child(2) { animation-delay: 0.06s; } .ma-root .mp-ux-hero > :nth-child(3) { animation-delay: 0.12s; } .ma-root .mp-ux-hero > :nth-child(4) { animation-delay: 0.18s; }
-.ma-root .mp-ux-frame-l { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; letter-spacing: -0.24px; color: var(--ma-text2); }
+.ma-root .mp-ux-frame-l { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; letter-spacing: 0; color: var(--ma-text2); }
 .ma-root .mp-ux-frame-l i { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--ma-tint); }
 .ma-root .mp-ux-sel { position: relative; margin: 20px 0 0; padding: 12px 12px 14px; border: 1px solid var(--ma-tint); border-radius: 2px; }
 .ma-root .mp-ux-sel > i { position: absolute; width: 9px; height: 9px; border-radius: 2px; background: #fff; border: 1px solid var(--ma-tint); }
@@ -107,7 +107,7 @@
 .ma-root .mp-ux-frame.is-final .mp-ux-bar { border-radius: 999px; }
 .ma-root .mp-ux-frame.is-final .mp-ux-img { border-radius: 14px; background: linear-gradient(135deg, hsl(calc(var(--ma-h) + 20) calc(90% * var(--ts)) 62%), hsl(calc(var(--ma-h) - 30) calc(85% * var(--ts)) 42%)); }
 .ma-root .mp-ux-frame.is-final .mp-ux-btn { border-radius: 999px; background: var(--ma-tint-bg); transform: translate3d(0, -2px, 0); }
-.ma-root .mp-ux-sw { display: flex; align-items: center; gap: 14px; min-height: 52px; margin-top: 8px; padding: 0 4px; font-size: 17px; font-weight: 400; line-height: 1.35; letter-spacing: -0.43px; cursor: pointer; }
+.ma-root .mp-ux-sw { display: flex; align-items: center; gap: 14px; min-height: 52px; margin-top: 8px; padding: 0 4px; font-size: 17px; font-weight: 400; line-height: 1.35; letter-spacing: 0; cursor: pointer; }
 .ma-root .mp-ux-sw > span { flex: 1; min-width: 0; }
 .ma-root .mp-ux-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ma-root .mp-ux-sw i { flex: none; position: relative; width: 52px; height: 32px; border-radius: 999px; background: hsl(240 6% 50% / 0.24); transition: background-color 0.3s; }
@@ -116,7 +116,7 @@
 .ma-root .mp-ux-sw input:checked + i::after { transform: translate3d(20px, 0, 0); }
 .ma-root .mp-ux-sw input:focus-visible + i { outline: 2px solid var(--ma-tint); outline-offset: 2px; }
 .ma-root .mp-ux-tips { margin: 20px 0 0; padding: 0; list-style: none; }
-.ma-root .mp-ux-tips li { padding: 12px 0; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); }
+.ma-root .mp-ux-tips li { padding: 12px 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); }
 .ma-root .mp-ux-tips li + li { border-top: 1px solid var(--ma-line); }
 
 /* process: a flow, nodes joined by a thin connector */
@@ -125,10 +125,10 @@
 .ma-root .mp-ux-flow li:last-child { padding-bottom: 0; }
 .ma-root .mp-ux-flow li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 36px; bottom: 4px; width: 1px; background: linear-gradient(180deg, var(--ma-tint), var(--ma-line)); }
 .ma-root .mp-ux-flow li > div { flex: 1; min-width: 0; padding-top: 4px; }
-.ma-root .mp-ux-node { flex: none; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ma-tint); box-shadow: inset 0 0 0 1px var(--ma-tint); }
+.ma-root .mp-ux-node { flex: none; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ma-tint); box-shadow: inset 0 0 0 1px var(--ma-tint); }
 .ma-root .mp-ux-flow h3 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: 0.38px; }
-.ma-root .mp-ux-flow p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; color: var(--ma-text2); }
-.ma-root .mp-ux-flow p.mp-ux-pts { margin-top: 10px; font-size: 15px; letter-spacing: -0.24px; color: var(--ma-text3); }
+.ma-root .mp-ux-flow p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); }
+.ma-root .mp-ux-flow p.mp-ux-pts { margin-top: 10px; font-size: 16px; letter-spacing: 0; color: var(--ma-text3); }
 
 @media (prefers-reduced-motion: reduce) {
   .ma-root .mp-ux-hero > *, .ma-root .mp-ux-more, .ma-root .mp-ux-qa details p { animation: none; }
@@ -139,7 +139,7 @@
 .ma-root[data-page="ui-ux-design"] .ma-sec { background-image: radial-gradient(hsl(var(--ma-h) calc(40% * var(--ts)) 75% / 0.16) 1px, transparent 1.4px); background-size: 18px 18px; background-position: 0 40px; }
 .ma-root[data-page="ui-ux-design"] .ma-sec-head { position: relative; padding: 16px 14px; margin-inline: -4px; border: 1px dashed hsl(var(--ma-h) calc(90% * var(--ts)) 72% / 0.55); background:
   linear-gradient(#fff, #fff) 0 0 / 7px 7px no-repeat, linear-gradient(#fff, #fff) 100% 0 / 7px 7px no-repeat, linear-gradient(#fff, #fff) 0 100% / 7px 7px no-repeat, linear-gradient(#fff, #fff) 100% 100% / 7px 7px no-repeat; background-origin: border-box; }
-.ma-root[data-page="ui-ux-design"] .ma-chip { min-height: 0; padding: 0; border: 0; background: none; border-radius: 0; font-size: 13px; font-weight: 500; color: var(--ma-tint); }
+.ma-root[data-page="ui-ux-design"] .ma-chip { min-height: 0; padding: 0; border: 0; background: none; border-radius: 0; font-size: 14px; font-weight: 500; color: var(--ma-tint); }
 .ma-root[data-page="ui-ux-design"] .ma-chip::before { content: "#"; margin-right: 5px; opacity: 0.8; }
 .ma-root[data-page="ui-ux-design"] .ma-sec-head > .ma-h2 { margin-top: 8px; }
 

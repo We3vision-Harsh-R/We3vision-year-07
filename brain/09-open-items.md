@@ -392,5 +392,5 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - The name is a first name only now, so Admin > Careers shows first names for applications made on the journey.
 
 ## Open after v210 (type and spacing)
-- Tailwind-sized text inside TSX (none found on the site pages) and the phone/tablet CSS files were not changed; run `node tools/tidy-css.mjs . --write` on them only if the owner asks.
+- Tailwind-sized text inside TSX: none found on the site pages. Phone/tablet CSS was done in v211 (`--phone`). Only the admin CSS was left out on purpose.
 - The footer legal line is 14 px (a paragraph under 16 px); the blog masonry padding is 7 px (read by JS).
