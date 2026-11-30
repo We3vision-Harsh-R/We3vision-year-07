@@ -94,7 +94,7 @@
 .crh-nm {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 .crh-nm i {
   display: block;
@@ -123,7 +123,7 @@
 .crh-hist {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   margin: 14px 0 0;
   padding: 0;
   list-style: none;

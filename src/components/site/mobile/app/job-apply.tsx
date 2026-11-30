@@ -87,7 +87,7 @@ export function JobApplyForm({ roleId, roleTitle, questions }: { roleId: string;
       </label>
       <label className="ma-field">
         <span>Email *</span>
-        <input className="ma-input" type="email" inputMode="email" value={f.email ?? ""} maxLength={200} autoComplete="email" placeholder="you@example.com" onChange={(e) => set("email", e.target.value)} />
+        <input className="ma-input" type="email" inputMode="email" value={f.email ?? ""} maxLength={200} autoComplete="email" placeholder="you@company.com" onChange={(e) => set("email", e.target.value)} />
       </label>
       <label className="ma-field">
         <span>Phone / WhatsApp *</span>

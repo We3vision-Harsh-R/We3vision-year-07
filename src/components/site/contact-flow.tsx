@@ -241,7 +241,7 @@ export function ContactFlow({ buttonLabel }: Props) {
               </label>
               <label className="cf-fld">
                 <span className="cf-lab">Email</span>
-                <input name="email" type="email" inputMode="email" spellCheck={false} maxLength={200} autoComplete="email" aria-invalid={errs.email ? true : undefined} aria-describedby={errs.email ? "cf-email-err" : undefined} onChange={() => setErrs((x) => ({ ...x, email: undefined }))} className={`cf-in${ios}${errs.email ? " cfx-bad" : ""}`} placeholder="you@example.com" />
+                <input name="email" type="email" inputMode="email" spellCheck={false} maxLength={200} autoComplete="email" aria-invalid={errs.email ? true : undefined} aria-describedby={errs.email ? "cf-email-err" : undefined} onChange={() => setErrs((x) => ({ ...x, email: undefined }))} className={`cf-in${ios}${errs.email ? " cfx-bad" : ""}`} placeholder="you@company.com" />
                 {errs.email && <em id="cf-email-err" role="alert" className="cfx-err">{errs.email}</em>}
               </label>
               <label className="cf-fld cf-wide">

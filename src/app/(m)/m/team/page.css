@@ -1,7 +1,7 @@
 /* /team app screen in iOS 27 ("mp-team-"): open favourites, glass department index, grouped contact lists, open prose + quote, a glass scrubber for the relay.
    Kit tokens only (--ma-*); regular 400 text, 500 row titles, 600 headings. */
 
-.mp-team-av { flex: none; position: relative; overflow: hidden; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 15px; font-weight: 500; color: #fff; background: linear-gradient(160deg, hsl(calc(var(--ma-h) + 14) calc(52% * var(--ts)) 56%), hsl(calc(var(--ma-h) - 16) calc(56% * var(--ts)) 34%)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.3); }
+.mp-team-av { flex: none; position: relative; overflow: hidden; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 16px; font-weight: 500; color: #fff; background: linear-gradient(160deg, hsl(calc(var(--ma-h) + 14) calc(52% * var(--ts)) 56%), hsl(calc(var(--ma-h) - 16) calc(56% * var(--ts)) 34%)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.3); }
 .mp-team-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mp-team-av-lg { width: 72px; height: 72px; font-size: 24px; }
 
@@ -9,8 +9,8 @@
 .mp-team-favs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; margin: 0; padding: 0; list-style: none; }
 .mp-team-favs li { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; text-align: center; }
 .mp-team-favs .mp-team-av-lg { margin-bottom: 4px; }
-.mp-team-favs b { font-size: 15px; line-height: 1.3; font-weight: 500; letter-spacing: -0.24px; overflow-wrap: anywhere; }
-.mp-team-favs li > span:last-child { font-size: 13px; line-height: 1.35; letter-spacing: -0.08px; color: var(--ma-text2); overflow-wrap: anywhere; }
+.mp-team-favs b { font-size: 16px; line-height: 1.3; font-weight: 500; letter-spacing: 0; overflow-wrap: anywhere; }
+.mp-team-favs li > span:last-child { font-size: 14px; line-height: 1.35; letter-spacing: 0; color: var(--ma-text2); overflow-wrap: anywhere; }
 @media (min-width: 700px) { .mp-team-favs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 /* ---- department index: a glass pill of segments that sticks under the bar ---- */
@@ -18,12 +18,12 @@
   background: linear-gradient(180deg, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.06)); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
   box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.22), inset 0 1px 0 hsl(0 0% 100% / 0.28), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, 0 10px 30px hsl(0 0% 0% / 0.22); }
 .mp-team-index::-webkit-scrollbar { display: none; }
-.mp-team-index a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 400; letter-spacing: -0.24px; color: var(--ma-text); transition: transform 0.25s var(--ma-spring), background-color 0.2s; }
+.mp-team-index a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--ma-text); transition: transform 0.25s var(--ma-spring), background-color 0.2s; }
 .mp-team-index a:active { transform: scale(0.96); background: hsl(240 6% 50% / 0.24); }
 
 /* ---- a department: footnote header + one grouped list ---- */
 .mp-team-dept { margin-top: 28px; scroll-margin-top: calc(var(--ma-nav) + 76px); }
-.mp-team-dh { display: flex; justify-content: space-between; gap: 12px; padding: 0 16px 8px; font-size: 13px; line-height: 1.35; font-weight: 400; letter-spacing: -0.08px; color: var(--ma-text3); }
+.mp-team-dh { display: flex; justify-content: space-between; gap: 12px; padding: 0 16px 8px; font-size: 14px; line-height: 1.35; font-weight: 400; letter-spacing: 0; color: var(--ma-text3); }
 .mp-team-list { margin: 0; padding: 0; list-style: none; border-radius: 26px; background: hsl(240 6% 50% / 0.12); overflow: hidden; }
 .mp-team-list > li { position: relative; }
 .mp-team-list > li + li::before { content: ""; position: absolute; left: 70px; right: 0; top: 0; height: 1px; background: var(--ma-line); }
@@ -32,22 +32,22 @@ summary.mp-team-row { cursor: pointer; transition: background-color 0.2s; }
 summary.mp-team-row:active { background: hsl(240 6% 50% / 0.16); }
 summary.mp-team-row::-webkit-details-marker { display: none; }
 .mp-team-who { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.mp-team-who b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; overflow-wrap: anywhere; }
-.mp-team-who span { font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text2); overflow-wrap: anywhere; }
+.mp-team-who b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; overflow-wrap: anywhere; }
+.mp-team-who span { font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text2); overflow-wrap: anywhere; }
 .mp-team-i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ma-tint); color: var(--ma-tint); font-size: 14px; font-weight: 500; font-style: italic; transition: transform 0.3s var(--ma-spring); }
 .mp-team-card[open] .mp-team-i { transform: rotate(180deg) scale(1.08); }
 .mp-team-more { padding: 0 16px 16px 70px; animation: mp-team-open 0.35s var(--ma-ease) backwards; }
-.mp-team-more p { font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); text-wrap: pretty; }
-.mp-team-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 17px; font-weight: 400; letter-spacing: -0.43px; color: var(--ma-tint); }
+.mp-team-more p { font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
+.mp-team-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--ma-tint); }
 @keyframes mp-team-open { from { opacity: 0; transform: translate3d(0, -6px, 0); } }
 
 /* ---- manifesto: open prose, first paragraph larger; the quote with a tint rule ---- */
 .mp-team-prose { display: grid; gap: 14px; }
-.mp-team-prose p { font-size: 17px; line-height: 1.5; font-weight: 400; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
+.mp-team-prose p { font-size: 17px; line-height: 1.5; font-weight: 400; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 .mp-team-prose p:first-child { font-size: 20px; line-height: 1.4; letter-spacing: 0.38px; color: var(--ma-text); }
 .mp-team-quote { margin: 32px 0 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--ma-tint); }
 .mp-team-quote blockquote { margin: 0; font-size: 22px; line-height: 1.35; font-weight: 400; letter-spacing: 0.35px; text-wrap: balance; }
-.mp-team-quote figcaption { margin-top: 10px; font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text2); }
+.mp-team-quote figcaption { margin-top: 10px; font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text2); }
 
 /* ---- the relay as an iOS slider you scrub ---- */
 .mp-team-scrub { display: grid; gap: 6px; }
@@ -61,15 +61,15 @@ summary.mp-team-row::-webkit-details-marker { display: none; }
 .mp-team-track input:active::-webkit-slider-thumb { transform: scale(1.12); }
 .mp-team-track input::-moz-range-thumb { width: 44px; height: 30px; border: 0; border-radius: 999px; background: hsl(0 0% 100% / 0.85); box-shadow: 0 4px 12px hsl(0 0% 0% / 0.3); }
 .mp-team-ticks { display: grid; margin: 0 -2px; }
-.mp-team-ticks button { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; letter-spacing: -0.08px; color: var(--ma-text3); font-variant-numeric: tabular-nums; cursor: pointer; text-align: center; transition: color 0.2s; }
+.mp-team-ticks button { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; letter-spacing: 0; color: var(--ma-text3); font-variant-numeric: tabular-nums; cursor: pointer; text-align: center; transition: color 0.2s; }
 .mp-team-ticks button:first-child { text-align: left; }
 .mp-team-ticks button:last-child { text-align: right; }
 .mp-team-ticks button.is-past { color: var(--ma-text2); }
 .mp-team-ticks button.is-on { color: var(--ma-tint); font-weight: 500; }
 .mp-team-step { display: grid; gap: 4px; min-height: 150px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--ma-line); animation: mp-team-swap 0.4s var(--ma-ease); }
 .mp-team-step h3 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: 0.35px; text-wrap: balance; overflow-wrap: anywhere; }
-.mp-team-by { font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-tint); }
-.mp-team-tx { margin-top: 6px; font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
+.mp-team-by { font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-tint); }
+.mp-team-tx { margin-top: 6px; font-size: 17px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 @keyframes mp-team-swap { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
 
 @media (prefers-reduced-motion: reduce) {

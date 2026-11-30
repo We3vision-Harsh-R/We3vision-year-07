@@ -1,5 +1,6 @@
 "use client";
 
+import { Linked } from "@/components/site/linked";
 import { Fragment, useMemo, useState } from "react";
 import { SmartLink } from "@/components/site/smart-link";
 import type { Ui } from "@/lib/privacy/i18n/types";
@@ -26,7 +27,7 @@ const fmt = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function Marked({ text, q }: { text: string; q: string }) {
-  if (!q) return <>{text}</>;
+  if (!q) return <Linked text={text} />;
   const parts = text.split(new RegExp(`(${esc(q)})`, "ig"));
   return (
     <>

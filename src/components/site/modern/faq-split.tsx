@@ -1,5 +1,6 @@
 "use client";
 
+import { Linked } from "@/components/site/linked";
 import "@/styles/modern-base.css";
 
 
@@ -54,7 +55,7 @@ export function FaqSplit({ chip, heading, intro, items }: { chip: string; headin
               </h3>
               <div id={`mdfaq-${i}`} role="region" className="md-faq-a">
                 <div>
-                  <p>{q.answer}</p>
+                  <p><Linked text={q.answer} /></p>
                 </div>
               </div>
             </div>

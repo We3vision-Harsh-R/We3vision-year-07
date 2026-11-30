@@ -13,7 +13,7 @@
 .sy-p {
   margin: 0;
   color: var(--soft);
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   line-height: 1.7;
 }
 .sy-p .text-violet {
@@ -21,7 +21,7 @@
 }
 .sy-duo {
   display: grid;
-  gap: 1.2rem;
+  gap: 1.25rem;
 }
 @media (min-width: 860px) {
 .sy-duo[data-n="2"] {
@@ -30,7 +30,7 @@
 }
 .sy-card {
   position: relative;
-  padding: 1.8rem 1.8rem 2rem;
+  padding: 1.75rem 1.75rem 2rem;
   border: 1px solid var(--hair);
   border-radius: 26px;
   background:
@@ -48,7 +48,7 @@
   -webkit-text-stroke: 1px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.4);
   color: transparent;
   font-size: 3.4rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -79,12 +79,12 @@
 }
 .sy-lead-wrap .sy-cols {
   margin-top: 2.4rem;
-  padding-top: 1.8rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--hair);
 }
 .sy-cols {
   display: grid;
-  gap: 1.4rem 3rem;
+  gap: 1.5rem 3rem;
 }
 @media (min-width: 860px) {
 .sy-cols {
@@ -117,18 +117,18 @@
   -webkit-text-stroke: 1.5px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.55);
   color: transparent;
   font-size: clamp(3.4rem, 6vw, 5rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 0.9;
 }
 .sy-title {
   color: #fff;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .sy-rail .sy-p {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   line-height: 1.6;
 }
 .sy-chips-wrap {
@@ -138,13 +138,13 @@
 .sy-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: 0.75rem;
   margin: 0 0 2.2rem;
   padding: 0;
   list-style: none;
 }
 .sy-chips li {
-  padding: 0.55rem 1.1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.32);
   border-radius: 999px;
   background: linear-gradient(135deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.16), hsl(calc(var(--th) + 326) calc(85% * var(--ts)) 56% / 0.1));
@@ -153,7 +153,7 @@
   font-weight: 500;
 }
 .sy-chips-wrap .sy-p {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
 }
 .sy-card {
   background:
@@ -174,7 +174,7 @@
 .vy-stack {
   display: grid;
   max-width: 1040px;
-  gap: 1.2rem;
+  gap: 1.25rem;
   /* every box has the same width (the whole column) and the same height (the tallest one) */
   grid-auto-rows: 1fr;
   margin-inline: auto;
@@ -182,9 +182,9 @@
 .vy-st {
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 1.4rem;
+  gap: 1.5rem;
   align-items: center;
-  padding: 1.7rem 2rem;
+  padding: 1.75rem 2rem;
   border: 1px solid var(--hair);
   border-left: 3px solid var(--a);
   border-radius: 0 24px 24px 0;
@@ -193,7 +193,7 @@
 .vy-st-no {
   color: transparent;
   font-size: 3.6rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 0.95;
   -webkit-text-stroke: 1.5px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.55);
@@ -204,21 +204,21 @@
 }
 .vy-quote {
   display: grid;
-  gap: 2.4rem;
+  gap: 2.5rem;
   max-width: 1100px;
   margin-inline: auto;
 }
 @media (min-width: 960px) {
 .vy-quote {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 3.4rem;
+    gap: 3.5rem;
     align-items: start;
   }
 }
 .vy-q-main {
   position: relative;
   margin: 0;
-  padding: 4.6rem 2.4rem 2rem;
+  padding: 4.5rem 2.5rem 2rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.3);
   border-radius: 30px;
   background: radial-gradient(120% 100% at 0% 0%, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 66% / 0.22), transparent 62%), hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 9% / 0.9);
@@ -230,7 +230,7 @@
   height: 3.4rem;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.5);
   font-size: 7rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 .vy-q-main p {
@@ -256,8 +256,8 @@
   font-size: 1rem;
   font-style: normal;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .vy-q-notes {
   display: grid;
@@ -279,7 +279,7 @@
 .vy-q-notes li > span {
   color: var(--a);
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .vy-line {
   position: relative;
@@ -322,7 +322,7 @@
   left: -3.3rem;
 }
 .vy-ln-card {
-  padding: 1.6rem 1.8rem 1.8rem;
+  padding: 1.5rem 1.75rem 1.75rem;
   border: 1px solid var(--hair);
   border-radius: 24px;
   background: radial-gradient(120% 100% at 0% 0%, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 66% / 0.16), transparent 62%), hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 10% / 0.86);
@@ -331,13 +331,13 @@
   display: block;
   margin-bottom: 0.6rem;
   color: var(--a);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .vy-ln-card .sy-p {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
 }
 @media (max-width: 900px) {
 :root .vy-stack {
@@ -346,14 +346,14 @@
 :root .vy-st {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
-    padding: 1.2rem;
+    padding: 1.25rem;
     border-radius: 0 20px 20px 0;
   }
 :root .vy-st-no {
     font-size: 2.4rem;
   }
 :root .vy-st .sy-p {
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
     line-height: 1.6;
   }
 }

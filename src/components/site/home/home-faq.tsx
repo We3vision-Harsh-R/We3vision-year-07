@@ -1,3 +1,4 @@
+import { Linked } from "@/components/site/linked";
 import type { CSSProperties } from "react";
 import { SmartLink } from "@/components/site/smart-link";
 import { FaqToggle } from "./faq-toggle";
@@ -45,7 +46,7 @@ export function HomeFaq({ site }: { site: SiteSettings }) {
                 </h3>
                 <div className="hfq-a">
                   <div className="hfq-a-in">
-                    <p>{f.answer}</p>
+                    <p><Linked text={f.answer} /></p>
                     <SmartLink href={f.href} className="hfq-more">
                       {f.link} <span aria-hidden>→</span>
                     </SmartLink>

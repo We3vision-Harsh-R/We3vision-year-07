@@ -186,8 +186,8 @@
 }
 .to2-badge b {
   font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .to2-badge img {
   width: 100%;
@@ -351,8 +351,8 @@
   color: hsl(calc(var(--th) + var(--zt, 0)) calc(70% * var(--ts)) 88% / 0.85);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -370,7 +370,7 @@
   gap: 1px;
   justify-items: center;
   max-width: 190px;
-  padding: 5px 12px 6px;
+  padding: 4px 12px 6px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.35);
   border-radius: 14px;
   background: hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 8% / 0.9);
@@ -380,7 +380,7 @@
 }
 .to2-tag b {
   color: #fff;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
   white-space: nowrap;

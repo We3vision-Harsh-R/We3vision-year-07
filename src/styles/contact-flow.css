@@ -89,12 +89,12 @@
   --soft: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 92% / 0.88);
   --hair: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.18);
   display: grid;
-  gap: 2.4rem;
+  gap: 2.5rem;
 }
 @media (min-width: 900px) {
 .cf {
     grid-template-columns: minmax(0, 1fr) 17rem;
-    gap: 3.4rem;
+    gap: 3.5rem;
   }
 }
 .cf-progress {
@@ -115,10 +115,10 @@
 .cf-step {
   margin: 0.9rem 0 0;
   color: var(--a);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .cf-pane {
   animation: cf-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -152,7 +152,7 @@
   display: grid;
   gap: 12px;
   justify-items: start;
-  padding: 1.1rem 1rem 1.15rem;
+  padding: 1rem 1rem 1.25rem;
   border: 1px solid var(--hair);
   border-radius: 20px;
   background: hsl(calc(var(--th) + 349) calc(46% * var(--ts)) 11% / 0.55);
@@ -221,7 +221,7 @@
   margin-top: 1.6rem;
 }
 .cf-chip {
-  padding: 0.85rem 1.4rem;
+  padding: 0.75rem 1.5rem;
   border: 1px solid var(--hair);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 349) calc(46% * var(--ts)) 11% / 0.55);
@@ -256,7 +256,7 @@
 }
 .cf-in {
   width: 100%;
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1rem;
   border: 1px solid var(--hair);
   border-radius: 14px;
   background: hsl(calc(var(--th) + 349) calc(46% * var(--ts)) 10% / 0.7);
@@ -282,7 +282,7 @@
   margin-top: 1.8rem;
 }
 .cf-back {
-  padding: 0.6rem 0.2rem;
+  padding: 0.5rem 0.25rem;
   border: 0;
   background: none;
   color: var(--soft);
@@ -304,7 +304,7 @@
 }
 .cf-brief {
   align-self: start;
-  padding: 1.4rem 1.3rem;
+  padding: 1.5rem 1.25rem;
   border-left: 1px solid var(--hair);
   background: linear-gradient(90deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.06), transparent);
 }
@@ -319,10 +319,10 @@
 .cf-brief-t {
   margin: 0;
   color: var(--a);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .cf-brief-row {
   margin-top: 1.1rem;
@@ -330,7 +330,7 @@
 .cf-brief-row > span {
   display: block;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .cf-brief-row > div {
   display: flex;
@@ -348,7 +348,7 @@
   border-radius: 999px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.16);
   color: #fff;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   animation: cf-pop 0.4s cubic-bezier(0.22, 1.4, 0.36, 1) both;
 }
@@ -361,13 +361,13 @@
 .cf-brief-note {
   margin: 1.4rem 0 0;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 .cf-done {
   display: grid;
   justify-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   max-width: 560px;
   margin: 0 auto;
   padding: 2rem 1rem;
@@ -426,14 +426,14 @@
 }
 .cf-size {
   display: grid;
-  gap: 1.6rem;
+  gap: 1.5rem;
   align-items: center;
   margin-top: 1.6rem;
 }
 @media (min-width: 640px) {
 .cf-size {
     grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 2.4rem;
+    gap: 2.5rem;
   }
 }
 .cf-orbits {
@@ -566,7 +566,7 @@
   box-shadow: 0 0 10px var(--a);
 }
 .cf-brief {
-  padding: 1.3rem 1.4rem 1.2rem;
+  padding: 1.25rem 1.5rem 1.25rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.26);
   border-radius: 22px;
   background:
@@ -576,7 +576,7 @@
 }
 @media (max-width: 899px) {
 .cf-brief {
-    padding: 1.3rem 1.4rem 1.2rem;
+    padding: 1.25rem 1.5rem 1.25rem;
     border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.26);
     background:
       radial-gradient(120% 70% at 100% 0, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.16), transparent 60%),
@@ -613,7 +613,7 @@
   justify-content: space-between;
   margin: 0;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .cf-fuel b {
   color: #fff;
@@ -774,7 +774,7 @@
   gap: 6px;
 }
 .cf-pill {
-  padding: 3px 11px;
+  padding: 4px 12px;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -799,8 +799,8 @@
     min-height: 4.6rem;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.8rem 2.4rem 0.8rem 1.1rem;
+    gap: 1rem;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
   }
 .cf-tile .cf-ic {
     width: 28px;
@@ -814,7 +814,7 @@
     margin-top: -10px;
   }
 .cf-brief {
-    padding: 1.05rem 1.2rem 1rem;
+    padding: 1rem 1.25rem 1rem;
   }
 .cf-brief-row {
     margin-top: 0.75rem;
@@ -872,7 +872,7 @@
   }
 }
 .cf-in.ios-in {
-  padding: 0.95rem 1rem;
+  padding: 1rem 1rem;
   border: 0;
   border-radius: 12px;
   background: var(--ios-fill);
@@ -1003,14 +1003,14 @@
 }
 .cf-size {
   display: grid;
-  gap: 1.6rem;
+  gap: 1.5rem;
   align-items: center;
   margin-top: 1.6rem;
 }
 @media (min-width: 640px) {
 .cf-size {
     grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 2.4rem;
+    gap: 2.5rem;
   }
 }
 .cf-orbits {
@@ -1143,7 +1143,7 @@
   box-shadow: 0 0 10px var(--a);
 }
 .cf-brief {
-  padding: 1.3rem 1.4rem 1.2rem;
+  padding: 1.25rem 1.5rem 1.25rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.26);
   border-radius: 22px;
   background:
@@ -1153,7 +1153,7 @@
 }
 @media (max-width: 899px) {
 .cf-brief {
-    padding: 1.3rem 1.4rem 1.2rem;
+    padding: 1.25rem 1.5rem 1.25rem;
     border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.26);
     background:
       radial-gradient(120% 70% at 100% 0, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.16), transparent 60%),
@@ -1190,7 +1190,7 @@
   justify-content: space-between;
   margin: 0;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .cf-fuel b {
   color: #fff;

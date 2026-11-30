@@ -13,8 +13,8 @@
 .cth-label {
   margin: 0 0 18px;
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .cth h1 {

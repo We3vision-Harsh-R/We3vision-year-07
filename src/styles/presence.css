@@ -29,7 +29,7 @@
   position: absolute;
   top: 20px;
   left: 16px;
-  padding: 3px 9px;
+  padding: 4px 8px;
   border-radius: 7px;
   background: hsl(172 70% 40%);
   box-shadow: 0 6px 16px -6px hsl(172 78% 20% / 0.7);
@@ -66,7 +66,7 @@
   display: grid;
   width: min(26rem, 100%);
   justify-items: center;
-  gap: 1.6rem;
+  gap: 1.5rem;
   text-align: center;
   animation: na-up 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }

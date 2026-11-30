@@ -64,7 +64,7 @@
 }
 .fg-menu {
   display: grid;
-  gap: 3px;
+  gap: 4px;
 }
 .fg-menu i {
   width: 16px;
@@ -84,7 +84,7 @@
 .fg-seg {
   display: inline-flex;
   margin: 0 auto;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid var(--hair);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 7%);
@@ -120,20 +120,20 @@
   color: hsl(calc(var(--th) + 347.58) calc(76% * var(--ts)) 6%);
   font-size: 0.875rem;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 .fg-who i:nth-child(2) {
   background: hsl(calc(var(--th) + 24) calc(90% * var(--ts)) 70%);
 }
 .fg-share {
-  padding: 7px 16px;
+  padding: 8px 16px;
   border: 0;
   border-radius: 8px;
   background: var(--a);
   color: hsl(calc(var(--th) + 347.58) calc(76% * var(--ts)) 6%);
   font: inherit;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .fg-body {
@@ -171,8 +171,8 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 9px;
-  padding: 7px 34px 7px 10px;
+  gap: 8px;
+  padding: 8px 34px 8px 10px;
   border: 0;
   border-radius: 8px;
   background: none;
@@ -316,7 +316,7 @@
 .fg-t-b {
   fill: hsl(calc(var(--th) + 347.58) calc(76% * var(--ts)) 6%);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .fg-t-c {
   font-size: 0.875rem;
@@ -338,7 +338,7 @@
 .fg-dim-t {
   fill: hsl(calc(var(--th) + 347.58) calc(76% * var(--ts)) 6%);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .fg-flow path {
   fill: none;
@@ -360,7 +360,7 @@
   left: 50%;
   display: flex;
   gap: 4px;
-  padding: 5px;
+  padding: 4px;
   border: 1px solid var(--hair);
   border-radius: 12px;
   background: hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 11% / 0.96);
@@ -413,7 +413,7 @@
   background: var(--a);
   color: hsl(calc(var(--th) + 347.58) calc(76% * var(--ts)) 6%);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   transform: rotate(24deg);
 }
@@ -459,7 +459,7 @@
 }
 .fg-tabs button {
   flex: 1;
-  padding: 11px 0;
+  padding: 12px 0;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
@@ -499,7 +499,7 @@
 .fg-grid div {
   display: flex;
   justify-content: space-between;
-  padding: 6px 9px;
+  padding: 6px 8px;
   border-radius: 7px;
   background: hsl(calc(var(--th) + 347) calc(40% * var(--ts)) 14%);
   font-size: 0.875rem;
@@ -530,7 +530,7 @@
 .fg-hint {
   margin: 14px 0 0;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   text-align: center;
 }
 @media (prefers-reduced-motion: reduce) {

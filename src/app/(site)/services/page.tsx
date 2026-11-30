@@ -13,7 +13,7 @@ import "@/styles/services-map.css";
 // and the usual combinations. The words are in components/site/services/services-data.ts; the look is styles/services-map.css (svx-).
 export const revalidate = 3600;
 
-const TITLE = "Our Services | Web, AI, Apps, Metaverse, Brand, E-commerce & Marketing | We3vision";
+const TITLE = "Our Services: Web, AI, Apps, Metaverse and Brand | We3vision";
 const DESCRIPTION = "Every service of We3vision in one place: web, apps, AI, CRM, metaverse, UI/UX, branding, e-commerce on Shopify and WordPress, SEO and marketing, from Surat, India.";
 export const metadata: Metadata = {
   title: TITLE,

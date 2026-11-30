@@ -89,7 +89,7 @@
 .uxh-card {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   padding: 14px;
   border-radius: 12px;
 }

@@ -8,7 +8,7 @@
 }
 .md-chip {
   display: inline-flex;
-  padding: 5px 16px;
+  padding: 4px 16px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.08);
@@ -60,7 +60,7 @@
   background-clip: text;
   color: transparent;
   font-size: clamp(4.5rem, 9vw, 7.5rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.06em;
   animation: md-num 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -169,13 +169,13 @@
 .md-pr-no {
   color: var(--a);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
 }
 .md-pr-item h3 {
   margin: 8px 0 0;
   color: #fff;
-  font-size: 1.4rem;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -195,7 +195,7 @@
   list-style: none;
 }
 .md-pr-item ul li {
-  padding: 3px 13px;
+  padding: 4px 12px;
   border: 1px solid var(--hair);
   border-radius: 999px;
   color: #fff;
@@ -269,7 +269,7 @@
   bottom: -18px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.07);
   font-size: 7rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 1;
   pointer-events: none;
@@ -279,7 +279,7 @@
   margin: auto 0 0;
   padding-top: 22px;
   color: #fff;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.22;
@@ -374,14 +374,14 @@
   color: var(--a);
   font-size: 0.875rem;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
 }
 .md-faq-item button span {
   flex: 1;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.35;
   transition: color 0.3s;
 }
@@ -469,7 +469,7 @@ a.md-rel-card:hover {
 .md-rel-no {
   color: var(--a);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
 }
 .md-rel-card h3 {
@@ -580,7 +580,7 @@ a.md-rel-card:hover .md-rel-go {
   .mv-bars {
     display: flex;
     align-items: flex-end;
-    gap: 9px;
+    gap: 8px;
     height: 74px;
     margin-top: 6px;
   }
@@ -664,7 +664,7 @@ a.md-rel-card:hover .md-rel-go {
     padding: 16px 8px 16px 16px;
   }
 :root .md-faq-item button span {
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
     line-height: 1.35;
   }
 :root .md-faq-side .md-intro {

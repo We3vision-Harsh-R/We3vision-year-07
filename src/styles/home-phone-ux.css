@@ -252,8 +252,8 @@
     margin: 0 0 6px;
     font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: hsl(calc(var(--th) + 130) calc(55% * var(--ts)) 74%);
   }
 }
@@ -444,7 +444,7 @@
     margin: 0 0 18px;
     padding-top: 18px;
     border-top: 1px solid var(--line);
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 0;
     text-transform: none;
     color: var(--mute);
@@ -481,11 +481,11 @@
     gap: 10px;
   }
   html .hb2-ct-form label {
-    gap: 5px;
+    gap: 4px;
   }
   html .hb2-ct-form input,
   html .hb2-ct-form textarea {
-    padding: 11px 14px;
+    padding: 12px 14px;
     border-radius: 12px;
   }
   html .hb2-ct-form textarea {
@@ -505,7 +505,7 @@
     margin-top: 18px;
   }
   html .hb2-f-soc a {
-    padding: 9px 14px 9px 12px;
+    padding: 8px 14px 8px 12px;
     border: 1px solid hsl(calc(var(--th) + 0) calc(60% * var(--ts)) 72% / 0.28);
     border-radius: 12px;
     background: hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 8% / 0.8);
@@ -574,7 +574,7 @@
 }
 .hb2-f-rec p {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--mute);
 }
 .hb2-f-rec ul {

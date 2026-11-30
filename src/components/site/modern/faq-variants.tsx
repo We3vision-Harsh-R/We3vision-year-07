@@ -1,5 +1,6 @@
 "use client";
 
+import { Linked } from "@/components/site/linked";
 import "@/styles/modern-base.css";
 import "@/styles/modern-faq.css";
 
@@ -42,7 +43,7 @@ function Stack({ chip, heading, intro, items }: P) {
               <i aria-hidden />
             </button>
             <div className="vf-sk-body">
-              <p>{q.answer}</p>
+              <p><Linked text={q.answer} /></p>
             </div>
           </div>
         ))}
@@ -66,7 +67,7 @@ function Cards({ chip, heading, intro, items }: P) {
                 Q
               </span>
               <h3>{q.question}</h3>
-              <p>{q.answer}</p>
+              <p><Linked text={q.answer} /></p>
             </article>
           </Reveal>
         ))}
@@ -113,7 +114,7 @@ function Chat({ chip, heading, intro, items }: P) {
               <i />
               <i />
             </p>
-            <p className="vf-ch-msg vf-ch-bot vf-ch-ans">{q.answer}</p>
+            <p className="vf-ch-msg vf-ch-bot vf-ch-ans"><Linked text={q.answer} /></p>
           </div>
         </div>
       </div>
@@ -149,7 +150,7 @@ function TabsFaq({ chip, heading, intro, items }: P) {
           {two(active + 1)} / {two(items.length)}
         </span>
         <h3>{q.question}</h3>
-        <p>{q.answer}</p>
+        <p><Linked text={q.answer} /></p>
       </div>
     </div>
   );
@@ -174,7 +175,7 @@ function Flip({ chip, heading, intro, items }: P) {
                 </span>
                 <span className="vf-fl-face vf-fl-back">
                   <small>Answer</small>
-                  <span>{q.answer}</span>
+                  <span><Linked text={q.answer} /></span>
                 </span>
               </span>
             </button>
@@ -197,7 +198,7 @@ function Editorial({ chip, heading, intro, items }: P) {
             <div className="vf-ed-row">
               <span aria-hidden>{two(i + 1)}</span>
               <h3>{q.question}</h3>
-              <p>{q.answer}</p>
+              <p><Linked text={q.answer} /></p>
             </div>
           </Reveal>
         ))}

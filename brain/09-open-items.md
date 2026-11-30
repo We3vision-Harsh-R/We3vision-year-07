@@ -391,6 +391,9 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - The job page apply form (job-apply.tsx, "Apply now" on a job row) still asks the full name again: the owner said ask the name once; decide whether it should read the name given on the Careers journey.
 - The name is a first name only now, so Admin > Careers shows first names for applications made on the journey.
 
+## Open after v210 (type and spacing)
+- Tailwind-sized text inside TSX: none found on the site pages. Phone/tablet CSS was done in v211 (`--phone`). Only the admin CSS was left out on purpose.
+- The footer legal line is 14 px (a paragraph under 16 px); the blog masonry padding is 7 px (read by JS).
 ## Open after the dropdown + scroll bar unification (2026-11-29, not pushed)
 - Admin > Careers > Hiring (hiring-desk.tsx, application-drawer.tsx) still had native <select> / <datalist> when this was written: the chat that rebuilds the Kanban board swaps them for <AdminSelect> / <GlassSuggest> (grep `<select` and `<datalist` in src/components/admin to confirm none is left).
 - Not changed on purpose: the native date / time pickers in admin (`<input type="date|time|datetime-local">` in blog-form, job-form, interview-schedule-form, application-drawer: the browser draws that calendar, it cannot be styled; a custom picker would be a separate task) and the phone app select (site/mobile/app/lead-form.tsx: the phone's own picker is better there).

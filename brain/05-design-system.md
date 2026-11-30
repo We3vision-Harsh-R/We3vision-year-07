@@ -21,6 +21,7 @@ scenes (3D office, island, train, city, solar system, timeline).
 - The admin panel keeps its own fixed colours.
 
 ## Typography & sizes
+Since v210 (2026-11-29) the laptop CSS follows one system, applied by `tools/tidy-css.mjs` (safe to run again; skips admin/phone/mobile files): text sizes only 14/16/17/18/20/22/24 px (headings above 24 stay `clamp()`), no text under 14 px, weights ≤ 600, no uppercase+tracking labels (sentence case, tracking 0), padding and gaps on the 4 px grid (even 6/10/14… allowed in small controls; `.bm-item` keeps 7 px because blog-masonry.tsx reads it). New CSS must use these values. Colours were not touched.
 Poppins only (`--font-poppins`). Paragraph ≥ 1rem (usually 1.0625–1.25rem), chips/labels ≥ 0.875rem, headings `clamp()`-based,
 letter-spacing −0.02…−0.04em on headings, `line-height` 1.5–1.7 for text. Heading component: `SplitHeading`
 (`modern/split-heading.tsx`, words fade/blur in; class `.sh`, `.md-h2`); intro text `.md-intro`; chip `.md-chip`.

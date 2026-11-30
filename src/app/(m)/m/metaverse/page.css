@@ -5,9 +5,9 @@
 .ma-root .mp-vr-glass { position: relative; border-radius: 30px; background: linear-gradient(180deg, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.06)); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.22), inset 0 1px 0 hsl(0 0% 100% / 0.28), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, 0 10px 30px hsl(0 0% 0% / 0.22); }
 .ma-root .mp-vr-blur { -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
 .ma-root .mp-vr-chev { flex: none; width: 18px; height: 18px; color: var(--ma-text3); transition: transform 0.3s var(--ma-ease); }
-.ma-root .mp-vr-code { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 500; letter-spacing: -0.08px; color: var(--ma-tint); }
-.ma-root .mp-vr-lab { margin: 20px 0 8px; font-size: 15px; line-height: 1.4; font-weight: 400; letter-spacing: -0.24px; color: var(--ma-text3); }
-.ma-root .mp-vr-p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: -0.32px; color: var(--ma-text2); text-wrap: pretty; overflow-wrap: anywhere; }
+.ma-root .mp-vr-code { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 500; letter-spacing: 0; color: var(--ma-tint); }
+.ma-root .mp-vr-lab { margin: 20px 0 8px; font-size: 16px; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--ma-text3); }
+.ma-root .mp-vr-p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; overflow-wrap: anywhere; }
 .ma-root .mp-vr-glass h3, .ma-root .mp-vr-cabin h3 { margin: 6px 0 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: 0.35px; text-wrap: balance; }
 .ma-root .mp-vr-cabin h3 span + span::before, .ma-root .mp-vr-sb-t span + span::before, .ma-root .mp-vr-row-t span + span::before { content: " "; }
 .ma-root .mp-vr-glass .ma-cloud, .ma-root .mp-vr-glass .ma-pts, .ma-root .mp-vr-step .ma-pts { margin-top: 14px; }
@@ -19,19 +19,19 @@
 .ma-root .mp-vr-note { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 28px; }
 .ma-root .mp-vr-note-dot { flex: none; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--ma-tint); box-shadow: 0 0 14px hsl(var(--ma-h) calc(90% * var(--ts)) 65% / 0.8); }
 .ma-root .mp-vr-note > div { flex: 1; min-width: 0; }
-.ma-root .mp-vr-note h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
-.ma-root .mp-vr-note p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-vr-note h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.ma-root .mp-vr-note p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 
 /* ---- cabins: a window with its ornament on the bottom edge ---- */
 .ma-root .mp-vr-win { position: relative; display: grid; }
 .ma-root .mp-vr-panel { padding: 24px 22px 52px; border-radius: 34px; }
 .ma-root .mp-vr-cabin { animation: mp-vr-swap 0.4s var(--ma-ease) backwards; }
-.ma-root .mp-vr-orn { position: relative; z-index: 1; display: flex; gap: 4px; width: max-content; max-width: 100%; margin: -28px auto 0; padding: 5px; border-radius: 999px; background: linear-gradient(180deg, hsl(0 0% 100% / 0.18), hsl(0 0% 100% / 0.08)), hsl(calc(var(--th) + 347.58) calc(60% * var(--ts)) 12% / 0.7); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.26), inset 0 1px 0 hsl(0 0% 100% / 0.3), 0 12px 28px hsl(0 0% 0% / 0.4); }
-.ma-root .mp-vr-orb { min-width: 56px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.24px; color: var(--ma-text2); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ma-spring); }
+.ma-root .mp-vr-orn { position: relative; z-index: 1; display: flex; gap: 4px; width: max-content; max-width: 100%; margin: -28px auto 0; padding: 4px; border-radius: 999px; background: linear-gradient(180deg, hsl(0 0% 100% / 0.18), hsl(0 0% 100% / 0.08)), hsl(calc(var(--th) + 347.58) calc(60% * var(--ts)) 12% / 0.7); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.26), inset 0 1px 0 hsl(0 0% 100% / 0.3), 0 12px 28px hsl(0 0% 0% / 0.4); }
+.ma-root .mp-vr-orb { min-width: 56px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--ma-text2); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ma-spring); }
 .ma-root .mp-vr-orb:active { transform: scale(0.92); }
 .ma-root .mp-vr-orb[aria-selected="true"] { color: #fff; background: var(--ma-tint-bg); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.35); }
 .ma-root .mp-vr-orb:focus-visible, .ma-root .mp-vr-segb:focus-visible, .ma-root .mp-vr-opt:focus-visible { outline: 2px solid var(--ma-tint); outline-offset: 2px; }
-.ma-root .mp-vr-cta { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 24px; padding: 0 20px; border-radius: 999px; font-size: 17px; line-height: 1.1; font-weight: 500; letter-spacing: -0.43px; text-align: center; color: #fff; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 6) calc(85% * var(--ts)) 52%), var(--ma-tint-bg)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.4); transition: transform 0.3s var(--ma-spring); }
+.ma-root .mp-vr-cta { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 24px; padding: 0 20px; border-radius: 999px; font-size: 17px; line-height: 1.1; font-weight: 500; letter-spacing: 0; text-align: center; color: #fff; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 6) calc(85% * var(--ts)) 52%), var(--ma-tint-bg)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.4); transition: transform 0.3s var(--ma-spring); }
 .ma-root .mp-vr-cta:active { transform: scale(0.96); }
 @keyframes mp-vr-swap { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
 
@@ -40,16 +40,16 @@
 .ma-root .mp-vr-gov { padding: 22px 20px 24px; }
 .ma-root .mp-vr-ph { display: flex; align-items: center; gap: 14px; }
 .ma-root .mp-vr-ph > div { min-width: 0; }
-.ma-root .mp-vr-mark { flex: none; display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 8px; border-radius: 14px; font-size: 15px; font-weight: 600; color: #fff; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + var(--o, 0) + 10) calc(90% * var(--ts)) 62%), hsl(calc(var(--ma-h) + var(--o, 0) - 10) calc(85% * var(--ts)) 42%)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.45); }
+.ma-root .mp-vr-mark { flex: none; display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 8px; border-radius: 14px; font-size: 16px; font-weight: 600; color: #fff; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + var(--o, 0) + 10) calc(90% * var(--ts)) 62%), hsl(calc(var(--ma-h) + var(--o, 0) - 10) calc(85% * var(--ts)) 42%)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.45); }
 .ma-root .mp-vr-per { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: var(--ma-text3); }
 .ma-root .mp-vr-gov h3 { margin-top: 16px; font-size: 20px; line-height: 1.25; letter-spacing: 0.38px; }
 .ma-root .mp-vr-steps { display: grid; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: none; }
-.ma-root .mp-vr-steps li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 16px; line-height: 1.45; letter-spacing: -0.32px; color: var(--ma-text); }
+.ma-root .mp-vr-steps li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 16px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text); }
 .ma-root .mp-vr-steps li + li { border-top: 1px solid var(--ma-line); }
-.ma-root .mp-vr-steps li > span:first-child { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 0; border-radius: 50%; font-size: 13px; font-weight: 500; color: var(--ma-tint); box-shadow: inset 0 0 0 1px hsl(var(--ma-h) calc(90% * var(--ts)) 75% / 0.5); }
+.ma-root .mp-vr-steps li > span:first-child { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 0; border-radius: 50%; font-size: 14px; font-weight: 500; color: var(--ma-tint); box-shadow: inset 0 0 0 1px hsl(var(--ma-h) calc(90% * var(--ts)) 75% / 0.5); }
 .ma-root .mp-vr-steps li > span + span { flex: 1; min-width: 0; }
 .ma-root .mp-vr-team { display: grid; margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ma-line); }
-.ma-root .mp-vr-team li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 10px 0; font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; }
+.ma-root .mp-vr-team li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 10px 0; font-size: 16px; line-height: 1.4; letter-spacing: 0; }
 .ma-root .mp-vr-team li + li { border-top: 1px solid var(--ma-line); }
 .ma-root .mp-vr-team-n { font-weight: 500; min-width: 0; }
 .ma-root .mp-vr-team-r { color: var(--ma-text3); min-width: 0; }
@@ -60,7 +60,7 @@
 .ma-root .mp-vr-svc > summary::-webkit-details-marker { display: none; }
 .ma-root .mp-vr-sb { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .ma-root .mp-vr-sb-t { font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: 0.38px; text-wrap: balance; }
-.ma-root .mp-vr-sb-d { font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-vr-sb-d { font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 .ma-root .mp-vr-svc > summary .mp-vr-chev { margin-top: 4px; transform: rotate(90deg); }
 .ma-root .mp-vr-svc[open] > summary .mp-vr-chev { transform: rotate(-90deg); }
 .ma-root .mp-vr-sbody { padding: 0 20px 24px; border-top: 1px solid var(--ma-line); margin: 0 20px; padding-inline: 0; }
@@ -72,21 +72,21 @@
 .ma-root .mp-vr-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 0; -webkit-tap-highlight-color: transparent; transition: opacity 0.2s, transform 0.3s var(--ma-spring); }
 .ma-root .mp-vr-row:active { opacity: 0.6; transform: scale(0.985); }
 .ma-root .mp-vr-row > span { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.ma-root .mp-vr-row-t { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
-.ma-root .mp-vr-row-d { font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text2); }
+.ma-root .mp-vr-row-t { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.ma-root .mp-vr-row-d { font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text2); }
 
 /* ---- process: glowing orbs on a light path, open text ---- */
 .ma-root .mp-vr-path { position: relative; display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
 .ma-root .mp-vr-path::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, hsl(var(--ma-h) calc(90% * var(--ts)) 70% / 0.55), hsl(var(--ma-h) calc(90% * var(--ts)) 70% / 0.06)); }
 .ma-root .mp-vr-path > li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: start; }
-.ma-root .mp-vr-orbn { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: 15px; font-weight: 500; color: #fff; background: radial-gradient(circle at 35% 30%, hsl(calc(var(--ma-h) + var(--o, 0) + 24) calc(95% * var(--ts)) 74%), hsl(calc(var(--ma-h) + var(--o, 0)) calc(85% * var(--ts)) 42%)); box-shadow: 0 0 0 5px var(--ma-bg), 0 0 18px hsl(calc(var(--ma-h) + var(--o, 0)) calc(90% * var(--ts)) 60% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.5); }
-.ma-root .mp-vr-step { min-width: 0; padding-top: 5px; }
-.ma-root .mp-vr-step h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
+.ma-root .mp-vr-orbn { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; font-weight: 500; color: #fff; background: radial-gradient(circle at 35% 30%, hsl(calc(var(--ma-h) + var(--o, 0) + 24) calc(95% * var(--ts)) 74%), hsl(calc(var(--ma-h) + var(--o, 0)) calc(85% * var(--ts)) 42%)); box-shadow: 0 0 0 5px var(--ma-bg), 0 0 18px hsl(calc(var(--ma-h) + var(--o, 0)) calc(90% * var(--ts)) 60% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.5); }
+.ma-root .mp-vr-step { min-width: 0; padding-top: 4px; }
+.ma-root .mp-vr-step h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
 .ma-root .mp-vr-step .mp-vr-p { margin-top: 6px; }
 
 /* ---- devices: segmented filter + a row of windows ---- */
-.ma-root .mp-vr-seg { display: flex; width: 100%; gap: 2px; margin-bottom: 18px; padding: 3px; border-radius: 999px; background: hsl(240 6% 50% / 0.22); box-shadow: inset 0 0 0 0.5px hsl(0 0% 100% / 0.12); }
-.ma-root .mp-vr-segb { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 400; letter-spacing: -0.24px; color: var(--ma-text2); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ma-spring); }
+.ma-root .mp-vr-seg { display: flex; width: 100%; gap: 2px; margin-bottom: 18px; padding: 4px; border-radius: 999px; background: hsl(240 6% 50% / 0.22); box-shadow: inset 0 0 0 0.5px hsl(0 0% 100% / 0.12); }
+.ma-root .mp-vr-segb { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--ma-text2); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ma-spring); }
 .ma-root .mp-vr-segb:active { transform: scale(0.95); }
 .ma-root .mp-vr-segb[aria-pressed="true"] { font-weight: 500; color: var(--ma-text); background: linear-gradient(180deg, hsl(0 0% 100% / 0.26), hsl(0 0% 100% / 0.14)); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.28), inset 0 1px 0 hsl(0 0% 100% / 0.3), 0 3px 8px hsl(0 0% 0% / 0.2); }
 .ma-root .mp-vr-devs { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; margin: 0 calc(-1 * var(--ma-gut)); padding: 4px var(--ma-gut) 18px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ma-gut); scrollbar-width: none; }
@@ -100,7 +100,7 @@
 .ma-root .mp-vr-list { display: grid; margin: 0; padding: 0; list-style: none; }
 .ma-root .mp-vr-list > li { min-width: 0; padding: 16px 0; }
 .ma-root .mp-vr-list > li + li { border-top: 1px solid var(--ma-line); }
-.ma-root .mp-vr-list h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
+.ma-root .mp-vr-list h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
 .ma-root .mp-vr-list .mp-vr-p { margin-top: 4px; }
 .ma-root .mp-vr-adv > li { display: flex; gap: 14px; align-items: flex-start; }
 .ma-root .mp-vr-adv > li > div { flex: 1; min-width: 0; }
@@ -109,7 +109,7 @@
 /* ---- FAQ: open list, + turns into − ---- */
 .ma-root .mp-vr-faq { border-top: 1px solid var(--ma-line); border-bottom: 1px solid var(--ma-line); }
 .ma-root .mp-vr-faq details + details { border-top: 1px solid var(--ma-line); }
-.ma-root .mp-vr-faq summary { list-style: none; display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 14px 0; cursor: pointer; font-size: 17px; line-height: 1.4; font-weight: 400; letter-spacing: -0.43px; -webkit-tap-highlight-color: transparent; }
+.ma-root .mp-vr-faq summary { list-style: none; display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 14px 0; cursor: pointer; font-size: 17px; line-height: 1.4; font-weight: 400; letter-spacing: 0; -webkit-tap-highlight-color: transparent; }
 .ma-root .mp-vr-faq summary::-webkit-details-marker { display: none; }
 .ma-root .mp-vr-faq summary > span { flex: 1; min-width: 0; text-wrap: pretty; }
 .ma-root .mp-vr-faq details[open] summary { font-weight: 500; }
@@ -124,11 +124,11 @@
 .ma-root .mp-vr-quiz::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; background: conic-gradient(from 140deg, hsl(calc(var(--ma-h) + 30) calc(95% * var(--ts)) 70% / 0.9), hsl(0 0% 100% / 0.1) 30%, hsl(calc(var(--ma-h) - 40) calc(90% * var(--ts)) 65% / 0.8) 60%, hsl(0 0% 100% / 0.1) 85%, hsl(calc(var(--ma-h) + 30) calc(95% * var(--ts)) 70% / 0.9)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .ma-root .mp-vr-qintro { display: grid; gap: 22px; justify-items: center; }
 .ma-root .mp-vr-qorb { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.ma-root .mp-vr-qorb i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-style: normal; font-size: 15px; font-weight: 500; color: #fff; background: radial-gradient(circle at 35% 30%, hsl(calc(var(--ma-h) + 24) calc(95% * var(--ts)) 72%), hsl(var(--ma-h) calc(85% * var(--ts)) 40%)); box-shadow: 0 0 18px hsl(var(--ma-h) calc(90% * var(--ts)) 60% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.45); animation: mp-vr-bob 4s ease-in-out infinite alternate; }
+.ma-root .mp-vr-qorb i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-style: normal; font-size: 16px; font-weight: 500; color: #fff; background: radial-gradient(circle at 35% 30%, hsl(calc(var(--ma-h) + 24) calc(95% * var(--ts)) 72%), hsl(var(--ma-h) calc(85% * var(--ts)) 40%)); box-shadow: 0 0 18px hsl(var(--ma-h) calc(90% * var(--ts)) 60% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.45); animation: mp-vr-bob 4s ease-in-out infinite alternate; }
 .ma-root .mp-vr-qorb i:nth-child(2) { animation-delay: 0.7s; filter: hue-rotate(30deg); }
 .ma-root .mp-vr-qorb i:nth-child(3) { animation-delay: 1.4s; filter: hue-rotate(-30deg); }
 .ma-root .mp-vr-qorb i:nth-child(4) { animation-delay: 2.1s; filter: hue-rotate(60deg); }
-.ma-root .mp-vr-start { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 500; letter-spacing: -0.43px; color: #fff; cursor: pointer; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 6) calc(85% * var(--ts)) 52%), var(--ma-tint-bg)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.4); -webkit-tap-highlight-color: transparent; transition: transform 0.3s var(--ma-spring); }
+.ma-root .mp-vr-start { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 500; letter-spacing: 0; color: #fff; cursor: pointer; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 6) calc(85% * var(--ts)) 52%), var(--ma-tint-bg)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.4); -webkit-tap-highlight-color: transparent; transition: transform 0.3s var(--ma-spring); }
 .ma-root .mp-vr-start:active { transform: scale(0.96); }
 .ma-root .mp-vr-q, .ma-root .mp-vr-res { animation: mp-vr-swap 0.45s var(--ma-ease) backwards; }
 .ma-root .mp-vr-q h3, .ma-root .mp-vr-res h3 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: 0.35px; text-wrap: balance; outline: none; }
@@ -138,7 +138,7 @@
 .ma-root .mp-vr-dots i.is-on { width: 22px; background: var(--ma-tint); }
 .ma-root .mp-vr-opts { display: grid; margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ma-line); }
 .ma-root .mp-vr-opts li + li { border-top: 1px solid var(--ma-line); }
-.ma-root .mp-vr-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 0; padding: 12px 4px; border: 0; border-radius: 0; font: inherit; font-size: 17px; font-weight: 400; line-height: 1.35; letter-spacing: -0.43px; text-align: left; color: var(--ma-text); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity 0.2s, transform 0.3s var(--ma-spring); }
+.ma-root .mp-vr-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 0; padding: 12px 4px; border: 0; border-radius: 0; font: inherit; font-size: 17px; font-weight: 400; line-height: 1.35; letter-spacing: 0; text-align: left; color: var(--ma-text); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity 0.2s, transform 0.3s var(--ma-spring); }
 .ma-root .mp-vr-opt > span { flex: 1; min-width: 0; }
 .ma-root .mp-vr-opt:active { opacity: 0.6; transform: scale(0.985); }
 .ma-root .mp-vr-tick { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px hsl(0 0% 100% / 0.3); transition: background-color 0.2s, box-shadow 0.2s; }
@@ -146,10 +146,10 @@
 .ma-root .mp-vr-opt[aria-pressed="true"] .mp-vr-tick { background: var(--ma-tint-bg); box-shadow: none; }
 .ma-root .mp-vr-opt[aria-pressed="true"] .mp-vr-tick::after { transform: rotate(45deg) scale(1); }
 .ma-root .mp-vr-rcode { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 18px; border-radius: 50%; font-size: 20px; font-weight: 600; color: #fff; background: radial-gradient(circle at 35% 30%, hsl(calc(var(--ma-h) + 24) calc(95% * var(--ts)) 72%), hsl(var(--ma-h) calc(85% * var(--ts)) 40%)); box-shadow: 0 0 28px hsl(var(--ma-h) calc(90% * var(--ts)) 60% / 0.55), inset 0 1px 0 hsl(0 0% 100% / 0.45); }
-.ma-root .mp-vr-proj { margin: 16px 0 0; padding: 2px 0 2px 14px; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text); border-left: 2px solid var(--ma-tint); text-wrap: pretty; }
+.ma-root .mp-vr-proj { margin: 16px 0 0; padding: 2px 0 2px 14px; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text); border-left: 2px solid var(--ma-tint); text-wrap: pretty; }
 .ma-root .mp-vr-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 24px; }
 .ma-root .mp-vr-btns .mp-vr-cta { margin-top: 0; }
-.ma-root .mp-vr-again { min-height: 50px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 500; letter-spacing: -0.43px; color: var(--ma-tint); background: hsl(240 6% 50% / 0.22); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.3s var(--ma-spring); }
+.ma-root .mp-vr-again { min-height: 50px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ma-tint); background: hsl(240 6% 50% / 0.22); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.3s var(--ma-spring); }
 .ma-root .mp-vr-again:active { transform: scale(0.96); }
 
 /* ---- tablet ---- */
@@ -168,7 +168,7 @@
 }
 
 /* ==== Metaverse: a headset view. Labels are cut-corner HUD tags with a scan light, headings stand on a glowing horizon line, the section is lit from the horizon ==== */
-.ma-root[data-page="metaverse"] .ma-chip { min-height: 28px; padding: 2px 16px; border: 0; border-radius: 0; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: linear-gradient(90deg, hsl(var(--ma-h) calc(80% * var(--ts)) 50% / 0.45), hsl(calc(var(--ma-h) + 60) calc(80% * var(--ts)) 55% / 0.25)); }
+.ma-root[data-page="metaverse"] .ma-chip { min-height: 28px; padding: 2px 16px; border: 0; border-radius: 0; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; background: linear-gradient(90deg, hsl(var(--ma-h) calc(80% * var(--ts)) 50% / 0.45), hsl(calc(var(--ma-h) + 60) calc(80% * var(--ts)) 55% / 0.25)); }
 .ma-root[data-page="metaverse"] .ma-sec-head { position: relative; padding-bottom: 20px; }
 .ma-root[data-page="metaverse"] .ma-sec-head::after { content: ""; position: absolute; left: -20px; right: -20px; bottom: 0; height: 1px; background: linear-gradient(to right, transparent, hsl(var(--ma-h) calc(95% * var(--ts)) 75%) 50%, transparent); box-shadow: 0 0 18px 3px hsl(var(--ma-h) calc(95% * var(--ts)) 62% / 0.55); }
 .ma-root[data-page="metaverse"] .ma-sec { background: radial-gradient(70% 160px at 50% 70px, hsl(var(--ma-h) calc(85% * var(--ts)) 55% / 0.14), transparent 75%); }

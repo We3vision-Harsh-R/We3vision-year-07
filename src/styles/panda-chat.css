@@ -12,7 +12,7 @@
   align-items: center;
   gap: 10px;
   height: 54px;
-  padding: 0 9px 0 10px;
+  padding: 0 8px 0 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 347) calc(45% * var(--ts)) 11% / 0.92);
@@ -191,7 +191,7 @@
   max-width: min(90%, 48rem);
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: 4px;
 }
 .pd-message-group[data-role="user"] {
   align-self: flex-end;
@@ -204,13 +204,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-inline: 3px;
+  padding-inline: 4px;
 }
 .pd-service-links a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
+  gap: 4px;
+  padding: 4px 8px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3);
   border-radius: 999px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%);
@@ -269,7 +269,7 @@
 .pd-service-picker {
   display: grid;
   flex: none;
-  gap: 5px;
+  gap: 4px;
   width: min(calc(100% - 32px), 420px);
   margin: 10px 16px 0;
   color: hsl(calc(var(--th) + 350) calc(37% * var(--ts)) 80%);
@@ -291,7 +291,7 @@
   border: 0;
   background: none;
   color: hsl(calc(var(--th) + 350) calc(60% * var(--ts)) 84% / 0.85);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -305,13 +305,13 @@
   display: block;
   width: 100%;
   min-height: 38px;
-  padding: 7px 32px 7px 11px;
+  padding: 8px 32px 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   background: hsl(calc(var(--th) + 347) calc(42% * var(--ts)) 14%);
   color: #fff;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 .pd-service-combobox::placeholder {
   color: hsl(calc(var(--th) + 350) calc(37% * var(--ts)) 80%);
@@ -344,7 +344,7 @@
 }
 .pd-service-options button {
   width: 100%;
-  padding: 7px 9px;
+  padding: 8px 8px;
   border-radius: 7px;
   background: transparent;
   color: #fff;
@@ -360,14 +360,14 @@
 }
 .pd-service-group > span {
   display: block;
-  padding: 8px 9px 4px;
+  padding: 8px 8px 4px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82%);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .pd-service-empty {
   margin: 0;
-  padding: 9px;
+  padding: 8px;
   color: hsl(calc(var(--th) + 350) calc(37% * var(--ts)) 80%);
   font-size: 0.875rem;
 }
@@ -385,7 +385,7 @@
   margin: 0;
   padding: 10px 14px;
   border-radius: 18px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
   white-space: normal;      /* was: pre-wrap */
   word-break: break-word;
@@ -434,7 +434,7 @@
   border-radius: 999px;
   background: transparent;
   color: hsl(calc(var(--th) + 350) calc(100% * var(--ts)) 93%);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   text-align: left;
   transition: background 0.2s, border-color 0.2s;
 }
@@ -581,25 +581,25 @@
 .pd-msg h5, .pd-msg h6 {
   display: block !important;
   color: #fff !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   line-height: 1.35 !important;
   letter-spacing: 0.01em !important;
 }
 
 .pd-msg h1, .pd-msg .pd-msg-h1 {
-  font-size: 1.18rem !important;
+  font-size: 1.125rem !important;
   margin: 16px 0 8px !important;
 }
 
 .pd-msg h2, .pd-msg .pd-msg-h2 {
-  font-size: 1.08rem !important;
+  font-size: 1.0625rem !important;
   margin: 14px 0 6px !important;
 }
 
 .pd-msg h3, .pd-msg .pd-msg-h3,
 .pd-msg h4, .pd-msg .pd-msg-h4,
 .pd-msg h5, .pd-msg h6 {
-  font-size: 0.98rem !important;
+  font-size: 1rem !important;
   margin: 10px 0 4px !important;
 }
 
@@ -635,7 +635,7 @@
 }
 
 .pd-msg strong, .pd-msg b, .pd-msg .pd-msg-strong {
-  font-weight: 650 !important;
+  font-weight: 600 !important;
   color: #fff !important;
 }
 
@@ -676,7 +676,7 @@
   background: transparent !important;
   color: #fff !important;
   font-family: ui-monospace, monospace !important;
-  font-size: 0.85rem !important;
+  font-size: 0.875rem !important;
 }
 
 .pd-msg blockquote {
@@ -706,14 +706,14 @@
 .pd-msg th, .pd-msg td, .pd-msg .pd-msg-table th, .pd-msg .pd-msg-table td {
   padding: 6px 10px !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  font-size: 0.88rem !important;
+  font-size: 0.875rem !important;
   text-align: left !important;
   vertical-align: top !important;
 }
 
 .pd-msg th, .pd-msg .pd-msg-table th {
   background: rgba(255, 255, 255, 0.08) !important;
-  font-weight: 650 !important;
+  font-weight: 600 !important;
   color: #fff !important;
 }
 

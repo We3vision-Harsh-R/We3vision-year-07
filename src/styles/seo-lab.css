@@ -15,7 +15,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--hair);
   background: hsl(calc(var(--th) + 347) calc(40% * var(--ts)) 11%);
 }
@@ -38,7 +38,7 @@
   border: 1px solid var(--hair);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 6%);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .sl-q svg {
   width: 16px;
@@ -90,7 +90,7 @@
   min-width: 18px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.55);
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sl-fav {
   display: grid;
@@ -101,7 +101,7 @@
   border-radius: 50%;
   background: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 60% / 0.3);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sl-row[data-you="true"] .sl-fav {
   background: var(--a);
@@ -119,7 +119,7 @@
 .sl-txt b {
   overflow: hidden;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -166,7 +166,7 @@
   position: absolute;
   top: 28px;
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sl-score span {
   color: var(--soft);

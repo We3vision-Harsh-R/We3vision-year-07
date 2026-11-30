@@ -25,8 +25,8 @@
 .tk-k {
   margin: 0;
   font-size: 14px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .tk-head h2 {
@@ -67,7 +67,7 @@
 }
 .tk-line2 {
   margin-top: 18px;
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.4;
   color: var(--mute);
 }
@@ -177,7 +177,7 @@
 .tk-ok p {
   margin: 14px 0 0;
   max-width: 46ch;
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.6;
   color: var(--mute);
 }
@@ -317,8 +317,8 @@
   width: 100%;
   margin-top: 6px;
   font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute);
 }
 .tk-or::before,
@@ -417,7 +417,7 @@
   .tk-head h2 { font-size: 32px; }
   .tk-grid { grid-template-columns: 1fr; gap: 36px; }
   .tk-line { font-size: 22px; }
-  .tk-line2 { font-size: 19px; }
+  .tk-line2 { font-size: 18px; }
   .tk-idea { font-size: 18px; }
   .tk-in { min-width: 5ch; }
 }
@@ -441,7 +441,7 @@
 .tk-chk li { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--mute); transition: border-color 0.4s, color 0.4s, background-color 0.4s; }
 .tk-chk i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); font-style: normal; font-size: 14px; line-height: 1; color: transparent; transition: background-color 0.4s, border-color 0.4s, color 0.4s; }
 .tk-chk li[data-on="true"] { border-color: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 70% / 0.55); color: var(--ink); background: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 55% / 0.12); }
-.tk-chk li[data-on="true"] i { background: var(--v1); border-color: var(--v1); color: hsl(var(--th) 40% 10%); font-size: 11px; }
+.tk-chk li[data-on="true"] i { background: var(--v1); border-color: var(--v1); color: hsl(var(--th) 40% 10%); font-size: 14px; }
 .tk-cl a { justify-content: flex-start; text-align: left; }
 .tk-cl a::after { content: "→"; margin-left: auto; padding-left: 10px; color: var(--v1); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .tk-cl a:hover::after { transform: translateX(4px); }
@@ -467,4 +467,4 @@
 .tk .tk-cl .tk-ct { flex: none; width: 100%; font-size: 16px; }
 .tk .tk-cl .tk-ct small { font-size: 14px; }
 .tk .tk-cl a { padding: 16px 14px; }
-.tk .tk-cl .tk-ct { font-size: 15px; letter-spacing: -0.01em; overflow-wrap: normal; white-space: nowrap; }
+.tk .tk-cl .tk-ct { font-size: 16px; letter-spacing: 0; overflow-wrap: normal; white-space: nowrap; }

@@ -16,6 +16,49 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 213,
+    date: "2026-11-30",
+    title: "Admin: Careers board by screen width, profile split, one glass dropdown and scroll bar",
+    notes: [
+      "Careers board shows 2 to 8 columns by the width of the screen, with soft blurred edges and arrows when it scrolls sideways.",
+      "An opened application opens as a split next to the board (right, left, below) or a popup, with the activity log last.",
+      "Every dropdown and scroll bar of the website and the admin panel now has the same glass look.",
+      "Admin access shows one team member at a time, so it stays clear with many users.",
+    ],
+  },
+  {
+    v: 212,
+    date: "2026-11-29",
+    title: "Website polish: contact links, titles, favicon, error colours, touch sizes",
+    notes: [
+      "Every e-mail address and phone number written inside a sentence (FAQs, privacy pages, careers) is now a tappable link.",
+      "Long page titles are cut at a whole word (under 60 characters); portfolio pages with the same summary get a different description.",
+      "New white favicon on the dark brand colour, also as the phone home-screen icon.",
+      "Error messages and fields with a problem follow the colour theme of the site; the copyright year is always the current year.",
+      "Links and buttons on phone and tablet are at least 44 px high.",
+    ],
+  },
+  {
+    v: 211,
+    date: "2026-11-29",
+    title: "Same type and spacing system on phone and tablet",
+    notes: [
+      "Phone and tablet pages now use the same text size scale, weights and 4 px spacing grid as the laptop site.",
+      "Small text on phone is no longer wide-spaced capitals or tightly squeezed; colours and layouts are unchanged.",
+    ],
+  },
+  {
+    v: 210,
+    date: "2026-11-29",
+    title: "One type and spacing system on the whole site",
+    notes: [
+      "Text now sits on one size scale (14, 16, 17, 18, 20, 22, 24 px): no text is smaller than 14 px, and the many in-between sizes are gone.",
+      "No font is heavier than semi-bold, and small labels are written in normal sentence case instead of wide-spaced capitals.",
+      "Padding and gaps follow a 4 px grid; headings break in balanced lines and paragraphs avoid a single word on the last line.",
+      "Colours, pictures and page layouts are unchanged.",
+    ],
+  },
+  {
     v: 209,
     date: "2026-11-28",
     title: "Careers: step-by-step form, one train, boarding pass; glass dropdowns; admin access for the team",

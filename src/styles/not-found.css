@@ -37,7 +37,7 @@ body:has(.nf-root) {
 .nf-code {
   margin: 0;
   font-size: clamp(110px, 16vw, 190px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.06em;
   background: linear-gradient(180deg, #fff 10%, hsl(calc(var(--th, 0) + 354) calc(100% * var(--ts, 1)) 76%) 100%);
@@ -129,7 +129,7 @@ body:has(.nf-root) {
 .nf-links a {
   border-radius: 6px;
   color: hsl(calc(var(--th, 0) + 354) calc(100% * var(--ts, 1)) 82%);
-  font-size: 15px;
+  font-size: 16px;
   text-decoration: none;
 }
 .nf-links a:hover {

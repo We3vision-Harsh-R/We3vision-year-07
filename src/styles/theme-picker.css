@@ -41,7 +41,7 @@ html.tp-open {
 }
 .tp-chip {
   display: inline-block;
-  padding: 5px 14px;
+  padding: 4px 14px;
   border: 1px solid color-mix(in srgb, var(--color-violet) 35%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-violet) 10%, transparent);
@@ -65,7 +65,7 @@ html.tp-open {
   max-width: 34ch;
   margin: 10px auto 0;
   color: rgba(255, 255, 255, 0.68);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .tp-picker {
@@ -280,7 +280,7 @@ html.tp-open {
   padding: 0 34px;
   border: 0;
   border-radius: 12px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.3s, filter 0.3s;
@@ -293,7 +293,7 @@ html.tp-open {
   border: 0;
   background: none;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 4px;

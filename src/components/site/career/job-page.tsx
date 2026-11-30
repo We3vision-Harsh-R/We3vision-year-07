@@ -1,3 +1,4 @@
+import { Linked } from "@/components/site/linked";
 import "@/styles/careers.css";
 import Link from "next/link";
 import type { CareerQuestionView, JobView } from "@/lib/careers-shared";
@@ -136,7 +137,7 @@ export function JobPage({ job, questions }: { job: JobView; questions: CareerQue
             <a href="#apply" className="jb-cta jb-cta-wide">
               Apply now
             </a>
-            <p className="jb-side-note">Questions first? Write to hr@we3vision.com.</p>
+            <p className="jb-side-note">Questions first? Write to <Linked text="hr@we3vision.com" />.</p>
           </aside>
         </div>
 

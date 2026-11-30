@@ -356,7 +356,7 @@ html.theme-anim {
   display: flex;
   justify-content: center;
   font-size: clamp(5.5rem, 16.5vw, 16rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.045em;
   filter: drop-shadow(0 0 40px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.3));
@@ -651,7 +651,7 @@ html.theme-anim {
   max-width: 48ch;
   margin: 16px 0 0;
   color: hsl(calc(var(--th) + 347.58) calc(52.78% * var(--ts)) 85.88%);
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
 }
 .orb-progress {
@@ -807,9 +807,9 @@ html.theme-anim {
   margin-bottom: 18px;
   color: hsl(calc(var(--th) + 353.78) calc(22.69% * var(--ts)) calc(53.33% + 7% * max(0, cos((var(--th) - 240) * 2.4deg))));
   font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .flow-head span:last-child {
   font-weight: 400;
@@ -827,14 +827,14 @@ html.theme-anim {
   list-style: none;
 }
 .flow-row > li {
-  padding: 0 5px; /* the centre of every cell is exactly where its wire is */
+  padding: 0 4px; /* the centre of every cell is exactly where its wire is */
 }
 .flow-box {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   height: 78px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.04));
@@ -918,10 +918,10 @@ html.theme-anim {
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.55);
   background: linear-gradient(180deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.2), hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.06));
   color: #fff;
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   transition:
     opacity 0.6s ease 1.2s,
     transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s;
@@ -1222,8 +1222,8 @@ html.theme-anim {
   color: hsl(calc(var(--th) + var(--zt, 0)) calc(70% * var(--ts)) 88% / 0.55);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
 }
 .of-board {
@@ -1294,8 +1294,8 @@ html.theme-anim {
   top: 82px;
   z-index: 5;
   display: flex;
-  gap: 3px;
-  padding: 3px 6px;
+  gap: 4px;
+  padding: 4px 6px;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.9);
 }
@@ -1686,7 +1686,7 @@ html.theme-anim {
   text-align: center;
   /* up to 1.25 units it is the same as always (18rem); on a huge screen it keeps growing with the drawing */
   font-size: clamp(5.2rem, 19vw, max(18rem, calc(var(--p) * 230)));
-  font-weight: 900;
+  font-weight: 600;
   line-height: 0.85;
   letter-spacing: -0.05em;
   background: linear-gradient(180deg, #fff 22%, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47%));
@@ -2453,7 +2453,7 @@ html.theme-anim {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 1.4rem 0.4rem 1.6rem;
+  padding: 1.5rem 0.5rem 1.5rem;
   transition: opacity 0.35s;
   pointer-events: none;
 }
@@ -2467,7 +2467,7 @@ html.theme-anim {
   color: rgba(255, 255, 255, 0.86);
   font-size: 1rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -2477,7 +2477,7 @@ html.theme-anim {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 1.6rem;
+  padding: 1.5rem;
 }
 .ss-big {
   position: absolute;
@@ -2485,7 +2485,7 @@ html.theme-anim {
   right: 1.2rem;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.09);
   font-size: 5.5rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
   pointer-events: none;
@@ -2502,7 +2502,7 @@ html.theme-anim {
 .ss-text {
   margin: 1rem 0 0;
   color: hsl(calc(var(--th) + 354) calc(45% * var(--ts)) 84%);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 .ss-more {
@@ -2511,17 +2511,17 @@ html.theme-anim {
   align-items: center;
   gap: 0.5rem;
   margin-top: 1.4rem;
-  padding: 0 1.2rem;
+  padding: 0 1.25rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.4);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.12);
   color: #fff;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   transition: background 0.25s, border-color 0.25s, gap 0.25s;
 }
 .ss-more:hover {
-  gap: 0.8rem;
+  gap: 0.75rem;
   border-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.7);
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.24);
 }
@@ -2533,7 +2533,7 @@ html.theme-anim {
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   margin: 0;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.8);
   font-size: 0.875rem;
@@ -2590,7 +2590,7 @@ html.theme-anim {
     bottom: 0;
     left: 0;
     width: 26rem;
-    padding: 1.8rem;
+    padding: 1.75rem;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s, visibility 0s 0.3s;
@@ -2642,7 +2642,7 @@ html.theme-anim {
 
   .ss-full {
     width: 34rem;
-    padding: 2.2rem;
+    padding: 2.25rem;
   }
   .ss-title {
     font-size: 2.2rem;
@@ -2667,8 +2667,8 @@ html.theme-anim {
     padding-inline: 0;
   }
   .ss {
-    gap: 0.9rem;
-    padding: 0.5rem 1rem 1.2rem;
+    gap: 1rem;
+    padding: 0.5rem 1rem 1.25rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-padding-inline: 1rem;
@@ -2868,9 +2868,9 @@ html.has-sb::-webkit-scrollbar {
   margin-bottom: 0.7rem;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78% / 0.9);
   font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .ss-good {
   color: hsl(calc(var(--th) + 216) calc(70% * var(--ts)) 72% / 0.95) !important;
@@ -2878,7 +2878,7 @@ html.has-sb::-webkit-scrollbar {
 .ss-d-in ul,
 .ss-info ul {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2888,7 +2888,7 @@ html.has-sb::-webkit-scrollbar {
   position: relative;
   padding-left: 1.5rem;
   color: hsl(calc(var(--th) + 354) calc(45% * var(--ts)) 88%);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.45;
 }
 /* the bullet of a problem is a small cross, the bullet of a result is a tick */
@@ -2912,7 +2912,7 @@ html.has-sb::-webkit-scrollbar {
 .ss-i-fit {
   margin: 0;
   color: hsl(calc(var(--th) + 354) calc(45% * var(--ts)) 92%);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -2926,9 +2926,9 @@ html.has-sb::-webkit-scrollbar {
 
   .ss-info {
     display: grid;
-    gap: 1.1rem;
+    gap: 1rem;
     margin-top: 1.3rem;
-    padding-top: 1.2rem;
+    padding-top: 1.25rem;
     border-top: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.14);
   }
   .ss-info b {
@@ -2955,7 +2955,7 @@ html.has-sb::-webkit-scrollbar {
   .ss-detail {
     display: block;
     margin-top: 1rem;
-    padding: 1.3rem 1.9rem 1.5rem;
+    padding: 1.25rem 2rem 1.5rem;
     border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.14);
     border-radius: 22px;
   }
@@ -2963,7 +2963,7 @@ html.has-sb::-webkit-scrollbar {
     display: grid;
     grid-template-columns: 1.1fr 1fr 1fr;
     grid-template-rows: auto 1fr;
-    gap: 0.9rem 2.4rem;
+    gap: 1rem 2.5rem;
     min-height: 10.5rem;
     animation: ss-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -2971,15 +2971,15 @@ html.has-sb::-webkit-scrollbar {
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.75rem;
     margin: 0;
     color: #fff;
     font-size: 1rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   .ss-d-for span {
-    padding: 0.18rem 0.55rem;
+    padding: 0.25rem 0.5rem;
     border-radius: 999px;
     background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.16);
     color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82%);
@@ -2989,10 +2989,10 @@ html.has-sb::-webkit-scrollbar {
   .ss-d-fit {
     margin: 0;
     color: #fff;
-    font-size: 1.12rem;
+    font-size: 1.125rem;
     font-weight: 500;
     line-height: 1.45;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   /* a point is dim until the scroll reaches it, the newest one glows */
   .ss-d-fit,
@@ -3116,11 +3116,11 @@ html.has-sb::-webkit-scrollbar {
     padding-inline: clamp(1.5rem, 3vw, 3rem);
   }
   .ss-detail {
-    padding: 1.2rem 2rem 1.4rem;
+    padding: 1.25rem 2rem 1.5rem;
   }
   .ss-d-in {
     grid-template-columns: 1fr 1fr;
-    gap: 0.8rem 2.2rem;
+    gap: 0.75rem 2.25rem;
     min-height: 0;
   }
   /* narrower screens: the sentence on its own row, the two lists side by side */
@@ -3154,7 +3154,7 @@ html.has-sb::-webkit-scrollbar {
 
   .ss-d-in {
     grid-template-columns: minmax(15rem, 0.7fr) repeat(2, minmax(27.5rem, 1fr));
-    gap: 0.8rem 2.2rem;
+    gap: 0.75rem 2.25rem;
   }
   .ss-d-in > div:nth-of-type(1) {
     grid-column: auto;
@@ -3197,11 +3197,11 @@ html.has-sb::-webkit-scrollbar {
 
 
   .ss-slim {
-    gap: 0.6rem;
-    padding: 1rem 0.4rem 1.1rem;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem 1rem;
   }
   .ss-vt {
-    font-size: 0.92rem;
+    font-size: 0.875rem;
   }
   .ss-track[data-pin="true"] .ss-p {
     height: clamp(19.5rem, 40svh, 25rem);
@@ -3361,9 +3361,9 @@ html.has-sb::-webkit-scrollbar {
 }
 .ts-pl-name b {
   color: #fff;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .ts-pl-name small {
   color: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 82%);
@@ -3409,7 +3409,7 @@ html.has-sb::-webkit-scrollbar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin: 0.8rem 0 0;
   padding-inline: 1rem;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78% / 0.9);
@@ -3455,7 +3455,7 @@ html.has-sb::-webkit-scrollbar {
     position: static;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem;
+    gap: 1rem;
     transform: none;
   }
   .ts-orbit {
@@ -3474,7 +3474,7 @@ html.has-sb::-webkit-scrollbar {
     width: 100%;
     height: auto;
     align-items: center;
-    gap: 0.9rem;
+    gap: 1rem;
     padding: 1rem;
     border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.2);
     border-radius: 20px;
@@ -3639,7 +3639,7 @@ html.has-sb::-webkit-scrollbar {
   .cm-rail {
     position: relative;
     grid-column: 1;
-    padding-left: 1.3rem;
+    padding-left: 1.25rem;
   }
   .cm-rail-bar {
     position: absolute;
@@ -3662,7 +3662,7 @@ html.has-sb::-webkit-scrollbar {
   }
   .cm-rail ol {
     display: grid;
-    gap: 0.15rem;
+    gap: 0.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -3671,13 +3671,13 @@ html.has-sb::-webkit-scrollbar {
     display: flex;
     width: 100%;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.5rem 0.7rem;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
     border: 0;
     border-radius: 12px;
     background: transparent;
     color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 72%);
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.3;
     text-align: left;
     cursor: pointer;
@@ -3707,7 +3707,7 @@ html.has-sb::-webkit-scrollbar {
   }
   .cm-panel {
     grid-column: 3;
-    padding: 1.8rem 2rem 1.3rem;
+    padding: 1.75rem 2rem 1.25rem;
     border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.18);
     border-radius: 26px;
     box-shadow:
@@ -3721,7 +3721,7 @@ html.has-sb::-webkit-scrollbar {
   }
   .cm-p-top span {
     display: inline-block;
-    padding: 0.25rem 0.8rem;
+    padding: 0.25rem 0.75rem;
     border-radius: 999px;
     background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.16);
     color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%);
@@ -4529,7 +4529,7 @@ html.has-sb::-webkit-scrollbar {
 }
 .ct-btns button {
   flex: 1;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.4);
   border-radius: 12px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.12);
@@ -4659,8 +4659,8 @@ html.has-sb::-webkit-scrollbar {
 
 
   .cm-bird .cm-rail ol {
-    gap: 0.2rem;
-    padding: 0.6rem;
+    gap: 0.25rem;
+    padding: 0.5rem;
     border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.4);
     border-radius: 20px;
     background: hsl(calc(var(--th) + 347) calc(50% * var(--ts)) 7% / 0.94);
@@ -4668,7 +4668,7 @@ html.has-sb::-webkit-scrollbar {
       0 0 0 1px hsl(calc(var(--th) + 347) calc(50% * var(--ts)) 5% / 0.6);
   }
   .cm-bird .cm-rail button {
-    padding: 0.55rem 0.8rem;
+    padding: 0.5rem 0.75rem;
     border: 1px solid transparent;
     color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 92% / 0.92);
     font-size: 1.0625rem;
@@ -4684,7 +4684,7 @@ html.has-sb::-webkit-scrollbar {
     background: linear-gradient(135deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 70% / 0.55), hsl(calc(var(--th) + 330) calc(80% * var(--ts)) 56% / 0.5));
     box-shadow: 0 0 22px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.55);
     color: #fff;
-    font-weight: 700;
+    font-weight: 600;
   }
   .cm-bird .cm-rail button[data-on="true"] svg {
     color: #fff;
@@ -4707,7 +4707,7 @@ html.has-sb::-webkit-scrollbar {
   }
   .cm-bird .cm-panel h3 {
     font-size: 2.1rem;
-    font-weight: 700;
+    font-weight: 600;
   }
   .cm-bird .cm-p-text {
     color: #fff;
@@ -4734,7 +4734,7 @@ html.has-sb::-webkit-scrollbar {
     grid-template-columns: 18.5rem minmax(0, 1fr) 22rem;
   }
   .cm-bird .cm-rail {
-    padding: 1.15rem 0.9rem 0.9rem;
+    padding: 1.25rem 1rem 1rem;
     border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82% / 0.45);
     border-radius: 24px;
     background: linear-gradient(165deg, hsl(calc(var(--th) + 350) calc(55% * var(--ts)) 14% / 0.97), hsl(calc(var(--th) + 347) calc(50% * var(--ts)) 7% / 0.97));
@@ -4748,13 +4748,13 @@ html.has-sb::-webkit-scrollbar {
     content: "Industries we serve";
     display: block;
     margin: 0 0.3rem 0.7rem;
-    padding-bottom: 0.7rem;
+    padding-bottom: 0.75rem;
     border-bottom: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.2);
     color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%);
     font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .cm-bird .cm-rail ol {
     gap: 0.25rem;
@@ -4768,8 +4768,8 @@ html.has-sb::-webkit-scrollbar {
   }
   .cm-bird .cm-rail button {
     min-height: 2.9rem;
-    gap: 0.8rem;
-    padding: 0.4rem 0.7rem 0.4rem 0.5rem;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem 0.5rem 0.5rem;
     border-radius: 14px;
     font-size: 1rem;
     line-height: 1.25;
@@ -4785,7 +4785,7 @@ html.has-sb::-webkit-scrollbar {
     box-sizing: content-box;
     width: 1.1rem;
     height: 1.1rem;
-    padding: 0.4rem;
+    padding: 0.5rem;
     border-radius: 11px;
     background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.14);
   }
@@ -4796,7 +4796,7 @@ html.has-sb::-webkit-scrollbar {
     content: "→";
     margin-left: auto;
     color: #fff;
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
   }}
 
 
@@ -4847,8 +4847,8 @@ html.has-sb::-webkit-scrollbar {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* the global reach section has no box any more: a big soft light behind the globe blends it into the background */
@@ -4918,10 +4918,10 @@ html.has-sb::-webkit-scrollbar {
 .ft-kicker {
   margin: 0;
   color: var(--a);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .ft-big {
   margin: 1rem 0 0;
@@ -4959,7 +4959,7 @@ html.has-sb::-webkit-scrollbar {
 
 
 .ft-card {
-  padding: 1.4rem 1.5rem;
+  padding: 1.5rem 1.5rem;
   border: 1px solid var(--hair);
   border-radius: 20px;
   background: hsl(calc(var(--th) + 349) calc(46% * var(--ts)) 11% / 0.4);
@@ -4980,9 +4980,9 @@ html.has-sb::-webkit-scrollbar {
 .ft-card-t {
   margin-bottom: 0.5rem !important;
   color: #fff;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .ft-card a {
   color: inherit;
@@ -4994,7 +4994,7 @@ html.has-sb::-webkit-scrollbar {
 }
 .ft-grid {
   display: grid;
-  gap: 2.6rem;
+  gap: 2.5rem;
   margin-top: 4rem;
 }
 @media (min-width: 900px) {
@@ -5007,7 +5007,7 @@ html.has-sb::-webkit-scrollbar {
   .ft-grid {
     /* every list gets the room its longest link needs (Technology is the widest), so the links do not wrap and the gaps look the same */
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.85fr);
-    gap: 3rem 2.6rem;
+    gap: 3rem 2.5rem;
     align-items: start;
   }}
 
@@ -5019,7 +5019,7 @@ html.has-sb::-webkit-scrollbar {
 .ft-brand-n {
   margin: 1rem 0 0;
   color: #fff;
-  font-size: 1.4rem;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -5054,13 +5054,13 @@ html.has-sb::-webkit-scrollbar {
 .ft-col-t {
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin: 0 0 1.2rem;
   color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .ft-col-t i {
   color: var(--a);
@@ -5069,7 +5069,7 @@ html.has-sb::-webkit-scrollbar {
 }
 .ft-col ul {
   display: grid;
-  gap: 0.2rem;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -5095,7 +5095,7 @@ html.has-sb::-webkit-scrollbar {
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ft-link:hover {
-  padding-left: 1.6rem;
+  padding-left: 1.5rem;
   color: #fff;
 }
 .ft-link:hover::before {
@@ -5105,7 +5105,7 @@ html.has-sb::-webkit-scrollbar {
   margin: 1.2rem 0 0;
   max-width: 17rem;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   opacity: 0.8;
 }
@@ -5118,7 +5118,7 @@ html.has-sb::-webkit-scrollbar {
   overflow: hidden;
   /* 15.5vw for the 9 letters of "We3vision", the same width for any other name (the number of letters is --chars; footer-word.tsx measures it too) */
   font-size: clamp(1.6rem, calc(136vw / var(--chars, 9)), 15rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 0.92;
   text-align: center;
@@ -5182,26 +5182,26 @@ html.has-sb::-webkit-scrollbar {
   justify-content: space-between;
   gap: 1rem;
   margin-top: 2.2rem;
-  padding-top: 1.4rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--hair);
 }
 .ft-bottom p {
   margin: 0;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   opacity: 0.8;
 }
 .ft-top {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 0.6rem 1.1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--hair);
   border-radius: 999px;
   background: none;
   color: var(--soft);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: border-color 0.3s, color 0.3s, transform 0.3s;
 }
@@ -5317,7 +5317,7 @@ html.has-sb::-webkit-scrollbar {
   }
   .ts-head {
     position: relative;
-    padding: 3.4rem 1rem 1.6rem;
+    padding: 3.5rem 1rem 1.5rem;
     background: none;
   }}
 
@@ -5338,7 +5338,7 @@ html.has-sb::-webkit-scrollbar {
 .go-stage {
   display: grid;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.5rem;
   margin-top: clamp(2.4rem, 6vh, 4rem);
 }
 @media (min-width: 900px) {
@@ -5360,7 +5360,7 @@ html.has-sb::-webkit-scrollbar {
 
 .go-side {
   display: grid;
-  gap: 1.3rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -5508,7 +5508,7 @@ html.has-sb::-webkit-scrollbar {
   left: var(--lx);
   translate: -50% -50%;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-style: normal;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -5551,7 +5551,7 @@ html.has-sb::-webkit-scrollbar {
   position: relative;
   width: min(100%, 330px);
   overflow: hidden;
-  padding: 1.3rem 1.5rem 1.6rem;
+  padding: 1.25rem 1.5rem 1.5rem;
   border: 1px solid var(--hair);
   border-radius: 22px;
   background: linear-gradient(160deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.1), hsl(calc(var(--th) + 346) calc(60% * var(--ts)) 9% / 0.82) 70%);
@@ -5868,7 +5868,7 @@ html.has-sb::-webkit-scrollbar {
    open the icon is a cross. The links of the pill get a light dot under them that pops in. */
 .fn-list {
   padding-left: 1rem;
-  padding-right: 7px;
+  padding-right: 8px;
 }
 .fn-ham {
   position: relative;
@@ -5993,7 +5993,7 @@ html.has-sb::-webkit-scrollbar {
 
 
   .ts-head {
-    padding-top: 5.6rem;
+    padding-top: 5.5rem;
   }}
 
 
@@ -6090,7 +6090,7 @@ html.has-sb::-webkit-scrollbar {
 .ss-h-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 1rem;
+  padding: 0.25rem 1rem;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.1);
@@ -6382,8 +6382,8 @@ html.has-sb::-webkit-scrollbar {
 
 
   .ss-track[data-head="true"][data-detail="true"] .ss-sticky {
-    padding-top: 5.4rem;
-    padding-bottom: 1.2rem;
+    padding-top: 5.5rem;
+    padding-bottom: 1.25rem;
   }
   .ss-track[data-head="true"][data-detail="true"] .ss-head {
     margin-bottom: 1.2rem;
@@ -6476,8 +6476,8 @@ html.has-sb::-webkit-scrollbar {
 
 
   .ts-head {
-    padding-top: 4.6rem;
-    padding-bottom: 0.4rem;
+    padding-top: 4.5rem;
+    padding-bottom: 0.5rem;
   }
   .ts-head h2 {
     margin-top: 0.6rem;
@@ -6534,7 +6534,7 @@ html.has-sb::-webkit-scrollbar {
   top: calc(100% + 6px);
 }
 .ts-pl-name b {
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .ts-pl-name small {
   font-size: 0.875rem;
@@ -6809,7 +6809,7 @@ html.has-sb::-webkit-scrollbar {
 .tm-quote figcaption {
   margin-top: 14px;
   color: var(--a);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
@@ -7106,16 +7106,16 @@ html.has-sb::-webkit-scrollbar {
    =================================================================================================================================== */
 .smp { width: min(1240px, 100% - 64px); margin: 0 auto; padding: 150px 0 90px; color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 88%); }
 .smp-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
-.smp-chip { display: inline-block; margin: 0; padding: 6px 18px; border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3); border-radius: 999px; background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.08); color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80%); font-size: 0.95rem; }
+.smp-chip { display: inline-block; margin: 0; padding: 6px 18px; border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3); border-radius: 999px; background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.08); color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80%); font-size: 1rem; }
 .smp h1 { margin: 22px 0 16px; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; background: linear-gradient(180deg, #fff 30%, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.smp-head > p:last-child { margin: 0; font-size: 1.15rem; line-height: 1.65; color: hsl(calc(var(--th) + 354) calc(20% * var(--ts)) 72%); }
+.smp-head > p:last-child { margin: 0; font-size: 1.125rem; line-height: 1.65; color: hsl(calc(var(--th) + 354) calc(20% * var(--ts)) 72%); }
 .smp-head a { color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80%); text-decoration: underline; text-underline-offset: 3px; }
 .smp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 44px 48px; }
-.smp-group h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.16); font-size: 1.1rem; font-weight: 650; letter-spacing: 0.04em; color: #fff; }
+.smp-group h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.16); font-size: 1.125rem; font-weight: 600; letter-spacing: 0.04em; color: #fff; }
 .smp-group h2 i { font: 400 0.875rem ui-monospace, Menlo, monospace; font-style: normal; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%); }
 .smp-group h2 span { margin-left: auto; font-size: 0.875rem; font-weight: 400; color: hsl(calc(var(--th) + 354) calc(20% * var(--ts)) 62%); }
 .smp-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.smp-group li a { position: relative; display: block; padding: 8px 0 8px 18px; font-size: 1.05rem; line-height: 1.35; color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 86%); transition: color 0.2s, padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.smp-group li a { position: relative; display: block; padding: 8px 0 8px 18px; font-size: 1.0625rem; line-height: 1.35; color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 86%); transition: color 0.2s, padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .smp-group li a::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.35); transition: background 0.2s, transform 0.3s; }
 .smp-group li a:hover { color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80%); padding-left: 24px; }
 .smp-group li a:hover::before { background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%); transform: scale(1.5); }
@@ -7268,7 +7268,7 @@ div.pointer-events-none[data-mode="text"][aria-hidden] {
 /* footer version number (v51 ...) */
 .ft-ver {
   margin-left: 0.9rem;
-  padding: 0.12rem 0.6rem;
+  padding: 0.12rem 0.5rem;
   border: 1px solid var(--hair);
   border-radius: 999px;
   font-size: 0.875rem;
@@ -7380,15 +7380,15 @@ div.pointer-events-none[data-mode="text"][aria-hidden] {
 }
 .hs-cat {
   color: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 78% / 0.7);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .hs-names {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.9rem;
+  gap: 0.25rem 2rem;
 }
 .hs-name {
   padding: 0;
@@ -7396,7 +7396,7 @@ div.pointer-events-none[data-mode="text"][aria-hidden] {
   background: none;
   color: hsl(calc(var(--th) + 340) calc(40% * var(--ts)) 90% / 0.62);
   font: inherit;
-  font-size: 1.35rem;
+  font-size: 1.375rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   cursor: default;
@@ -7415,7 +7415,7 @@ div.pointer-events-none[data-mode="text"][aria-hidden] {
   display: flex;
   min-height: 3.2rem;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
   margin: 1.4rem 0 0;
   color: hsl(calc(var(--th) + 340) calc(40% * var(--ts)) 90% / 0.5);
   font-size: 1rem;
@@ -7589,7 +7589,7 @@ html body .pln-btn:hover {
   align-self: flex-start;
   width: fit-content;
   margin: 10px 0 0;
-  padding: 5px 14px;
+  padding: 4px 14px;
   border-radius: 999px;
   border: 1px solid hsl(calc(var(--th) + 128) calc(60% * var(--ts)) 55% / 0.45);
   background: hsl(calc(var(--th) + 128) calc(60% * var(--ts)) 40% / 0.2);
@@ -7801,7 +7801,7 @@ a.itg-tag:hover {
 }
 .hb2-ct-form select.ctd-select {
   width: 100%;
-  padding: 15px 18px;
+  padding: 16px 18px;
   font: inherit;
   font-size: 16px;
   color: var(--ink);
@@ -7861,8 +7861,8 @@ a.itg-tag:hover {
 .ctd-kick {
   margin: 0 0 12px;
   font-size: 14px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .ctd-pp h2 {
@@ -8079,4 +8079,89 @@ html[data-lite] .pd-service-options {
 /* gsb- in the admin: the page bar sits UNDER the dark overlay of a side panel (z-index 50), so that panel's own glass bar at the screen edge can be grabbed */
 html:has(.ads) .sb-track {
   z-index: 40;
+}
+/* tidy- (owner, 2026-11-29): one type and spacing system for the laptop site, colours untouched. Text sizes sit on one scale (14, 16, 17, 18, 20, 22, 24),
+   weights stop at 600, labels are sentence case without wide tracking, padding and gaps sit on the 4px grid (done in each css file by tools/tidy-css.mjs; this block
+   covers what a single rule can: bold words, line breaks of headings and paragraphs). */
+:where(b, strong) {
+  font-weight: 600;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+:where(p, li, figcaption) {
+  text-wrap: pretty;
+}
+
+/* lkc- (owner, 2026-11-29): an e-mail address or phone number inside a sentence is a link (components/site/linked.tsx) */
+.lkc {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+}
+.lkc:hover,
+.lkc:focus-visible {
+  color: var(--a, currentColor);
+}
+
+/* msg- (owner, 2026-11-29): error lines and fields with a problem use the colour theme of the site (a rose that follows --th and --ts, same lightness
+   so the contrast stays), not a fixed red. Success screens already use the theme (cf-done, tk-ok, hb2-ct-ok, jb-sent). */
+:root {
+  --msg-err: hsl(calc(var(--th) + 66) calc(90% * var(--ts)) 80%);
+  --msg-err-line: hsl(calc(var(--th) + 66) calc(85% * var(--ts)) 70% / 0.7);
+  --msg-err-bg: hsl(calc(var(--th) + 66) calc(70% * var(--ts)) 60% / 0.12);
+}
+:root:root .cfx-err,
+:root:root .cf-err,
+:root:root .tk-err,
+:root:root .hb2-ct-fail,
+:root:root .cj-ferr,
+:root:root .cj-err,
+:root:root .cj-err-s {
+  color: var(--msg-err);
+}
+:root:root .cfx-bad,
+:root:root .cfx-bad:focus,
+:root:root .cj-in[aria-invalid="true"] {
+  border-color: var(--msg-err-line) !important;
+  box-shadow: 0 0 0 1px var(--msg-err-line);
+}
+:root:root .cf-err,
+:root:root .tk-err,
+:root:root .hb2-ct-fail {
+  padding: 12px 16px;
+  border: 1px solid var(--msg-err-line);
+  border-radius: 12px;
+  background: var(--msg-err-bg);
+}
+
+/* tap- (owner, 2026-11-29): on a phone or tablet every link and button is at least 44 px high (the footer lists, the "See ..." links, the service
+   chips, the contact links); the small dots get a bigger hit area without changing how they look. */
+@media (max-width: 1023px) {
+  .hb2-f-col li a,
+  .hb2-f-legal a,
+  .hfq-more,
+  .hba-more,
+  .hbd-more,
+  .svx-card h3 a,
+  .svx-with a,
+  .svx-jr a,
+  a[href^="tel:"]:not(.lkc),
+  a[href^="mailto:"]:not(.lkc) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .ma-ap-dots button,
+  .mp-seo-sw-r button {
+    position: relative;
+  }
+  .ma-ap-dots button::after,
+  .mp-seo-sw-r button::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
 }

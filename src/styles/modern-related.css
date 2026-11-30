@@ -29,7 +29,7 @@
 .vl-no {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.5);
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 .vl-rows {
@@ -164,7 +164,7 @@
   margin-top: 2px;
   overflow: hidden;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -264,7 +264,7 @@
   max-height: 0;
   overflow: hidden;
   color: var(--soft);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.4;
   opacity: 0;
   transition: max-width 0.4s, max-height 0.4s, opacity 0.3s;
@@ -309,7 +309,7 @@
   text-decoration: none;
 }
 .vl-sp h3 {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;

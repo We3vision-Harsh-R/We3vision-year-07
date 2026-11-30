@@ -111,7 +111,7 @@
 }
 .hb2-bar nav a,
 .hb2-bar-cta {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
@@ -261,7 +261,7 @@
   margin: 0;
   padding-top: 18px;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--mute);
 }
 .hb2[data-fx] [data-r] {
@@ -402,7 +402,7 @@
 }
 .hb2-points h3 {
   margin: 0 0 12px;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 500;
   line-height: 1.25;
 }
@@ -478,7 +478,7 @@
   display: grid;
   place-items: center;
   font-size: clamp(34px, 3vw, 44px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   text-shadow: 0 0 40px hsl(calc(var(--th) + 0) calc(90% * var(--ts)) 70% / 0.5);
 }
@@ -658,7 +658,7 @@
   gap: 6px;
 }
 .hb2-sv-tags b {
-  padding: 4px 11px;
+  padding: 4px 12px;
   font-size: 14px;
   font-weight: 400;
   border-radius: 999px;
@@ -774,7 +774,7 @@
 }
 .hb2-sv-pills b {
   padding: 8px 16px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
   border-radius: 12px;
   background: hsl(calc(var(--th) + 354) calc(40% * var(--ts)) 12% / 0.9);
@@ -932,7 +932,7 @@
 }
 .hb2-sv-keys b {
   padding: 16px 20px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
   border-radius: 14px;
   background: hsl(calc(var(--th) + 352) calc(30% * var(--ts)) 24% / 0.75);
@@ -1280,8 +1280,8 @@
 .hb2-m-k {
   margin: 0 0 14px;
   font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .hb2-m-btn {
@@ -1372,7 +1372,7 @@
   position: absolute;
   top: 26px;
   z-index: 2;
-  font-size: 15px;
+  font-size: 16px;
 }
 .hb2-m-fl {
   left: 56px;
@@ -1437,9 +1437,9 @@
 .hb2-m-stats span {
   display: block;
   margin-top: 14px;
-  font-size: 15px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute);
 }
 
@@ -1880,13 +1880,13 @@ body:has(.hb2) footer.ft {
   margin: 0 0 18px;
   font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .hb2-f-col ul {
   display: grid;
-  gap: 11px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1964,8 +1964,8 @@ body:has(.hb2) footer.ft {
 .hb2-pg-label {
   margin: 0 0 22px;
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .hb2-pg-hero h1 {
@@ -2071,8 +2071,8 @@ body:has(.hb2) footer.ft {
   margin: 0 0 14px;
   font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .hb2-pg-two ul {
@@ -2116,7 +2116,7 @@ body:has(.hb2) footer.ft {
   gap: 10px;
   padding: 10px 20px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--mute);
   cursor: pointer;
   border-radius: 999px;
@@ -2125,7 +2125,7 @@ body:has(.hb2) footer.ft {
   transition: color 0.3s, background 0.3s, border-color 0.3s;
 }
 .hb2-pf-chip b {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   opacity: 0.7;
 }
@@ -2283,7 +2283,7 @@ body:has(.hb2) footer.ft {
 .hb2-ct-form input,
 .hb2-ct-form textarea {
   width: 100%;
-  padding: 15px 18px;
+  padding: 16px 18px;
   font: inherit;
   font-size: 16px;
   color: var(--ink);
@@ -2319,7 +2319,7 @@ body:has(.hb2) footer.ft {
 }
 .hb2-ct-fail {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   color: hsl(350 90% 76%);
 }
 .hb2-ct-send {
@@ -2494,7 +2494,7 @@ body:has(.hb2) footer.ft {
   .hb2-lede {
     margin: 12px auto 0;
     max-width: 330px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
   }
   .hb2-ph-row {
@@ -2590,7 +2590,7 @@ body:has(.hb2) footer.ft {
     background: hsl(calc(var(--th) + 352) calc(45% * var(--ts)) 6.5%);
   }
   .hb2-points h3 {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   /* products: the title is the first card of the swipe row */
@@ -2711,7 +2711,7 @@ body:has(.hb2) footer.ft {
     left: 18px;
   }
   .hb2-sv-r2 .hb2-sv-card h3 {
-    font-size: 19px;
+    font-size: 18px;
   }
   .hb2-sv-r2 .hb2-sv-line {
     font-size: 14px;
@@ -2980,8 +2980,8 @@ body:has(.hb2) footer.ft {
   gap: 16px;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.38em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute);
 }
 .hb2-wish span::before,
@@ -3060,8 +3060,8 @@ body:has(.hb2) footer.ft {
   font-size: 14px;
   font-style: normal;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* hb2-wc (2026-11-11, owner: "the whole website loads too much while scrolling"): the fly-through of the first screen moves the whole 3D world towards the
