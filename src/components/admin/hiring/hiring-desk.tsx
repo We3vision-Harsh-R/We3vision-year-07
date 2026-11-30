@@ -1,11 +1,14 @@
 "use client";
 
-import { useCallback, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { bulkApplications, moveApplication } from "@/actions/hiring";
+import { GlassSuggest } from "@/components/site/glass-select";
 import { GlowEdge } from "@/components/site/glow-edge";
 import { whoVars, type AdminOption, type AppMeta, type HireRow, PIPELINE, interviewLabel, isActiveStage, stageOf, toCsv } from "@/lib/hiring-shared";
+import { AdminSelect } from "../admin-select";
 import { btnSecondary, card, inputClass } from "../ui";
-import { ApplicationDrawer } from "./application-drawer";
+import { ApplicationDrawer, type Dock } from "./application-drawer";
+import { BoardStrip } from "./board-strip";
 
 // Careers > Applications, the hiring desk. Two views of the same applications:
 //   Board: one column per step of the pipeline; drag a card to another column to move it.
@@ -40,6 +43,21 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   const [bulkTag, setBulkTag] = useState("");
   const [pending, start] = useTransition();
   const [now] = useState(() => Date.now());
+  // where an opened application sits: a split inside the page (right, left, below the board) or a popup; the choice is remembered in this browser
+  const [dock, setDockState] = useState<Dock>("right");
+  useEffect(() => {
+    const saved = window.localStorage.getItem("we3.hire.dock");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read after hydration, so the server and the first browser render agree
+    if (saved === "right" || saved === "left" || saved === "bottom" || saved === "popup") setDockState(saved);
+  }, []);
+  const setDock = (d: Dock) => {
+    setDockState(d);
+    try {
+      window.localStorage.setItem("we3.hire.dock", d);
+    } catch {
+      /* private mode: the choice just is not remembered */
+    }
+  };
 
   const say = (ok: boolean, text: string) => {
     setToast({ ok, text });
@@ -239,7 +257,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
             setOpen(r.id);
           }
         }}
-        className={`group relative block w-full cursor-pointer rounded-xl border bg-white p-4 text-left shadow-sm transition hover:border-brand/50 focus-visible:outline-2 focus-visible:outline-brand ${drag === r.id ? "opacity-40" : ""} ${sel ? "border-brand ring-2 ring-brand/30" : "border-zinc-200"} ${who ? `bglow hwg${sel ? " hwg-sel" : ""}` : ""}`}
+        className={`hdk-card group relative block w-full cursor-pointer rounded-xl border bg-white p-4 text-left shadow-sm transition hover:border-brand/50 focus-visible:outline-2 focus-visible:outline-brand ${drag === r.id ? "opacity-40" : ""} ${sel ? "border-brand ring-2 ring-brand/30" : open === r.id ? "border-brand ring-2 ring-brand/40" : "border-zinc-200"} ${who ? `bglow hwg${sel ? " hwg-sel" : ""}` : ""}`}
       >
         {who && <GlowEdge />}
         <input
@@ -250,27 +268,27 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
           aria-label={`Choose ${r.name || "ticket"}`}
           className={`absolute right-3 top-3.5 size-4 cursor-pointer ${sel ? "" : "opacity-0 focus-visible:opacity-100 group-hover:opacity-100"}`}
         />
-        <p className="truncate pr-6 text-base font-semibold text-zinc-900">
+        <p className="hdk-name truncate pr-6 text-base font-semibold text-zinc-900">
           {r.meta.starred && <span className="text-amber-500">★ </span>}
           {r.name || "Seat only"}
         </p>
-        <p className="mt-1 flex items-center gap-2 text-sm text-zinc-600">
+        <p className="hdk-line mt-1 flex items-center gap-2 text-sm text-zinc-600">
           <span className="size-2 shrink-0 rounded-full" style={{ background: `hsl(calc(var(--th) + ${jobHue(r)}) calc(80% * var(--ts)) 60%)` }} aria-hidden />
           <span className="truncate">{jobTitle(r)}</span>
           {hasTraining(r) && <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Training</span>}
         </p>
         {(where || r.phone) && (
-          <p className="mt-1 truncate text-sm text-zinc-500">{[where, r.phone].filter(Boolean).join(" · ")}</p>
+          <p className="hdk-line mt-1 truncate text-sm text-zinc-500">{[where, r.phone].filter(Boolean).join(" · ")}</p>
         )}
         {(r.meta.interview || waiting >= 3 || dupOf(r) > 1 || r.meta.rating > 0) && (
-          <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <p className="hdk-line mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             {r.meta.interview && <span className="font-medium text-amber-600">Interview {interviewLabel(r.meta.interview.at)}</span>}
             {waiting >= 3 && <span className="text-rose-500">Waiting {waiting} days</span>}
             {dupOf(r) > 1 && <span className="text-zinc-500">{dupOf(r)}× applied</span>}
             {r.meta.rating > 0 && <span className="text-amber-500">{"★".repeat(r.meta.rating)}</span>}
           </p>
         )}
-        <div className="mt-3 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-2.5 text-sm text-zinc-500">
+        <div className="hdk-line mt-3 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-2.5 text-sm text-zinc-500">
           <span title={r.created}>{ago(r.createdAt)}</span>
           {nx && (
             <button
@@ -291,8 +309,10 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
     );
   };
 
+  const split = Boolean(cur) && dock !== "popup";
   return (
-    <div className="space-y-5">
+    <div className="hdk-root" data-dock={dock} data-split={split ? "true" : "false"}>
+      <div className="hdk-main space-y-5">
       {/* numbers: one slim strip */}
       <div className={`${card} !p-0 grid grid-cols-2 overflow-hidden xl:grid-cols-4 xl:divide-x xl:divide-zinc-200`}>
         <div className="px-5 py-3.5">
@@ -370,12 +390,12 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       <section className={`${card} !p-4 space-y-3`}>
         <div className="flex flex-wrap items-center gap-2">
           <input className={`${inputClass} !mt-0 !w-72`} type="search" placeholder="Search name, e-mail, phone, skills, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-          <select className={`${inputClass} !mt-0 !w-auto`} value={source} onChange={(e) => setSource(e.target.value as typeof source)} aria-label="Came from">
+          <AdminSelect variant="inline" label="Came from" value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
             <option value="all">Job page + ticket office</option>
             <option value="job">Job page</option>
             <option value="ticket">Ticket office</option>
-          </select>
-          <select className={`${inputClass} !mt-0 !w-auto`} value={who} onChange={(e) => setWho(e.target.value)} aria-label="Looked after by">
+          </AdminSelect>
+          <AdminSelect variant="inline" label="Looked after by" value={who} onChange={(e) => setWho(e.target.value)}>
             <option value="all">Everybody’s</option>
             <option value="me">Mine</option>
             <option value="none">Nobody looks after</option>
@@ -384,7 +404,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                 {a.name}
               </option>
             ))}
-          </select>
+          </AdminSelect>
           {admins.length > 0 && (
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600" aria-label="Colour of each person">
               {admins.map((a) => (
@@ -396,19 +416,19 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
             </span>
           )}
           {allTags.length > 0 && (
-            <select className={`${inputClass} !mt-0 !w-auto`} value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Tag">
+            <AdminSelect variant="inline" label="Tag" value={tag} onChange={(e) => setTag(e.target.value)}>
               <option value="">All tags</option>
               {allTags.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </AdminSelect>
           )}
-          <select className={`${inputClass} !mt-0 !w-auto`} value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
+          <AdminSelect variant="inline" label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
             <option value="new">Newest first</option>
             <option value="old">Oldest first</option>
             <option value="rating">Best rated first</option>
             <option value="name">Name A–Z</option>
-          </select>
+          </AdminSelect>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-lg border border-zinc-300 p-0.5" role="group" aria-label="View">
@@ -434,7 +454,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       </section>
 
       {view === "board" ? (
-        <div className="grid grid-cols-4 gap-4">
+        <BoardStrip>
           {PIPELINE.map((s) => {
             const col = base.filter((r) => r.status === s.value);
             return (
@@ -454,25 +474,25 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                   setDrag("");
                   if (id) move(id, s.value);
                 }}
-                className={`flex min-w-0 flex-col rounded-2xl border p-3 transition-colors ${over === s.value ? "border-brand bg-brand/5" : "border-zinc-200 bg-zinc-50"}`}
+                className={`hdk-col flex min-w-0 flex-col rounded-2xl border p-3 transition-colors ${over === s.value ? "border-brand bg-brand/5" : "border-zinc-200 bg-zinc-50"}`}
               >
                 <h3 className="flex items-center gap-2 px-1 pb-3 text-base font-semibold text-zinc-800">
                   <span className={`size-2.5 rounded-full ${s.dot}`} aria-hidden="true" />
                   {s.label}
                   <span className="ml-auto text-sm font-medium text-zinc-400">{col.length}</span>
                 </h3>
-                <div className="-m-3 flex max-h-[52vh] min-h-20 flex-1 flex-col gap-3 overflow-y-auto p-3">
+                <div className="hdk-list -m-3 flex min-h-20 flex-1 flex-col gap-3 overflow-y-auto p-3">
                   {col.map(renderCard)}
                   {col.length === 0 && <p className="py-6 text-center text-sm text-zinc-400">Drop here</p>}
                 </div>
               </section>
             );
           })}
-        </div>
+        </BoardStrip>
       ) : (
         <section className={`${card} !p-0 overflow-hidden`}>
           <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 px-4 py-3">
-            <select className={`${inputClass} !mt-0 !w-auto`} value={step} onChange={(e) => setStep(e.target.value)} aria-label="Step">
+            <AdminSelect variant="inline" label="Step" value={step} onChange={(e) => setStep(e.target.value)}>
               <option value="all">Every step ({base.length})</option>
               <option value="active">Still in the race ({base.filter((r) => isActiveStage(r.status)).length})</option>
               {PIPELINE.map((s) => (
@@ -480,7 +500,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                   {s.label} ({count(s.value)})
                 </option>
               ))}
-            </select>
+            </AdminSelect>
           </div>
           {shown.length === 0 ? (
             <p className="px-4 py-10 text-center text-sm text-zinc-500">No applications here. Change the search or the filters.</p>
@@ -521,13 +541,13 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                           {hasTraining(r) && <span className="ml-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Training</span>}
                         </td>
                         <td className="px-2 py-2.5" onClick={(e) => e.stopPropagation()}>
-                          <select className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${s.chip}`} value={r.status} disabled={pending} onChange={(e) => move(r.id, e.target.value)} aria-label="Step">
+                          <AdminSelect variant="chip" label="Step" className={`text-xs font-medium ${s.chip}`} value={r.status} disabled={pending} onChange={(e) => move(r.id, e.target.value)}>
                             {PIPELINE.map((p) => (
                               <option key={p.value} value={p.value}>
                                 {p.label}
                               </option>
                             ))}
-                          </select>
+                          </AdminSelect>
                         </td>
                         <td className="px-2 py-2.5 text-amber-500">{r.meta.rating ? "★".repeat(r.meta.rating) : <span className="text-zinc-300">–</span>}</td>
                         <td className="max-w-40 px-2 py-2.5">
@@ -553,14 +573,8 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
             {picked.size > 0 && (
         <div className="fixed bottom-6 left-1/2 z-40 flex max-w-[92vw] -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl bg-zinc-900 px-4 py-2.5 text-sm text-white shadow-2xl ring-1 ring-white/15" role="toolbar" aria-label="Chosen applications">
                 <b>{picked.size} chosen</b>
-                <select
-                  className="rounded-md bg-white/10 px-2 py-1 text-sm text-white"
-                  value=""
-                  disabled={pending}
-                  onChange={(e) => e.target.value && bulk({ status: e.target.value })}
-                  aria-label="Move the chosen to"
-                >
-                  <option value="" className="text-zinc-900">
+                <AdminSelect variant="bar" label="Move the chosen to" value="" disabled={pending} onChange={(e) => e.target.value && bulk({ status: e.target.value })}>
+                  <option value="" hidden>
                     Move to…
                   </option>
                   {PIPELINE.map((s) => (
@@ -568,14 +582,14 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                       {s.label}
                     </option>
                   ))}
-                </select>
-                <input
+                </AdminSelect>
+                <GlassSuggest
                   className="w-28 rounded-md bg-white/10 px-2 py-1 text-sm text-white placeholder:text-white/50"
                   placeholder="Tag + Enter"
                   value={bulkTag}
                   maxLength={30}
-                  list="hire-tags-bulk"
-                  onChange={(e) => setBulkTag(e.target.value)}
+                  options={allTags}
+                  onChange={setBulkTag}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && bulkTag.trim()) {
                       e.preventDefault();
@@ -583,11 +597,6 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                     }
                   }}
                 />
-                <datalist id="hire-tags-bulk">
-                  {allTags.map((t) => (
-                    <option key={t} value={t} />
-                  ))}
-                </datalist>
                 <button type="button" className="rounded-md bg-white/10 px-2 py-1 hover:bg-white/20" onClick={() => exportCsv(list.filter((r) => picked.has(r.id)))}>
                   Export
                 </button>
@@ -600,6 +609,17 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
               </div>
             )}
 
+      {toast && (
+        <p role="status" className={`fixed bottom-5 right-5 z-[60] rounded-xl px-4 py-3 text-sm shadow-lg ${toast.ok ? "bg-zinc-900 text-white" : "bg-rose-600 text-white"}`}>
+          {toast.text}
+        </p>
+      )}
+      {pending && <span className="sr-only">Saving…</span>}
+      {!list.length && <p className={`${card} text-sm text-zinc-500`}>No applications yet. They come here when visitors apply on a job page or book a seat on the Careers page.</p>}
+      <p className="text-xs text-zinc-400">
+        Tip: drag a card to another column to move it. In an open application, ← and → go to the previous / next one, Esc closes it. The Layout button in the corner of the profile puts it on the right, on the left, below the board or in a popup.
+      </p>
+      </div>
       {cur && (
         <ApplicationDrawer
           key={cur.id}
@@ -618,19 +638,11 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
           onClose={() => setOpen("")}
           onPrev={at > 0 ? () => setOpen(order[at - 1].id) : undefined}
           onNext={at >= 0 && at < order.length - 1 ? () => setOpen(order[at + 1].id) : undefined}
+          mode={split ? "split" : "popup"}
+          dock={dock}
+          onDock={setDock}
         />
       )}
-
-      {toast && (
-        <p role="status" className={`fixed bottom-5 right-5 z-[60] rounded-xl px-4 py-3 text-sm shadow-lg ${toast.ok ? "bg-zinc-900 text-white" : "bg-rose-600 text-white"}`}>
-          {toast.text}
-        </p>
-      )}
-      {pending && <span className="sr-only">Saving…</span>}
-      {!list.length && <p className={`${card} text-sm text-zinc-500`}>No applications yet. They come here when visitors apply on a job page or book a seat on the Careers page.</p>}
-      <p className="text-xs text-zinc-400">
-        Tip: drag a card to another column to move it. In an open application, ← and → go to the previous / next one, Esc closes it.
-      </p>
     </div>
   );
 }

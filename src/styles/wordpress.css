@@ -199,9 +199,7 @@
 .wpa-wrap::before { animation: none !important; }
 }
 .wpa-main {
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  scrollbar-color: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 62% / 0.7) transparent;
-}
+  overflow-y: auto; overscroll-behavior: contain;}
 .wpa-body { height: 780px; min-height: 0; }
 .wpa-main { max-height: 780px; }
 .wpa-wrap.tpin { width: 100%; padding: 0; }

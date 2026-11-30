@@ -173,8 +173,6 @@ html.chx-lock {
   min-height: 0;
   padding: 28px 32px;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--chx-pink-a) transparent;
 }
 .chx-m {
   max-width: min(780px, 88%);

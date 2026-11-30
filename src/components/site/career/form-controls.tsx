@@ -1,6 +1,7 @@
 "use client";
 
 import "@/styles/careers.css";
+import "@/styles/glass-select.css"; // the glass of the lists (.cj-dd-list)
 
 
 

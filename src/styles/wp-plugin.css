@@ -138,9 +138,7 @@
   --tw-tint2: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 90%);
 }
 .wpp-rbody {
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  scrollbar-color: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 62% / 0.7) transparent;
-}
+  overflow-y: auto; overscroll-behavior: contain;}
 .wpp-rbody { max-height: 460px; }
 .wpp-hero { width: 100%; margin: 0; gap: 34px; }
 .wpp-pn.wpp-doc { margin: 0; width: 100%; }

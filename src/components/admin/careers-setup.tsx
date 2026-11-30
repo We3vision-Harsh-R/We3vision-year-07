@@ -5,6 +5,7 @@ import { saveCareerSetup } from "@/actions/careers";
 import type { ActionResult } from "@/actions/types";
 import type { QuestionKind } from "@/lib/careers-shared";
 import { btnDanger, btnIcon, btnPrimary, btnSecondary, card, inputClass, labelClass } from "./ui";
+import { AdminSelect } from "./admin-select";
 import { IconBtn } from "./icon-btn";
 
 // Careers in the admin panel, "Questions of HR": the questions that come after the usual ones, in the passenger details of the ticket and in the
@@ -79,13 +80,13 @@ export function CareersSetup({ initialQuestions }: { initialQuestions: QuestionI
             <li key={q.key} className="space-y-3 rounded-xl border border-zinc-200 p-3">
               <div className="grid items-center gap-2 sm:grid-cols-[1fr_190px]">
                 <input className={`${inputClass} !mt-0`} placeholder="The question" value={q.label} maxLength={200} onChange={(e) => setQuestion(i, { label: e.target.value })} />
-                <select className={`${inputClass} !mt-0`} value={q.kind} onChange={(e) => setQuestion(i, { kind: e.target.value as QuestionKind })}>
+                <AdminSelect label="Kind of answer" wrapClassName="!mt-0" value={q.kind} onChange={(e) => setQuestion(i, { kind: e.target.value as QuestionKind })}>
                   {KINDS.map((k) => (
                     <option key={k.value} value={k.value}>
                       {k.label}
                     </option>
                   ))}
-                </select>
+                </AdminSelect>
               </div>
               {q.kind === "select" && (
                 <label className={labelClass}>

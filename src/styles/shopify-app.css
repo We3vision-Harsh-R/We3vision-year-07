@@ -114,9 +114,7 @@
 }
 .sha-tests ul,
 .sha-flip {
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  scrollbar-color: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 62% / 0.7) transparent;
-}
+  overflow-y: auto; overscroll-behavior: contain;}
 .sha-tests ul { max-height: 420px; }
 .sha-flip { max-height: 430px; padding: 4px 8px 4px 2px; perspective: none; }
 .sha-flip li { transform: perspective(1200px) rotateY(0deg); }

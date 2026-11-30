@@ -675,8 +675,6 @@ input[type="date"].cj-in {
   margin: 0;
   padding: 8px;
   overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.45) transparent;
   list-style: none;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3);
   border-radius: 16px;

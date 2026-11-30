@@ -145,7 +145,6 @@
 .fg-props {
   overflow: auto;
   background: hsl(calc(var(--th) + 347) calc(42% * var(--ts)) 10%);
-  scrollbar-width: thin;
 }
 .fg-layers {
   border-right: 1px solid var(--hair);

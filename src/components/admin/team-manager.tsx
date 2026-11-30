@@ -6,6 +6,7 @@ import type { ActionResult } from "@/actions/types";
 import { byDepartment, CORNER_CAPACITY, MAX_PEOPLE, tierOf, type TeamPerson } from "@/lib/team-shared";
 import { TeamOffice } from "../site/modern/team-office";
 import { ImageField } from "./image-field";
+import { GlassSuggest } from "../site/glass-select";
 import { SeatPicker } from "./seat-picker";
 import { btnDanger, btnIcon, btnPrimary, btnSecondary, card, inputClass, labelClass } from "./ui";
 import { IconBtn } from "./icon-btn";
@@ -182,12 +183,7 @@ export function TeamManager({ initial }: { initial: TeamPerson[] }) {
                 </label>
                 <label className={labelClass}>
                   Department
-                  <input className={inputClass} list="team-depts" value={current.dept} maxLength={30} onChange={(e) => patch(current.id, { dept: e.target.value, seat: -1 })} />
-                  <datalist id="team-depts">
-                    {depts.map((d) => (
-                      <option key={d} value={d} />
-                    ))}
-                  </datalist>
+                  <GlassSuggest className={inputClass} options={depts} value={current.dept} maxLength={30} onChange={(v) => patch(current.id, { dept: v, seat: -1 })} />
                 </label>
               </div>
               <p className="-mt-2 text-xs leading-relaxed text-zinc-400">People with the same department sit together. The department called Leadership sits in the middle at the top, Managers at the long table under it, and every other department is a team under the managers. The first person of a department is its first seat.</p>

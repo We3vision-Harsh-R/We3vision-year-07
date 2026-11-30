@@ -11,10 +11,8 @@
 .tw-nav button span { font: 500 0.875rem ui-monospace, monospace; opacity: 0.6; }
 .tw-nav button:hover { color: #fff; }
 .tw-nav button.is-on { color: #fff; background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.1); border-left-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%); }
-.tw-panel { min-width: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 62% / 0.7) transparent; padding: 30px 38px 40px; animation: tw-in 0.45s ease; }
+.tw-panel { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 30px 38px 40px; animation: tw-in 0.45s ease; }
 @keyframes tw-in { from { opacity: 0; transform: translateY(10px); } }
-.tw-panel::-webkit-scrollbar { width: 8px; }
-.tw-panel::-webkit-scrollbar-thumb { background: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 62% / 0.7); border-radius: 8px; }
 .tw-panel h1 { font-size: clamp(2rem, 3.3vw, 3.1rem) !important; margin: 16px 0 14px !important; }
 .tw-panel h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem) !important; }
 .tw-panel :is(.hl-coll, .hl-rows, .hl-gql > ul, .woo-grid, .woo-qa, .sha-tests ul, .sha-flip, .wpp-rbody) { max-height: none; overflow: visible; padding-right: 0; }

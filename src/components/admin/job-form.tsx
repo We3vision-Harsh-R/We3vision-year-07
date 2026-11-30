@@ -6,6 +6,7 @@ import { saveJob } from "@/actions/jobs";
 import type { ActionResult } from "@/actions/types";
 import { WORK_MODES, WORK_TYPES } from "@/lib/careers-shared";
 import { btnPrimary, card, inputClass, labelClass } from "./ui";
+import { AdminSelect } from "./admin-select";
 import { IconBtn } from "./icon-btn";
 
 // Careers > Jobs: one job. Everything that is on the card of the Careers page and on the page of the job (/careers/<address>) is written here.
@@ -114,19 +115,19 @@ export function JobForm({ initial, onSave, backHref }: { initial: JobFormValue; 
         <div className="grid gap-4 sm:grid-cols-3">
           <label className={labelClass}>
             Type
-            <select className={inputClass} value={v.workType} onChange={(e) => set("workType", e.target.value)}>
+            <AdminSelect label="Type" value={v.workType} onChange={(e) => set("workType", e.target.value)}>
               {WORK_TYPES.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </AdminSelect>
           </label>
           <label className={labelClass}>
             Work mode
-            <select className={inputClass} value={v.workMode} onChange={(e) => set("workMode", e.target.value)}>
+            <AdminSelect label="Work mode" value={v.workMode} onChange={(e) => set("workMode", e.target.value)}>
               {WORK_MODES.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </AdminSelect>
           </label>
           <label className={labelClass}>
             Location

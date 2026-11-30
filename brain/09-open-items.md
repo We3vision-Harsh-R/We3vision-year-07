@@ -390,3 +390,14 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - The HR questions of Admin > Careers > Setup and the fields skills / experience / salaries are no longer asked on the journey (only first name, e-mail, phone, city, status, position, date, notice, resume, slot). They still apply on the job page (/careers/[slug]) and the mobile form. Tell the owner if HR still wants them.
 - The job page apply form (job-apply.tsx, "Apply now" on a job row) still asks the full name again: the owner said ask the name once; decide whether it should read the name given on the Careers journey.
 - The name is a first name only now, so Admin > Careers shows first names for applications made on the journey.
+
+## Open after the dropdown + scroll bar unification (2026-11-29, not pushed)
+- Admin > Careers > Hiring (hiring-desk.tsx, application-drawer.tsx) still had native <select> / <datalist> when this was written: the chat that rebuilds the Kanban board swaps them for <AdminSelect> / <GlassSuggest> (grep `<select` and `<datalist` in src/components/admin to confirm none is left).
+- Not changed on purpose: the native date / time pickers in admin (`<input type="date|time|datetime-local">` in blog-form, job-form, interview-schedule-form, application-drawer: the browser draws that calendar, it cannot be styled; a custom picker would be a separate task) and the phone app select (site/mobile/app/lead-form.tsx: the phone's own picker is better there).
+- Look at the real admin with data once (a menu inside the profile panel, a long list, a table with chip selects) and at a Firefox window (thin bar, no glass pill there).
+- New rule: no box may set `scrollbar-width` / `scrollbar-color` (Chrome then ignores the glass bar of the GSB block); hide a bar with `::-webkit-scrollbar { display: none }` + `scrollbar-width: none` only on purpose.
+
+## Open after the 2026-11-29 hiring desk width + split profile
+- Look at the real Careers page once with a login at your own screen width (columns in view, text size, the blur + arrows at the edges, the profile split on the right, Layout menu: left / below / popup). Not pushed, no version entry yet.
+- A bottom split is sticky at the bottom of the window and covers the lower part of the board while the page is scrolled to the top: scroll the page to see the cards above it (by design, like docked developer tools).
+- The first column that scrolls under the blur edge is blurred on purpose; the arrows or the glass sideways bar move the board.

@@ -49,3 +49,4 @@ admin too, and the "only three accounts" limit was replaced by "any company e-ma
   and the real components on a temporary sample-data route.
 - A team member cannot change their own password (only a master can).
 - A master can set another master's password (kept on purpose: recovery without anybody's help).
+- 2026-11-30: "Who can open what" shows ONE team member at a time (a dropdown picks who, one list of screens with a tick each, All / None), not one column per member, so it stays readable with many users.

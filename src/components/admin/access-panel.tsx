@@ -6,6 +6,7 @@ import type { ActionResult } from "@/actions/types";
 import { ADMIN_AREAS } from "@/components/admin/admin-menu";
 import { ImageField } from "./image-field";
 import { btnDanger, btnPrimary, btnSecondary, card, inputClass } from "./ui";
+import { AdminSelect } from "./admin-select";
 import { IconBtn } from "./icon-btn";
 
 /** A master admin (fixed in the code), as the page found it in the database. `id` is null while the login does not exist yet. */
@@ -277,6 +278,9 @@ export function AccessMatrix({ members, initial }: { members: { email: string; n
   const [saved, setSaved] = useState(JSON.stringify(initial));
   const [result, setResult] = useState<ActionResult | null>(null);
   const [pending, start] = useTransition();
+  const [picked, setPicked] = useState(members[0]?.email ?? "");
+  const current = members.find((m) => m.email === picked) ?? members[0] ?? { email: "", name: "" };
+  const who = current.email;
 
   const has = (email: string, key: string) => (grants[email] ?? []).includes(key);
   const toggle = (email: string, key: string) => {
@@ -305,7 +309,7 @@ export function AccessMatrix({ members, initial }: { members: { email: string; n
       <div>
         <h2 className="text-lg font-semibold">Who can open what</h2>
         <p className="mt-1 text-sm text-zinc-500">
-          The master admins (Admin, Harsh and Parth) open every screen and need nobody&apos;s permission. Tick the screens each team member may open: they see only those in the
+          The master admins (Admin, Harsh and Parth) open every screen and need nobody&apos;s permission. Pick a team member, then tick the screens they may open: they see only those in the
           menu and on the dashboard, and the server refuses the others even if they type the address. The dashboard is open to everybody.
         </p>
       </div>
@@ -313,39 +317,35 @@ export function AccessMatrix({ members, initial }: { members: { email: string; n
       {members.length === 0 ? (
         <p className="rounded-xl border border-dashed border-zinc-300 px-4 py-4 text-sm text-zinc-500">No team members yet. Add a new user above, then come back here to give them screens.</p>
       ) : (
-      <div className="overflow-x-auto rounded-xl border border-zinc-200">
-        <table className="w-full text-left">
-          <thead className="bg-zinc-50 text-sm text-zinc-500">
-            <tr>
-              <th scope="col" className="px-4 py-3 font-medium">
-                Screen
-              </th>
-              <th scope="col" className="w-36 px-3 py-3 text-center font-medium">
-                Master admins
-              </th>
-              {members.map((m) => (
-                <th key={m.email} scope="col" className="w-40 px-3 py-3 text-center font-medium">
-                  <span className="block text-zinc-800">{m.name}</span>
-                  <span className="mt-1 flex justify-center gap-2 text-sm font-normal">
-                    <button type="button" className="text-brand hover:underline" onClick={() => setAll(m.email, true)}>
-                      All
-                    </button>
-                    <span aria-hidden="true">·</span>
-                    <button type="button" className="text-brand hover:underline" onClick={() => setAll(m.email, false)}>
-                      None
-                    </button>
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
+        <>
+          <div className="flex flex-wrap items-end gap-4">
+            <div className="min-w-72">
+              <span className="text-sm font-medium text-zinc-700">Team member</span>
+              <AdminSelect variant="field" label="Team member" value={who} onChange={(e) => setPicked(e.target.value)}>
+                {members.map((m) => (
+                  <option key={m.email} value={m.email}>
+                    {m.name} · {m.email}
+                  </option>
+                ))}
+              </AdminSelect>
+            </div>
+            <span className="flex items-center gap-2 pb-2 text-sm">
+              <button type="button" className="text-brand hover:underline" onClick={() => setAll(who, true)}>
+                All screens
+              </button>
+              <span aria-hidden="true">·</span>
+              <button type="button" className="text-brand hover:underline" onClick={() => setAll(who, false)}>
+                None
+              </button>
+              <span className="ml-2 text-zinc-500">{(grants[who] ?? []).length} of {ADMIN_AREAS.length} screens</span>
+            </span>
+          </div>
+          <div className="overflow-hidden rounded-xl border border-zinc-200">
             {groups.map((group) => (
-              <GroupRows key={group} group={group} members={members} has={has} toggle={toggle} />
+              <GroupRows key={group} group={group} name={current.name} has={(k) => has(who, k)} toggle={(k) => toggle(who, k)} />
             ))}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </>
       )}
 
       <Notice result={result} />
@@ -361,36 +361,19 @@ export function AccessMatrix({ members, initial }: { members: { email: string; n
   );
 }
 
-function GroupRows({ group, members, has, toggle }: { group: string; members: { email: string; name: string }[]; has: (email: string, key: string) => boolean; toggle: (email: string, key: string) => void }) {
+function GroupRows({ group, name, has, toggle }: { group: string; name: string; has: (key: string) => boolean; toggle: (key: string) => void }) {
   return (
-    <>
-      <tr className="border-t border-zinc-200 bg-zinc-50/60">
-        <th scope="rowgroup" colSpan={2 + members.length} className="px-4 py-2 text-left text-sm font-semibold uppercase tracking-wide text-zinc-500">
-          {group}
-        </th>
-      </tr>
+    <div className="border-t border-zinc-200 first:border-t-0">
+      <p className="bg-zinc-50/60 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-zinc-500">{group}</p>
       {ADMIN_AREAS.filter((a) => a.group === group).map((area) => (
-        <tr key={area.key} className="border-t border-zinc-100">
-          <th scope="row" className="px-4 py-3 text-left font-normal">
+        <label key={area.key} className="flex cursor-pointer items-center justify-between gap-4 border-t border-zinc-100 px-4 py-3">
+          <span>
             <span className="block text-base font-medium text-zinc-900">{area.label}</span>
             <span className="block text-sm text-zinc-500">{area.hint}</span>
-          </th>
-          <td className="px-3 py-3 text-center text-emerald-600" title="The master admins always have every screen">
-            <span aria-label="Master admins always have access">✓</span>
-          </td>
-          {members.map((m) => (
-            <td key={m.email} className="px-3 py-3 text-center">
-              <input
-                type="checkbox"
-                className="size-5 cursor-pointer accent-[var(--ads-accent-deep)]"
-                checked={has(m.email, area.key)}
-                onChange={() => toggle(m.email, area.key)}
-                aria-label={`${m.name} may open ${area.label}`}
-              />
-            </td>
-          ))}
-        </tr>
+          </span>
+          <input type="checkbox" className="size-5 shrink-0 cursor-pointer accent-[var(--ads-accent-deep)]" checked={has(area.key)} onChange={() => toggle(area.key)} aria-label={`${name} may open ${area.label}`} />
+        </label>
       ))}
-    </>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import {
   type HireResult,
   addApplicationNote,
@@ -25,12 +25,17 @@ import {
   stageOf,
   waDigits,
 } from "@/lib/hiring-shared";
+import { GlassSuggest } from "@/components/site/glass-select";
+import { AdminSelect } from "../admin-select";
 import { btnPrimary, btnSecondary, inputClass, labelClass } from "../ui";
 import { IconBtn } from "../icon-btn";
 
 // Careers > Applications: one application, opened from the board or the list. Everything HR does on it is here: the step, a rating, a star,
 // tags, who looks after it, the interview, a ready message for WhatsApp or e-mail, notes, and the timeline of all of it.
 // Keys: Esc closes, ← → go to the previous / next application of the list.
+// WHERE it opens (owner 2026-11-29): by default as a SPLIT inside the page, next to the board (right; or left, or below it), so the board stays in view;
+// the "Layout" button in the corner of the panel switches between the splits and a popup window, like the dock side of the browser's inspector. The
+// activity log (notes + timeline) is the very last block. Layout rules: styles/admin-shell.css (hdk-).
 
 const Row = ({ k, v }: { k: string; v: React.ReactNode }) =>
   v ? (
@@ -53,6 +58,85 @@ const when = (iso: string) => {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
 };
 
+export type Dock = "right" | "left" | "bottom" | "popup";
+
+const DOCKS: { id: Dock; label: string }[] = [
+  { id: "right", label: "Split on the right" },
+  { id: "left", label: "Split on the left" },
+  { id: "bottom", label: "Split below the board" },
+  { id: "popup", label: "Popup window" },
+];
+
+/** A tiny picture of the window with the part the profile takes filled in. */
+function DockIcon({ d }: { d: Dock }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      {d === "right" && <path d="M14 4h4a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-4z" fill="currentColor" fillOpacity=".5" stroke="none" />}
+      {d === "left" && <path d="M10 4H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h4z" fill="currentColor" fillOpacity=".5" stroke="none" />}
+      {d === "bottom" && <path d="M3 13h18v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="currentColor" fillOpacity=".5" stroke="none" />}
+      {d === "popup" && <rect x="7" y="8" width="10" height="8" rx="2" fill="currentColor" fillOpacity=".5" stroke="none" />}
+    </svg>
+  );
+}
+
+/** The "Layout" button in the corner of the panel and its glass menu. */
+function DockMenu({ dock, onDock }: { dock: Dock; onDock: (d: Dock) => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation(); // closes this menu only, not the whole profile
+        setOpen(false);
+      }
+    };
+    window.addEventListener("pointerdown", away, true);
+    window.addEventListener("keydown", key, true);
+    return () => {
+      window.removeEventListener("pointerdown", away, true);
+      window.removeEventListener("keydown", key, true);
+    };
+  }, [open]);
+  return (
+    <div ref={box} className="hdk-dock">
+      <button type="button" className="ads-ib" data-tip="Layout" aria-label="Layout of this profile" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <DockIcon d={dock} />
+      </button>
+      {open && (
+        <ul className="hdk-dock-menu" role="menu" aria-label="Where the profile opens">
+          {DOCKS.map((o) => (
+            <li key={o.id} role="none">
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={o.id === dock}
+                className="hdk-dock-opt"
+                onClick={() => {
+                  onDock(o.id);
+                  setOpen(false);
+                }}
+              >
+                <DockIcon d={o.id} />
+                <span>{o.label}</span>
+                {o.id === dock && (
+                  <svg className="hdk-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12.500l4.500 4.500L19 7.500" />
+                  </svg>
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 type Props = {
   row: HireRow;
   admins: AdminOption[];
@@ -66,10 +150,15 @@ type Props = {
   onClose: () => void;
   onPrev?: () => void;
   onNext?: () => void;
+  /** split = a panel inside the page next to the board; popup = a window over the page */
+  mode: "split" | "popup";
+  dock: Dock;
+  onDock: (d: Dock) => void;
 };
 
-export function ApplicationDrawer({ row, admins, allTags, duplicates, training, position, onChange, onRemoved, onClose, onPrev, onNext }: Props) {
+export function ApplicationDrawer({ row, admins, allTags, duplicates, training, position, onChange, onRemoved, onClose, onPrev, onNext, mode, dock, onDock }: Props) {
   const [pending, start] = useTransition();
+  const pane = useRef<HTMLElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [tag, setTag] = useState("");
   const [note, setNote] = useState("");
@@ -94,6 +183,11 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, onPrev, onNext]);
+
+  // a split opens next to the board: bring it into view if the page is scrolled somewhere else
+  useEffect(() => {
+    if (mode === "split") pane.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [mode]);
 
   const run = (job: () => Promise<HireResult>, after?: () => void) =>
     start(async () => {
@@ -142,17 +236,19 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
   const stage = stageOf(row.status);
   const cal = iv ? calendarLink(iv, row.name, row.roleTitle) : "";
 
-  return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-zinc-950/30" onClick={onClose}>
+  const panel = (
       <aside
-        role="dialog"
-        aria-modal="true"
+        ref={pane}
+        role={mode === "popup" ? "dialog" : "region"}
+        aria-modal={mode === "popup" ? true : undefined}
         aria-label={`Application of ${row.name || "a visitor"}`}
-        className={`flex h-full w-full max-w-[680px] flex-col bg-white shadow-2xl ${whoVars(admins, row.meta.assignee) ? "hwg hwg-drawer" : ""}`}
+        data-mode={mode}
+        data-dock={dock}
+        className={`hdk-pane flex flex-col rounded-2xl border border-zinc-200 bg-white shadow-xl ${mode === "popup" ? "w-full max-w-[1080px]" : ""} ${whoVars(admins, row.meta.assignee) ? "hwg hwg-drawer" : ""}`}
         style={whoVars(admins, row.meta.assignee)}
         onClick={(e) => e.stopPropagation()}
       >
-        <header className="flex items-start gap-3 border-b border-zinc-200 px-6 py-4">
+        <header className="flex items-start gap-3 rounded-t-2xl border-b border-zinc-200 px-6 py-4">
           <div className="min-w-0 flex-1">
             <p className="text-xs text-zinc-400">
               {position} · applied {row.created} · {row.source === "job" ? "job page" : "ticket office"}
@@ -166,22 +262,24 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           <div className="flex shrink-0 gap-1">
             <IconBtn icon="back" label="Previous application" disabled={!onPrev} onClick={onPrev} />
             <IconBtn icon="arrow" label="Next application" disabled={!onNext} onClick={onNext} />
+            <DockMenu dock={dock} onDock={onDock} />
             <IconBtn icon="close" label="Close" onClick={onClose} />
           </div>
         </header>
 
-        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
+        <div className="hdk-body">
+          <div className="hdk-cols">
           {/* step, star, rating */}
           <section className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-sm font-medium text-zinc-700">
               <span className={`size-2.5 rounded-full ${stage.dot}`} aria-hidden="true" />
-              <select className={`${inputClass} !mt-0 !w-auto`} value={row.status} disabled={pending} onChange={(e) => run(() => moveApplication(row.id, e.target.value))} aria-label="Step">
+              <AdminSelect variant="inline" label="Step" value={row.status} disabled={pending} onChange={(e) => run(() => moveApplication(row.id, e.target.value))}>
                 {PIPELINE.map((s) => (
                   <option key={s.value} value={s.value}>
                     {s.label}
                   </option>
                 ))}
-              </select>
+              </AdminSelect>
             </label>
             <button
               type="button"
@@ -209,14 +307,14 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
             </div>
             <label className="ml-auto flex items-center gap-2 text-sm text-zinc-600">
               Looked after by
-              <select className={`${inputClass} !mt-0 !w-auto ${whoVars(admins, row.meta.assignee) ? "hwg hwg-select" : ""}`} style={whoVars(admins, row.meta.assignee)} value={row.meta.assignee} disabled={pending} onChange={(e) => run(() => updateApplicationMeta(row.id, { assignee: e.target.value }))}>
+              <AdminSelect variant="inline" label="Looked after by" className={whoVars(admins, row.meta.assignee) ? "hwg hwg-select" : undefined} style={whoVars(admins, row.meta.assignee)} value={row.meta.assignee} disabled={pending} onChange={(e) => run(() => updateApplicationMeta(row.id, { assignee: e.target.value }))}>
                 <option value="">Nobody</option>
                 {admins.map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.name}
                   </option>
                 ))}
-              </select>
+              </AdminSelect>
             </label>
           </section>
 
@@ -251,13 +349,13 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
                   </button>
                 </span>
               ))}
-              <input
+              <GlassSuggest
                 className={`${inputClass} !mt-0 !w-44 !py-1.5`}
                 placeholder="Add a tag + Enter"
                 value={tag}
-                list="hire-tags"
+                options={allTags}
                 maxLength={30}
-                onChange={(e) => setTag(e.target.value)}
+                onChange={setTag}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();
@@ -265,11 +363,6 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
                   }
                 }}
               />
-              <datalist id="hire-tags">
-                {allTags.map((x) => (
-                  <option key={x} value={x} />
-                ))}
-              </datalist>
             </div>
           </section>
 
@@ -295,11 +388,11 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
               </label>
               <label className={labelClass}>
                 How
-                <select className={inputClass} value={ivMode} onChange={(e) => setIvMode(e.target.value)}>
+                <AdminSelect variant="field" label="How" value={ivMode} onChange={(e) => setIvMode(e.target.value)}>
                   {INTERVIEW_MODES.map((m) => (
                     <option key={m}>{m}</option>
                   ))}
-                </select>
+                </AdminSelect>
               </label>
               <label className={labelClass}>
                 Place or video link
@@ -336,13 +429,13 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           <section className="rounded-xl border border-zinc-200 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-zinc-800">Send a message</h3>
-              <select className={`${inputClass} !mt-0 !w-auto`} value={tpl} onChange={(e) => pickTemplate(e.target.value)} aria-label="Message">
+              <AdminSelect variant="inline" label="Message" value={tpl} onChange={(e) => pickTemplate(e.target.value)}>
                 {TEMPLATES.map((x) => (
                   <option key={x.id} value={x.id}>
                     {x.label}
                   </option>
                 ))}
-              </select>
+              </AdminSelect>
             </div>
             <textarea className={`${inputClass} min-h-40 font-[inherit]`} value={draft} maxLength={3000} onChange={(e) => setDraft(e.target.value)} aria-label="Message text" />
             <p className="mt-1 text-xs text-zinc-400">Change the words if you like. The message opens in your own WhatsApp or e-mail; nothing is sent by the website.</p>
@@ -368,9 +461,35 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
             </div>
           </section>
 
-          {/* notes + timeline */}
+          {/* what the visitor sent */}
           <section>
-            <h3 className="text-sm font-semibold text-zinc-800">Notes and timeline</h3>
+            <h3 className="text-sm font-semibold text-zinc-800">What they sent</h3>
+            <dl className="mt-2">
+              <Row k="Position" v={row.roleTitle} />
+              {training && <Row k="Industry training" v="Available in this role (fee-based, 3 / 6 / 9 months)" />}
+              <Row k="Location" v={row.city} />
+              <Row k="Current status" v={row.currentStatus} />
+              <Row k="Can join" v={row.joinDate} />
+              <Row k="Notice period" v={row.noticePeriod} />
+              <Row k="Interview slot (booked by the candidate)" v={row.callSlot} />
+              <Row k="Email" v={row.email} />
+              <Row k="Phone" v={row.phone} />
+              <Row k="LinkedIn / portfolio" v={row.linkedin} />
+              <Row k="Skills" v={row.skills} />
+              <Row k="Experience" v={row.experience} />
+              {row.answers.map((a, i) => (
+                <Row key={i} k={a.q} v={a.a} />
+              ))}
+            </dl>
+          </section>
+
+          <section className="border-t border-zinc-100 pt-4">
+            <IconBtn icon="trash" label="Remove this application" tone="danger" disabled={pending} onClick={remove} />
+          </section>
+
+          {/* the activity log: notes and the timeline of everything done on this application, the very last block of the profile */}
+          <section>
+            <h3 className="text-sm font-semibold text-zinc-800">Activity log</h3>
             <div className="mt-2 flex gap-2">
               <textarea className={`${inputClass} !mt-0 min-h-16`} placeholder="A note for HR (only seen here)" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} />
               <button
@@ -417,39 +536,20 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
             </ol>
           </section>
 
-          {/* what the visitor sent */}
-          <section>
-            <h3 className="text-sm font-semibold text-zinc-800">What they sent</h3>
-            <dl className="mt-2">
-              <Row k="Position" v={row.roleTitle} />
-              {training && <Row k="Industry training" v="Available in this role (fee-based, 3 / 6 / 9 months)" />}
-              <Row k="Location" v={row.city} />
-              <Row k="Current status" v={row.currentStatus} />
-              <Row k="Can join" v={row.joinDate} />
-              <Row k="Notice period" v={row.noticePeriod} />
-              <Row k="Interview slot (booked by the candidate)" v={row.callSlot} />
-              <Row k="Email" v={row.email} />
-              <Row k="Phone" v={row.phone} />
-              <Row k="LinkedIn / portfolio" v={row.linkedin} />
-              <Row k="Skills" v={row.skills} />
-              <Row k="Experience" v={row.experience} />
-              {row.answers.map((a, i) => (
-                <Row key={i} k={a.q} v={a.a} />
-              ))}
-            </dl>
-          </section>
-
-          <section className="border-t border-zinc-100 pt-4">
-            <IconBtn icon="trash" label="Remove this application" tone="danger" disabled={pending} onClick={remove} />
-          </section>
+          </div>
         </div>
 
         {msg && (
-          <p role="status" className={`border-t px-6 py-3 text-sm ${msg.ok ? "border-emerald-100 bg-emerald-50 text-emerald-800" : "border-rose-100 bg-rose-50 text-rose-700"}`}>
+          <p role="status" className={`rounded-b-2xl border-t px-6 py-3 text-sm ${msg.ok ? "border-emerald-100 bg-emerald-50 text-emerald-800" : "border-rose-100 bg-rose-50 text-rose-700"}`}>
             {msg.text}
           </p>
         )}
       </aside>
+  );
+  if (mode === "split") return panel;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-6" onClick={onClose}>
+      {panel}
     </div>
   );
 }

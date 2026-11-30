@@ -913,8 +913,6 @@
   gap: 0.7rem;
   overflow-y: auto;
   padding: 0.4rem 1.3rem 0.8rem;
-  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
-  scrollbar-width: thin;
 }
 .ap-hello h3 {
   margin: 0.3rem 0 1.1rem;

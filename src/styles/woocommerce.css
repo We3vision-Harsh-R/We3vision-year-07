@@ -138,9 +138,7 @@
 }
 .woo-grid,
 .woo-qa {
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  scrollbar-color: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 62% / 0.7) transparent;
-}
+  overflow-y: auto; overscroll-behavior: contain;}
 .woo-grid { max-height: 680px; padding: 4px 8px 4px 2px; }
 .woo-qa { max-height: 520px; padding-right: 8px; }
 .woo-hero { width: 100%; margin: 0; gap: 34px; }

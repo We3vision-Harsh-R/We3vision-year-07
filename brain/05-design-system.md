@@ -81,3 +81,7 @@ unused letters and check.
 ## Effects the owner liked (own builds)
 Neon Reveal, Dappled Light, Circle Gallery (draggable ring on a 3D floor), border glow, split-heading word reveal, blur-in entrances,
 glass "liquid" pills, depth-of-field blur, compulsory (snapping) pinned scroll.
+
+## Dropdowns and scroll bars: one look everywhere (2026-11-29)
+- **Dropdown menu** = the liquid-glass menu of `GlassSelect` (`components/site/glass-select.tsx`, `styles/glass-select.css`, prefix `gsel-`): blurred glass, bright rim, check mark on the chosen row, opens under the button or above it. Website: `GlassSelect` (variant glass). Admin: `<AdminSelect>` (`components/admin/admin-select.tsx`, written like a native `<select>`; variants field / inline / chip / bar) and `GlassSuggest` (text box with suggestions, instead of `<datalist>`). Never use a native `<select>` or `<datalist>` on the laptop site or in the admin. The careers form lists (`.cj-dd-list`) and the chat service list (`.pd-service-options`) get the same glass surface from the same css file.
+- **Scroll bar** = a thin frosted pill in the theme colour. The page bar is `SiteScrollbar` (website and admin); every other box that scrolls gets the same pill from the "GSB" block at the end of `globals.css` (laptops with a mouse; phones keep their own bars). Do not set `scrollbar-width` / `scrollbar-color` on any box (Chrome would then ignore it).

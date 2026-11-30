@@ -76,6 +76,7 @@ Rules: read helpers in `lib/*.ts` return built-in data without a DB and **throw*
   lib/cms/preview.ts: blog). Publish also refreshes /m/<path>, so phones see it at once.
 
 ## Careers hiring desk (Admin > Careers, 2026-10-18)
+- 2026-11-29: the Board is one row of 8 steps that shows 2-8 columns by width, scrolls sideways with a soft blur + arrows at the edges (hiring/board-strip.tsx, CSS prefix `hdk-` at the end of styles/admin-shell.css); an opened application is a split next to the board (right / left / below) or a popup ("Layout" button, kept in localStorage `we3.hire.dock`), with the activity log last (application-drawer.tsx).
 - `/admin/careers` = `components/admin/hiring/hiring-desk.tsx` (Board: one column per step, drag a card to move it; List: table with check boxes and bulk move / tag / export / remove) + `application-drawer.tsx` (step, star, 1–5 rating, tags, "looked after by" an admin, interview with a Google Calendar link, ready WhatsApp / e-mail messages, notes, timeline; keys ← → Esc).
 - Steps (`PIPELINE` in `lib/hiring-shared.ts`): new, contacted, shortlisted, interview, offer, hired, hold, rejected ("Not now"). Stored in `CareerApplication.status`.
 - What HR keeps (rating, tags, star, assignee, interview, timeline) is NOT a column: one row per application in table Setting, key `hire:<application id>` (`lib/hiring.ts`), so no migration was needed. Actions: `actions/hiring.ts` (every one checks requireAdmin and writes the timeline).

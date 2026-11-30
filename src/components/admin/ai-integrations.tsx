@@ -13,6 +13,7 @@ import {
 } from "@/actions/ai-integrations";
 import type { ActionResult } from "@/actions/types";
 import { btnDanger, btnPrimary, btnSecondary, card, inputClass, labelClass } from "./ui";
+import { AdminSelect } from "./admin-select";
 
 export type ConnectionRow = {
   id: string;
@@ -164,12 +165,12 @@ export function AiIntegrations({ mcpUrl, connections, tools, switches }: { mcpUr
           </label>
           <label className={labelClass}>
             Ends after
-            <select className={inputClass} value={days} onChange={(e) => setDays(e.target.value)}>
+            <AdminSelect label="Ends after" value={days} onChange={(e) => setDays(e.target.value)}>
               <option value="30">30 days</option>
               <option value="90">90 days</option>
               <option value="365">1 year</option>
               <option value="0">Never (until I revoke it)</option>
-            </select>
+            </AdminSelect>
           </label>
         </div>
         <fieldset className="space-y-2">

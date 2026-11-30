@@ -5,6 +5,7 @@ import { askBot, getChatServices, normalizeMarkdown, type ChatMessage, type Chat
 import { PandaMini } from "./about/panda-mini";
 import dynamic from "next/dynamic";
 import { chatFull, openChatOverlay } from "@/lib/chat-overlay"; // every question opens the full-screen chat
+import "@/styles/glass-select.css"; // the glass of the service list (.pd-service-options)
 
 const MenuMd = dynamic(() => import("./chat-md").then((m) => m.MenuMd), { ssr: false });
 

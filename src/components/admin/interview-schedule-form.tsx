@@ -5,6 +5,7 @@ import { saveInterviewSchedule } from "@/actions/careers";
 import type { ActionResult } from "@/actions/types";
 import type { InterviewSchedule } from "@/lib/careers-shared";
 import { btnIcon, btnPrimary, btnSecondary, card, inputClass, labelClass } from "./ui";
+import { AdminSelect } from "./admin-select";
 
 // Admin > Careers > Interview schedule: when the candidates can book an interview on the Careers page (phone, tablet and laptop).
 
@@ -128,23 +129,23 @@ export function InterviewScheduleForm({ initial }: { initial: InterviewSchedule 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>
           How far ahead can candidates book?
-          <select className={inputClass} value={ahead} onChange={(e) => (setAhead(Number(e.target.value)), touch())}>
+          <AdminSelect label="How far ahead can candidates book" value={ahead} onChange={(e) => (setAhead(Number(e.target.value)), touch())}>
             {AHEAD.map((n) => (
               <option key={n} value={n}>
                 {n} days ({n / 7} {n === 7 ? "week" : "weeks"})
               </option>
             ))}
-          </select>
+          </AdminSelect>
         </label>
         <label className={labelClass}>
           First day that can be booked
-          <select className={inputClass} value={after} onChange={(e) => (setAfter(Number(e.target.value)), touch())}>
+          <AdminSelect label="First day that can be booked" value={after} onChange={(e) => (setAfter(Number(e.target.value)), touch())}>
             {[1, 2, 3, 4, 5, 7, 10, 14].map((n) => (
               <option key={n} value={n}>
                 {n === 1 ? "Tomorrow" : `${n} days after today`}
               </option>
             ))}
-          </select>
+          </AdminSelect>
         </label>
       </div>
 

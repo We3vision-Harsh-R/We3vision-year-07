@@ -7049,8 +7049,6 @@ html.has-sb::-webkit-scrollbar {
 
 
 
-:is(.hl-coll, .hl-rows, .hl-gql > ul, .wpa-main, .shp-main, .woo-grid, .woo-qa, .sha-tests ul, .sha-flip, .wpp-rbody)::-webkit-scrollbar { width: 8px; }
-:is(.hl-coll, .hl-rows, .hl-gql > ul, .wpa-main, .shp-main, .woo-grid, .woo-qa, .sha-tests ul, .sha-flip, .wpp-rbody)::-webkit-scrollbar-thumb { background: hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 62% / 0.7); border-radius: 8px; }
 
 /* ===================================================================================================================
    PINNED STAGE ("tpin-"): the app window stays on the screen, the scroll opens its menu items one after the other. Fills the screen up to the
@@ -8032,4 +8030,53 @@ html[data-lite] .cj-dd-list,
 html[data-lite] .pd-service-options {
   -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
   backdrop-filter: blur(22px) saturate(1.6) !important;
+}
+
+
+/* ---------------------------------------------------------------------------------------------------------------------------------
+   GSB, the glass SCROLL BAR of every box that scrolls, on the whole website and in the admin panel (owner 2026-11-29: "the same design everywhere").
+   It is the thumb of the page scroll bar (.sb-thumb, site-scrollbar.tsx) in a native bar: a thin frosted pill, white on top fading into the theme colour,
+   a bright rim, 12 px wide with the pill 8 px inside. It colours itself from --th / --ts, so a new website theme recolours all of it.
+   WHERE: laptops and desktops only (a mouse); phones and tablets keep their own thin overlay bars. A box that hides its bar on purpose (scrollbar-width:
+   none or ::-webkit-scrollbar { display: none }, e.g. the phone card strips) keeps it hidden, because its own rule is more specific than this one.
+   No box may set scrollbar-width / scrollbar-color itself (Chrome would then ignore this look): delete such a line instead. Firefox has no pill, so it
+   gets a thin bar in the same colour. To go back: delete this block (prefix gsb-). */
+@media (hover: hover) and (pointer: fine) {
+  *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    min-width: 48px;
+    min-height: 48px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.26), hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.2));
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.4);
+  }
+  *::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:active {
+    border-width: 1px;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.36), hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.4));
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (pointer: fine) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.35) transparent;
+    }
+  }
+}
+
+/* gsb- in the admin: the page bar sits UNDER the dark overlay of a side panel (z-index 50), so that panel's own glass bar at the screen edge can be grabbed */
+html:has(.ads) .sb-track {
+  z-index: 40;
 }
