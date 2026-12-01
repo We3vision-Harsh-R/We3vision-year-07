@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "task-observer": {
+      "source": "rebelytics/one-skill-to-rule-them-all",
+      "sourceType": "github",
+      "skillPath": "skills/task-observer/SKILL.md",
+      "computedHash": "1008187cd35bba23b65ef1ea44fc6e70b739a9bb369e94434383bcab9ed1e779"
+    }
+  }
+}

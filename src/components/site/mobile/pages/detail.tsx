@@ -13,6 +13,7 @@ import { JobApplyForm } from "../../lazy";
 import type { NavTab } from "../app/nav-types";
 import { APPS } from "../launcher-data";
 import { ShareButton } from "../../lazy";
+import { JobShare } from "../../career/job-share";
 import "./detail.css";
 
 // The mobile twins of the three "one item" pages: an article (/blog/<slug>), a project (/portfolio/<slug>) and a job (/careers/<slug>).
@@ -225,8 +226,8 @@ export async function renderMobileJob(slug: string) {
           </p>
           <div className="ma-actions mp-dt-two">
             <Button href="#apply">Apply now</Button>
-            <ShareButton title={job.title} glyph={app?.glyph} off={app?.off} />
           </div>
+          <JobShare job={{ title: job.title, location: job.location, workType: job.workType, workMode: job.workMode, slug: job.slug }} />
           {intro.length > 0 && (
             <div className="ma-prose ma-article mp-dt-body">
               {intro.map((t, i) => (

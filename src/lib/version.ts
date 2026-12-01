@@ -16,6 +16,17 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 214,
+    date: "2026-12-01",
+    title: "Job page: one Apply button, Share under the facts card, After you apply card, new favicon",
+    notes: [
+      "The job page has one Apply button (the card on the right); the second one on the left is gone.",
+      "Share this job (and a copy button) sits under the facts card, and every job page has the Share and Copy message buttons.",
+      "The apply form now shares the grid of the page, and the space on its right holds an After you apply card with three steps.",
+      "The browser icon (favicon, app icon) uses the new We3vision W logo.",
+    ],
+  },
+  {
     v: 213,
     date: "2026-11-30",
     title: "Admin: Careers board by screen width, profile split, one glass dropdown and scroll bar",

@@ -13,3 +13,4 @@
 
 ## Git (two people on main)
 - Read `brain/21-git-workflow.md`. Use `npm run git:status` / `git:pull` / `git:push -- "message"` (tools/git-sync.mjs): it merges the team code safely, never forces. Pull before work.
+- Task observer (installed skill `.claude/skills/task-observer`): at the start of every multi-step task invoke it; it logs corrections and proposes skill updates, never applies them without the owner approval.

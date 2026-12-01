@@ -3,6 +3,7 @@ import "@/styles/careers.css";
 import Link from "next/link";
 import type { CareerQuestionView, JobView } from "@/lib/careers-shared";
 import { JobApply } from "../lazy";
+import { JobShare } from "./job-share";
 
 // The page of one job (/careers/<address>): what the job is, what the person will do, what is asked, what they get, and the form to apply.
 // Everything comes from the admin panel (Careers > Jobs). The look is in globals.css (.jb-*).
@@ -66,9 +67,6 @@ export function JobPage({ job, questions }: { job: JobView; questions: CareerQue
             {job.postedLabel}
             {job.closesAt ? ` · Last day to apply: ${day(job.closesAt)}` : ""}
           </p>
-          <a href="#apply" className="jb-cta">
-            Apply for this position
-          </a>
         </header>
 
           <div className="jb-body">
@@ -138,18 +136,46 @@ export function JobPage({ job, questions }: { job: JobView; questions: CareerQue
               Apply now
             </a>
             <p className="jb-side-note">Questions first? Write to <Linked text="hr@we3vision.com" />.</p>
+            <div className="jbx-share">
+              <p>Know someone who fits this role?</p>
+              <JobShare compact job={{ title: job.title, location: job.location, workType: job.workType, workMode: job.workMode, slug: job.slug }} />
+            </div>
           </aside>
         </div>
 
-        <section id="apply" className="jb-apply" aria-labelledby="jb-apply-t">
-          <p className="jb-strip">
-            <span>Boarding pass</span>
-            <span>{job.title}</span>
-          </p>
-          <h2 id="jb-apply-t">Apply for this position</h2>
-          <p className="jb-apply-sub">It takes about five minutes. Our HR team reads every application and writes back.</p>
-          <JobApply roleId={job.id} roleTitle={job.title} questions={questions} />
-        </section>
+        <div className="jbx-wrap">
+          <section id="apply" className="jb-apply" aria-labelledby="jb-apply-t">
+            <p className="jb-strip">
+              <span>Boarding pass</span>
+              <span>{job.title}</span>
+            </p>
+            <h2 id="jb-apply-t">Apply for this position</h2>
+            <p className="jb-apply-sub">It takes about five minutes. Our HR team reads every application and writes back.</p>
+            <JobApply roleId={job.id} roleTitle={job.title} questions={questions} />
+          </section>
+
+          <aside className="jbx-next" aria-label="What happens next">
+            <p className="jbx-kick">After you apply</p>
+            <h3>{job.title}</h3>
+            <ol>
+              <li>
+                <b>Send the form</b>
+                <span>Fill in your details and add your resume or a link to your work.</span>
+              </li>
+              <li>
+                <b>We read it</b>
+                <span>Our HR team reads every application.</span>
+              </li>
+              <li>
+                <b>We write back</b>
+                <span>You get a reply on the e-mail and phone you gave us.</span>
+              </li>
+            </ol>
+            <p className="jbx-help">
+              Stuck on the form? Write to <Linked text="hr@we3vision.com" />.
+            </p>
+          </aside>
+        </div>
       </div>
     </article>
   );
