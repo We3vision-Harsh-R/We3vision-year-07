@@ -160,7 +160,6 @@
 .wpa-checks em { font-style: normal; font-weight: 400; font-size: 0.875rem; padding: 4px 12px; border-radius: 12px; background: #edfaef; color: #006408; }
 .wpa-checks u { text-decoration: none; color: var(--tw-mu); }
 .wpa-checks li p { margin: 0; padding: 0 18px 18px; font-size: 1.0625rem; line-height: 1.65; }
-.wpa-credit { text-align: center; margin: 22px 0 0; color: hsl(calc(var(--th) + 330) 20% 70%); font-size: 1rem; }
 .wpa {
   --tw-ac: hsl(calc(var(--th) + 354) calc(55% * var(--ts)) 46%);
   --tw-acd: hsl(calc(var(--th) + 354) calc(58% * var(--ts)) 34%);

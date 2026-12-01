@@ -1,6 +1,8 @@
 "use client";
 
 import "@/styles/careers.css";
+import "@/styles/office-timeline.css";
+
 
 
 

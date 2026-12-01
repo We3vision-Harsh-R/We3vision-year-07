@@ -1,0 +1,311 @@
+/* Loaded only by: src/components/site/avatar.tsx, src/components/site/brand/walker.tsx, src/components/site/guide-kit.tsx, src/components/site/hero-scene.tsx (see tools/css-split.config.mjs). Add new "ch-" rules HERE, not in globals.css. */
+.tl-pt > .ch {
+  width: 100%;
+  height: 100%;
+}
+.ch-head {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+.of-pp[data-role="type"] .ch-head {
+  animation: of-nod 3.4s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes of-nod {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.of-pp[data-role="meet"] .ch-head {
+  animation: of-turn 2.8s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.of-pp[data-role="talk"] .ch-head {
+  animation: of-turn 1.6s ease-in-out infinite;
+}
+@keyframes of-turn {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+.of-pp[data-role="pres"] .ch-head {
+  animation: of-nod 2.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+.of-pp .ch-head,
+.tl-p .ch-head,
+.of-walker .ch-head {
+    animation: none !important;
+  }
+}
+.ch {
+  --h: calc(var(--th) + var(--tone, 352) - 352);
+  --c-shirt: hsl(calc(var(--h) - 22) calc(88% * var(--ts)) 72%);
+  --c-shirt-d: hsl(calc(var(--h) - 22) calc(66% * var(--ts)) 57%);
+  --c-shirt-l: hsl(calc(var(--h) - 22) calc(96% * var(--ts)) 85%);
+  --c-pants: hsl(calc(var(--h) - 28) calc(46% * var(--ts)) 15%);
+  --c-pants-d: hsl(calc(var(--h) - 28) calc(40% * var(--ts)) 10%);
+  --c-lan: hsl(calc(var(--h) - 20) calc(62% * var(--ts)) 34%);
+  --walk: 0;
+  display: block;
+  overflow: visible;
+  transition: --walk 0.45s ease;
+}
+.ch-skin { fill: #f4c3a2; }
+.ch-skin-d { fill: #dfa183; }
+.ch-hair { fill: #2a1826; }
+.ch-hair-hi { fill: none; stroke: hsl(calc(var(--th) + 4) calc(55% * var(--ts)) 46%); stroke-opacity: 0.7; stroke-width: 1.3; stroke-linecap: round; }
+.ch-hair-hi2 { fill: hsl(calc(var(--th) + 8) calc(46% * var(--ts)) 24%); }
+.ch-shirt,
+.ch-sleeve { fill: var(--c-shirt); }
+.ch-shirt-d,
+.ch-sleeve.ch-far { fill: var(--c-shirt-d); }
+.ch-cuff,
+.ch-collar { fill: var(--c-shirt-l); }
+.ch-pants { fill: var(--c-pants); }
+.ch-pants.ch-far { fill: var(--c-pants-d); }
+.ch-belt { fill: #15101d; }
+.ch-buckle { fill: #cfc9dc; }
+.ch-lan { fill: none; stroke: var(--c-lan); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ch-badge { fill: #f4eeff; }
+.ch-badge-a { fill: var(--c-lan); }
+.ch-shoe { fill: #17121f; }
+.ch-shoe.ch-far { fill: #0e0a14; }
+.ch-shoe-hi { fill: none; stroke: #52456a; stroke-width: 1.3; stroke-linecap: round; }
+.ch-skin.ch-far,
+.ch-skin-d.ch-far { fill: #d19778; }
+.ch-shadow { fill: #000; fill-opacity: 0.32; }
+.ch-brow { fill: none; stroke: #2a1826; stroke-width: 2; stroke-linecap: round; }
+.ch-eye { fill: #1b0e1c; }
+.ch-eye-hi { fill: #fff; }
+.ch-cheek { fill: #f08d9a; fill-opacity: 0.5; }
+.ch-nose { fill: none; stroke: #c98a6e; stroke-width: 1; stroke-linecap: round; }
+.ch-mouth { fill: #8a2f45; }
+.ch-tongue { fill: #f2828f; }
+.ch-front .ch-body { transform-origin: 50px 147px; }
+.ch-front .ch-head { transform-origin: 50px 58px; }
+.ch-front .ch-arm-l { transform-origin: 31px 68px; }
+.ch-front .ch-arm-r { transform-origin: 69px 68px; }
+.ch-front .ch-arm-l .ch-fore { transform-origin: 30.7px 86px; }
+.ch-front .ch-arm-r .ch-fore { transform-origin: 69.3px 86px; }
+.ch-side .ch-body { transform-origin: 50px 147px; }
+.ch-side .ch-torso { transform-origin: 50px 104px; }
+.ch-top .ch-ar-l { transform-origin: 20px 70px; }
+.ch-top .ch-ar-r { transform-origin: 80px 70px; }
+.ch-top .ch-head { transform-origin: 50px 52px; }
+.ch-top .ch-body { transform-origin: 50px 80px; }
+.ch-front .ch-body { animation: ch-breathe 2.8s ease-in-out infinite alternate; }
+.ch-front .ch-head { animation: ch-head-idle 3.4s ease-in-out infinite alternate; }
+@keyframes ch-breathe { to { transform: scaleY(1.016); } }
+@keyframes ch-head-idle { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg) translateY(0.4px); } }
+@keyframes ch-wave { from { transform: rotate(-132deg); } to { transform: rotate(-152deg); } }
+@keyframes ch-wave-fore { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+@keyframes ch-head-wave { from { transform: rotate(-2deg); } to { transform: rotate(4deg); } }
+@keyframes ch-cheer-l { from { transform: rotate(138deg); } to { transform: rotate(160deg); } }
+@keyframes ch-cheer-r { from { transform: rotate(-138deg); } to { transform: rotate(-160deg); } }
+@keyframes ch-cheer-fore-l { from { transform: rotate(10deg); } to { transform: rotate(-16deg); } }
+@keyframes ch-cheer-fore-r { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
+.ch-side .ch-leg-f { animation: ch-thigh 0.9s ease-in-out infinite; }
+.ch-side .ch-leg-b { animation: ch-thigh 0.9s ease-in-out infinite -0.45s; }
+.ch-side .ch-leg-f .ch-shin { animation: ch-shin 0.9s ease-in-out infinite; }
+.ch-side .ch-leg-b .ch-shin { animation: ch-shin 0.9s ease-in-out infinite -0.45s; }
+.ch-side .ch-leg-f .ch-foot { animation: ch-foot 0.9s ease-in-out infinite; }
+.ch-side .ch-leg-b .ch-foot { animation: ch-foot 0.9s ease-in-out infinite -0.45s; }
+.ch-side .ch-arm-f { animation: ch-arm 0.9s ease-in-out infinite -0.45s; }
+.ch-side .ch-arm-b { animation: ch-arm 0.9s ease-in-out infinite; }
+.ch-side .ch-arm-f .ch-fore { animation: ch-fore 0.9s ease-in-out infinite -0.45s; }
+.ch-side .ch-arm-b .ch-fore { animation: ch-fore 0.9s ease-in-out infinite; }
+.ch-side .ch-body { animation: ch-bob 0.9s ease-in-out infinite; }
+.ch-side .ch-torso { animation: ch-lean 0.9s ease-in-out infinite; }
+.ch-side .ch-head { animation: ch-nod 0.9s ease-in-out infinite; }
+@keyframes ch-thigh {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(calc(var(--walk) * -27deg)); }
+  75% { transform: rotate(calc(var(--walk) * 27deg)); }
+}
+@keyframes ch-bob {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(calc(var(--walk) * -2.4px)); }
+}
+@keyframes ch-lean {
+  0%, 50%, 100% { transform: rotate(calc(var(--walk) * 3deg)); }
+  25% { transform: rotate(calc(var(--walk) * 4deg)); }
+  75% { transform: rotate(calc(var(--walk) * 2deg)); }
+}
+@keyframes ch-nod {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(calc(var(--walk) * 1.6deg)) translateY(calc(var(--walk) * 0.6px)); }
+  75% { transform: rotate(calc(var(--walk) * -1.2deg)) translateY(calc(var(--walk) * 0.6px)); }
+}
+.ch-top .ch-ft-l { animation: ch-ft 0.9s ease-in-out infinite; }
+.ch-top .ch-ft-r { animation: ch-ft 0.9s ease-in-out infinite -0.45s; }
+.ch-top .ch-ar-l { animation: ch-ar 0.9s ease-in-out infinite -0.45s; }
+.ch-top .ch-ar-r { animation: ch-ar 0.9s ease-in-out infinite; }
+.ch-top .ch-body { animation: ch-sway 0.9s ease-in-out infinite; }
+.ch-top .ch-head { animation: ch-top-head 0.9s ease-in-out infinite; }
+@keyframes ch-sway {
+  0%, 50%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(calc(var(--walk) * 3deg)) scale(calc(1 + var(--walk) * 0.025)); }
+  75% { transform: rotate(calc(var(--walk) * -3deg)) scale(calc(1 + var(--walk) * 0.025)); }
+}
+@keyframes ch-top-head {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(calc(var(--walk) * -2.5deg)); }
+  75% { transform: rotate(calc(var(--walk) * 2.5deg)); }
+}
+.tl-p[data-pose="walk"] .ch-top,
+.of-walker[data-pose="walk"] .ch-top,
+.av[data-state="walk"] .ch-top {
+  --walk: 1;
+}
+.tl-p[data-pose="sit"] .ch-ft,
+.tl-seat .ch-ft {
+  display: none;
+}
+.tl-p[data-pose="sit"] .ch-ar,
+.tl-seat .ch-ar {
+  animation: none;
+  transform: translateY(9px);
+}
+.tl-p[data-pose="sit"] .ch-body {
+  animation: none;
+}
+.tl-p[data-wave="true"] .ch-ar-r {
+  animation: ch-wave-top 0.5s ease-in-out infinite alternate;
+  transform: none;
+}
+@keyframes ch-wave-top {
+  from { transform: rotate(-58deg) translateY(2px); }
+  to { transform: rotate(-84deg) translateY(2px); }
+}
+.of-pp .ch-ft,
+.of-pp .ch-ar,
+.of-pp .ch-body {
+  animation: none;
+}
+.of-pp[data-role="type"] .ch-ar-l,
+.of-pp[data-role="type"] .ch-ar-r {
+  transform: translateY(12px);
+}
+.of-pp[data-role="type"] .ch-ar-l { animation: of-key-l 0.26s ease-in-out infinite alternate var(--d); }
+.of-pp[data-role="type"] .ch-ar-r { animation: of-key-r 0.32s ease-in-out infinite alternate var(--d); }
+.of-pp[data-role="meet"] .ch-ar,
+.of-pp[data-role="talk"] .ch-ar {
+  transform: translateY(8px);
+}
+.of-pp[data-role="talk"] .ch-ar-r { animation: of-gest-top 0.6s ease-in-out infinite alternate; }
+.of-pp[data-role="pres"] .ch-ar-r { animation: of-draw-top 0.9s ease-in-out infinite alternate; }
+.of-pp[data-role="pres"] .ch-ft-l { animation: ch-ft 1.8s ease-in-out infinite; --walk: 0.15; }
+.of-pp[data-role="pres"] .ch-ft-r { animation: ch-ft 1.8s ease-in-out infinite -0.9s; --walk: 0.15; }
+@keyframes of-key-l { from { transform: translateY(10px); } to { transform: translateY(15px); } }
+@keyframes of-key-r { from { transform: translateY(15px); } to { transform: translateY(10px); } }
+@keyframes of-gest-top { from { transform: translateY(6px) rotate(8deg); } to { transform: translateY(0) rotate(-40deg); } }
+@keyframes of-draw-top { from { transform: translateY(0) rotate(-30deg); } to { transform: translateY(6px) rotate(-70deg); } }
+@media (prefers-reduced-motion: reduce) {
+.ch *,
+.ch {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.ch-sleeve-s { fill: none; stroke: var(--c-shirt); stroke-linecap: round; stroke-linejoin: round; }
+.ch-skin-s { fill: none; stroke: #f4c3a2; stroke-linecap: round; }
+.ch-cuff-s { fill: none; stroke: var(--c-shirt-l); stroke-linecap: round; }
+.ch-front[data-hide*="l"] .ch-arm-l,
+.ch-front[data-hide*="r"] .ch-arm-r { display: none; }
+.ch-visor { fill: #17101f; stroke: hsl(calc(var(--th) + 354) calc(80% * var(--ts)) 70% / 0.5); stroke-width: 1; }
+.ch-visor-lens { fill: hsl(calc(var(--th) + 350) calc(70% * var(--ts)) 24%); }
+.ch-visor-shine { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.6; stroke-linecap: round; }
+.ch-visor-led { fill: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%); }
+.ch-strap { fill: none; stroke: #241a30; stroke-width: 3.6; stroke-linecap: round; }
+.ch-glass { fill: hsl(calc(var(--th) + 350) calc(60% * var(--ts)) 80% / 0.12); stroke: #241a30; stroke-width: 1.8; }
+.ch-frame { fill: none; stroke: #241a30; stroke-width: 1.8; stroke-linecap: round; }
+.ch-glass-shine { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.3; stroke-linecap: round; }
+.ch {
+  --c-pants-l: hsl(calc(var(--h) - 28) calc(38% * var(--ts)) 21%);
+}
+.ch-hair { fill: #241524; }
+.ch-hair-l { fill: #3a2340; }
+.ch-hair-sh { fill: hsl(calc(var(--th) + 8) calc(80% * var(--ts)) 74% / 0.3); }
+.ch-skin-hi { fill: #ffe6d2; fill-opacity: 0.4; }
+.ch-arm-hi { fill: none; stroke: #ffe6d2; stroke-opacity: 0.55; stroke-width: 1.8; stroke-linecap: round; }
+.ch-soft { opacity: 0.45; }
+.ch-sleeve-hi { fill: none; stroke: var(--c-shirt-l); stroke-opacity: 0.55; stroke-width: 1.8; stroke-linecap: round; }
+.ch-fold { fill: none; stroke: var(--c-shirt-d); stroke-opacity: 0.55; stroke-width: 0.9; stroke-linecap: round; }
+.ch-leg .ch-fold { stroke: var(--c-pants-l); stroke-opacity: 0.7; }
+.ch-crease { fill: none; stroke: var(--c-pants-l); stroke-opacity: 0.7; stroke-width: 0.9; stroke-linecap: round; }
+.ch-cuffp { fill: var(--c-pants-l); }
+.ch-front .ch-pants { stroke: var(--c-pants); stroke-width: 2; stroke-linejoin: round; }
+.ch-pocket-l { fill: none; stroke: var(--c-pants-l); stroke-opacity: 0.9; stroke-width: 0.9; stroke-linecap: round; }
+.ch-shoe-sole { fill: none; stroke: #3d3252; stroke-width: 1.3; stroke-linecap: round; }
+.ch-front .ch-shoe-hi { stroke: #9a8bb8; stroke-opacity: 0.85; }
+.ch-placket { fill: none; stroke: var(--c-shirt-d); stroke-opacity: 0.5; stroke-width: 0.8; }
+.ch-btn { fill: var(--c-shirt-d); }
+.ch-pkt,
+.ch-pkt-l { fill: none; stroke: var(--c-shirt-d); stroke-opacity: 0.7; stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; }
+.ch-neckv { fill: #d99a7d; }
+.ch-collar-line { fill: none; stroke: var(--c-shirt-d); stroke-opacity: 0.65; stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; }
+.ch-buckle-in { fill: #15101d; }
+.ch-lan-hi { fill: none; stroke: #fff; stroke-opacity: 0.32; stroke-width: 0.7; stroke-linecap: round; }
+.ch-clip { fill: #cfc9dc; }
+.ch-badge-top { fill: var(--c-lan); }
+.ch-badge-line { fill: none; stroke: var(--c-lan); stroke-opacity: 0.55; stroke-width: 0.8; stroke-linecap: round; }
+.ch-sclera { fill: #fff; stroke: #e3bfb2; stroke-width: 0.5; }
+.ch-iris { fill: #5b2e3c; }
+.ch-iris-l { fill: none; stroke: #e08fa4; stroke-opacity: 0.65; stroke-width: 1.1; stroke-linecap: round; }
+.ch-lid { fill: none; stroke: #1b0e1c; stroke-width: 1.5; stroke-linecap: round; }
+.ch-front .ch-brow { stroke: #241524; stroke-width: 2.2; }
+.ch-cheek { fill-opacity: 0.6; }
+.ch-cheek-hi { fill: #fff; fill-opacity: 0.35; }
+.ch-mouth-bg { fill: #7d2441; }
+.ch-teeth { fill: #fff; }
+.ch-front .ch-nose { stroke: #c98368; }
+.ch-tie { fill: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%); }
+.ch-smile {
+  display: none;
+  fill: none;
+  stroke: #a64b57;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.ch-real .ch-smile {
+  display: block;
+}
+.ch-real .ch-mouth,
+.ch-real .ch-mouth-bg,
+.ch-real .ch-teeth,
+.ch-real .ch-tongue,
+.ch-real .ch-cheek,
+.ch-real .ch-cheek-hi {
+  display: none;
+}
+.ch-real .ch-head {
+  scale: 0.8;
+}
+.ch-real .ch-eyeb,
+.ch-real.ch-side .ch-sclera,
+.ch-real.ch-side .ch-iris,
+.ch-real.ch-side .ch-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0.8;
+}
+.ch[data-off="true"],
+.ch[data-off="true"] * {
+  animation-play-state: paused !important;
+}
+.tav-wave .ch-arm-r { animation: ch-wave 0.75s ease-in-out infinite alternate; }
+.tav-wave .ch-arm-r .ch-fore { animation: ch-wave-fore 0.38s ease-in-out infinite alternate; }
+.tav-wave .ch-head { animation: ch-head-wave 1.5s ease-in-out infinite alternate; }
+.tav-cheer .ch-arm-l { animation: ch-cheer-l 0.62s ease-in-out infinite alternate; }
+.tav-cheer .ch-arm-r { animation: ch-cheer-r 0.62s ease-in-out infinite alternate; }
+.tav-cheer .ch-arm-l .ch-fore { animation: ch-cheer-fore-l 0.31s ease-in-out infinite alternate; }
+.tav-cheer .ch-arm-r .ch-fore { animation: ch-cheer-fore-r 0.31s ease-in-out infinite alternate; }

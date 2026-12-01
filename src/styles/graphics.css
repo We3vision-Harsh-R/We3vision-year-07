@@ -17,14 +17,12 @@
 .gfx::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.09) 1.2px, transparent 1.4px); background-size: 30px 30px; }
 @keyframes gfx-draw { to { stroke-dashoffset: 0; } }
 @keyframes gfx-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.gfx-hero { width: min(1240px, 100% - 64px); margin: 0 auto; padding: 130px 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
 .gfx-chip { display: inline-block; margin: 0; padding: 6px 18px; border: 2px dashed hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.5); border-radius: 999px; color: var(--g-a); font-size: 1rem; font-weight: 500; transform: rotate(-1.5deg); }
 .gfx h1 { margin: 22px 0 18px; font-size: clamp(2.3rem, 4.2vw, 3.8rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; color: #fff; }
 .gfx h1 > span { display: block; }
 .gfx-h1b { position: relative; width: fit-content; color: var(--g-a); }
 .gfx-ul { position: absolute; left: 0; right: 0; bottom: -10px; width: 100%; height: 16px; overflow: visible; }
 .gfx-ul path { fill: none; stroke: var(--g-a2); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.gfx-hero[data-seen="true"] .gfx-ul path { animation: gfx-draw 1.3s 0.5s ease forwards; }
 .gfx-lead { margin: 0 0 28px; font-size: 1.125rem; line-height: 1.65; color: var(--g-mute); max-width: 560px; }
 .gfx-cta { display: flex; flex-wrap: wrap; gap: 14px; }
 .gfx-btn { position: relative; display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 16px; background: var(--g-a); color: hsl(calc(var(--th) + 330) 60% 8%); font-weight: 600; font-size: 1.0625rem; transition: transform 0.25s; }
@@ -33,16 +31,6 @@
 .gfx-btn-g { background: none; color: var(--g-ink); border: 2px dashed var(--g-line); }
 .gfx-btn-g::after { display: none; }
 .gfx-pad { display: flex; flex-direction: column; gap: 12px; }
-.gfx-pad-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.gfx-sw { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; background: hsl(calc(var(--th) + var(--o)) calc(90% * var(--ts)) 72%); cursor: pointer; transition: transform 0.2s; }
-.gfx-sw.is-on { border-color: #fff; transform: scale(1.18); }
-.gfx-pad-sep { width: 1px; height: 24px; background: var(--g-line); margin: 0 4px; }
-.gfx-size { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--g-line); background: none; display: grid; place-items: center; cursor: pointer; }
-.gfx-size i { display: block; border-radius: 50%; background: var(--g-ink); }
-.gfx-size.is-on { border-color: var(--g-a); }
-.gfx-tool { min-height: 36px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--g-line); background: none; color: var(--g-ink); font: 500 0.92rem inherit; font-family: inherit; cursor: pointer; }
-.gfx-tool.is-on,
-.gfx-tool:hover { border-color: var(--g-a); color: var(--g-a); }
 .gfx-paper { position: relative; aspect-ratio: 800 / 520; border-radius: 12px; background: hsl(calc(var(--th) + 338) calc(30% * var(--ts)) 8%); background-image: radial-gradient(hsl(calc(var(--th) + 354) 60% 85% / 0.12) 1.2px, transparent 1.4px); background-size: 24px 24px; box-shadow: 0 30px 80px hsl(calc(var(--th) + 330) 60% 3% / 0.6), 0 0 0 3px hsl(calc(var(--th) + 354) 40% 80% / 0.14); transform: rotate(1deg); overflow: hidden; }
 .gfx-paper::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--g-line); border-radius: 12px; filter: url(#gfx-wobble); pointer-events: none; z-index: 3; }
 .gfx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; z-index: 2; }
@@ -69,16 +57,9 @@
 .gfx-tape { position: absolute; width: 96px; height: 28px; background: hsl(calc(var(--th) + 127) calc(80% * var(--ts)) 80% / 0.8); box-shadow: 0 2px 6px #0003; transform: rotate(-3deg); }
 .gfx-tape-l { top: -14px; left: 30px; }
 .gfx-tape-r { top: -12px; right: 30px; transform: rotate(4deg); }
-.gfx-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.gfx-tool-card { position: relative; padding: 26px 26px 28px; background: var(--g-board); border-radius: 18px; transform: rotate(var(--r, 0deg)); transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1); }
-.gfx-tool-card::before { content: ""; position: absolute; inset: 0; border: 2.5px solid hsl(calc(var(--th) + var(--o, 354)) calc(80% * var(--ts)) 72% / 0.55); border-radius: 18px; filter: url(#gfx-wobble); pointer-events: none; }
-.gfx-tool-card:hover { transform: rotate(0deg) translateY(-8px); }
-.gfx-no { position: absolute; top: 18px; right: 22px; font-size: 1.125rem; font-weight: 600; color: var(--g-mute); }
 .gfx-doodle { width: 96px; height: 96px; margin-bottom: 8px; }
 .gfx-doodle path { fill: none; stroke: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78%); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .gfx-doodle.is-on path { animation: gfx-draw 1s calc(var(--k, 0) * 0.18s) ease forwards; }
-.gfx-tool-card h3 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.25; color: #fff; }
-.gfx-tool-card p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--g-mute); }
 .gfx-path { position: relative; max-width: 1020px; margin: 0 auto; padding: 10px 0 10px; list-style: none; }
 .gfx-path-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 20px; margin-left: -10px; }
 .gfx-path-line svg { width: 100%; height: 100%; overflow: visible; }
@@ -118,9 +99,6 @@
 .gfx-dab { position: absolute; width: 32px; height: 24px; margin: -12px 0 0 -16px; border-radius: 50% 46% 54% 48%; background: hsl(calc(var(--th) + var(--o, 354)) calc(80% * var(--ts)) 56%); transform: scale(0.65) rotate(var(--o)); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.4, 1); }
 .gfx-dab.is-on { transform: scale(1.7) rotate(var(--o)); z-index: 2; }
 .gfx-palette p { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; font-weight: 600; font-size: 1rem; color: hsl(calc(var(--th) + 354) calc(45% * var(--ts)) 20%); }
-.gfx-town { display: grid; gap: 26px; }
-.gfx-town-frame { position: relative; transform: rotate(-0.4deg); }
-.gfx-town-frame::after { content: ""; position: absolute; inset: -8px; border: 3px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78% / 0.35); border-radius: 24px; filter: url(#gfx-wobble); pointer-events: none; }
 .gfx-spots { position: absolute; inset: 0; pointer-events: none; }
 .gfx-spots button { position: absolute; top: 20%; height: 66%; width: 12.4%; margin-left: -6.2%; background: none; border: 0; cursor: pointer; pointer-events: auto; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-family: inherit; }
 .gfx-spots svg { position: absolute; inset: -2% -6% 12%; width: 112%; height: 86%; overflow: visible; }
@@ -349,7 +327,6 @@
 .gfx-layer .gfx-paint { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; box-shadow: none; background: transparent; }
 .gfx-layer-ink { -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--ink, 0%) - 5%), transparent var(--ink, 0%)); mask-image: linear-gradient(90deg, #000 calc(var(--ink, 0%) - 5%), transparent var(--ink, 0%)); z-index: 2; }
 .gfx-layer-col { -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--col, 0%) - 24%), transparent var(--col, 0%)); mask-image: linear-gradient(100deg, #000 calc(var(--col, 0%) - 24%), transparent var(--col, 0%)); z-index: 1; }
-.gfx-town-frame::after { display: none; }
 .gfx-penmark { position: absolute; z-index: 5; width: 30px; height: 30px; margin: -26px 0 0 -3px; transition: opacity 0.3s; pointer-events: none; }
 .gfx-penmark svg { width: 100%; height: 100%; fill: var(--g-a); stroke: hsl(calc(var(--th) + 330) 60% 8%); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 4px 6px #0005); }
 .gfx-spots { z-index: 6; }

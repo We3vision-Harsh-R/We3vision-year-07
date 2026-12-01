@@ -145,13 +145,6 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-.pf-edge {
-    fill: none;
-    stroke: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.05);
-    stroke-width: 260;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 .pf-dash {
     fill: none;
     stroke: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82%);

@@ -26,7 +26,6 @@
 .mtb-post.p-2 .mtb-media svg { max-height: 48%; }
 .mtb-post.p-1 > :not(.mtb-media),
 .mtb-post.p-2 > :not(.mtb-media) { position: relative; z-index: 2; }
-.mtb-over { position: absolute; left: 16px; right: 16px; top: 62%; margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.25; text-shadow: none; }
 .mtb-bars { position: absolute; left: 10px; right: 10px; top: 8px; z-index: 3; display: flex; gap: 4px; }
 .mtb-bars i { flex: 1; height: 3px; border-radius: 2px; background: hsl(0 0% 100% / 0.35); }
 .mtb-bars i.is-on { background: #fff; }

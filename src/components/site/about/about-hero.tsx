@@ -1,3 +1,4 @@
+import "@/styles/about-hero.css";
 import { Chip } from "../ui";
 
 const rise = (ms: number) => ({ animationDelay: `${ms}ms` });

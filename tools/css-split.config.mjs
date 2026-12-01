@@ -57,6 +57,15 @@ export const BUNDLES = [
   { name: "tech-stage", families: ["tw"], files: ["src/components/site/tech/stage.tsx"] },
   { name: "team-story", families: ["tj"], files: ["src/components/site/sections/team-story.tsx"] },
   { name: "timeline-boards", families: ["bd"], files: ["src/components/site/timeline-boards.tsx"] },
+  // v217 (mobile speed, unused CSS on the home page): families that the home page never shows leave globals.css. Files = every component that writes the classes.
+  { name: "office-timeline", families: ["of","tl"], files: ["src/components/site/career/railway.tsx","src/components/site/metaverse/vr-floor.tsx","src/components/site/metaverse/vr-process.tsx","src/components/site/modern/team-office.tsx","src/components/site/timeline-office.tsx","src/components/site/sections/timeline.tsx","src/components/site/timeline-art.tsx"] },
+  { name: "service-strip", families: ["ss"], files: ["src/components/site/sections/services.tsx","src/components/site/service-strip.tsx"] },
+  { name: "tech-tags", families: ["ts"], files: ["src/components/site/sections/tags.tsx","src/components/site/tech-space.tsx"] },
+  { name: "avatar", families: ["ch"], files: ["src/components/site/avatar.tsx","src/components/site/brand/walker.tsx","src/components/site/guide-kit.tsx","src/components/site/hero-scene.tsx"] },
+  { name: "glance-orbit", families: ["go"], files: ["src/components/site/glance-orbit.tsx"] },
+  { name: "sitemap", families: ["smp"], routes: ["sitemap"] },
+  { name: "about-hero", families: ["ah"], files: ["src/components/site/about/about-hero.tsx","src/components/site/sections/page-hero.tsx"] },
+  { name: "team-story-extra", families: ["tm","tv"], files: ["src/components/site/sections/team-story.tsx"] },
 ];
 
 /** The draft preview shows ANY page, so it loads every bundle. */

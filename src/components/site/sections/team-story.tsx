@@ -1,4 +1,5 @@
 import "@/styles/team-story.css";
+import "@/styles/team-story-extra.css";
 import { GlowEdge } from "../glow-edge";
 import { Reveal } from "../reveal";
 import { SectionHead, Chip, Rich } from "../ui";

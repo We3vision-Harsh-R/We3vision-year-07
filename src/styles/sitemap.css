@@ -1,0 +1,21 @@
+/* Loaded only by: sitemap (see tools/css-split.config.mjs). Add new "smp-" rules HERE, not in globals.css. */
+.smp { width: min(1240px, 100% - 64px); margin: 0 auto; padding: 150px 0 90px; color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 88%); }
+.smp-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+.smp-chip { display: inline-block; margin: 0; padding: 6px 18px; border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3); border-radius: 999px; background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.08); color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80%); font-size: 1rem; }
+.smp h1 { margin: 22px 0 16px; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; background: linear-gradient(180deg, #fff 30%, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 78%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.smp-head > p:last-child { margin: 0; font-size: 1.125rem; line-height: 1.65; color: hsl(calc(var(--th) + 354) calc(20% * var(--ts)) 72%); }
+.smp-head a { color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80%); text-decoration: underline; text-underline-offset: 3px; }
+.smp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 44px 48px; }
+.smp-group h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.16); font-size: 1.125rem; font-weight: 600; letter-spacing: 0.04em; color: #fff; }
+.smp-group h2 i { font: 400 0.875rem ui-monospace, Menlo, monospace; font-style: normal; color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%); }
+.smp-group h2 span { margin-left: auto; font-size: 0.875rem; font-weight: 400; color: hsl(calc(var(--th) + 354) calc(20% * var(--ts)) 62%); }
+.smp-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.smp-group li a { position: relative; display: block; padding: 8px 0 8px 18px; font-size: 1.0625rem; line-height: 1.35; color: hsl(calc(var(--th) + 354) calc(30% * var(--ts)) 86%); transition: color 0.2s, padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.smp-group li a::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.35); transition: background 0.2s, transform 0.3s; }
+.smp-group li a:hover { color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80%); padding-left: 24px; }
+.smp-group li a:hover::before { background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%); transform: scale(1.5); }
+.smp-group h2 i,
+.smp-group h2 span {
+  font-family: var(--font-poppins), Poppins, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}

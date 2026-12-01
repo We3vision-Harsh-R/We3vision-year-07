@@ -27,21 +27,6 @@
   color: hsl(calc(var(--th) + 347.58) calc(76% * var(--ts)) 6%);
   animation: mdl-t 12s linear infinite;
 }
-.mdl-tag0 {
-  border: 1px dashed hsl(calc(var(--th) + 352) calc(30% * var(--ts)) 70% / 0.7);
-  background: none;
-  color: hsl(calc(var(--th) + 353.78) calc(30% * var(--ts)) 82%);
-  animation-name: mdl-t0;
-}
-.mdl-tag1 {
-  animation-name: mdl-t1;
-}
-.mdl-tag2 {
-  animation-name: mdl-t2;
-}
-.mdl-tag3 {
-  animation-name: mdl-t3;
-}
 .mdl-panel {
   position: relative;
   height: 372px;
@@ -256,9 +241,6 @@
   }
 .mdl-glow,
 .mdl-spec {
-    opacity: 1;
-  }
-.mdl-tag2 {
     opacity: 1;
   }
 }

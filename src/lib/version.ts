@@ -16,6 +16,16 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 217,
+    date: "2026-12-01",
+    title: "Less unused CSS, cached logos",
+    notes: [
+      "About 80 KB of style rules that no page uses any more were removed, and the styles of the About, service-strip, technology and avatar scenes load only on the pages that show them.",
+      "The header logo, the footer logo and the two recognition badges have fingerprinted file names, so browsers keep them for a year; the logo pictures come in two sizes for sharp and normal screens.",
+      "The browser icons and the manifest are cached longer.",
+    ],
+  },
+  {
     v: 216,
     date: "2026-12-01",
     title: "Lighter mobile loading",

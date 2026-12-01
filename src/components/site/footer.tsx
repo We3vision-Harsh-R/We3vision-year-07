@@ -1,6 +1,6 @@
+import { FOOTER_LOGO } from "@/lib/hashed-assets";
 import "@/styles/footer-redesign.css";
 import type { SiteSettings } from "@/lib/cms/settings";
-import Image from "next/image";
 import { FooterConsole, FooterGlow } from "./footer-console";
 import { FooterWord, ToTop } from "./footer-word";
 import { SmartLink } from "./smart-link";
@@ -114,7 +114,8 @@ export function Footer({ site }: { site: SiteSettings }) {
         <div className="fx-row">
           <FooterConsole menus={groups} />
           <div className="fx-side">
-            <Image src="/brand/logo-stacked-dark.webp" alt={site.name} width={600} height={642} className="h-auto w-32" unoptimized />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={FOOTER_LOGO.src} srcSet={FOOTER_LOGO.srcSet} sizes="128px" alt={site.name} width={FOOTER_LOGO.width} height={FOOTER_LOGO.height} loading="lazy" decoding="async" className="h-auto w-32" />
             <p className="ft-brand-t">{site.tagline}</p>
             {site.menuNote && <p className="ft-note">{site.menuNote}</p>}
             {site.social.length > 0 && (
