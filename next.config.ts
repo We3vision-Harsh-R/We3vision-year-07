@@ -27,7 +27,11 @@ const nextConfig: NextConfig = {
   // `ANALYZE_STATS=1 npm run build` writes .next/stats-client.json (what is inside every browser chunk); read it with node tools/chunk-report.mjs
   // the webpack hook below is only used by the production build (`next build --webpack`); this empty block tells the Turbopack dev server that this is fine
   turbopack: {},
-  webpack(config, { isServer }) {
+  webpack(config, { isServer, webpack }) {
+    // Next puts a 12 KB polyfill file (Array.prototype.at/flat/flatMap, Object.fromEntries/hasOwn, trimStart/trimEnd ...) into the main chunk of every page. Every browser
+    // that Next 16 supports (Chrome/Edge 111+, Firefox 111+, Safari 16.4+) already has all of these, so it is replaced by an empty file (PageSpeed: "legacy JavaScript").
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    if (!isServer) config.plugins.push(new webpack.NormalModuleReplacementPlugin(/build[\\/]polyfills[\\/]polyfill-module(\.js)?$/, require.resolve("./src/lib/empty-polyfill.js")));
     // `NO_MINIFY=1 NEXT_DIST_DIR=.next-nm npm run build` makes a readable build (function and file names kept) for tools/cpu-profile.mjs
     if (process.env.NO_MINIFY && !isServer) config.optimization.minimize = false;
     if (process.env.ANALYZE_STATS && !isServer) {

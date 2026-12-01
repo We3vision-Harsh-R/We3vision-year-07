@@ -234,7 +234,7 @@ export function HomeTalk({ lines }: { lines: string[] }) {
             </svg>
             <i className="tk-ripple" />
             <i className="tk-ripple tk-ripple2" />
-            <img className="tk-mark" src="/brand/logo-mark.webp" alt="" width={480} height={395} />
+            <img className="tk-mark" src="/brand/logo-mark-sm.webp" alt="" width={174} height={143} loading="lazy" decoding="async" />
           </div>
           <p className="tk-status" aria-live="polite">
             {status}

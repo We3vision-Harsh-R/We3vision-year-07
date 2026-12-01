@@ -32,7 +32,8 @@ export function LogoMark({ name }: { name: string }) {
   return (
     <div className="lm" data-scrolled={scrolled} data-faded={reading && faded}>
       <SmartLink href="/" aria-label={`${name} home`}>
-        <Image src="/brand/logo-white.webp" alt="" width={600} height={468} priority unoptimized className="lm-mark" />
+        {/* shown 44 px high (56 px wide): a 168 px copy is 3x for any screen, the 600 px file was 4 times too big */}
+        <Image src="/brand/logo-white-sm.webp" alt="" width={168} height={131} priority unoptimized className="lm-mark" />
         <Image src="/brand/logo-text-white.webp" alt={name} width={700} height={277} priority unoptimized className="lm-text" />
       </SmartLink>
     </div>
