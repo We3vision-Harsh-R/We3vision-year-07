@@ -16,6 +16,15 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 216,
+    date: "2026-12-01",
+    title: "Lighter mobile loading",
+    notes: [
+      "The logo in the header and the small logo on the home page are now right-sized images (about 39 KB less on a phone).",
+      "A polyfill file for old browsers is no longer sent to modern browsers (12 KB less JavaScript on every page).",
+    ],
+  },
+  {
     v: 215,
     date: "2026-12-01",
     title: "Ready for AI agents",
