@@ -54,6 +54,7 @@ const MORE_GROUPS = [
       { label: "Industries", href: "/#industries" },
       { label: "Tools & Technologies", href: "/#tools" },
       { label: "Global Reach", href: "/#reach" },
+      { label: "Pricing", href: "/pricing" },
       { label: "Contact", href: "/#contact" },
     ],
   },

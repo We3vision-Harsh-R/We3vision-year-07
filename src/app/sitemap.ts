@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages,
     { url: `${base}/services`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/pricing`, changeFrequency: "monthly", priority: 0.8 },
     ...TRAINING_LINKS.map((t) => ({ url: `${base}${t.href}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${base}/sitemap`, changeFrequency: "weekly", priority: 0.4 },
     ...REGIONS.map((r) => ({ url: `${base}${regionPath(r)}`, changeFrequency: "yearly" as const, priority: 0.3 })),

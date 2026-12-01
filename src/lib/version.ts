@@ -16,6 +16,18 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 215,
+    date: "2026-12-01",
+    title: "Ready for AI agents",
+    notes: [
+      "robots.txt now says how the content may be used (Content-Signal: search and AI answers yes, AI training no).",
+      "Any page gives a Markdown copy to a request with Accept: text/markdown; /index.md is the home page in Markdown.",
+      "The home page sends a Link header that points to llms.txt, the Markdown copy, the sitemap, the prices and the MCP server card.",
+      "New Pricing page with every plan and starting price in INR, with Offer structured data; linked from the footer, the sitemap and llms.txt.",
+      "Browser agents get four read-only WebMCP tools (services, contact details, pricing, open a page); the MCP server card is at /.well-known/mcp/server-card.json.",
+    ],
+  },
+  {
     v: 214,
     date: "2026-12-01",
     title: "Job page: one Apply button, Share under the facts card, After you apply card, new favicon",

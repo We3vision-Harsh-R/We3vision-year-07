@@ -2,6 +2,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { SESSION_COOKIE, verifySession } from "@/lib/session-token";
 import { VIEW_COOKIE, mobilePathFor, wantsMobile } from "@/lib/device";
 import { shield, takeAlerts } from "@/lib/shield";
+import { wantsMarkdown } from "@/lib/markdown";
 
 // 0) The shield: hacking tools, attack text in the address and floods are answered here, before any page runs (src/lib/shield.ts).
 // 1) First line of defence for /admin. Pages and server actions re-check with requireAdmin().
@@ -20,6 +21,8 @@ const HEADERS: Record<string, string> = {
 };
 const secure = (res: NextResponse) => {
   for (const [k, v] of Object.entries(HEADERS)) res.headers.set(k, v);
+  // the same address gives HTML or Markdown depending on the Accept header: caches must know
+  res.headers.append("Vary", "Accept");
   return res;
 };
 
@@ -38,6 +41,14 @@ async function route(request: NextRequest, event: NextFetchEvent) {
     const headers: Record<string, string> = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
     if (stop.retryAfter) headers["Retry-After"] = String(stop.retryAfter);
     return new NextResponse(stop.text, { status: stop.status, headers });
+  }
+
+  // an AI agent that asks for Markdown (Accept: text/markdown) gets the Markdown copy of the public page; the address does not change (api/markdown/route.ts)
+  if ((request.method === "GET" || request.method === "HEAD") && wantsMarkdown(request.headers.get("accept")) && !/^\/(admin|api|preview|m\/preview)(\/|$)/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/api/markdown";
+    url.search = `?path=${encodeURIComponent(pathname)}`;
+    return NextResponse.rewrite(url);
   }
 
   if (pathname.startsWith("/admin")) {

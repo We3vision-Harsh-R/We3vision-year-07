@@ -17,10 +17,12 @@ import { LateExtras } from "@/components/site/late-extras";
 import { LogoMark } from "@/components/site/logo-mark";
 import { SiteScrollbar } from "@/components/site/site-scrollbar";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { WebMcp } from "@/components/site/web-mcp";
 import { HomeGlide } from "@/components/site/home/home-glide";
 import { getSiteSettings } from "@/lib/cms/queries";
 import { getPresenceConfig } from "@/lib/presence-server";
 import { LITE_BOOT } from "@/lib/lite";
+import { SERVICE_GROUPS } from "@/lib/site-menu";
 import { RootShell, baseMetadata } from "@/lib/root-shell";
 
 // ROOT LAYOUT of the laptop website (see src/lib/root-shell.tsx): the only one that loads globals.css and the desktop scenes.
@@ -41,6 +43,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <SmoothScroll />
+        <WebMcp services={SERVICE_GROUPS.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href })))} contact={site.contactCards.map((c) => ({ title: c.title, lines: c.lines }))} />
         <HomeGlide />
         <SiteScrollbar />
         <LateExtras picker={picker} />

@@ -98,6 +98,9 @@ export async function HomeFooter() {
                 <SmartLink href="/portfolio">Portfolio</SmartLink>
               </li>
               <li>
+                <SmartLink href="/pricing">Pricing</SmartLink>
+              </li>
+              <li>
                 <SmartLink href="/contact">Contact us</SmartLink>
               </li>
               <li>

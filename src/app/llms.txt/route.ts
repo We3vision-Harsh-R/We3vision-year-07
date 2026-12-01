@@ -47,7 +47,9 @@ export async function GET() {
 
   out.push("## Company", "");
   for (const [label, path] of [["About We3vision", "/about"], ["Software company in Surat", "/software-company-in-surat"],["Our team", "/team"], ["Portfolio", "/portfolio"], ["Blog", "/blog"], ["Careers", "/careers"], ["Contact", "/contact"]] as const) out.push(await link(label, path));
-  out.push(`- [All services](${base}/services): The seven main services of We3vision, with what is built and who it is for.`, "");
+  out.push(`- [All services](${base}/services): The seven main services of We3vision, with what is built and who it is for.`);
+  out.push(`- [Pricing](${base}/pricing): Plans and starting prices in Indian rupees (INR), taken from the service pages. An exact quote is shared after a short call.`, "");
+  out.push("## For AI agents", "", `- Markdown: send Accept: text/markdown to any page, or open ${base}/index.md for the home page.`, `- MCP server card: ${base}/.well-known/mcp/server-card.json (content submissions, login needed, nothing goes live without approval).`, `- Content use: search and answering from this site are welcome; training AI models on it is not (see Content-Signal in ${base}/robots.txt).`, "");
 
   for (const g of SERVICE_GROUPS) {
     out.push(`## Services: ${g.label}`, "");

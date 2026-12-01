@@ -404,3 +404,9 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - Look at the real Careers page once with a login at your own screen width (columns in view, text size, the blur + arrows at the edges, the profile split on the right, Layout menu: left / below / popup). Not pushed, no version entry yet.
 - A bottom split is sticky at the bottom of the window and covers the lower part of the board while the page is scrolled to the top: scroll the page to see the cards above it (by design, like docked developer tools).
 - The first column that scrolls under the blur edge is blurred on purpose; the arrows or the glass sideways bar move the board.
+
+## Open after v215 (agent-ready)
+- Owner decision: Content-Signal says ai-train=no (a preference, not a block). Change `CONTENT_SIGNAL` in `src/app/robots.txt/route.ts` if AI training should be allowed.
+- The Markdown is made from the HTML the server sends (no JavaScript): pages that fill content only in the browser give less text. The phone pages (/m) are not converted.
+- The WebMCP tools are only on the laptop layout. The MCP server card describes the existing content-submission server (login needed), not a public read-only server.
+- Verify on the live site after deploy: `curl -H "Accept: text/markdown" https://www.we3vision.com/` and `curl -I https://www.we3vision.com/` (Link header).

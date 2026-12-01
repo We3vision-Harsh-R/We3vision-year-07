@@ -62,9 +62,29 @@ const nextConfig: NextConfig = {
     const hosts = ["07.we3vision.com", ...(process.env.FORCE_WWW === "1" ? ["we3vision.com"] : [])].map((host) => ({ source: "/:path*", has: [{ type: "host" as const, value: host }], destination: "https://www.we3vision.com/:path*", permanent: true }));
     return [...spelling, ...gameGone, ...hosts];
   },
+  // /index.md: the Markdown copy of the home page for AI agents (any page gives its Markdown to a request with Accept: text/markdown, see proxy.ts)
+  async rewrites() {
+    return [{ source: "/index.md", destination: "/api/markdown?path=/" }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // the home page points agents at the guide for AI (llms.txt), the Markdown copy, the sitemap, the prices and the MCP server card (RFC 8288 Link header)
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"",
+              "</index.md>; rel=\"alternate\"; type=\"text/markdown\"",
+              "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"",
+              "</pricing>; rel=\"related\"; title=\"Pricing\"",
+              "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\"",
+            ].join(", "),
+          },
+        ],
+      },
       // Files in /public keep the same name when they are replaced, so they are not "immutable": 30 days in the browser/CDN, a year of
       // serving the old copy while a new one is fetched (stale-while-revalidate). cities.json (1 MB, only loaded when the location field is used): 7 days.
       ...["images", "brand", "mobile", "fonts"].map((dir) => ({
