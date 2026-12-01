@@ -194,3 +194,15 @@ export const whoVars = (admins: AdminOption[], id: string): CSSProperties | unde
   const h = whoHue(admins, id);
   return h === null ? undefined : ({ "--who": h } as CSSProperties);
 };
+
+/** What the admin can do with a resume link (a Google Drive / Docs link, or an old /media/<id> upload): open it, preview it in the page, download it. */
+export function resumeLinks(url: string): { open: string; preview: string; download: string } {
+  const drive = url.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{10,})/);
+  if (drive) return { open: url, preview: `https://drive.google.com/file/d/${drive[1]}/preview`, download: `https://drive.google.com/uc?export=download&id=${drive[1]}` };
+  const doc = url.match(/^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]{10,})/);
+  if (doc) {
+    const base = `https://docs.google.com/${doc[1]}/d/${doc[2]}`;
+    return { open: url, preview: `${base}/preview`, download: `${base}/export?format=pdf` };
+  }
+  return { open: url, preview: "", download: url }; // an old upload: it is only ever downloaded
+}

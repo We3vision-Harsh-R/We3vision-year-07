@@ -9,14 +9,14 @@ import { GlimmerArt } from "@/components/site/glimmer-art";
 import { useState } from "react";
 import { applyForJob } from "@/actions/jobs";
 import { fieldProblem, isLinkQuestion, urlProblem } from "@/lib/contact-validation";
-import { resumeNameProblem } from "@/lib/resume-check";
+import { resumeLinkProblem } from "@/lib/resume-check";
 import { ToastView, useToast } from "./cj-toast";
 import {
   CURRENT_STATUS_SUGGESTIONS,
   NOTICE_PERIODS,
   type CareerQuestionView,
 } from "@/lib/careers-shared";
-import { Combo, Dropdown, ResumeBox } from "./form-controls";
+import { Combo, Dropdown, ResumeLinkBox } from "./form-controls";
 
 // The apply form on the page of a job: everything in one go. The look is in globals.css (.jb-*, and the fields .cj-*).
 
@@ -35,8 +35,6 @@ export function JobApply({
   const [f, setF] = useState<Record<string, string>>({});
   const [custom, setCustom] = useState<Record<string, string>>({});
   const [resume, setResume] = useState<Resume | null>(null);
-  const [uploadBusy, setUploadBusy] = useState(false);
-  const [uploadErr, setUploadErr] = useState("");
   const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -62,37 +60,6 @@ export function JobApply({
   const aria = (id: string, text: string) => ({ "aria-invalid": text ? (true as const) : undefined, "aria-describedby": text ? id : undefined });
 
   const set = (k: string, v: string) => setF((x) => ({ ...x, [k]: v }));
-
-  const upload = async (file: File | undefined) => {
-    if (!file) return;
-    const bad = resumeNameProblem(file.name, file.size);
-    if (bad) {
-      setUploadErr(bad);
-      return;
-    }
-    setUploadBusy(true);
-    setUploadErr("");
-    try {
-      const form = new FormData();
-      form.append("file", file);
-      const res = await fetch("/api/careers/resume", {
-        method: "POST",
-        body: form,
-      });
-      const json = (await res.json().catch(() => ({}))) as {
-        url?: string;
-        name?: string;
-        error?: string;
-      };
-      if (res.ok && json.url)
-        setResume({ url: json.url, name: json.name ?? file.name });
-      else setUploadErr(json.error ?? "Could not upload the file.");
-    } catch {
-      setUploadErr("No connection. Please try again.");
-    } finally {
-      setUploadBusy(false);
-    }
-  };
 
   const send = async () => {
     setError("");
@@ -263,13 +230,7 @@ export function JobApply({
               Your resume<em> *</em>{" "}
               <small className="jb-or">(or a link to your work above)</small>
             </span>
-            <ResumeBox
-              file={resume}
-              busy={uploadBusy}
-              error={uploadErr}
-              onFile={(file) => void upload(file)}
-              onClear={() => setResume(null)}
-            />
+            <ResumeLinkBox value={resume?.url ?? ""} error={resume ? resumeLinkProblem(resume.url) : ""} onChange={(v) => setResume(v.trim() ? { url: v.trim(), name: v.trim() } : null)} />
           </div>
           <label className="cj-field jb-wide">
             <span>Why do you want to join We3vision?</span>

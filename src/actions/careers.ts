@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isStoredResume } from "@/lib/resume-check";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireArea } from "@/lib/auth";
@@ -51,7 +52,7 @@ export async function bookSeat(input: BookInput): Promise<{ ok: true; id: string
   const callSlot = line(input.callSlot, 60);
   const schedule = callSlot ? await getInterviewSchedule() : null;
   if (callSlot && schedule && !callSlots(new Date(Date.now() - 86_400_000), { ...schedule, daysAhead: schedule.daysAhead + 2 }).some((d) => d.times.some((t) => `${d.label}, ${t}` === callSlot))) return { ok: false, error: "Interview slot: please choose a slot from the calendar." };
-  if (input.resume && !(typeof input.resume === "string" && /^\/media\/[a-z0-9]{10,40}$/i.test(input.resume))) return { ok: false, error: "Please upload your resume again." };
+  if (input.resume && !isStoredResume(input.resume)) return { ok: false, error: "Please paste the Google Drive link of your resume (shared with \"Anyone with the link\")." };
   const resume = typeof input.resume === "string" ? input.resume : "";
   try {
     let roleTitle = "";

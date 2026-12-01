@@ -23,3 +23,21 @@ export function resumeContentProblem(bytes: Uint8Array, ext: "pdf" | "doc" | "do
   if (ext === "docx" && (!text.includes("word/") || text.includes("vbaProject"))) return "This is not a normal Word document (or it contains macros). Please save it again as a plain DOCX.";
   return "";
 }
+
+/** A resume is now a Google Drive link (owner 2026-12-01): the candidate uploads the file to their own Drive, shares it with "Anyone with the link" and pastes the link.
+ *  Only https links of drive.google.com / docs.google.com are accepted ("" = fine). */
+export function resumeLinkProblem(link: string): string {
+  const v = link.trim();
+  if (!v) return "";
+  let u: URL;
+  try {
+    u = new URL(v);
+  } catch {
+    return "Please paste the full Google Drive link (it starts with https://drive.google.com/).";
+  }
+  if (u.protocol !== "https:" || !["drive.google.com", "docs.google.com"].includes(u.hostname)) return "Please paste a Google Drive link (https://drive.google.com/...).";
+  if (v.length > 500) return "This link is too long.";
+  return "";
+}
+/** what is kept on an application: a Google Drive link, or the old /media/<id> of a resume uploaded before this change */
+export const isStoredResume = (v: unknown): v is string => typeof v === "string" && (/^\/media\/[a-z0-9]{10,40}$/i.test(v) || (v.length > 0 && resumeLinkProblem(v) === ""));

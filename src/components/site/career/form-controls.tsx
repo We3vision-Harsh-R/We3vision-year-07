@@ -306,49 +306,11 @@ export function SlotPick({ value, days, onChange, disabled, label }: { value: st
 }
 
 /** the box for the resume: a click or a file dropped on it */
-export function ResumeBox({ file, busy, error, onFile, onClear, disabled }: { file: { name: string } | null; busy: boolean; error: string; onFile: (f: File | undefined) => void; onClear: () => void; disabled?: boolean }) {
-  const input = useRef<HTMLInputElement>(null);
-  const [over, setOver] = useState(false);
+export function ResumeLinkBox({ value, onChange, error, disabled }: { value: string; onChange: (v: string) => void; error: string; disabled?: boolean }) {
   return (
     <div className="cj-up-wrap">
-      <div
-        className="cj-up"
-        data-over={over}
-        data-has={Boolean(file)}
-        onDragOver={(e) => {
-          if (disabled || file) return;
-          e.preventDefault();
-          setOver(true);
-        }}
-        onDragLeave={() => setOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setOver(false);
-          if (!disabled && !file) onFile(e.dataTransfer.files?.[0]);
-        }}
-      >
-        {file ? (
-          <>
-            <span className="cj-up-ic" data-ok aria-hidden />
-            <b>{file.name}</b>
-            <button type="button" disabled={disabled} onClick={onClear}>
-              Remove
-            </button>
-          </>
-        ) : (
-          <button type="button" className="cj-up-btn" disabled={disabled || busy} onClick={() => input.current?.click()}>
-            <span className="cj-up-ic" aria-hidden />
-            <b>{busy ? "Uploading…" : "Upload your resume"}</b>
-            <small>Drop a PDF, DOC or DOCX here, or click to choose (up to 5 MB)</small>
-          </button>
-        )}
-        <input ref={input} type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden onChange={(e) => {
-            const f = e.target.files?.[0];
-            e.target.value = "";
-            onFile(f);
-          }}
-        />
-      </div>
+      <input className="cj-in" type="url" inputMode="url" autoComplete="off" placeholder="https://drive.google.com/file/d/…" value={value} disabled={disabled} maxLength={500} aria-invalid={error ? true : undefined} onChange={(e) => onChange(e.target.value)} />
+      <small className="cj-up-help">Upload your resume (PDF) to your Google Drive, open Share, choose &quot;Anyone with the link&quot; (Viewer), copy the link and paste it here.</small>
       {error && <em className="cj-err-s">{error}</em>}
     </div>
   );

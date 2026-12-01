@@ -35,6 +35,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   const [starred, setStarred] = useState(false);
   const [seats, setSeats] = useState(false);
   const [trainingOnly, setTrainingOnly] = useState(false);
+  const [withResume, setWithResume] = useState(false);
   const [open, setOpen] = useState(initialOpen && rows.some((r) => r.id === initialOpen) ? initialOpen : "");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [drag, setDrag] = useState("");
@@ -107,6 +108,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       if (source === "ticket" && r.source === "job") return false;
       if (starred && !r.meta.starred) return false;
       if (trainingOnly && !trainingIds.has(r.roleId)) return false;
+      if (withResume && !r.resume) return false;
       if (tag && !r.meta.tags.includes(tag)) return false;
       if (who === "me" && r.meta.assignee !== me) return false;
       if (who === "none" && r.meta.assignee) return false;
@@ -124,7 +126,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       name: (a, b) => (a.name || "~").localeCompare(b.name || "~"),
     };
     return out.sort(by[sort]);
-  }, [list, q, job, source, starred, trainingOnly, trainingIds, tag, who, me, seats, sort]);
+  }, [list, q, job, source, starred, trainingOnly, withResume, trainingIds, tag, who, me, seats, sort]);
   const shown = useMemo(() => (step === "all" ? base : step === "active" ? base.filter((r) => isActiveStage(r.status)) : base.filter((r) => r.status === step)), [base, step]);
   const count = (s: string) => base.filter((r) => r.status === s).length;
   const seatOnly = list.filter((r) => r.stage !== "complete").length;
@@ -275,6 +277,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
         <p className="hdk-line mt-1 flex items-center gap-2 text-sm text-zinc-600">
           <span className="size-2 shrink-0 rounded-full" style={{ background: `hsl(calc(var(--th) + ${jobHue(r)}) calc(80% * var(--ts)) 60%)` }} aria-hidden />
           <span className="truncate">{jobTitle(r)}</span>
+          {r.resume && <a href={r.resume} target="_blank" rel="noreferrer" onClick={stop} className="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800 hover:underline" title="Open the resume">Resume</a>}
           {hasTraining(r) && <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Training</span>}
         </p>
         {(where || r.phone) && (
@@ -444,6 +447,9 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
           <button type="button" aria-pressed={trainingOnly} onClick={() => setTrainingOnly(!trainingOnly)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${trainingOnly ? "border-emerald-500 bg-emerald-500/15 text-emerald-600" : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"}`}>
             Industry training
           </button>
+          <button type="button" aria-pressed={withResume} onClick={() => setWithResume(!withResume)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${withResume ? "border-sky-500 bg-sky-500/15 text-sky-500" : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"}`}>
+            With resume ({base.filter((r) => r.resume).length})
+          </button>
           <button type="button" aria-pressed={seats} onClick={() => setSeats(!seats)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${seats ? "border-brand bg-brand/15 text-brand" : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"}`}>
             Seat-only tickets ({seatOnly})
           </button>
@@ -538,6 +544,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                         </td>
                         <td className="max-w-56 px-2 py-2.5">
                           {jobTag(r)}
+                          {r.resume && <a href={r.resume} target="_blank" rel="noreferrer" className="ml-1.5 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800 hover:underline" title="Open the resume">Resume</a>}
                           {hasTraining(r) && <span className="ml-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Training</span>}
                         </td>
                         <td className="px-2 py-2.5" onClick={(e) => e.stopPropagation()}>

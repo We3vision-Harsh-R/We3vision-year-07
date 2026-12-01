@@ -6,11 +6,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { bookSeat, completeTicket } from "@/actions/careers";
 import { setCareer } from "@/lib/career-store";
 import { cleanStatus, emailProblem, isValidEmail, isValidPhone, limitPhone, phoneProblem, statusProblem } from "@/lib/contact-validation";
-import { resumeNameProblem } from "@/lib/resume-check";
+import { resumeLinkProblem } from "@/lib/resume-check";
 import { commitName, knownName, setLiveName } from "@/lib/visitor-name";
 import { ToastView, useToast } from "./cj-toast";
 import { CURRENT_STATUS_SUGGESTIONS, NOTICE_PERIODS, callSlots, type CareerQuestionView, type CareerRoleView, type InterviewSchedule } from "@/lib/careers-shared";
-import { Combo, DatePick, Dropdown, ResumeBox, SlotPick } from "./form-controls";
+import { Combo, DatePick, Dropdown, ResumeLinkBox, SlotPick } from "./form-controls";
 import { LocationPicker } from "./location-picker";
 
 // The first screen of the Careers page: the ticket office, all on ONE page, one small step at a time (nothing is asked before its turn):
@@ -70,8 +70,6 @@ export function CareerJourney({
   const [notice, setNotice] = useState("");
   const [resume, setResume] = useState<Resume | null>(null);
   const [slot, setSlot] = useState("");
-  const [uploadBusy, setUploadBusy] = useState(false);
-  const [uploadErr, setUploadErr] = useState("");
   const [ticketId, setTicketId] = useState("");
   const [booked, setBooked] = useState(false);
   const [done, setDone] = useState(false);
@@ -153,29 +151,6 @@ export function CareerJourney({
     if (!contactValid) return;
     setContactDone(true);
     setEdit("");
-  };
-
-  const upload = async (file: File | undefined) => {
-    if (!file) return;
-    const bad = resumeNameProblem(file.name, file.size);
-    if (bad) {
-      setUploadErr(bad);
-      return;
-    }
-    setUploadBusy(true);
-    setUploadErr("");
-    try {
-      const form = new FormData();
-      form.append("file", file);
-      const res = await fetch("/api/careers/resume", { method: "POST", body: form });
-      const json = (await res.json().catch(() => ({}))) as { url?: string; name?: string; error?: string };
-      if (res.ok && json.url) setResume({ url: json.url, name: json.name ?? file.name });
-      else setUploadErr(json.error ?? "Could not upload the file.");
-    } catch {
-      setUploadErr("No connection. Please try again.");
-    } finally {
-      setUploadBusy(false);
-    }
   };
 
   // the application: the seat is booked, the contact details are saved with it, and the boarding pass opens
@@ -396,10 +371,10 @@ export function CareerJourney({
               </div>
               <div className="cj-cell">
                 <span className="cj-lab">
-                  Upload your resume
-                  <small>PDF, DOC or DOCX</small>
+                  Your resume (Google Drive link)
+                  <small>Shared with &quot;Anyone with the link&quot;</small>
                 </span>
-                <ResumeBox file={resume} busy={uploadBusy} error={uploadErr} onFile={(f) => void upload(f)} onClear={() => setResume(null)} />
+                <ResumeLinkBox value={resume?.url ?? ""} error={resume ? resumeLinkProblem(resume.url) : ""} onChange={(v) => setResume(v.trim() ? { url: v.trim(), name: v.trim() } : null)} />
               </div>
               <div className="cj-cell">
                 <span className="cj-lab">

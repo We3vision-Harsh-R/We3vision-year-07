@@ -22,6 +22,7 @@ import {
   calendarLink,
   fillTemplate,
   interviewLabel,
+  resumeLinks,
   stageOf,
   waDigits,
 } from "@/lib/hiring-shared";
@@ -159,6 +160,7 @@ type Props = {
 export function ApplicationDrawer({ row, admins, allTags, duplicates, training, position, onChange, onRemoved, onClose, onPrev, onNext, mode, dock, onDock }: Props) {
   const [pending, start] = useTransition();
   const pane = useRef<HTMLElement>(null);
+  const [showCv, setShowCv] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [tag, setTag] = useState("");
   const [note, setNote] = useState("");
@@ -318,6 +320,36 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
             </label>
           </section>
 
+          {/* the resume (a Google Drive link the candidate shared): preview here, open or download */}
+          <section className="space-y-3 rounded-xl border border-zinc-200 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-sm font-semibold text-zinc-800">Resume</span>
+              {row.resume ? (
+                <>
+                  {resumeLinks(row.resume).preview && (
+                    <button type="button" className={btnPrimary} aria-pressed={showCv} onClick={() => setShowCv((v) => !v)}>
+                      {showCv ? "Hide preview" : "Preview"}
+                    </button>
+                  )}
+                  <a className={btnSecondary} href={resumeLinks(row.resume).download} target="_blank" rel="noreferrer">
+                    Download
+                  </a>
+                  <a className={btnSecondary} href={resumeLinks(row.resume).open} target="_blank" rel="noreferrer">
+                    Open in Google Drive
+                  </a>
+                </>
+              ) : (
+                <span className="text-sm text-zinc-500">Not shared</span>
+              )}
+            </div>
+            {row.resume && showCv && resumeLinks(row.resume).preview && (
+              <>
+                <iframe title={`Resume of ${row.name || "the candidate"}`} src={resumeLinks(row.resume).preview} className="h-[28rem] w-full rounded-lg border border-zinc-200 bg-white" referrerPolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" />
+                <p className="text-sm text-zinc-500">If it says you need access, the candidate did not share it with &quot;Anyone with the link&quot;; ask them to change it.</p>
+              </>
+            )}
+          </section>
+
           {/* contact */}
           <section className="flex flex-wrap gap-2">
             {row.email && (
@@ -328,9 +360,6 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
                 <IconBtn icon="chat" label="WhatsApp" href={`https://wa.me/${waDigits(row.phone)}`} external />
                 <IconBtn icon="phone" label={`Call ${row.phone}`} href={`tel:${row.phone.replace(/[^\d+]/g, "")}`} native />
               </>
-            )}
-            {row.resume && (
-              <IconBtn icon="download" label="Open the resume" tone="accent" href={row.resume} external />
             )}
             {/^https?:\/\//i.test(row.linkedin) && (
               <IconBtn icon="external" label="LinkedIn / portfolio" href={row.linkedin} external />
@@ -475,6 +504,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
               <Row k="Email" v={row.email} />
               <Row k="Phone" v={row.phone} />
               <Row k="LinkedIn / portfolio" v={row.linkedin} />
+              <Row k="Resume link" v={row.resume ? <a className="text-brand underline" href={row.resume} target="_blank" rel="noreferrer">{row.resume}</a> : ""} />
               <Row k="Skills" v={row.skills} />
               <Row k="Experience" v={row.experience} />
               {row.answers.map((a, i) => (

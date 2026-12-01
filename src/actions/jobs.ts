@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isStoredResume } from "@/lib/resume-check";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireArea } from "@/lib/auth";
@@ -44,7 +45,7 @@ export async function applyForJob(input: ApplyInput): Promise<ActionResult> {
   const phone = f("phone", 30);
   const city = f("city", 120);
   const linkedin = f("linkedin", 300);
-  const resume = typeof input.resume === "string" && /^\/media\/[a-z0-9]{10,40}$/i.test(input.resume) ? input.resume : "";
+  const resume = isStoredResume(input.resume) ? input.resume : "";
   if (name.length < 2) return { ok: false, error: "Please enter your full name." };
   if (!emailRule.safeParse(email).success || !isValidEmail(email)) return { ok: false, error: "Please enter a valid email, like name@example.com." };
   if (!isValidPhone(phone)) { const p = leadPhone(phone); return { ok: false, error: p.ok ? "Please enter a valid phone number." : p.problem }; }
@@ -53,7 +54,7 @@ export async function applyForJob(input: ApplyInput): Promise<ActionResult> {
     const bad = fieldProblem(key, value);
     if (bad) return { ok: false, error: `${label}: ${bad}` };
   }
-  if (!resume && !linkedin) return { ok: false, error: "Please upload your resume, or add a link to your work." };
+  if (!resume && !linkedin) return { ok: false, error: "Please paste the Google Drive link of your resume, or add a link to your work." };
 
   try {
     const role = await db.careerRole.findUnique({ where: { id: input.roleId } });

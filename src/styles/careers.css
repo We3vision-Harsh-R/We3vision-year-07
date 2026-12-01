@@ -2823,3 +2823,6 @@ body .cj-role-act > * {
     position: static;
   }
 }
+
+/* cj-up-help: the hint under the resume link box (2026-12-01) */
+.cj-up-help { display: block; margin-top: 8px; font-size: 0.875rem; line-height: 1.5; color: hsl(calc(var(--th) + 352) calc(14% * var(--ts)) 92% / 0.7); }

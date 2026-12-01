@@ -16,6 +16,15 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 217,
+    date: "2026-12-01",
+    title: "Careers: resume as a Google Drive link, preview and download in the admin",
+    notes: [
+      "Candidates paste a Google Drive link (shared with Anyone with the link) instead of uploading a file.",
+      "The admin profile has Preview, Download and Open buttons for the resume; the board and the list show a Resume chip and a With resume filter.",
+    ],
+  },
+  {
     v: 216,
     date: "2026-12-01",
     title: "Lighter mobile loading",
