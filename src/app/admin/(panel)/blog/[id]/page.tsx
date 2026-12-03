@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { BlogForm, type BlogData, type OtherPost } from "@/components/admin/blog-form";
 import { requireArea } from "@/lib/auth";
+import { listBlogLite } from "@/lib/blog-admin";
 import { db } from "@/lib/db";
 import { faqToText, tileOf } from "@/lib/blog-shared";
 
@@ -10,10 +11,10 @@ export default async function EditBlogPage({ params, searchParams }: { params: P
   await requireArea("blog");
   const { id } = await params;
   const { added } = await searchParams;
-  const all = await db.blogPost.findMany({ orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }] });
-  const index = all.findIndex((p) => p.id === id);
-  if (index < 0) notFound();
-  const p = all[index];
+  // the whole text of THIS article, and only the titles/covers of the others (in one trip to the database)
+  const [all, p] = await Promise.all([listBlogLite(), db.blogPost.findUnique({ where: { id } })]);
+  const index = all.findIndex((x) => x.id === id);
+  if (index < 0 || !p) notFound();
   const tags = Array.isArray(p.tags) ? p.tags.filter((x): x is string => typeof x === "string") : [];
   const faq = Array.isArray(p.faq)
     ? p.faq.flatMap((x) => {

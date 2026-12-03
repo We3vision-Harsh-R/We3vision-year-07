@@ -1,5 +1,6 @@
 "use server";
 
+import { dropAdminBadges } from "@/lib/admin-cache";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { alertFailure } from "@/lib/alerts";
@@ -16,6 +17,7 @@ import type { ActionResult } from "./types";
 // Approving uses the SAME save actions as the Blog and Careers forms (see lib/ai-content/server/publish.ts).
 
 const refresh = (id: string) => {
+  dropAdminBadges();
   revalidatePath("/admin/ai-submissions");
   revalidatePath(`/admin/ai-submissions/${id}`);
 };

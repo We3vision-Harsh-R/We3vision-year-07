@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { ADMIN_DOMAIN, LOGIN_SETTING_KEY, MASTER_ADMINS, cleanLoginImage, isCompanyEmail, isMasterEmail } from "@/lib/admin-access";
+import { dropAdminSessions } from "@/lib/admin-cache";
 import { cleanGrants } from "@/lib/admin-grants";
 import { dropGrants, saveGrants } from "@/lib/admin-permissions";
 import { alertFailure, alertLater } from "@/lib/alerts";
@@ -72,6 +73,7 @@ export async function setAdminPassword(id: string, password: unknown): Promise<A
     if (!target || !isCompanyEmail(target.email)) return { ok: false, error: "That account cannot sign in, so it has no password to change." };
     const passwordHash = await bcrypt.hash(parsed.data, 12);
     const user = await db.adminUser.update({ where: { id }, data: { passwordHash }, select: { email: true } });
+    dropAdminSessions(); // the old logins of this user must stop working now, not after the memory time
     // every device of this user is logged out now; the one who changed their own password stays signed in here
     if (id === me.id) await createSession(me.id, SESSION_MAX_AGE, sessionVersion(passwordHash));
     alertLater({ level: "info", kind: "admin", title: `Admin password changed: ${user.email}`, detail: `Changed by ${me.email}`, notify: true });
@@ -93,6 +95,7 @@ export async function deleteAdminUser(id: string): Promise<ActionResult> {
     if (isMasterEmail(target.email)) return { ok: false, error: "The master admins (Admin, Harsh and Parth) cannot be removed by anybody." };
     if ((await db.adminUser.count()) <= 1) return { ok: false, error: "The last user cannot be removed." };
     await db.adminUser.delete({ where: { id } });
+    dropAdminSessions();
     await dropGrants(target.email);
     alertLater({ level: "info", kind: "admin", title: `Admin user removed: ${target.email}`, detail: `Removed by ${me.email}`, notify: true });
     revalidatePath("/admin", "layout");

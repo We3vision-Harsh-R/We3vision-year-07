@@ -6,6 +6,7 @@ import { useTransition } from "react";
 import { moveBlogPost, setBlogPostPublished } from "@/actions/blog";
 import { TILES } from "@/lib/blog-shared";
 import { BlogPreview } from "./blog-preview";
+import { CoverThumb } from "./cover-thumb";
 import { IconBtn } from "./icon-btn";
 import { btnSecondary, card } from "./ui";
 
@@ -51,8 +52,7 @@ export function BlogList({ rows }: { rows: BlogRow[] }) {
               <span className="w-6 shrink-0 text-center text-sm font-semibold text-zinc-400">{i + 1}</span>
               <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-zinc-100 text-[10px] text-zinc-400">
                 {r.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.cover} alt="" className="size-full object-cover" loading="lazy" />
+                  <CoverThumb src={r.cover} />
                 ) : (
                   "no picture"
                 )}

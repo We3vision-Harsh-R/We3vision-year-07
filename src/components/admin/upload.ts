@@ -2,6 +2,7 @@
 // several MB from a phone becomes about 300-600 KB: the website stays fast. A GIF is sent as it is (to keep its movement).
 
 const MAX_SIDE = 2400;
+const LIGHT = 900 * 1024;
 
 async function shrink(file: File): Promise<Blob> {
   if (file.type === "image/gif") return file;
@@ -19,7 +20,12 @@ async function shrink(file: File): Promise<Blob> {
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(bitmap, 0, 0, w, h);
     bitmap.close();
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.93));
+    let blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.93));
+    // a web server (or the hosting proxy) may refuse a body of more than about 1 MB: lower the quality step by step until the picture is light enough
+    for (const q of [0.85, 0.75, 0.65, 0.55]) {
+      if (!blob || blob.type !== "image/webp" || blob.size <= LIGHT) break;
+      blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", q));
+    }
     // keep the original when the browser cannot make a .webp or when it would not be lighter
     return blob && blob.type === "image/webp" && blob.size < file.size ? blob : file;
   } catch {
@@ -37,7 +43,12 @@ export async function uploadPicture(file: File): Promise<{ url: string } | { err
     const res = await fetch("/api/admin/upload", { method: "POST", body: form });
     const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
     if (res.ok && json.url) return { url: json.url };
-    return { error: json.error ?? "Could not upload the picture." };
+    if (json.error) return { error: json.error };
+    // no JSON answer: the hosting server or its proxy answered before our code (a page of HTML), so say what the code means
+    if (res.status === 413) return { error: "The server refused this picture because it is too big. Choose a smaller picture (under 1 MB is safe)." };
+    if (res.status === 401 || res.status === 403) return { error: "Your login has ended. Log in again, then upload the picture." };
+    if (res.status >= 500) return { error: `The server had a problem (error ${res.status}). Wait a minute and try again.` };
+    return { error: `Could not upload the picture (error ${res.status}).` };
   } catch {
     return { error: "No connection. Please try again." };
   }

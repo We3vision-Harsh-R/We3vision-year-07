@@ -5,6 +5,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { AdminArea } from "@/components/admin/admin-menu";
 import { isCompanyEmail, isMasterEmail } from "@/lib/admin-access";
+import { cachedSession, rememberSession } from "@/lib/admin-cache";
 import { canOpen, resolveAccess, type Access } from "@/lib/admin-grants";
 import { readGrants } from "@/lib/admin-permissions";
 import { db, hasDb } from "@/lib/db";
@@ -48,12 +49,20 @@ export const getAdmin = cache(async (): Promise<AdminSession | null> => {
     return null; // SESSION_SECRET missing -> treated as logged out
   }
   if (!session) return null;
-  const user = await db.adminUser.findUnique({ where: { id: session.userId }, select: { id: true, email: true, name: true, passwordHash: true } });
+  // the last answer for this login is kept for a few seconds (lib/admin-cache.ts); every change of a login or of the rights drops it at once
+  const key = `${session.userId}:${session.v}`;
+  const kept = cachedSession<AdminSession>(key);
+  if (kept) return kept;
+  // the person and the rights are asked TOGETHER (one trip to the far database instead of two one after the other)
+  const [user, grants] = await Promise.all([
+    db.adminUser.findUnique({ where: { id: session.userId }, select: { id: true, email: true, name: true, passwordHash: true } }),
+    readGrants(),
+  ]);
   // only company e-mails work (a row of any other e-mail is ignored); a login made before the last password change does not work either
   if (!user || !isCompanyEmail(user.email) || session.v !== sessionVersion(user.passwordHash)) return null;
-  // the rights are read on every request, so a change in Admin access works at once (no new login needed)
-  const grants = isMasterEmail(user.email) ? {} : await readGrants();
-  return { id: user.id, email: user.email.toLowerCase(), name: user.name, ...resolveAccess(user.email, grants) };
+  const admin: AdminSession = { id: user.id, email: user.email.toLowerCase(), name: user.name, ...resolveAccess(user.email, isMasterEmail(user.email) ? {} : grants) };
+  rememberSession(key, admin);
+  return admin;
 });
 
 /** Call at the top of every admin page AND every admin server action that needs no special right (the dashboard, uploads…). */

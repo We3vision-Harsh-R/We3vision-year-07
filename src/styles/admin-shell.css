@@ -106,7 +106,7 @@
   border-radius: 30px;
   background: linear-gradient(180deg, hsl(calc(var(--th) + 350) calc(50% * var(--ts)) 11% / 0.9), hsl(calc(var(--th) + 348) calc(62% * var(--ts)) 7% / 0.94));
   box-shadow: 0 30px 70px -34px hsl(calc(var(--th) + 350) 80% 2% / 0.95), inset 0 1px 0 hsl(calc(var(--th) + 351) 60% 60% / 0.07);
-  backdrop-filter: blur(18px);
+  /* no backdrop blur here: the panel is 90-94% opaque and nothing scrolls behind it, so the blur showed nothing but made the browser filter a full-height layer */
 }
 .ads-brand {
   display: flex;
@@ -356,7 +356,7 @@
   border-radius: 999px;
   background: var(--ads-glass);
   box-shadow: 0 24px 60px -34px hsl(calc(var(--th) + 350) 80% 2% / 0.9);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(12px); /* the page scrolls under this bar, so it is filtered again on every scroll frame: a smaller radius is cheaper */
 }
 .ads-top-title {
   min-width: 0;

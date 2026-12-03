@@ -22,9 +22,10 @@ export default async function AiSubmissionsPage({ searchParams }: { searchParams
   const tab = TABS.find((t) => t.key === wanted)?.key ?? "pending_review";
   const [rows, counts] = await Promise.all([
     db.contentSubmission.findMany({ where: tab === "all" ? {} : { status: tab }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, contentType: true, title: true, status: true, connectionName: true, createdAt: true } }),
-    Promise.all(TABS.filter((t) => t.key !== "all").map((t) => db.contentSubmission.count({ where: { status: t.key } }))),
+    // one grouped count instead of four separate ones
+    db.contentSubmission.groupBy({ by: ["status"], _count: { _all: true } }),
   ]);
-  const count: Record<string, number> = Object.fromEntries(TABS.filter((t) => t.key !== "all").map((t, i) => [t.key, counts[i]]));
+  const count: Record<string, number> = Object.fromEntries(TABS.filter((t) => t.key !== "all").map((t) => [t.key, counts.find((c) => c.status === t.key)?._count._all ?? 0]));
 
   return (
     <div className="max-w-5xl space-y-6">

@@ -1,4 +1,5 @@
 import "server-only";
+import { dropAdminBadges } from "@/lib/admin-cache";
 import { after } from "next/server";
 import type { Prisma } from "@/generated/prisma/client";
 import { db, hasDb } from "@/lib/db";
@@ -61,6 +62,7 @@ async function writeAlerts(items: SiteAlert[]) {
   if (!hasDb) return;
   const value = { items: items.slice(0, KEEP) } as unknown as Prisma.InputJsonValue;
   await db.setting.upsert({ where: { key: KEY }, update: { value }, create: { key: KEY, value } });
+  dropAdminBadges();
 }
 
 /** one change at a time in this process (two alerts at the same moment must not overwrite each other) */

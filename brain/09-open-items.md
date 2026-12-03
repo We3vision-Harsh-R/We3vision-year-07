@@ -410,3 +410,10 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - The Markdown is made from the HTML the server sends (no JavaScript): pages that fill content only in the browser give less text. The phone pages (/m) are not converted.
 - The WebMCP tools are only on the laptop layout. The MCP server card describes the existing content-submission server (login needed), not a public read-only server.
 - Verify on the live site after deploy: `curl -H "Accept: text/markdown" https://www.we3vision.com/` and `curl -I https://www.we3vision.com/` (Link header).
+
+## Open after the 2026-12-02 blog SEO pass
+- Database articles are live in the database, but the public pages may show the old text until their cache refreshes; saving one article in Admin > Blog refreshes it. The 10 code articles go live with the next push.
+- To reach 100 the rewritten articles need 800+ words (the length check is half-score at 300-799 words); the digital-services article needs a cover picture.
+
+## Open after the blog posting hardening (2026-12-02)
+- If an upload or save still fails on the live admin, read the exact new message (and Admin > Alerts: "Saving a blog article" / "Uploading a picture (admin)") to see the real cause. Needs a push to go live.

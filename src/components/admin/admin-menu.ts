@@ -9,7 +9,7 @@ export type AdminIconKey =
 
 /** The names of the screens an admin can be given access to (one per menu item, except the dashboard and Admin access). */
 export type AdminArea =
-  | "projects" | "blog" | "team" | "settings" | "training" | "visitors"
+  | "projects" | "blog" | "team" | "training" | "visitors"
   | "careers" | "jobs" | "setup"
   | "leads" | "alerts"
   | "ai-submissions" | "ai-instructions" | "ai-integrations" | "ai-guide"
@@ -47,7 +47,6 @@ export const ADMIN_GROUPS: AdminGroup[] = [
       { href: "/admin/projects", label: "Projects", hint: "Portfolio projects with pictures", icon: "projects", area: "projects" },
       { href: "/admin/blog", label: "Blog", hint: "Write and publish articles", icon: "blog", area: "blog" },
       { href: "/admin/team", label: "Team", hint: "People on the About and Team pages", icon: "team", area: "team" },
-      { href: "/admin/settings", label: "Site settings", hint: "Menu, contact details, footer", icon: "settings", area: "settings" },
       { href: "/admin/industrial-training", label: "Industrial Training", hint: "Courses and fees of the 3, 6 and 9 month training", icon: "training", area: "training" },
       { href: "/admin/visitors", label: "Visitors", hint: "Who opened the site, and how many live cursors show", icon: "visitors", area: "visitors" },
     ],

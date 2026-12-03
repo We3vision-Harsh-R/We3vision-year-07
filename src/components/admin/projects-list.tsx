@@ -6,6 +6,7 @@ import { useTransition } from "react";
 import { moveProject, setProjectPublished } from "@/actions/projects";
 import { PROJECT_GROUPS } from "@/lib/project-groups";
 import { btnSecondary, card } from "./ui";
+import { CoverThumb } from "./cover-thumb";
 import { IconBtn } from "./icon-btn";
 
 export type ProjectRow = { id: string; title: string; category: string; cover: string; group: string; published: boolean; pictures: number };
@@ -47,8 +48,7 @@ export function ProjectsList({ rows }: { rows: ProjectRow[] }) {
                 <li key={r.id} className={`${card} flex items-center gap-4 !p-3 sm:!p-4 ${r.published ? "" : "opacity-60"}`}>
                   <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-zinc-100 text-[10px] text-zinc-400">
                     {r.cover ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={r.cover} alt="" className="size-full object-cover" loading="lazy" />
+                      <CoverThumb src={r.cover} />
                     ) : (
                       "no picture"
                     )}

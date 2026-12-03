@@ -74,6 +74,14 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
 
   const save = () =>
     start(async () => {
+      try {
+        await doSave();
+      } catch {
+        // the server did not answer (connection lost, deploy in progress, or the session ended): the text stays in the form
+        setMsg({ ok: false, text: "The server did not answer. Your text is still here: check your connection, then press Save again (if it keeps failing, log in again)." });
+      }
+    });
+  const doSave = async () => {
       if (onSave) {
         const res = await onSave(v);
         setMsg({ ok: res.ok, text: res.message });
@@ -90,14 +98,18 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
         if (res.ok && res.id) router.push(`/admin/blog/${res.id}?added=1`);
         else setMsg({ ok: false, text: res.ok ? "Could not save." : res.error });
       }
-    });
+  };
 
   const remove = () => {
     if (!id || !window.confirm("Delete this article for good? It disappears from the website.")) return;
     start(async () => {
-      const res = await deleteBlogPost(id);
-      if (res.ok) router.push("/admin/blog");
-      else setMsg({ ok: false, text: res.error });
+      try {
+        const res = await deleteBlogPost(id);
+        if (res.ok) router.push("/admin/blog");
+        else setMsg({ ok: false, text: res.error });
+      } catch {
+        setMsg({ ok: false, text: "The server did not answer. Please try again." });
+      }
     });
   };
 
@@ -120,6 +132,7 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
           <label className={labelClass}>
             Short description
             <input type="text" value={v.summary} maxLength={300} onChange={(e) => set("summary", e.target.value)} className={inputClass} placeholder="1–2 sentences (also used by Google)" />
+            <span className={`mt-1 block text-xs font-normal ${v.summary.length >= 120 && v.summary.length <= 160 ? "text-emerald-600" : "text-zinc-400"}`}>{v.summary.length} characters. Google shows about 120–160.</span>
           </label>
         </div>
       </div>
@@ -186,10 +199,13 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
         {onSave ? (
           <span className="text-sm text-zinc-500">Saved into the submission. It goes live only when you press Approve.</span>
         ) : (
-          <label className="flex items-center gap-2.5 text-sm font-medium text-zinc-700">
-            <input type="checkbox" checked={v.published} onChange={(e) => set("published", e.target.checked)} className="size-4 accent-[var(--color-brand)]" />
-            Show this article on the website
-          </label>
+          <div>
+            <label className="flex items-center gap-2.5 text-sm font-medium text-zinc-700">
+              <input type="checkbox" checked={v.published} onChange={(e) => set("published", e.target.checked)} className="size-4 accent-[var(--color-brand)]" />
+              Show this article on the website
+            </label>
+            {!v.published && <p className="mt-1 text-sm font-medium text-amber-600">This article is HIDDEN: visitors cannot see it until you tick the box and save.</p>}
+          </div>
         )}
         <div className="flex flex-wrap items-center gap-3">
           {msg && (

@@ -3,6 +3,7 @@
 import { after } from "next/server";
 import { notifySearchEngines } from "@/lib/seo-ping";
 import { revalidatePath } from "next/cache";
+import { alertFailure } from "@/lib/alerts";
 import { requireArea } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Prisma } from "@/generated/prisma/client";
@@ -40,6 +41,8 @@ function clean(input: BlogInput) {
   const title = text(input.title, 140);
   if (!title) throw new Error("Please write the title of the article.");
   const date = /^\d{4}-\d{2}-\d{2}$/.test(String(input.date ?? "")) ? new Date(`${input.date}T00:00:00.000Z`) : new Date();
+  const content = text(input.content, 60000, false);
+  if (input.published !== false && !content) throw new Error("Please write the text of the article before you show it on the website (or untick \"Show this article on the website\").");
   const faq = parseFaq(text(input.faq, 6000, false)).slice(0, 12);
   return {
     title,
@@ -47,7 +50,7 @@ function clean(input: BlogInput) {
     summary: text(input.summary, 300),
     cover: link(input.cover),
     tile: tileOf(input.tile),
-    content: text(input.content, 60000, false),
+    content,
     tags: parseTags(text(input.tags, 600, false)) as unknown as Prisma.InputJsonValue,
     faq: faq as unknown as Prisma.InputJsonValue,
     publishedAt: Number.isNaN(date.getTime()) ? new Date() : date,
@@ -92,21 +95,35 @@ const asPosition = (v: unknown) => {
   return Number.isFinite(n) && n >= 1 ? n : null;
 };
 
-const fail = (error: unknown): ActionResult => ({
-  ok: false,
-  error: error instanceof Error && error.message.startsWith("Please") ? error.message : "Could not save the article. Please try again.",
-});
+/** The reason shown to the admin: our own "Please ..." texts as they are, a few known database problems in plain words, and the cause is always logged and alerted. */
+const fail = (error: unknown, what = "Saving a blog article"): ActionResult => {
+  if (error instanceof Error && error.message.startsWith("Please")) return { ok: false, error: error.message };
+  console.error(what, error);
+  alertFailure(what, error, "warning");
+  const code = (error as { code?: string } | null)?.code ?? "";
+  const msg = error instanceof Error ? error.message : "";
+  if (code === "P2002") return { ok: false, error: "Another article already has this address. Change the title a little and save again." };
+  if (code === "P2000") return { ok: false, error: "One of the fields is too long. Shorten the title, the topic or the description and save again." };
+  if (/P100[0-3]|P2024|connect|timed out|ECONN|terminating connection/i.test(code + " " + msg)) return { ok: false, error: "The database is not reachable right now. Wait a minute and press Save again; your text is still on this page." };
+  return { ok: false, error: "Could not save the article (a server error; it has been reported). Your text is still on this page: copy it, then try again in a minute." };
+};
+
+/** Tells the search engines about an article that is shown on the website (never throws). */
+const announce = (slug: string, published: boolean) => {
+  if (published) after(() => notifySearchEngines([`/blog/${slug}`, "/blog"]));
+};
 
 export async function createBlogPost(input: BlogInput): Promise<ActionResult & { id?: string }> {
   await requireArea("blog");
   try {
     const data = clean(input);
     const last = await db.blogPost.aggregate({ _max: { sortOrder: true } });
-    const row = await db.blogPost.create({ data: { ...data, slug: await freeSlug(data.title), sortOrder: (last._max.sortOrder ?? 0) + 1 }, select: { id: true } });
+    const row = await db.blogPost.create({ data: { ...data, slug: await freeSlug(data.title), sortOrder: (last._max.sortOrder ?? 0) + 1 }, select: { id: true, slug: true } });
     const position = asPosition(input.position);
     if (position) await place(row.id, position);
     refresh();
-    return { ok: true, message: "Article added.", id: row.id };
+    announce(row.slug, data.published);
+    return { ok: true, message: data.published ? "Article added and shown on the website." : "Article added, but it is HIDDEN from the website.", id: row.id };
   } catch (error) {
     return fail(error);
   }
@@ -124,7 +141,8 @@ export async function updateBlogPost(id: string, input: BlogInput): Promise<Acti
     const position = asPosition(input.position);
     if (position) await place(id, position);
     refresh();
-    return { ok: true, message: "Saved. The website is updated." };
+    announce(slug, data.published);
+    return { ok: true, message: data.published ? "Saved. The website is updated." : "Saved, but this article is HIDDEN: it is not on the website until you tick \"Show this article on the website\" and save." };
   } catch (error) {
     return fail(error);
   }
@@ -136,7 +154,8 @@ export async function deleteBlogPost(id: string): Promise<ActionResult> {
     await db.blogPost.delete({ where: { id } });
     refresh();
     return { ok: true, message: "Article deleted." };
-  } catch {
+  } catch (error) {
+    console.error("Deleting a blog article", error);
     return { ok: false, error: "Could not delete the article." };
   }
 }
@@ -163,9 +182,10 @@ export async function setBlogPostPublished(id: string, published: boolean): Prom
   try {
     const post = await db.blogPost.update({ where: { id }, data: { published }, select: { slug: true } });
     refresh();
-    if (published) after(() => notifySearchEngines([`/blog/${post.slug}`, "/blog"]));
+    announce(post.slug, published);
     return { ok: true, message: published ? "Shown on the website." : "Hidden from the website." };
-  } catch {
+  } catch (error) {
+    console.error("Showing or hiding a blog article", error);
     return { ok: false, error: "Could not change the article." };
   }
 }

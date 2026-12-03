@@ -1,12 +1,12 @@
 import { BlogForm, type BlogData, type OtherPost } from "@/components/admin/blog-form";
 import { requireArea } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { listBlogLite } from "@/lib/blog-admin";
 
 export const metadata = { title: "Add article" };
 
 export default async function NewBlogPage() {
   await requireArea("blog");
-  const posts = await db.blogPost.findMany({ orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }] });
+  const posts = await listBlogLite();
   const others: OtherPost[] = posts.map((p) => ({ id: p.id, title: p.title, category: p.category, image: p.cover, tile: p.tile, href: "#", published: p.published }));
   // built here (a plain object): a function of the client file cannot be called from this server page
   const empty: BlogData = {

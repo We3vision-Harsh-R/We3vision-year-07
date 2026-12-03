@@ -1,5 +1,6 @@
 "use server";
 
+import { dropAdminBadges } from "@/lib/admin-cache";
 import { revalidatePath } from "next/cache";
 import { isStoredResume } from "@/lib/resume-check";
 import { after } from "next/server";
@@ -75,6 +76,7 @@ export async function bookSeat(input: BookInput): Promise<{ ok: true; id: string
       if (hit.count > 0) return { ok: true, id: input.id };
     }
     const row = await db.careerApplication.create({ data, select: { id: true } });
+    dropAdminBadges();
     revalidatePath("/admin/careers");
     return { ok: true, id: row.id };
   } catch (error) {
@@ -137,6 +139,7 @@ export async function completeTicket(input: PassengerInput): Promise<ActionResul
     if (hit.count === 0) return { ok: false, error: "Your ticket was not found. Please book your seat again." };
     const ticket = input.id;
     after(() => notifyNewApplication(ticket));
+    dropAdminBadges();
     revalidatePath("/admin/careers");
     return { ok: true, message: "Your ticket is booked. See you at Surat Junction!" };
   } catch (error) {

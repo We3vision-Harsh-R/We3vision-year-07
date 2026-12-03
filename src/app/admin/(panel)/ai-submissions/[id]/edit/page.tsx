@@ -3,6 +3,7 @@ import { SubmissionEditForm } from "@/components/admin/submission-edit-form";
 import type { OtherPost } from "@/components/admin/blog-form";
 import { CONTENT_TYPE_KEYS, getContentType, type ContentTypeKey } from "@/lib/ai-content/registry";
 import { requireArea } from "@/lib/auth";
+import { listBlogLite } from "@/lib/blog-admin";
 import { db } from "@/lib/db";
 
 export const metadata = { title: "Edit AI submission" };
@@ -23,7 +24,7 @@ export default async function EditSubmissionPage({ params }: { params: Promise<{
 
   let others: OtherPost[] = [];
   if (def.key === "blog") {
-    const posts = await db.blogPost.findMany({ orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }] });
+    const posts = await listBlogLite();
     others = posts.map((p) => ({ id: p.id, title: p.title, category: p.category, image: p.cover, tile: p.tile, href: "#", published: p.published }));
     form.position = posts.length + 1;
     form.published = true;

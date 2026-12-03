@@ -1,5 +1,6 @@
 "use server";
 
+import { dropAdminBadges } from "@/lib/admin-cache";
 import { revalidatePath } from "next/cache";
 import { alertFailure } from "@/lib/alerts";
 import { requireArea } from "@/lib/auth";
@@ -30,6 +31,7 @@ export async function moveApplication(id: string, status: string): Promise<HireR
     if (before.status === status) return { ok: true, status };
     await db.careerApplication.update({ where: { id }, data: { status } });
     const meta = await editMeta(id, (m) => ({ ...m, timeline: [entry(admin.name, "status", `${stageOf(before.status).label} → ${stageOf(status).label}`), ...m.timeline] }));
+    dropAdminBadges();
     revalidatePath("/admin", "layout");
     return { ok: true, meta, status };
   } catch (error) {
@@ -124,6 +126,7 @@ export async function scheduleInterview(id: string, input: { at?: unknown; mode?
         ...m.timeline,
       ],
     }));
+    dropAdminBadges();
     revalidatePath("/admin", "layout");
     return { ok: true, meta, status, message: at ? "Interview saved." : "Interview removed." };
   } catch (error) {
@@ -153,7 +156,8 @@ export async function bulkApplications(ids: unknown, op: { status?: unknown; tag
     if (op.remove === true) {
       const res = await db.careerApplication.deleteMany({ where: { id: { in: list } } });
       await deleteMeta(list);
-      revalidatePath("/admin", "layout");
+      dropAdminBadges();
+    revalidatePath("/admin", "layout");
       return { ok: true, count: res.count, message: `${res.count} removed.` };
     }
     if (isStage(op.status)) {
@@ -161,7 +165,8 @@ export async function bulkApplications(ids: unknown, op: { status?: unknown; tag
       const rows = await db.careerApplication.findMany({ where: { id: { in: list } }, select: { id: true, status: true } });
       await db.careerApplication.updateMany({ where: { id: { in: list } }, data: { status } });
       for (const r of rows) if (r.status !== status) await editMeta(r.id, (m) => ({ ...m, timeline: [entry(admin.name, "status", `${stageOf(r.status).label} → ${stageOf(status).label}`), ...m.timeline] }));
-      revalidatePath("/admin", "layout");
+      dropAdminBadges();
+    revalidatePath("/admin", "layout");
       return { ok: true, count: rows.length, status, message: `${rows.length} moved to ${stageOf(status).label}.` };
     }
     const tag = text(op.tag, 30);
@@ -182,6 +187,7 @@ export async function removeApplication(id: string): Promise<HireResult> {
   try {
     await db.careerApplication.delete({ where: { id } });
     await deleteMeta([id]);
+    dropAdminBadges();
     revalidatePath("/admin", "layout");
     return { ok: true, message: "Removed." };
   } catch (error) {

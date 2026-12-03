@@ -5,7 +5,7 @@ import "@/styles/admin.css";
 
 
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { BlogMasonry, type MasonryItem } from "@/components/site/modern/blog-masonry";
 
 // The preview of the Blog page in the admin panel: the same masonry as the website, with the number of columns of a laptop, a desktop and a large
@@ -17,8 +17,12 @@ const VIEWS = [
   { cols: 6, label: "Large screen", note: "6 columns" },
 ] as const;
 
+// The covers are full-size pictures kept in the database (53 of them = 6.7 MB). The preview shows them small, so it asks Next for a 640 px copy (made once, kept).
+const small = (src: string) => (src.startsWith("/") && !src.startsWith("//") ? `/_next/image?url=${encodeURIComponent(src)}&w=640&q=70` : src);
+
 export function BlogPreview({ items, highlightId, defaultCols = 4 }: { items: MasonryItem[]; highlightId?: string; defaultCols?: number }) {
   const [cols, setCols] = useState<number>(defaultCols);
+  const shown = useMemo(() => items.map((it) => ({ ...it, image: small(it.image) })), [items]);
   return (
     <div className="adb-preview">
       <div className="adb-views" role="tablist" aria-label="Screen size">
@@ -30,7 +34,7 @@ export function BlogPreview({ items, highlightId, defaultCols = 4 }: { items: Ma
         ))}
       </div>
       <div className="adb-frame">
-        {items.length === 0 ? <p className="adb-empty">No articles yet.</p> : <BlogMasonry items={items} columns={cols} highlightId={highlightId} interactive={false} />}
+        {items.length === 0 ? <p className="adb-empty">No articles yet.</p> : <BlogMasonry items={shown} columns={cols} highlightId={highlightId} interactive={false} />}
       </div>
     </div>
   );

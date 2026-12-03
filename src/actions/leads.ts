@@ -1,5 +1,6 @@
 "use server";
 
+import { dropAdminBadges } from "@/lib/admin-cache";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { alertFailure, notifyNewLead } from "@/lib/alerts";
@@ -39,6 +40,7 @@ ${body.slice(0, 2000 - header.length - 2)}` : body.slice(0, 2000);
 
   try {
     await db.lead.create({ data: parsed.data });
+    dropAdminBadges();
     after(() => notifyNewLead(parsed.data));
     return { status: "success", message: "Thank you! We will contact you soon." };
   } catch (error) {
@@ -53,6 +55,7 @@ export async function markLeadRead(formData: FormData) {
   await requireArea("leads");
   // updateMany / deleteMany: a lead that is already gone (a double click, a second tab) is not an error
   await db.lead.updateMany({ where: { id: String(formData.get("id")) }, data: { isRead: true } });
+  dropAdminBadges();
   revalidatePath("/admin/leads");
   revalidatePath("/admin");
 }
@@ -60,6 +63,7 @@ export async function markLeadRead(formData: FormData) {
 export async function deleteLead(formData: FormData) {
   await requireArea("leads");
   await db.lead.deleteMany({ where: { id: String(formData.get("id")) } });
+  dropAdminBadges();
   revalidatePath("/admin/leads");
   revalidatePath("/admin");
 }

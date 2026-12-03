@@ -15,7 +15,7 @@ History: task 167 (v205) made it three fixed accounts (Admin@ and Harsh@ master,
 admin too, and the "only three accounts" limit was replaced by "any company e-mail added by a master admin".
 
 ## How it works
-- **Screens** = the menu items of `components/admin/admin-menu.ts`; each has an `area` (16 of them: projects, blog, team, settings, training, visitors,
+- **Screens** = the menu items of `components/admin/admin-menu.ts`; each has an `area` (15 of them: projects, blog, team, training, visitors,
   careers, jobs, setup, leads, alerts, ai-submissions, ai-instructions, ai-integrations, ai-guide, versions). `access` (Admin access) is `superOnly`.
 - **Rights of the team members** are stored in the table `Setting`, key `admin-access`: `{ grants: { "rina@we3vision.com": ["blog", ...] } }`
   (no migration). Masters have no row (a row for a master is dropped). Pure logic + tests: `lib/admin-grants.ts` (`cleanGrants`, `resolveAccess`,
@@ -50,3 +50,4 @@ admin too, and the "only three accounts" limit was replaced by "any company e-ma
 - A team member cannot change their own password (only a master can).
 - A master can set another master's password (kept on purpose: recovery without anybody's help).
 - 2026-11-30: "Who can open what" shows ONE team member at a time (a dropdown picks who, one list of screens with a tick each, All / None), not one column per member, so it stays readable with many users.
+- 2026-12-02: the "Site settings" screen (/admin/settings, area settings) was removed on the owner request; the site still reads its saved menu / contact / footer settings from the database (lib/cms/settings.ts), they just cannot be edited in the admin any more. Saved "settings" rights are ignored.

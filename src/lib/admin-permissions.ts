@@ -1,5 +1,6 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
+import { dropAdminSessions } from "@/lib/admin-cache";
 import { db } from "@/lib/db";
 import { ACCESS_SETTING_KEY, cleanGrants, type Grants } from "@/lib/admin-grants";
 
@@ -19,6 +20,7 @@ export async function readGrants(): Promise<Grants> {
 export async function saveGrants(grants: Grants): Promise<void> {
   const value = { grants: cleanGrants({ grants }) } as unknown as Prisma.InputJsonValue;
   await db.setting.upsert({ where: { key: ACCESS_SETTING_KEY }, create: { key: ACCESS_SETTING_KEY, value }, update: { value } });
+  dropAdminSessions(); // the next page of everybody reads the new rights
 }
 
 /** Forgets the saved screens of one e-mail. Used when a login is removed or made again, so a new login never inherits the rights of an old one. */

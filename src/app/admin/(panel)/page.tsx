@@ -6,7 +6,7 @@ import { listAdmins } from "@/lib/admin-users";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { timeAgo } from "@/lib/format";
-import { readMeta } from "@/lib/hiring";
+import { readAllMeta } from "@/lib/hiring";
 import { stageOf, whoHue, whoVars } from "@/lib/hiring-shared";
 
 export const metadata = { title: "Dashboard" };
@@ -20,14 +20,28 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const admin = await requireAdmin();
   const { denied } = await searchParams;
   const can = (area: string) => admin.isSuper || admin.areas.includes(area as (typeof admin.areas)[number]);
-  const badges = await getAdminBadges();
+  // EVERYTHING this screen needs is asked in the same moment: the database is far away, so the questions must not wait for each other
+  const [badges, leadData, careerData] = await Promise.all([
+    getAdminBadges(),
+    can("leads") ? Promise.all([db.lead.count(), db.lead.findMany({ orderBy: { createdAt: "desc" }, take: 5 }), db.project.count()]) : null,
+    can("careers")
+      ? Promise.all([
+          // only finished applications (a visitor who only booked a seat on the Careers page is not an application yet)
+          db.careerApplication.findMany({ where: { stage: "complete" }, orderBy: { createdAt: "desc" }, take: 5 }),
+          db.careerApplication.count({ where: { stage: "complete" } }),
+          // the same list and order as the hiring board, so a person keeps the same colour on both screens
+          listAdmins(),
+          readAllMeta(),
+        ])
+      : null,
+  ]);
 
   // enquiries (needs Leads)
   let leadsTotal = 0;
   let projects = 0;
   let latest: DashLead[] | null = null;
-  if (can("leads")) {
-    const [total, rows, projectCount] = await Promise.all([db.lead.count(), db.lead.findMany({ orderBy: { createdAt: "desc" }, take: 5 }), db.project.count()]);
+  if (leadData) {
+    const [total, rows, projectCount] = leadData;
     leadsTotal = total;
     projects = projectCount;
     latest = rows.map((l) => ({ id: l.id, name: l.name, message: l.message.replace(/\s+/g, " ").trim().slice(0, 200), ago: timeAgo(l.createdAt), isRead: l.isRead }));
@@ -36,18 +50,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   // applications (needs Careers)
   let applications: DashApplication[] | null = null;
   let applicationsTotal = 0;
-  if (can("careers")) {
-    const [apps, total, admins] = await Promise.all([
-      // only finished applications (a visitor who only booked a seat on the Careers page is not an application yet)
-      db.careerApplication.findMany({ where: { stage: "complete" }, orderBy: { createdAt: "desc" }, take: 5 }),
-      db.careerApplication.count({ where: { stage: "complete" } }),
-      // the same list and order as the hiring board, so a person keeps the same colour on both screens
-      listAdmins(),
-    ]);
-    const metas = await Promise.all(apps.map((a) => readMeta(a.id)));
+  if (careerData) {
+    const [apps, total, admins, metas] = careerData;
     applicationsTotal = total;
-    applications = apps.map((a, i) => {
-      const assignee = metas[i].assignee;
+    applications = apps.map((a) => {
+      const assignee = metas.get(a.id)?.assignee ?? "";
       const person = whoHue(admins, assignee) === null ? null : { name: admins.find((x) => x.id === assignee)?.name ?? "", vars: whoVars(admins, assignee) };
       return {
         id: a.id,
