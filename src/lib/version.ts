@@ -16,6 +16,15 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 220,
+    date: "2026-12-03",
+    title: "Every blog article passes the SEO check",
+    notes: [
+      "The 12 articles that live in the code (internships, training and choosing a software company in Surat) are longer and meet every point of the admin SEO check.",
+      "The articles written in the admin panel were improved directly in the database on the same day, and the two without a cover picture got one.",
+    ],
+  },
+  {
     v: 219,
     date: "2026-12-03",
     title: "Faster admin panel",

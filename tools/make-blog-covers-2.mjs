@@ -178,6 +178,29 @@ const covers = {
     });
     return s;
   },
+  // 13. digital services (a database article without a picture; its cover is kept in the table Media): a hub that joins a website, a phone app, an AI chip and a headset
+  "digital-services-for-business-growth-a-practical-guide-to-web-apps-ai-and-immers": () => {
+    let s = [[520, 330], [1080, 330], [520, 620], [1080, 620]].map(([x, y]) => pl([[800, 470], [x, y]], C.edge, 5, 'stroke-dasharray="10 12"')).join("");
+    s += circ(800, 470, 120, C.pink, 'opacity="0.18" filter="url(#g1)"') + circ(800, 470, 78, "#4b2689", E) + arrow(760, 470, 842, C.sun);
+    s += rr(390, 250, 260, 170, 14, C.dark, E) + rr(406, 266, 228, 20, 6, C.mid) + bars(424, 310, [180, 130, 160], C.lilac);
+    s += rr(1030, 230, 110, 210, 22, C.dark, E) + rr(1046, 262, 78, 90, 10, C.cyan, 'opacity="0.7"') + bars(1050, 372, [70, 50], C.lilac);
+    s += rr(450, 560, 140, 140, 18, C.dark, E) + rr(486, 596, 68, 68, 10, C.sun) + [0, 1, 2].map((k) => line(476 + k * 44, 560, 476 + k * 44, 534, C.edge, 6) + line(476 + k * 44, 700, 476 + k * 44, 726, C.edge, 6)).join("");
+    s += rr(990, 580, 210, 100, 40, C.dark, E) + circ(1050, 630, 26, C.cyan) + circ(1140, 630, 26, C.pink) + path("M990 620 Q 940 560, 1000 540", C.edge, 6) + path("M1200 620 Q 1250 560, 1190 540", C.edge, 6);
+    return s;
+  },
+  // 14. AI internship guide (a database article without a picture): a laptop with a small neural network and a rising path of steps
+  "ai-internship-in-surat-top-trending-roles-skills-and-how-to-apply-2026-guide": () => {
+    let s = laptop(380, 300, 520, (x, y, w, h) => {
+      const L = [[x + 90, [y + 70, y + h / 2, y + h - 70]], [x + w / 2, [y + 100, y + h - 100]], [x + w - 90, [y + h / 2]]];
+      let n = "";
+      for (let a = 0; a < 2; a++) for (const p of L[a][1]) for (const q of L[a + 1][1]) n += line(L[a][0], p, L[a + 1][0], q, C.edge, 4);
+      L.forEach(([px, ys], i) => ys.forEach((py) => { n += circ(px, py, 20, [C.cyan, C.lilac, C.sun][i]); }));
+      return n;
+    });
+    for (let k = 0; k < 4; k++) s += rr(960 + k * 90, 610 - k * 90, 80, 50 + k * 90, 10, k === 3 ? C.sun : "#4b2689", E);
+    s += person(1270, 270, C.pink, 0.9) + check(1100, 330, C.cyan);
+    return s;
+  },
 };
 
 function skyline(seed) {

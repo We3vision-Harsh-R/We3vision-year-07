@@ -4,9 +4,6 @@ import type { SeriesPost } from "./types";
 // Facts used: We3vision (Surat, founded 2019) runs fee-based industrial training of 3, 6 and 9 months (fees on request) and lists internship roles on /careers.
 // No prices, no placement numbers, no company names. [words](/address) is a link to a page of this website (components/site/blog-rich.tsx).
 
-const IC = "Internship & Careers";
-const BS = "Business in Surat";
-
 export const PART5: SeriesPost[] = [
   {
     slug: "choose-internship-in-surat-for-it-students",
@@ -22,7 +19,7 @@ export const PART5: SeriesPost[] = [
     ],
     blocks: [
       {
-        "p": "Choose the internship where you will do real work, with a person who reviews it, for long enough to finish something you can show. A famous name matters less than these three things. This guide gives you a plain way to compare the options around you in Surat."
+        "p": "Choose the internship where you will do real work, with a person who reviews it, for long enough to finish something you can show. A famous name matters less than these three things. This guide gives you a plain way to compare the options around you in Surat. Use it before you accept any internship in Surat."
       },
       {
         "h": "Start with what you want to learn"
@@ -31,10 +28,16 @@ export const PART5: SeriesPost[] = [
         "p": "Write one line before you search: \"I want to learn web development\" or \"I want to learn UI/UX design\". Companies offer many roles, and a clear goal stops you from accepting the first offer just because it came first. If you are not sure yet, a short training in one domain can help you decide."
       },
       {
+        "p": "Then look honestly at what you can already do. List the languages, tools and subjects you have used in college or on your own. This shows the gap between your present level and the role you want. It also helps you explain to a company why you are applying and what you hope to practise."
+      },
+      {
         "h": "Check the work, not the certificate"
       },
       {
         "p": "Ask what a typical week looks like. A good internship gives you tasks from a board, code or design reviews, and a small part of a real project. A weak one gives you only videos to watch or copying work. You can read what a company does on its own pages, for example the [software company in Surat](/software-company-in-surat) page tells you what kind of projects a team handles."
+      },
+      {
+        "p": "Ask to hear about a task that a recent intern or trainee worked on. You do not need private client details. A simple description of the problem, the tools and the review process tells you whether the work matches your goal."
       },
       {
         "h": "Find out who will guide you"
@@ -43,7 +46,10 @@ export const PART5: SeriesPost[] = [
         "p": "Learning is faster when one person reads your work and tells you what to fix. Ask who your mentor is, how often you meet and how feedback is given. If nobody can answer, you will probably learn alone."
       },
       {
-        "h": "Compare these points side by side"
+        "p": "Find out what happens between meetings as well. You will get stuck at some point, so it helps to know where to ask and whether other team members can assist. Good guidance does not mean someone solves every problem for you. It means you are shown how to think it through."
+      },
+      {
+        "h": "Compare each internship in Surat side by side"
       },
       {
         "ul": [
@@ -55,10 +61,16 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Put these points in a small table with one column for each option. Mark the answers you have received and leave blanks where something is still unclear. The blanks become your next questions. Decide which two points matter most to you, so a minor advantage does not outweigh a serious gap."
+      },
+      {
         "h": "Know the type of programme"
       },
       {
         "p": "An internship is usually work experience inside a company. Industrial training is a structured course with a fee and a fixed plan. They are not the same, and the difference is explained in [internship vs industrial training](/blog/internship-vs-industrial-training-difference). You can see the roles we list on our [careers page](/careers) and the plans on the [3 month](/industrial-training/3-month), [6 month](/industrial-training/6-month) and [9 month](/industrial-training/9-month) training pages."
+      },
+      {
+        "p": "Check your college requirements before choosing. Some courses expect a particular length, a report in a set format or a signed letter from the company. Show these requirements to the provider at the start, not in the final week."
       },
       {
         "h": "Red flags"
@@ -72,6 +84,9 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Pressure is another warning sign. If you are told to decide or pay immediately, ask for time to read the terms and discuss them with your family or faculty."
+      },
+      {
         "p": "Before you decide, read [questions to ask before you join an internship](/blog/questions-to-ask-before-joining-internship-or-training-in-surat). For more on programmes in the city, see [internship in Surat](/internship-in-surat)."
       },
       {
@@ -79,6 +94,12 @@ export const PART5: SeriesPost[] = [
       },
       {
         "p": "Ask seniors from your college or the alumni of a programme what their weeks looked like. Their answers are more useful than any brochure. Ask what they built, how much feedback they received and what they would do differently. Two or three honest conversations can save you months."
+      },
+      {
+        "h": "Next step: shortlist and visit"
+      },
+      {
+        "p": "Pick a small shortlist and contact each place with the same questions. Visit if you can, meet the person who would guide you and notice how openly they answer. Once you join, keep a weekly note of your tasks and learning, because it will help with your report and your interviews. To discuss which domain or programme suits your level, contact the We3vision team in Surat."
       }
     ],
     faq: [
@@ -94,7 +115,7 @@ export const PART5: SeriesPost[] = [
         "question": "Can I do an internship while I study?",
         "answer": "Many students do, if the timing fits their college hours and exams. Ask for a schedule before you join."
       }
-    ],
+    ]
   },
   {
     slug: "internship-vs-industrial-training-difference",
@@ -120,10 +141,16 @@ export const PART5: SeriesPost[] = [
         "p": "In an internship you join a team and help with real tasks. The company decides what work is available, so your learning depends on the projects of that month. Some internships are paid, some are not, and the length varies. They are often easier to get when you already have some skills to show."
       },
       {
+        "p": "A typical day may include small fixes, testing, research or documentation. These tasks are useful if someone explains how they fit into the larger product. Ask whether a specific person will review your work, because without feedback it is hard to know what to improve."
+      },
+      {
         "h": "What industrial training usually is"
       },
       {
         "p": "Industrial training is built like a course. It has a plan, a mentor, a schedule and a result at the end. At We3vision, industrial training runs for [3 months](/industrial-training/3-month), [6 months](/industrial-training/6-month) or [9 months](/industrial-training/9-month), and it is fee-based. The fee depends on the domain and the length, and we share it on request."
+      },
+      {
+        "p": "A planned syllabus helps when you do not yet know what to learn first. Topics build on each other, and practice follows each new idea. The plan alone is not enough, though. You still need to complete exercises, ask about what you did not understand and spend time practising outside the sessions."
       },
       {
         "h": "The main differences"
@@ -138,10 +165,22 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "College rules matter too. Some courses require training or an internship of a certain length, with a certificate or report in a set format. Confirm these requirements with your department before you join, and ask the company whether it can provide the documents your college expects."
+      },
+      {
         "h": "Which one fits you"
       },
       {
         "p": "If you are new and want a clear path, training gives you the basics and the habits of a team. If you already know the basics and want to practise in a company, look for an internship. Many students do both, one after the other: first training, then an internship with a portfolio ready."
+      },
+      {
+        "p": "Try a simple self-check. Can you build a small program or page without following a video step by step? Can you find and fix a common error on your own? If the answer is mostly no, guided learning is likely the better starting point. If it is mostly yes, you may be ready to contribute to a team."
+      },
+      {
+        "p": "Also consider your timetable. Exams, travel and college hours affect how much you can give. A shorter commitment that you complete well is more useful than a longer one you often miss."
+      },
+      {
+        "p": "Keep a simple weekly note of tasks, problems and solutions. At the end, it helps you write your report, update your resume and answer interview questions with real examples instead of general statements."
       },
       {
         "h": "Check the details either way"
@@ -151,6 +190,18 @@ export const PART5: SeriesPost[] = [
       },
       {
         "p": "If you cannot decide on the length, read [how long should an industrial training be](/blog/how-long-should-industrial-training-be-3-6-9-months)."
+      },
+      {
+        "p": "Before paying any fee or accepting an offer, ask for the main points in writing. These questions are a good start."
+      },
+      {
+        "ul": [
+          "What are the working days and hours?",
+          "Which tools and technologies will I use?",
+          "How often will someone review my progress?",
+          "What happens if I need leave for exams?",
+          "Can I show the work I did in my portfolio?"
+        ]
       },
       {
         "h": "Internship vs industrial training in one line"
@@ -178,7 +229,7 @@ export const PART5: SeriesPost[] = [
         "question": "Can I do an internship after training?",
         "answer": "Yes. Many students first learn the basics in a training, then look for an internship with a small portfolio ready."
       }
-    ],
+    ]
   },
   {
     slug: "web-development-internship-in-surat-what-you-learn",
@@ -203,10 +254,19 @@ export const PART5: SeriesPost[] = [
         "p": "You learn the basics of the web: HTML for structure, CSS for design and JavaScript for behaviour. You also learn Git, the tool every team uses to share code. For our web domain the learning list includes HTML, CSS, JavaScript, then React or Next.js, back-end work with Node.js or PHP, and databases. Small exercises are reviewed by a mentor, so you fix mistakes early."
       },
       {
+        "p": "Do not rush through this stage. Build a plain page by hand and change it until you understand why each rule has its effect. Open the browser developer tools often. They show the structure of a page, the styles applied to it and the errors in your script."
+      },
+      {
         "h": "Month 3: team workflow"
       },
       {
         "p": "Now you practise how a team works: task boards, code reviews and the stages of the software development life cycle (SDLC). You work on a guided module, so you learn to read someone else's code and to make your own readable."
+      },
+      {
+        "p": "Team work changes how you write code. A name that made sense to you yesterday may confuse a teammate today. Keep functions small, choose clear names and describe each change when you share it."
+      },
+      {
+        "p": "A code review is not a judgement of you. Read each comment, ask when you do not understand the reason and note the points that come up more than once. Also practise giving a short status update: what you finished, what you are doing and where you are stuck."
       },
       {
         "h": "Month 4: plan and design a real project"
@@ -215,16 +275,34 @@ export const PART5: SeriesPost[] = [
         "p": "You join a real-time project at the planning stage. You write down the requirements, plan the pages and the data, and agree on the design. Many beginners skip this step and later struggle, so it is one of the most useful habits to learn."
       },
       {
+        "p": "Good planning starts with questions. Who will use the screen? What do they want to finish? What should happen when they enter wrong information or the data is empty? Write the answers where the whole team can see them."
+      },
+      {
+        "p": "Draw rough layouts before writing code, and list the data each one needs. Break your part into small tasks that you can finish and check one at a time. If a task feels too big to explain, split it again."
+      },
+      {
         "h": "Month 5: build and test"
       },
       {
         "p": "You build your part of the project and test it with the team. You learn to find bugs, fix them and test again. Testing is a normal part of the work, not an extra."
       },
       {
+        "p": "Test your own work before someone else does. Try the normal path first, then try to break it. Leave fields blank, type very long text, click a button twice and check the page at different window sizes."
+      },
+      {
+        "p": "When you report a bug, write the steps to repeat it, what you expected and what happened. Fix one cause at a time, then confirm that the older features still work."
+      },
+      {
         "h": "Month 6: deliver and document"
       },
       {
         "p": "You deploy the work, write simple documentation and present it in a final review. The result is a project you can explain in an interview and put in your portfolio."
+      },
+      {
+        "p": "Your documentation can be short. Explain what the project does, how to run it and which part you built. Mention what you would improve with more time, since honest limits show that you understand the work."
+      },
+      {
+        "p": "Be ready to explain one decision and one difficult bug. Share only the code and screens you have permission to show."
       },
       {
         "h": "How to get the most from a web development internship"
@@ -239,6 +317,12 @@ export const PART5: SeriesPost[] = [
       },
       {
         "p": "Read the full plan on the [6 month industrial training](/industrial-training/6-month) page, or start smaller with the [3 month](/industrial-training/3-month) plan. To see what a team builds in this field, visit our [web development](/webdev) page. After training, learn [how to make a project that gets noticed](/blog/internship-project-resume-github-that-gets-noticed), and look at roles on our [careers page](/careers). Fees are shared on request."
+      },
+      {
+        "p": "It also helps to keep a simple learning journal. At the end of the week, write what became clear and what still feels uncertain. Pick one uncertain topic and build a tiny example around it."
+      },
+      {
+        "p": "Try to solve a problem yourself for a reasonable time before asking for help. When you do ask, show what you tried. Avoid copying code you cannot explain, whether it comes from a website or an AI tool. A web development internship is most useful when you understand your own work."
       },
       {
         "h": "What the 9 month plan adds"
@@ -263,7 +347,7 @@ export const PART5: SeriesPost[] = [
         "question": "Will I work on a real project?",
         "answer": "In the 6 and 9 month plans, yes: you join a real-time project with the team. The 3 month plan ends with a guided mini project."
       }
-    ],
+    ]
   },
   {
     slug: "ui-ux-design-internship-in-surat-portfolio-and-skills",
@@ -298,10 +382,19 @@ export const PART5: SeriesPost[] = [
         "p": "These are also the areas covered in our UI/UX Design training domain: user research, wireframes, clickable prototypes and clean, usable interfaces."
       },
       {
+        "p": "Practise these on something small and familiar, such as booking a table, ordering from a local shop or checking a college timetable. Watch a friend attempt the task, note where they pause and redraw that screen. This short loop of observing and improving teaches more than copying attractive layouts."
+      },
+      {
+        "p": "Writing is a design skill too. Button labels, error messages and short instructions shape how easy a screen feels. Use plain words and keep the same term for the same thing throughout your design."
+      },
+      {
         "h": "What goes into a portfolio"
       },
       {
         "p": "Choose two or three projects and tell the story of each. Start with the problem, then show who the users are, your early sketches, the final design and what you would change. Even a college or personal project works if it is explained well. Do not copy work from other designers or fill the page with shots you cannot explain."
+      },
+      {
+        "p": "Pick projects that show different strengths. One might focus on research and flow, while another shows careful visual work and components. If a project was done in a group, say so clearly and describe your own part. Honest credit builds trust and prepares you for follow-up questions."
       },
       {
         "h": "How to write a case study"
@@ -316,10 +409,16 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Keep each case study easy to scan. Use short headings, a few well-chosen pictures and a sentence under each picture that explains the decision behind it. Include an idea you rejected and the reason. If you have no measured results, do not make any up. Describe what test users said or did, and mention what still needs checking."
+      },
+      {
         "h": "Tools"
       },
       {
         "p": "Use any design tool you can learn well. Tools change, but the habits stay: keep files organised, name layers clearly and hand work over in a form a developer can use."
+      },
+      {
+        "p": "Learn the features that make handover smoother: reusable components, consistent text and colour styles, and screens named in the order a user sees them. Show empty, loading and error states, not only the perfect screen. A reviewer can tell from these details that you have thought about real use."
       },
       {
         "h": "Working with developers"
@@ -328,10 +427,16 @@ export const PART5: SeriesPost[] = [
         "p": "A designer who understands how pages are built is easier to work with. Learn the basics of how a design becomes a web page, and talk to students of [web development](/webdev) when you can. Read about the work of a team on our [UI/UX design](/ui-ux-design) page."
       },
       {
+        "p": "Before handing over a design, ask yourself what a developer might need to guess. Note how a menu opens, what happens after a form is sent and how long text should behave. Ask developers early whether an idea is practical. Treat their comments as design information, since a simpler solution that works well is often the better one."
+      },
+      {
         "h": "Next step: your first UI/UX design internship"
       },
       {
         "p": "If you want a guided path, see the [3 month](/industrial-training/3-month) and [6 month](/industrial-training/6-month) training plans. They are fee-based and the fee is shared on request. To choose between options, read [how to choose an internship](/blog/choose-internship-in-surat-for-it-students) and check the roles on the [careers page](/careers)."
+      },
+      {
+        "p": "Before applying, read each opening carefully and adjust the order of your projects to suit it. A short message that explains why the team's work interests you is better than a long general letter. After a UI/UX design internship interview, write down the questions you found difficult and prepare clearer answers for the next one."
       },
       {
         "h": "Habits that reviewers notice"
@@ -359,7 +464,7 @@ export const PART5: SeriesPost[] = [
         "question": "Can I use college projects in my portfolio?",
         "answer": "Yes, if you explain the problem, your role and your steps. Say clearly that it is a student project."
       }
-    ],
+    ]
   },
   {
     slug: "internship-project-resume-github-that-gets-noticed",
@@ -384,6 +489,9 @@ export const PART5: SeriesPost[] = [
         "p": "Pick a problem you can test with real people: a small shop's order list, a college notice board, a simple booking page. A real user gives you real feedback, and that is what you can talk about in an interview. Avoid copying a tutorial project without changes, because many other students will show the same one."
       },
       {
+        "p": "Before writing code for your student project, talk to that person for a short while. Ask how they do the task today, what goes wrong and what a useful first version must do. Keep the list small. Features that sound impressive but solve nothing can wait until the main task works."
+      },
+      {
         "h": "Finish it properly"
       },
       {
@@ -395,10 +503,16 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Try the awkward cases yourself: an empty form, a very long name, a wrong date or a slow connection. Fix what breaks, or write it down as a known limit. Then ask your user to try the finished version without your help and watch where they hesitate. Those moments show you what to improve next."
+      },
+      {
         "h": "Keep your GitHub readable"
       },
       {
         "p": "Give each project a clear name and a README that says what it does, how to run it and what you used. Commit in small steps with clear messages. Remove unused files and never upload passwords or keys. A reviewer often spends only a few minutes, so make those minutes easy."
+      },
+      {
+        "p": "Add a file that lists which folders and generated files Git should ignore. Include sample settings with placeholder values so that others can run the code safely. If you reused code, a template or images, say so and respect their licences. Pin your best repositories to your profile so they are seen first."
       },
       {
         "h": "Write a short resume"
@@ -407,16 +521,25 @@ export const PART5: SeriesPost[] = [
         "p": "One page is enough. Put your skills, your projects and your education. For each project write one line of what you built and one line of the result, only with facts that are true. Do not list tools you have never used. Add the link to the project and to your GitHub."
       },
       {
+        "p": "Put your strongest student project and most relevant work near the top. Adjust the order of projects and skills to the role you are applying for, without changing the facts. A plain layout with clear headings is easier to scan than a design with charts and skill bars. Save it as a PDF with your name in the file name."
+      },
+      {
         "h": "Show how you work in a team"
       },
       {
         "p": "Companies work in teams, so show that you can. Use Git branches, ask for review, write down tasks and mention what you learned from feedback. Programmes with a team workflow, such as our [6 month industrial training](/industrial-training/6-month), practise exactly this on a real project."
       },
       {
+        "p": "If you worked on a group project, be specific about your own part. Say which screens, functions or tests you handled and how you agreed on changes with others. A short example of a disagreement and how you settled it tells more than calling yourself a team player."
+      },
+      {
         "h": "Prepare to explain it"
       },
       {
         "p": "Be ready to answer: why did you build it, what was hard, what would you change? Honest answers are better than perfect ones. If you are looking for a place to apply, read [how to choose an internship](/blog/choose-internship-in-surat-for-it-students) and check our [careers page](/careers). Students of web development can see the plan in [what you learn month by month](/blog/web-development-internship-in-surat-what-you-learn)."
+      },
+      {
+        "p": "Practise a short explanation of your student project that covers the problem, your solution and one lesson. Open the project and walk through it with a friend before the interview. If you used AI tools or online examples, make sure you understand every part you present, because follow-up questions usually go into the details. When you do not know an answer, say so and explain how you would find out."
       },
       {
         "h": "Small details that help"
@@ -444,7 +567,7 @@ export const PART5: SeriesPost[] = [
         "question": "Is it okay to use a tutorial project?",
         "answer": "It is fine to learn from one, but change it and add your own idea before you show it, or it will look the same as many others."
       }
-    ],
+    ]
   },
   {
     slug: "how-long-should-industrial-training-be-3-6-9-months",
@@ -460,7 +583,7 @@ export const PART5: SeriesPost[] = [
     ],
     blocks: [
       {
-        "p": "The right industrial training duration depends on where you start and what you want at the end. Choose 3 months to learn the basics of a domain, 6 months to also work on a real project, and 9 months to go deep and prepare for a career. The right length depends on where you start and what you want at the end. Here is what each one gives you at We3vision."
+        "p": "The right industrial training duration depends on where you start and what you want at the end. Choose 3 months to learn the basics of a domain, 6 months to also work on a real project, and 9 months to go deep and prepare for a career. Here is what each one gives you at We3vision."
       },
       {
         "h": "3 months: a first step"
@@ -469,16 +592,34 @@ export const PART5: SeriesPost[] = [
         "p": "The [3 month industrial training](/industrial-training/3-month) covers the foundations of one domain, practised with a mentor, and ends with a small mini project. It suits students who want to learn the basics and see how a software team works, or who want to test a domain before choosing."
       },
       {
+        "p": "Treat a short plan as focused exploration. Decide in advance what you want to find out, such as whether you enjoy writing code or prefer design and testing. Practise between sessions, because three months pass quickly."
+      },
+      {
+        "p": "At the end, look at your mini project honestly. Can you explain how it works and change a part of it on your own? That answer tells you more about your next step than a certificate does."
+      },
+      {
         "h": "6 months: a real project"
       },
       {
         "p": "The [6 month industrial training](/industrial-training/6-month) adds a team workflow and a real-time project. You plan, build, test and deliver your part, following the software development life cycle and quality practice based on ISO 9001. It suits learners who want real project experience, not only skills."
       },
       {
+        "p": "A project teaches things that exercises cannot. Requirements may be unclear, your code has to fit with other work and a fix in one place can affect another. Expect this, and keep notes on how each problem was solved."
+      },
+      {
+        "p": "This length asks for steady attendance and effort. Before you choose it, check that you can keep up during busy college weeks, since gaps are harder to recover once the team work begins."
+      },
+      {
         "h": "9 months: depth and career"
       },
       {
         "p": "The [9 month industrial training](/industrial-training/9-month) goes deeper into the domain, covers the full life cycle, and gives you a leading part in a real project. The last month includes a final review, interview preparation and introductions to industry contacts. It is the most complete path."
+      },
+      {
+        "p": "Extra time is valuable only if you use it. Choose this path when you are fairly sure about the domain and ready to take responsibility inside a project. Use the longer period to improve weak areas, practise explaining your decisions and build a portfolio you understand fully."
+      },
+      {
+        "p": "A longer plan also needs patience. Some weeks will feel slow, especially while testing, fixing and documenting. These tasks are a normal part of professional software work."
       },
       {
         "h": "How to decide your industrial training duration"
@@ -490,6 +631,12 @@ export const PART5: SeriesPost[] = [
           "Want depth and a strong start to a career: 9 months",
           "Short on time before final year: take the longest plan your schedule allows without hurting your studies"
         ]
+      },
+      {
+        "p": "Try writing one sentence that begins with \"At the end, I want to be able to\". If the sentence is about understanding a domain, a shorter plan may suit you. If it is about showing a working project, look at the longer ones."
+      },
+      {
+        "p": "You can also test your starting point. Build something small without following a tutorial step by step. Where you get stuck shows whether you still need foundations or are ready for project work. The best industrial training duration is one that you can complete with real attention."
       },
       {
         "h": "Things to check about your own situation"
@@ -504,6 +651,12 @@ export const PART5: SeriesPost[] = [
       },
       {
         "p": "No length guarantees a job. Results depend on your effort, your project and how well you can explain your work. You can also begin with a shorter plan and continue later. For a comparison with other formats, read [internship vs industrial training](/blog/internship-vs-industrial-training-difference), and use the [questions to ask before joining](/blog/questions-to-ask-before-joining-internship-or-training-in-surat). Roles and other options are on the [careers page](/careers)."
+      },
+      {
+        "p": "Check your college rules as well. Ask which dates, documents, attendance records or reports your department requires, and confirm them before you enrol. Rules can differ between colleges and courses."
+      },
+      {
+        "p": "Think about daily practicalities too: travel time, access to a suitable computer and a quiet place to practise. Talk with your family about the schedule and the fee, so that support is clear from the start."
       },
       {
         "h": "A note on your own pace"
@@ -531,7 +684,7 @@ export const PART5: SeriesPost[] = [
         "question": "How much does each length cost?",
         "answer": "The fee depends on the domain and the length, and we share it on request. Contact us for the fee of your domain."
       }
-    ],
+    ]
   },
   {
     slug: "questions-to-ask-before-joining-internship-or-training-in-surat",
@@ -561,6 +714,9 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Listen for examples. A strong reply names a likely first task, the skill it builds and how the work becomes harder over time. If the plan changes with each student's level, ask how that level is checked at the start."
+      },
+      {
         "h": "About the people"
       },
       {
@@ -570,6 +726,9 @@ export const PART5: SeriesPost[] = [
           "How many students are in a batch?",
           "Whom do I contact when I am stuck?"
         ]
+      },
+      {
+        "p": "The person who sells the programme may not be the person who teaches it. Ask to meet or speak with the mentor, even briefly. Notice whether they ask about your current skills, and whether they explain things in words you can follow. Also ask who takes over if your mentor is away."
       },
       {
         "h": "About the money"
@@ -586,6 +745,9 @@ export const PART5: SeriesPost[] = [
         "p": "Our industrial training is fee-based, and the fee depends on the domain and the length. We share it on request so there is no surprise."
       },
       {
+        "p": "Ask when each payment is due, whether a receipt is given and under which conditions any amount is returned. Read the written terms before you pay, and share them with a parent or someone you trust. A verbal assurance is hard to rely on later, so request that every important promise appears in the document."
+      },
+      {
         "h": "About time and place"
       },
       {
@@ -595,6 +757,9 @@ export const PART5: SeriesPost[] = [
           "Is it at the office, online or mixed?",
           "How long does the programme run?"
         ]
+      },
+      {
+        "p": "Mention your exam dates and any fixed commitments at the first conversation. Ask how missed days are handled and whether you can make up the work. For online or mixed programmes, check which sessions are live, which are recorded and what equipment or internet connection you need at home."
       },
       {
         "h": "About the result"
@@ -611,10 +776,19 @@ export const PART5: SeriesPost[] = [
         "p": "Be careful with anyone who promises a job without conditions. A good provider talks about skills and projects, not guarantees."
       },
       {
+        "p": "Ask who owns the work you create and what you are allowed to publish. Some projects contain client information that must stay private. In that case, ask whether you can describe your role, show a sample version or build a separate practice project for your portfolio."
+      },
+      {
         "h": "Do your own check of the internship questions"
       },
       {
         "p": "Look at the company's website, read about its services and look at the work it does. See our [software company in Surat](/software-company-in-surat) page as an example of what to read. For a wider view, read [how to choose an internship](/blog/choose-internship-in-surat-for-it-students), see the plans for [3 months](/industrial-training/3-month), [6 months](/industrial-training/6-month) and [9 months](/industrial-training/9-month), or ask about open roles on the [careers page](/careers) and [internship in Surat](/internship-in-surat)."
+      },
+      {
+        "p": "Compare what you are told with what you can see. The address, contact details, written plan and description of services should agree with one another. If possible, speak to a past student and ask what happened in an ordinary week, how quickly doubts were solved and whether anything differed from the first discussion."
+      },
+      {
+        "p": "Choose the internship questions that matter most to your situation and ask those first. A student with a tight college timetable may start with hours and leave, while a final year student may start with the project and the report. You can always send the remaining questions by message afterwards."
       },
       {
         "h": "Write the answers down"
@@ -642,7 +816,7 @@ export const PART5: SeriesPost[] = [
         "question": "Is a certificate enough?",
         "answer": "A certificate helps, but a finished project and the skills behind it matter more when you apply for a job."
       }
-    ],
+    ]
   },
   {
     slug: "how-to-choose-a-web-development-company-in-surat",
@@ -667,10 +841,16 @@ export const PART5: SeriesPost[] = [
         "p": "Ask to see sites they have built and open them yourself. Check if they load fast, look clean and work on a phone. Ask what the company's part in each project was. A company that builds many types of sites should show something close to what you need. You can see our own work on the [web development](/webdev) page."
       },
       {
+        "p": "Try the tasks a visitor would try, such as finding a service, filling in a form or opening a product. Where possible, ask to speak with a past client about how problems were handled. A polished picture in a presentation tells you much less than a live site you can use yourself."
+      },
+      {
         "h": "2. Ask about the process"
       },
       {
         "p": "A good team explains the steps: understanding your goal, planning, design, building, testing, launch and support. If they start building before they ask about your business, expect problems later."
+      },
+      {
+        "p": "Find out what is expected from you as well. Text, photos, product details and quick approvals often decide whether a project stays on schedule. Ask at which points you can review the work and what happens if you want a change after a stage is approved."
       },
       {
         "h": "3. Check communication"
@@ -682,6 +862,9 @@ export const PART5: SeriesPost[] = [
           "How will they share progress: calls, messages, a task board?",
           "Do they explain things in simple words?"
         ]
+      },
+      {
+        "p": "Notice how the first conversation goes. A useful partner asks about your customers and goals, admits when something needs checking and tells you if an idea may not work. Agree on how decisions will be recorded, so that nobody has to rely on memory later."
       },
       {
         "h": "4. Understand ownership"
@@ -696,6 +879,9 @@ export const PART5: SeriesPost[] = [
         "p": "A good company can explain why it suggests one tool over another in terms of your needs, not only its own habits."
       },
       {
+        "p": "Ask whether the suggested tools are widely used, whether another developer could maintain the site and which parts carry recurring licence fees. You should also know how to edit common content yourself, and whether training or a short guide is included."
+      },
+      {
         "h": "6. Plan for after launch"
       },
       {
@@ -704,6 +890,9 @@ export const PART5: SeriesPost[] = [
           "How are updates and backups handled?",
           "What does support cost and how is it asked for?"
         ]
+      },
+      {
+        "p": "Separate three things in writing: fixing faults in the delivered work, routine maintenance and new features. People often use the word support for all of them, which leads to misunderstandings. Ask how urgent problems, such as a site that is down, are reported and handled."
       },
       {
         "h": "7. Get the scope and terms written down"
@@ -719,6 +908,23 @@ export const PART5: SeriesPost[] = [
       },
       {
         "p": "Related reading: [how long a website or app takes to build](/blog/how-long-does-a-website-or-app-take-to-build) and [what to ask a software company before you hire it](/blog/questions-to-ask-a-software-company-before-hiring). About our company, see the [software company in Surat](/software-company-in-surat) page."
+      },
+      {
+        "p": "Check the payment stages, how extra requests are priced and what happens if either side needs to stop the project. Make sure you know which files and access details are handed over at the end."
+      },
+      {
+        "p": "Ask also what is done to keep pages fast on ordinary phones, and whether basic measurement of visits and enquiries will be set up."
+      },
+      {
+        "p": "Watch for warning signs while you compare."
+      },
+      {
+        "ul": [
+          "Promises of a fixed position in search results.",
+          "A price given without any questions about your needs.",
+          "Reluctance to say who owns the accounts and files.",
+          "Pressure to decide before you have read the terms."
+        ]
       },
       {
         "h": "Compare each web development company"
@@ -746,7 +952,7 @@ export const PART5: SeriesPost[] = [
         "question": "Who should own my website?",
         "answer": "You should. Make sure your domain, hosting account and content are in your name and agreed in writing."
       }
-    ],
+    ]
   },
   {
     slug: "how-long-does-a-website-or-app-take-to-build",
@@ -779,6 +985,12 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Some stages can overlap. Content can be written while screens are designed, for example. Others depend on an earlier decision. Development of a page is risky if its purpose and design are still being discussed."
+      },
+      {
+        "p": "Each stage should end with something you can check, such as a list of pages, an approved design or a working version on a test address. These checkpoints show real progress and reveal misunderstandings while they are still easy to correct."
+      },
+      {
         "h": "What makes it longer"
       },
       {
@@ -793,6 +1005,12 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Changes are a normal part of any project. The problem starts when they arrive without being recorded. A small request can touch design, data and testing at once. Before approving it, ask what else it affects and whether it can wait for a later release."
+      },
+      {
+        "p": "Unknown systems are another common reason. If your project must connect to older software, share access details and documentation early, so the team can check what is possible."
+      },
+      {
         "h": "What helps it go faster"
       },
       {
@@ -805,10 +1023,22 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "A short brief can answer a few simple questions. What does your business do? Who will use the site or app? What should they be able to do? Which examples do you like, and why? What must be ready first?"
+      },
+      {
+        "p": "Group your comments at each review and send them together. Scattered messages through several channels are easy to miss or contradict. One agreed list keeps everyone working from the same page."
+      },
+      {
         "h": "A website and an app are different"
       },
       {
         "p": "A simple company website has fewer moving parts. An app has more to design and test: different phones, screen sizes, accounts and often a server behind it. Apps for Android and iPhone also have a review step in the app stores. You can read about our [mobile app development](/mobile) and [web development](/webdev) services to see what each involves."
+      },
+      {
+        "p": "Features matter more than labels. A website with logins, payments and a dashboard can be more involved than a very simple app. When you compare estimates, compare the list of features, the devices to be supported and the testing included."
+      },
+      {
+        "p": "For an app, also plan for the store listing, privacy information and developer accounts. Store review is outside the control of your development team, so leave room for questions or requested changes."
       },
       {
         "h": "Start small, then grow"
@@ -817,10 +1047,22 @@ export const PART5: SeriesPost[] = [
         "p": "Many businesses launch a first version with the most important features and improve it with real feedback. This lowers risk and shows results sooner. Ask your company to separate what is needed now from what can wait."
       },
       {
+        "p": "To choose the first version, sort your ideas into three groups: needed at launch, useful soon and possible later. The first group should let a visitor or user complete the main task from start to finish."
+      },
+      {
+        "p": "Smaller does not mean careless. The first release still needs testing, security basics, clear content and a way to fix problems."
+      },
+      {
         "h": "Ask for the plan in writing"
       },
       {
         "p": "Any timeline given before the scope is clear is a guess. Ask for stages, dates and what you must provide, and for what happens when something changes. For help choosing a partner, read [how to choose a web development company](/blog/how-to-choose-a-web-development-company-in-surat), and see [what to ask a software company](/blog/questions-to-ask-a-software-company-before-hiring)."
+      },
+      {
+        "p": "A written plan also makes delays easier to discuss. When a date moves, you can see which stage changed, what caused it and what depends on it. Agree how often you will receive updates and who your contact person is."
+      },
+      {
+        "p": "Keep the plan current. Website development time is an estimate that improves as unknowns are settled. If your own deadline is fixed, such as a launch event or a season, say so at the start. The team can then suggest what to include first."
       },
       {
         "h": "Your part of the work"
@@ -848,7 +1090,7 @@ export const PART5: SeriesPost[] = [
         "question": "Is an app slower than a website?",
         "answer": "Usually, yes, because an app has more to design and test and may need store review. The exact time depends on the features."
       }
-    ],
+    ]
   },
   {
     slug: "questions-to-ask-a-software-company-before-hiring",
@@ -877,6 +1119,9 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Ask for an example that resembles your problem, not only your industry. A booking process, an approval flow or a connection to existing software may matter more than the type of business. When confidentiality prevents a demonstration, ask the team to explain the difficulties and decisions in general terms."
+      },
+      {
         "h": "About the team"
       },
       {
@@ -887,10 +1132,16 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Ask what happens if a key person leaves or is unavailable during your project. Shared documentation, a common code repository and more than one person who understands the work reduce that risk. Agree how often you will meet and who on your side can approve decisions."
+      },
+      {
         "h": "About the process"
       },
       {
         "p": "Good teams follow a clear life cycle: requirements, planning, design, development, testing, deployment and maintenance. Ask them to explain how they follow it and how you can see progress. Some companies also follow a quality standard such as ISO 9001. If they do, ask what it changes in the daily work, for example written requirements, reviews, test records and change tracking."
+      },
+      {
+        "p": "Ask what you will receive at each stage. This might be a written requirement list, screen designs, a working preview or a test report. Regular previews let you correct misunderstandings while they are still easy to change."
       },
       {
         "h": "About ownership and security"
@@ -904,6 +1155,9 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Check how outside libraries, paid services and any reused components are licensed. Find out who can see your data during development and whether test copies contain real customer details. Ask how access is removed when the project or a team member's involvement ends."
+      },
+      {
         "h": "About testing and launch"
       },
       {
@@ -912,6 +1166,9 @@ export const PART5: SeriesPost[] = [
           "Who finds the bugs, and who pays to fix them?",
           "How is the launch done, and what is the plan if something fails?"
         ]
+      },
+      {
+        "p": "Plan your own acceptance check as well. List the everyday tasks the software must complete and ask your staff to try them with realistic examples. Agree what counts as a bug and what counts as a new request, and decide who gives the final approval before launch."
       },
       {
         "h": "About changes and support"
@@ -925,10 +1182,19 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Ask what ongoing costs to expect, such as hosting, third-party services and maintenance. Confirm what you receive if you move to another provider, including the code, the data, the documentation and the login details. It is easier to agree on a calm handover before any disagreement exists."
+      },
+      {
         "h": "How to hire a software company with confidence"
       },
       {
         "p": "Look for plain, specific answers. Be careful when everything is \"no problem\" without detail. Read more about our team on the [software company in Surat](/software-company-in-surat) page, and use the [web development checklist](/blog/how-to-choose-a-web-development-company-in-surat) for sites. If you are planning a larger build, [how long a project takes](/blog/how-long-does-a-website-or-app-take-to-build) explains what affects the schedule."
+      },
+      {
+        "p": "Prepare a short brief before the first meeting. Describe the problem, the people who will use the system, the tasks they need to finish and the tools you already use. Send the same brief to each team. Their follow-up questions will show how carefully they have read it and where your own plan still has gaps."
+      },
+      {
+        "p": "After each meeting, note what was answered clearly and what was postponed. Compare the notes with a colleague who will also depend on the software."
       },
       {
         "h": "Trust, but verify"
@@ -956,7 +1222,7 @@ export const PART5: SeriesPost[] = [
         "question": "Is a fixed price better than hourly work?",
         "answer": "It depends on how clear the scope is. A clear scope suits a fixed plan, while changing work may suit regular reviews. Ask the company which one fits your project."
       }
-    ],
+    ]
   },
   {
     slug: "ai-for-small-business-where-to-start",
@@ -981,10 +1247,19 @@ export const PART5: SeriesPost[] = [
         "p": "Look for work that is repeated, based on text and not risky if a draft is imperfect. Good examples are replying to common customer questions, summarising meeting notes, drafting product descriptions, sorting incoming enquiries and preparing first drafts of emails. Avoid starting with decisions that affect money or safety."
       },
       {
+        "p": "Ask your team which job they repeat most and enjoy least. Then check three things: whether examples of good output exist, whether someone can quickly judge a draft and whether the task can still be done by hand if the tool is unavailable."
+      },
+      {
         "h": "Write down how it works today"
       },
       {
         "p": "List the steps, who does them and how long they take. Without this, you cannot tell if AI made things better. Measure for a week or two before you change anything."
+      },
+      {
+        "p": "Collect a few real examples as well, including one easy case and one difficult case. Describe what a good result looks like, such as the tone of a reply or the details a summary must include. These notes later help you judge the tool fairly."
+      },
+      {
+        "p": "Note what happens when the task goes wrong today, such as a late reply or a missed detail. That shows which part matters most to improve."
       },
       {
         "h": "Test one tool on a small scale"
@@ -998,10 +1273,16 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Give clear instructions and some background, then compare several attempts rather than judging from one answer. Time the whole job, including checking and correcting. A fast draft that needs heavy rewriting may not save anything."
+      },
+      {
         "h": "Keep a human check"
       },
       {
         "p": "AI can be wrong or sound sure when it is wrong. Someone should read the output before it reaches a customer, especially at the beginning. Over time, you learn which tasks are safe to automate more."
+      },
+      {
+        "p": "Make the review specific. The checker should confirm names, dates, prices, promises and anything stated as a fact. For customer chat, offer an easy way to reach a person, and read some conversations regularly to find confusing or wrong answers."
       },
       {
         "h": "Mind your data"
@@ -1010,10 +1291,16 @@ export const PART5: SeriesPost[] = [
         "p": "Know what you are sending to a tool. Do not paste private data, passwords or confidential documents into a tool without checking how it stores and uses them. Read the terms, and ask your provider if you are unsure."
       },
       {
+        "p": "Create a short rule for staff that says which information may be entered into which tool. Use business accounts that you control instead of personal logins, and remove access when someone leaves. If customer data is involved, check the legal duties that apply to your business."
+      },
+      {
         "h": "When custom work makes sense"
       },
       {
         "p": "If a ready tool does not fit, a small custom solution can connect AI to your own data, such as a chatbot that answers from your own documents, or an automation that links your forms, email and sheets. Our [AI services](/ai) page explains what this involves. If it needs a full system, see [software development](/software-company-in-surat)."
+      },
+      {
+        "p": "Before asking for a quote, prepare your task description, sample documents without private details and a list of the systems involved. Ask what ongoing costs to expect, who updates the information the tool relies on and how you can switch it off or move to another provider. Start with a limited version that handles the common cases, and leave unusual ones to your team until you trust the results."
       },
       {
         "h": "Grow step by step"
@@ -1047,13 +1334,13 @@ export const PART5: SeriesPost[] = [
         "question": "Will AI replace my staff?",
         "answer": "It can take over some repeated tasks, but people still need to check, decide and talk to customers. Treat it as a helper for your team."
       }
-    ],
+    ]
   },
   {
     slug: "local-seo-for-business-in-surat-what-to-fix-first",
     category: "Business in Surat",
-    title: "Why Local SEO Matters for a Business in Surat, and What to Fix First",
-    summary: "Local SEO helps nearby customers find you. Fix your Google Business Profile, keep your name, address and phone the same everywhere, ask for reviews and check your site speed.",
+    title: "Local SEO for Business in Surat: What to Fix First",
+    summary: "Local SEO helps nearby customers find you. Fix your Google profile, keep contact details the same everywhere, ask for reviews and speed up your site.",
     tags: [
       "Local SEO",
       "Google Business Profile",
@@ -1066,10 +1353,16 @@ export const PART5: SeriesPost[] = [
         "p": "Local SEO helps people near you find your business when they search on Google, so it matters for any shop, clinic, school or service in Surat. Start with your Google Business Profile, then keep your name, address and phone the same everywhere, ask real customers for reviews and make your website fast on a phone."
       },
       {
-        "h": "Why it matters"
+        "h": "Why local SEO matters"
       },
       {
         "p": "Many searches have a place in mind, such as \"near me\" or a city name. People who search this way are often ready to visit or call. If your business is not shown clearly, they will find someone else."
+      },
+      {
+        "p": "It is different from reaching a national audience. Distance, relevance and how well known a business is can all affect which results appear. You cannot change where a searcher stands, but you can make your information complete, accurate and useful."
+      },
+      {
+        "p": "Start with the basics before spending on advertising. If an advert sends people to wrong hours or an old phone number, the money is wasted."
       },
       {
         "h": "1. Claim and complete your Google Business Profile"
@@ -1085,10 +1378,22 @@ export const PART5: SeriesPost[] = [
         ]
       },
       {
+        "p": "Use your real business name, without extra keywords added to it. Choose categories that describe what you actually do. List your services or products where the profile allows it, and keep the descriptions factual."
+      },
+      {
+        "p": "Check who has access to the profile. It should be controlled by an account that belongs to your business, not only by a former employee or an outside helper."
+      },
+      {
         "h": "2. Keep your name, address and phone the same (NAP)"
       },
       {
         "p": "Write your business name, address and phone number in exactly the same way on your website, your profile and the directories you use. Different spellings confuse both people and search engines. Fix the places where it is wrong or old."
+      },
+      {
+        "p": "Make one master record with the correct name, address, phone number, website and hours. Copy from it whenever you create or edit a listing. This is especially useful after a move or a change of number."
+      },
+      {
+        "p": "Search for your business name and your old details to find forgotten listings. Update them, or ask the site owner to correct or remove them. Close duplicates where the platform provides a way to do it."
       },
       {
         "h": "3. Ask for reviews and reply to them"
@@ -1097,10 +1402,19 @@ export const PART5: SeriesPost[] = [
         "p": "Ask happy customers to leave an honest review, and reply to all of them politely, including the bad ones. Never buy or write fake reviews. They break the rules and damage trust."
       },
       {
+        "p": "Ask soon after a good visit or a completed job, while the experience is fresh. Share a direct review link or a small card with a code, so the step is easy. Do not offer gifts in exchange for reviews."
+      },
+      {
+        "p": "In replies, stay calm and avoid sharing private customer details. For a complaint, acknowledge the concern and offer a direct way to sort it out."
+      },
+      {
         "h": "4. Make your website fast and easy on a phone"
       },
       {
         "p": "Most local searchers use a phone. A site that loads slowly or is hard to read on a small screen loses visitors. Compress your images, keep the pages simple and put your phone number and address where people can see them. If you need help, see our [web development](/webdev) page."
+      },
+      {
+        "p": "Try the site yourself on mobile data while standing outside your shop or office. Can you tap to call, open directions and see the opening hours without zooming? Send the contact form once to confirm that the message reaches you."
       },
       {
         "h": "5. Write pages for real questions"
@@ -1109,16 +1423,31 @@ export const PART5: SeriesPost[] = [
         "p": "Add clear pages about your services and the areas you serve, and answer the common questions of your customers in plain words. Our [SEO services](/seo) page explains this work in more detail."
       },
       {
+        "p": "Good topics come from daily conversations. What do people ask on the phone before visiting? Do they want to know about parking, appointments, delivery areas or the documents to bring? Answer these clearly."
+      },
+      {
+        "p": "If you serve several areas, write something useful about each one only where you have real information to share. Copied pages with only the area name changed help nobody."
+      },
+      {
         "h": "6. Measure and keep going"
       },
       {
         "p": "Check how many calls, direction requests and visits you get, and note what changes. Local SEO is slow, steady work and not a one-day fix. If your site is old or hard to update, read [how to choose a web development company](/blog/how-to-choose-a-web-development-company-in-surat) before you rebuild it."
       },
       {
+        "p": "Keep a simple monthly record, and ask new customers how they found you. Compare similar periods, since festivals, holidays and seasons can change demand. Use what you learn to decide the next improvement."
+      },
+      {
         "h": "A short weekly routine"
       },
       {
         "p": "Once the basics are done, spend a little time every week: add a new photo, answer new reviews, check that your hours are right and look at which searches bring people to you. Add a short post about an offer or an event when you have one. Small and regular care keeps your profile fresh, and a fresh profile is more useful to customers who are choosing between nearby options."
+      },
+      {
+        "p": "Give this routine to a named person and keep a short checklist. If that person is away, someone else should be able to follow it. Consistency matters more than doing many things at once."
+      },
+      {
+        "p": "Next step: if you are not sure what to fix first, contact the We3vision team in Surat and share your website and business profile."
       }
     ],
     faq: [
@@ -1134,6 +1463,6 @@ export const PART5: SeriesPost[] = [
         "question": "Do I need a website if I have a Google Business Profile?",
         "answer": "It is strongly recommended. A website gives customers more detail and gives you a place you own and control."
       }
-    ],
-  },
+    ]
+  }
 ];

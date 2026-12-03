@@ -418,3 +418,8 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 ## Open after the blog posting hardening (2026-12-02)
 - If an upload or save still fails on the live admin, read the exact new message (and Admin > Alerts: "Saving a blog article" / "Uploading a picture (admin)") to see the real cause. Needs a push to go live.
 - Admin speed (v219): the biggest remaining gain is the database region (Supabase is in Sydney, ~370 ms per query). Move the project to Mumbai (ap-south-1) or Singapore and update DATABASE_URL / DIRECT_URL (owner action). Also open: the admin still loads the whole website CSS (globals.css, 222 KB) in the browser.
+
+## Blog repair (2026-12-03)
+- Done: all 68 articles score 100 (2026-12-03). The 12 code articles go live with a push.
+- The AI agents playbook quotes McKinsey and Gartner figures from before this task: not verified, the owner should check them against the sources.
+- Admin upload/publish problem: needs the exact error or a signed-in try on the live admin.
