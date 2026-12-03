@@ -51,15 +51,10 @@
 .sha-link.is-go span { animation: sha-go 0.65s linear infinite; }
 @keyframes sha-go { 0% { left: 0; opacity: 1; } 100% { left: calc(100% - 11px); opacity: 1; } }
 .sha-log { margin: 0; padding: 16px 20px 18px; min-height: 150px; border-top: 1px solid var(--sa-l); font: 400 0.92rem/1.75 ui-monospace, Menlo, monospace; color: var(--sa-a); white-space: pre-wrap; }
-.sha-sec { margin-top: 120px; }
 .sha-file { display: inline-block; margin: 0 0 14px; font: 500 0.95rem ui-monospace, Menlo, monospace; color: var(--sa-b); }
 .sha-file::before { content: "▸ "; }
 .sha h2 { margin: 0 0 12px; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; color: #fff; white-space: pre-line; }
 .sha-sub { max-width: 640px; font-size: 1.125rem; line-height: 1.65; color: var(--sa-m); margin: 0 0 26px; }
-.sha-readme { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; margin-top: 100px; padding: 34px 36px; border: 1px solid var(--sa-l); border-radius: 14px; background: var(--sa-p); width: min(1240px, 100% - 64px); }
-.sha-readme p { font-size: 1.125rem; line-height: 1.75; color: var(--sa-m); margin: 0 0 16px; }
-.sha-readme .sha-lead { font-size: 1.5rem; line-height: 1.5; color: #fff; letter-spacing: -0.015em; }
-.sha-readme code { padding: 2px 8px; border-radius: 5px; background: hsl(calc(var(--th) + 356) calc(55% * var(--ts)) 58% / 0.14); color: var(--sa-a); font: 500 0.9em ui-monospace, Menlo, monospace; }
 .sha-rail-wrap { margin-top: 10px; }
 .sha-rail { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; scrollbar-width: none; }
 .sha-rail::-webkit-scrollbar { display: none; }
@@ -71,7 +66,6 @@
 .sha-rail-ctl { display: flex; align-items: center; gap: 14px; font: 400 0.95rem ui-monospace, monospace; color: var(--sa-m); }
 .sha-rail-ctl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--sa-l); background: none; color: var(--sa-t); font-size: 1.125rem; cursor: pointer; }
 .sha-rail-ctl button:hover { border-color: var(--sa-a); color: var(--sa-a); }
-.sha-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
 .sha-npm pre { margin: 0; padding: 18px 20px; min-height: 330px; font: 400 1rem/1.8 ui-monospace, Menlo, monospace; color: var(--sa-a); white-space: pre-wrap; }
 .sha-pass { margin: 0; padding: 14px 20px; font: 400 1rem ui-monospace, monospace; color: var(--sa-m); border-bottom: 1px solid var(--sa-l); }
 .sha-pass b { padding: 2px 8px; border-radius: 4px; background: hsl(130 55% 40%); color: #fff; font-weight: 600; margin-right: 8px; }

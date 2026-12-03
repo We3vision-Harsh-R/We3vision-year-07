@@ -1,3 +1,4 @@
+import "@/styles/tech-tags.css";
 import { Reveal } from "../reveal";
 import { TechBoard, TechSpace, AiTags } from "../lazy";
 import { ToolsVariant } from "../lazy";

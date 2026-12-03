@@ -1,4 +1,5 @@
 import "@/styles/office.css";
+import "@/styles/avatar.css";
 import type { CSSProperties } from "react";
 import { GuideFrontG } from "./avatar";
 

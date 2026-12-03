@@ -95,6 +95,9 @@ const nextConfig: NextConfig = {
         source: `/${dir}/:path*`,
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" }],
       })),
+      // the browser icons are addressed with a hash of their content (/icon.png?3c4b70046c8232ba): a changed icon has a new address, so they can be kept for a year
+      ...["/icon.png", "/apple-icon.png"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] })),
+      { source: "/manifest.webmanifest", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       { source: "/data/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }] },
       {
         // Admin + draft preview must never be indexed or cached.

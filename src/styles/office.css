@@ -367,36 +367,6 @@
   aspect-ratio: 16 / 9;
   container-type: inline-size;
 }
-.ob-head {
-  position: absolute;
-  top: 4%;
-  left: 3%;
-  z-index: 4;
-  max-width: 34%;
-}
-.ob-chip {
-  display: inline-flex;
-  padding: 0.35em 1em;
-  border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.35);
-  border-radius: 999px;
-  background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.1);
-  color: var(--g-a);
-  font-size: clamp(0.875rem, 1.05cqw, 0.9rem);
-  font-weight: 500;
-}
-.ob-head h2 {
-  margin: 0.5em 0 0;
-  padding-bottom: 0.1em;
-  font-size: clamp(1.4rem, 2.6cqw, 2.9rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.06;
-  white-space: pre-line;
-  background-image: linear-gradient(0deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47%) 0%, hsl(calc(var(--th) + 351.38) calc(40.21% * var(--ts)) 19.02%) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .ob-stage {
   position: absolute;
   inset: 0;
@@ -419,18 +389,6 @@
   z-index: 4;
   max-width: 24cqw;
   font-size: clamp(0.875rem, 1.1cqw, 0.95rem);
-}
-.ob-arms > g:nth-child(1) {
-  animation: ob-idle 3.4s ease-in-out infinite alternate;
-}
-.ob-arms > g:nth-child(2) {
-  animation: ob-idle 3.4s ease-in-out infinite alternate-reverse;
-}
-.ob[data-phase="coding"] .ob-arms > g:nth-child(1) {
-  animation: ob-tap 0.17s ease-in-out infinite alternate;
-}
-.ob[data-phase="coding"] .ob-arms > g:nth-child(2) {
-  animation: ob-tap 0.21s ease-in-out infinite alternate-reverse;
 }
 @keyframes ob-idle {
   to {
@@ -1013,38 +971,6 @@
   background: var(--g-a);
   box-shadow: 0 0 12px var(--g-a);
   transition: width 0.1s linear;
-}
-.ob-eg {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6cqw;
-  margin-left: 1.4cqw;
-  color: var(--g-w);
-  font-size: clamp(0.875rem, 0.95cqw, 0.875rem);
-}
-.ob-eg span {
-  opacity: 0.6;
-}
-.ob-eg button {
-  padding: 0.25cqw 1cqw;
-  border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3);
-  border-radius: 999px;
-  background: rgba(10, 6, 18, 0.6);
-  color: #fff;
-  font-size: inherit;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-}
-.ob-eg button:hover:not(:disabled) {
-  border-color: var(--g-a);
-  background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.15);
-}
-.ob-eg button:disabled {
-  opacity: 0.4;
-}
-.ob-note {
-  display: none;
 }
 .ws-root {
   --a: hsl(calc(var(--th) + var(--wo, 354)) calc(88% * var(--ts)) 58%);
@@ -1927,14 +1853,6 @@
     flex-direction: column;
     aspect-ratio: auto;
   }
-.ob-head {
-    position: static;
-    max-width: none;
-    padding: 0 1rem 0.75rem;
-  }
-.ob-head h2 {
-    font-size: 1.9rem;
-  }
 .ob-screenwrap {
     position: relative;
     top: auto;
@@ -2007,31 +1925,15 @@
     animation: none !important;
   }
 }
-.ob[data-phase="coding"] .rg-body {
-  animation: rg-type 0.34s ease-in-out infinite alternate;
-}
 @keyframes rg-type {
   to {
     transform: translateY(-3px);
   }
 }
-.ob[data-talk="1"] .rg-head {
-  animation: rg-talk 0.24s ease-in-out infinite alternate;
-}
 @keyframes rg-talk {
   to {
     translate: 0 -4px;
   }
-}
-.ob-hand {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-}
-.ob[data-phase="coding"] .ob-hand-l {
-  animation: ob-press 0.17s ease-in-out infinite alternate;
-}
-.ob[data-phase="coding"] .ob-hand-r {
-  animation: ob-press 0.21s ease-in-out infinite alternate-reverse;
 }
 @keyframes ob-press {
   from {
@@ -2040,12 +1942,6 @@
   to {
     transform: translateY(3px) rotate(2deg);
   }
-}
-.ob-cast[data-on="true"] path {
-  animation: ob-cast 1.2s ease-in-out infinite;
-}
-.ob-cast[data-on="true"] path:nth-child(2) {
-  animation-delay: 0.2s;
 }
 @keyframes ob-cast {
   50% {
@@ -2236,9 +2132,6 @@
 .ob-url {
   font-size: max(0.875rem, 1.4cqw);
 }
-.ob[data-phase="coding"] .dg-head {
-  animation: dg-nod 0.9s ease-in-out infinite alternate;
-}
 @keyframes dg-nod {
   from {
     transform: rotate(4deg) translate(2px, 0);
@@ -2246,15 +2139,6 @@
   to {
     transform: rotate(7deg) translate(4px, 3px);
   }
-}
-.ob[data-talk="1"] .dg-head {
-  animation: rg-talk 0.24s ease-in-out infinite alternate;
-}
-.ob[data-phase="coding"] .dg-fore {
-  animation: dg-type 0.2s ease-in-out infinite alternate;
-}
-.ob[data-phase="coding"] .dg-arm {
-  animation: dg-type2 0.34s ease-in-out infinite alternate;
 }
 @keyframes dg-type {
   from {

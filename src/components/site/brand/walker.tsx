@@ -1,3 +1,4 @@
+import "@/styles/avatar.css";
 /** A side-view walker for the chapter road: human proportions (about seven heads tall), a real gait (hip, knee, ankle, opposite arm swing, body bob),
  *  a profile face with nose, ear, brow, blinking eye and a small smile. It faces right. The steps run while an ancestor has .is-walking (see globals.css, bdvw-). */
 export function Walker({ className }: { className?: string }) {

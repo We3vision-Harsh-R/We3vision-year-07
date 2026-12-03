@@ -78,8 +78,6 @@
 .bdv-arrow { display: inline-block; font-size: 1.125rem; letter-spacing: 0; text-transform: none; color: var(--b-a); animation: bdv-nudge 1.6s ease-in-out infinite; }
 @keyframes bdv-nudge { 50% { transform: translateX(14px); } }
 .bdv-chap { position: relative; flex: none; width: min(1000px, 66vw); height: min(640px, 76vh); padding: 38px 44px; border: 1px solid var(--b-line); border-radius: 26px; background: var(--b-panel); overflow: hidden; }
-.bdv-chap-n { position: absolute; right: 10px; top: -40px; font-size: 21rem; font-weight: 600; line-height: 1; letter-spacing: -0.07em; color: transparent; -webkit-text-stroke: 1.5px var(--b-line); pointer-events: none; will-change: transform; }
-.bdv-chap-b { position: relative; z-index: 2; }
 .bdv-chap-t { margin: 0 0 10px; font-size: 2.2rem; line-height: 1.12; letter-spacing: -0.025em; color: #fff; max-width: 760px; }
 .bdv-chap-lead { margin: 0 0 22px; font-size: 1.125rem; color: var(--b-mute); max-width: 700px; }
 .bdv-chap ul { list-style: none; margin: 0; padding: 0; column-gap: 40px; }
@@ -90,7 +88,6 @@
 .bdv-rail-top { display: flex; align-items: baseline; gap: 18px; margin-bottom: 12px; }
 .bdv-rail-n { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--b-a); font-variant-numeric: tabular-nums; }
 .bdv-rail-t { font-size: 1.0625rem; color: var(--b-ink); }
-.bdv-rail-bar { height: 3px; background: var(--b-line); border-radius: 2px; overflow: hidden; }
 .bdv-rail-fill { display: block; height: 100%; background: var(--b-a); transform: scaleX(0); transform-origin: 0 50%; }
 .bdv-rail-ticks { display: flex; justify-content: space-between; margin-top: -8px; }
 .bdv-rail-ticks i { width: 13px; height: 13px; border-radius: 50%; background: hsl(calc(var(--th) + 312) 45% 8%); border: 2px solid var(--b-line); transition: color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s, fill 0.3s, stroke 0.3s, filter 0.3s; }
@@ -203,7 +200,6 @@
 .bdv-line { box-shadow: inset 0 1px 0 hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.12); will-change: transform, opacity; }
 .bdv-belt li { background: var(--b-card); }
 .bdv-line-n { -webkit-text-stroke-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.55); }
-.bdv-chap-n { -webkit-text-stroke-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.22); font-size: 18rem; top: -20px; }
 .bdv-orbit circle,
 .bdv-orbit line,
 .bdv-orbit path { stroke: hsl(calc(var(--th) + 340) calc(70% * var(--ts)) 82%); }
@@ -272,7 +268,6 @@
 .bdv-road { position: relative; height: 22px; margin-top: 78px; border-radius: 12px; background: linear-gradient(180deg, hsl(calc(var(--th) + 347) calc(58% * var(--ts)) 8%), hsl(calc(var(--th) + 347) calc(58% * var(--ts)) 12%)); border: 1px solid var(--b-line); }
 .bdv-road-dash { position: absolute; left: 14px; right: 14px; top: 50%; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.55) 0 20px, transparent 20px 40px); }
 .bdv-rail-fill { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(90deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.05), hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.35)); transform: scaleX(0); transform-origin: 0 50%; }
-.bdv-rail-bar { display: none; }
 .bdv-rail-ticks { position: absolute; inset: 0; display: flex; justify-content: space-around; align-items: center; margin: 0; pointer-events: none; }
 .bdv-rail-ticks i { width: 12px; height: 12px; margin: 0; z-index: 2; }
 .bdv-flag { position: absolute; right: 6px; bottom: 100%; width: 34px; height: 51px; margin-bottom: -4px; fill: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.85); stroke: hsl(calc(var(--th) + 340) calc(70% * var(--ts)) 86%); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }

@@ -252,11 +252,6 @@
   color: #fff;
   font-weight: 600;
 }
-.to2-hint {
-  margin: 0;
-  color: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 90% / 0.7);
-  font-size: 1rem;
-}
 .to2-card {
   --card-bg: hsl(calc(var(--th) + 347) calc(46% * var(--ts)) 9%);
   position: absolute;

@@ -1,3 +1,4 @@
+import "@/styles/service-strip.css";
 import { RelatedLinks } from "../modern/related-links";
 import { RelatedVariant } from "../modern/related-variants";
 import { variantOf } from "../modern/variant-table";

@@ -2251,3 +2251,14 @@ html body .vfo {
     height: calc(100svh * 3.6);
   }
 }
+
+@media (max-width: 1023px) {
+.mp-seo-sw-r button {
+    position: relative;
+  }
+.mp-seo-sw-r button::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+}

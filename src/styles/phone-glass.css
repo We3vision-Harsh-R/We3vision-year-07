@@ -187,9 +187,6 @@
 /* pgl-c (2026-11-11, owner: "About/Contact pages"): the contact page was two columns on a phone (the form ran off the right edge): one column now, and the
    address cards and the form are frosted glass with a corner glow. */
 @media (max-width: 900px) {
-  :root:root .hb2-ct-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (max-width: 1023.98px) {
   :root:root .hb2-ct-card,

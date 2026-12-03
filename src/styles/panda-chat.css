@@ -396,13 +396,6 @@
   font-weight: 600;
   color: #fff;
 }
-.pd-msg-heading {
-  display: block;
-  font-weight: 600;
-  color: #fff;
-  margin-top: 6px;
-  margin-bottom: 2px;
-}
 .pd-msg-divider {
   display: block;
   height: 1px;
@@ -538,14 +531,6 @@
 }
 .pd-panel {
   overflow: visible;
-}
-.pd-in {
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: inherit;
 }
 .pd[data-open="true"] .pd-panel {
   clip-path: inset(-44px -44px -44px -44px round 24px);
@@ -725,3 +710,8 @@
   margin: 14px 0 !important;
 }
 /* ptg-: the service list of the chat is a glass menu like every dropdown of the site (the glass itself is in styles/glass-select.css; the rows stay compact in the small chat) */
+
+html[data-lite] .pd-service-options {
+  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+  backdrop-filter: blur(22px) saturate(1.6) !important;
+}

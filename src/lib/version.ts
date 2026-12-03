@@ -16,12 +16,33 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
-    v: 217,
+    v: 219,
+    date: "2026-12-03",
+    title: "Faster admin panel",
+    notes: [
+      "The admin panel kept losing its database connection after 10 seconds of quiet, so almost every click opened a new one (about 3 seconds). Connections are now kept alive, so a click after a pause answers in under half a second.",
+      "Signing in and the menu numbers (new enquiries, alerts, applications, drafts) are asked in one trip and kept for a few seconds; the 150 KB alert list is no longer downloaded on every page.",
+      "Blog screens read only the titles and covers (13 KB instead of 410 KB), the dashboard asks everything at the same time, and the small blog and project pictures are made small (3 KB instead of 125 KB).",
+      "Blog articles follow the SEO rules, saving and publishing say clearly what went wrong, and the Site settings screen was removed.",
+    ],
+  },
+  {
+    v: 218,
     date: "2026-12-01",
     title: "Careers: resume as a Google Drive link, preview and download in the admin",
     notes: [
       "Candidates paste a Google Drive link (shared with Anyone with the link) instead of uploading a file.",
       "The admin profile has Preview, Download and Open buttons for the resume; the board and the list show a Resume chip and a With resume filter.",
+    ],
+  },
+  {
+    v: 217,
+    date: "2026-12-01",
+    title: "Less unused CSS, cached logos",
+    notes: [
+      "About 80 KB of style rules that no page uses any more were removed, and the styles of the About, service-strip, technology and avatar scenes load only on the pages that show them.",
+      "The header logo, the footer logo and the two recognition badges have fingerprinted file names, so browsers keep them for a year; the logo pictures come in two sizes for sharp and normal screens.",
+      "The browser icons and the manifest are cached longer.",
     ],
   },
   {

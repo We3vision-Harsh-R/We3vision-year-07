@@ -1,6 +1,8 @@
 "use client";
 
 import "@/styles/contact-flow.css";
+import "@/styles/office-timeline.css";
+
 
 
 import { useEffect, useRef } from "react";

@@ -369,29 +369,6 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.hub-sl {
-  display: block;
-  border-radius: 8px;
-  transition: transform 0.25s;
-}
-.hub-sl h3::after {
-  content: "→";
-  margin-left: 8px;
-  color: var(--ac);
-  opacity: 0;
-  transform: translateX(-6px);
-  display: inline-block;
-  transition: opacity 0.25s, transform 0.25s;
-}
-.hub-sl:hover,
-.hub-sl:focus-visible {
-  transform: translateX(3px);
-}
-.hub-sl:hover h3::after,
-.hub-sl:focus-visible h3::after {
-  opacity: 1;
-  transform: none;
-}
 .hub-subs p {
   margin: 6px 0 0;
   color: hsl(calc(var(--th) + 348.2) calc(36.94% * var(--ts)) 78.24%);
@@ -567,11 +544,6 @@
 .hub-av-body .hub-sp {
   transition: opacity 0.16s linear;
 }
-.hub-av[data-state="walk"] .pw-leg,
-.hub-av[data-state="walk"] .pw-sway,
-.hub-av[data-state="walk"] .pw-head {
-  animation-play-state: running;
-}
 @media (prefers-reduced-motion: reduce) {
 .hub-av-body,
 .hub-av-body .hub-sp {
@@ -693,9 +665,6 @@
   opacity: 0;
   animation: st-fly 7s ease-in-out infinite;
   animation-delay: calc(var(--f) * -0.9s);
-}
-.hub-av[data-state="walk"] .pw-tail {
-  animation-play-state: running;
 }
 @media (min-width: 700px) and (max-height: 720px) {
 .st {
