@@ -81,13 +81,34 @@ function refresh() {
   revalidatePath("/", "layout");
 }
 
+/**
+ * Numbers the whole list in ONE statement. One update per article inside a transaction took longer than Prisma allows (5 s) once the list
+ * had about 60 articles, so every save ended with an error although the article was already stored.
+ */
+async function renumber(ids: string[]) {
+  await db.$executeRaw`UPDATE "BlogPost" AS p SET "sortOrder" = v.n::int FROM unnest(${ids}::text[]) WITH ORDINALITY AS v(id, n) WHERE p.id = v.id AND p."sortOrder" <> v.n`;
+}
+
 /** Puts an article at a place of the list (1 = first) and numbers the whole list again. */
 async function place(id: string, position: number) {
   const list = await db.blogPost.findMany({ orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }], select: { id: true } });
   const ids = list.map((p) => p.id).filter((x) => x !== id);
   const at = Math.min(Math.max(Math.round(position) - 1, 0), ids.length);
   ids.splice(at, 0, id);
-  await db.$transaction(ids.map((x, n) => db.blogPost.update({ where: { id: x }, data: { sortOrder: n + 1 } })));
+  await renumber(ids);
+}
+
+/** The article is already stored here: a problem with its place must not look like a failed save (pressing "Add" again made copies). */
+async function placeSaved(id: string, position: number | null) {
+  if (!position) return "";
+  try {
+    await place(id, position);
+    return "";
+  } catch (error) {
+    console.error("Moving a blog article", error);
+    alertFailure("Moving a blog article", error, "warning");
+    return " It could not be moved to the chosen place; use the arrows in the list.";
+  }
 }
 
 const asPosition = (v: unknown) => {
@@ -119,11 +140,10 @@ export async function createBlogPost(input: BlogInput): Promise<ActionResult & {
     const data = clean(input);
     const last = await db.blogPost.aggregate({ _max: { sortOrder: true } });
     const row = await db.blogPost.create({ data: { ...data, slug: await freeSlug(data.title), sortOrder: (last._max.sortOrder ?? 0) + 1 }, select: { id: true, slug: true } });
-    const position = asPosition(input.position);
-    if (position) await place(row.id, position);
+    const note = await placeSaved(row.id, asPosition(input.position));
     refresh();
     announce(row.slug, data.published);
-    return { ok: true, message: data.published ? "Article added and shown on the website." : "Article added, but it is HIDDEN from the website.", id: row.id };
+    return { ok: true, message: (data.published ? "Article added and shown on the website." : "Article added, but it is HIDDEN from the website.") + note, id: row.id };
   } catch (error) {
     return fail(error);
   }
@@ -138,11 +158,10 @@ export async function updateBlogPost(id: string, input: BlogInput): Promise<Acti
     // the address of the article only changes when the title changes
     const slug = old.title === data.title ? old.slug : await freeSlug(data.title, id);
     await db.blogPost.update({ where: { id }, data: { ...data, slug } });
-    const position = asPosition(input.position);
-    if (position) await place(id, position);
+    const note = await placeSaved(id, asPosition(input.position));
     refresh();
     announce(slug, data.published);
-    return { ok: true, message: data.published ? "Saved. The website is updated." : "Saved, but this article is HIDDEN: it is not on the website until you tick \"Show this article on the website\" and save." };
+    return { ok: true, message: (data.published ? "Saved. The website is updated." : "Saved, but this article is HIDDEN: it is not on the website until you tick \"Show this article on the website\" and save.") + note };
   } catch (error) {
     return fail(error);
   }
@@ -169,7 +188,7 @@ export async function moveBlogPost(id: string, direction: "up" | "down"): Promis
     const j = direction === "up" ? i - 1 : i + 1;
     if (i < 0 || j < 0 || j >= list.length) return { ok: true, message: "" };
     [list[i], list[j]] = [list[j], list[i]];
-    await db.$transaction(list.map((p, n) => db.blogPost.update({ where: { id: p.id }, data: { sortOrder: n + 1 } })));
+    await renumber(list.map((p) => p.id));
     refresh();
     return { ok: true, message: "Moved." };
   } catch {

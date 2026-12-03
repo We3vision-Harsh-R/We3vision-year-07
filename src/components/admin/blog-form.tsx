@@ -10,7 +10,6 @@ import { createBlogPost, deleteBlogPost, updateBlogPost } from "@/actions/blog";
 import type { MasonryItem } from "@/components/site/modern/blog-masonry";
 import { TILES, type TileValue } from "@/lib/blog-shared";
 import { BlogPreview } from "./blog-preview";
-import { BlogSeoPanel } from "./blog-seo-panel";
 import { ImageField } from "./image-field";
 import { btnPrimary, card, inputClass, labelClass } from "./ui";
 import { IconBtn } from "./icon-btn";
@@ -132,7 +131,6 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
           <label className={labelClass}>
             Short description
             <input type="text" value={v.summary} maxLength={300} onChange={(e) => set("summary", e.target.value)} className={inputClass} placeholder="1–2 sentences (also used by Google)" />
-            <span className={`mt-1 block text-xs font-normal ${v.summary.length >= 120 && v.summary.length <= 160 ? "text-emerald-600" : "text-zinc-400"}`}>{v.summary.length} characters. Google shows about 120–160.</span>
           </label>
         </div>
       </div>
@@ -192,8 +190,6 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
           <span className="mt-1 block text-xs font-normal text-zinc-400">Separate with commas.</span>
         </label>
       </div>
-
-      <BlogSeoPanel title={v.title} summary={v.summary} content={v.content} tags={v.tags} faq={v.faq} cover={v.cover} />
 
       <div className={`${card} flex flex-wrap items-center justify-between gap-4`}>
         {onSave ? (

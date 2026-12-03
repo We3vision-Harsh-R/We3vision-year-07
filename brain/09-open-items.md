@@ -423,3 +423,8 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - Done: all 68 articles score 100 (2026-12-03). The 12 code articles go live with a push.
 - The AI agents playbook quotes McKinsey and Gartner figures from before this task: not verified, the owner should check them against the sources.
 - Admin upload/publish problem: needs the exact error or a signed-in try on the live admin.
+
+## Late deploy (2026-12-03), resolved
+- v219 (08:12 IST) and v220 (11:50 IST) went live only at about 12:07 IST. Cause not known (see hPanel > Deployments). After every push, check the live site itself before saying it is deployed.
+- Blog save error found and fixed in v221 (pushed 2026-12-03 on the owner's order). Save one article on the live admin to confirm. The owner still has to say which of the 5 copies of 6-Month College Internship Program 2026 stays. Projects (30) and job roles reorder with the same slow transaction (actions/projects.ts, actions/jobs.ts).
+- Branches (2026-12-03): every local and GitHub branch is already inside main except site-static-hero (1 commit of 2026-10-31, 251 behind, 11 conflicts): it removes the admin Pages editor and changes the Home hero. Not merged; waits for the owner's clear yes.

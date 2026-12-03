@@ -1,4 +1,3 @@
-import { analyzeBlog } from "@/lib/blog-seo";
 import { TILES, DEFAULT_TILE, parseFaq, parseTags } from "@/lib/blog-shared";
 import { slugify } from "../sanitize";
 import type { ContentTypeDef, DraftData } from "../types";
@@ -40,14 +39,13 @@ export const blogType: ContentTypeDef = {
       syntax: "Light markup only, no HTML and no #-title: start a section with `## Heading`, a bullet with `- point`, and separate paragraphs with an empty line.",
       help: "The full article body. Use `## ` for section headings (the title is already the H1), short paragraphs, and bullets where they help. 900–1500 words (never under 800).",
     },
-    { name: "tags", label: "Tags", kind: "list", maxItems: 12, itemMax: 40, help: "4–8 short keywords (no #). The FIRST tag must be the focus keyword, written exactly the same (the SEO check uses it). Example: [\"3D web design\", \"WebGL\", \"UI/UX\"]." },
+    { name: "tags", label: "Tags", kind: "list", maxItems: 12, itemMax: 40, help: "4–8 short keywords (no #). The FIRST tag must be the focus keyword, written exactly the same. Example: [\"3D web design\", \"WebGL\", \"UI/UX\"]." },
     { name: "faq", label: "FAQ", kind: "qa", maxItems: 10, questionMax: 150, answerMax: 400, help: "3–6 questions readers really ask, with direct 1–3 sentence answers. They also become FAQ structured data for search." },
     { name: "date", label: "Date", kind: "date", default: "today", help: "Publish date shown on the article. Leave out to use today." },
   ],
   guidelines: [
     "Voice: clear, confident and practical, like a studio explaining its craft to a business owner. Short sentences. No hype words (\"revolutionary\", \"game-changing\"), no filler openings.",
     "Never invent facts: no made-up statistics, client names, case-study results, quotes or testimonials about We3vision. Mention We3vision services only as they really are (web, app, AI/ML, metaverse, UI/UX, SEO, CRM, animation, 3D, brand design). When a number is needed, say where it comes from or leave it out.",
-    "QUALITY GATE (do this every time): after drafting call preview_content. For a blog article it returns an SEO score out of 100 and the exact problems with what to do about each. Fix every [FIX] item and the [improve] items that make sense, call preview_content again, and repeat until the score is 85 or more BEFORE you show the preview to the user. Tell the user the final score. Never raise the score by stuffing keywords or padding.",
     "FOCUS KEYWORD: one phrase the article should rank for. Use it in the title (in the first half), the summary, the first 100 words, one `## ` heading, and about once in every 100–150 words (about 1% of the words, never more than 2.5%). The FIRST tag is the focus keyword written exactly the same. Use related words and synonyms for the rest: write for people first.",
     "Title and summary: title 50–60 characters; summary 140–160 characters and not a copy of the title. Both honest and specific, no hype words.",
     "Structure: a short introduction (2–4 sentences, under 120 words) that says what the reader will get; 5–7 `## ` sections, each with its own descriptive heading (no two the same); 900–1500 words in total; at least one `- ` bullet list; a short conclusion with ONE gentle next step (for example talking to the We3vision team). A real article is much longer than the short example below.",
@@ -89,15 +87,6 @@ export const blogType: ContentTypeDef = {
     date: v.date,
   }),
   slugOf: (d) => slugify(str(d.title), 80) || "article",
-  seo: (d) =>
-    analyzeBlog({
-      title: str(d.title),
-      summary: str(d.summary),
-      content: str(d.content),
-      tags: list(d.tags),
-      faq: (Array.isArray(d.faq) ? d.faq : []) as { question: string; answer: string }[],
-      cover: str(d.cover),
-    }),
   toAdminInput: (d, publish): Record<string, unknown> => ({
     title: d.title,
     category: d.category,
