@@ -264,7 +264,9 @@ export async function moveJob(id: string, direction: "up" | "down"): Promise<Act
     const j = direction === "up" ? i - 1 : i + 1;
     if (i < 0 || j < 0 || j >= list.length) return { ok: true, message: "" };
     [list[i], list[j]] = [list[j], list[i]];
-    await db.$transaction(list.map((r, n) => db.careerRole.update({ where: { id: r.id }, data: { sortOrder: n + 1 } })));
+    // one statement: one update per row inside a transaction can take longer than Prisma allows (5 s), the database is far away
+    const ids = list.map((x) => x.id);
+    await db.$executeRaw`UPDATE "CareerRole" AS t SET "sortOrder" = v.n::int FROM unnest(${ids}::text[]) WITH ORDINALITY AS v(id, n) WHERE t.id = v.id AND t."sortOrder" <> v.n`;
     revalidatePath("/careers");
     revalidatePath("/admin/careers/jobs");
     return { ok: true, message: "Moved." };

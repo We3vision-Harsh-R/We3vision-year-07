@@ -16,6 +16,15 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 222,
+    date: "2026-12-03",
+    title: "All branches brought together",
+    notes: [
+      "The last open branch is merged: page texts come only from the code and the unused page draft preview is removed.",
+      "Moving projects and job openings up or down is done in one step, so it can no longer time out.",
+    ],
+  },
+  {
     v: 221,
     date: "2026-12-03",
     title: "Posting blog articles works again, simpler editor",

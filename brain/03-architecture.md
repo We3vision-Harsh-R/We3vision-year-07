@@ -97,3 +97,6 @@ restart dev server.
 ## Data flow of a public request
 `(site)/<route>/page.tsx` → `renderPage(slug)` → `getPublishedPage(slug)` + `getSiteSettings()` → `PageSections` → renderer per
 section → client components for animation. Sections that need projects (`projects`, `archGallery` with a group) trigger `getProjects()`.
+
+## Page texts (branch `site-static-hero`, merged 2026-12-03)
+The text of every page lives ONLY in the code (`src/lib/cms/content/*`, shown through `src/lib/cms/pages.ts`). `getPublishedPage()` (`src/lib/cms/queries.ts`) does not read the database; the empty tables Page / PageVersion are still in the schema.

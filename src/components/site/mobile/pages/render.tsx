@@ -5,7 +5,7 @@ import { PageJsonLd } from "@/components/site/page-jsonld";
 import { getBlogEntries } from "@/lib/blog";
 import { getCareerSetup, getOpenJobs } from "@/lib/careers";
 import { PAGES, type PageSlug } from "@/lib/cms/pages";
-import { getDraftPage, getPublishedPage, getSiteSettings } from "@/lib/cms/queries";
+import { getPublishedPage, getSiteSettings } from "@/lib/cms/queries";
 import type { SectionType } from "@/lib/cms/sections";
 import { getProjects } from "@/lib/projects";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -19,8 +19,8 @@ import type { MobileData, MobileSection } from "./types";
 // components is imported here (only the tiny JSON-LD component), so a phone never receives laptop code.
 
 /** Everything a mobile screen needs for a page: the CMS page, the site settings, the contact details and the data some sections show. */
-export async function loadMobilePage(slug: PageSlug, draft = false) {
-  const [page, site] = await Promise.all([draft ? draftView(slug) : getPublishedPage(slug), getSiteSettings()]);
+export async function loadMobilePage(slug: PageSlug) {
+  const [page, site] = await Promise.all([getPublishedPage(slug), getSiteSettings()]);
   const sections = page.content.sections;
   const has = (...t: SectionType[]) => sections.some((s) => t.includes(s.type));
   const extra: MobileData = {};
@@ -44,17 +44,9 @@ export type RenderOptions = {
   order?: SectionType[];
   /** section types that are always shown whole (no "Show more") on this page */
   keepOpen?: SectionType[];
-  /** the unpublished draft instead of the live page (the preview of the admin panel; the route checks the login) */
-  draft?: boolean;
   /** the page in the theme of the home page (no app bars, the home page's bottom bar, no "Show more" folds): see app/home-theme.css. On by default; `false` keeps the old app look. */
   home?: boolean;
 };
-
-/** the draft of a page in the shape of getPublishedPage() */
-async function draftView(slug: PageSlug) {
-  const d = await getDraftPage(slug);
-  return { title: d.seoTitle || PAGES[slug].defaultSeo.title, description: d.seoDescription || PAGES[slug].defaultSeo.description, content: d.content };
-}
 
 /** the sections that are never collapsed: forms and the first card of a page */
 const KEEP_OPEN: ReadonlySet<SectionType> = new Set<SectionType>(["contact", "careerHelpDesk", "pageHero", "wordHero", "aboutHero", "aboutWorld", "blogFeatured", "ctaBand"]);
@@ -66,7 +58,7 @@ const SELF_FAQ: ReadonlySet<string> = new Set(["seo", "meta-marketing", "physica
 const appOf = (slug: PageSlug) => Object.values(APPS).find((a) => a.href === PAGES[slug].path);
 
 export async function renderMobilePage(slug: PageSlug, opts: RenderOptions = {}) {
-  const { page, site, sections: cms, extra, contact } = await loadMobilePage(slug, opts.draft);
+  const { page, site, sections: cms, extra, contact } = await loadMobilePage(slug);
   const rank = (t: SectionType) => { const i = opts.order?.indexOf(t) ?? -1; return i < 0 ? 999 : i; };
   const sections = opts.order ? [...cms].sort((a, b) => rank(a.type) - rank(b.type)) : cms;
   const app = appOf(slug);
