@@ -16,6 +16,14 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 223,
+    date: "2026-12-04",
+    title: "Database: row level security on every table",
+    notes: [
+      "A database migration switches Row Level Security on for the seven tables (and the migration history) that Supabase showed as unrestricted; the website itself works as before.",
+    ],
+  },
+  {
     v: 222,
     date: "2026-12-03",
     title: "All branches brought together",
