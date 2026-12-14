@@ -6,13 +6,16 @@ import "@/styles/admin.css";
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
+import dynamic from "next/dynamic";
 import { createBlogPost, deleteBlogPost, updateBlogPost } from "@/actions/blog";
 import type { MasonryItem } from "@/components/site/modern/blog-masonry";
 import { TILES, type TileValue } from "@/lib/blog-shared";
-import { BlogPreview } from "./blog-preview";
 import { ImageField } from "./image-field";
 import { btnPrimary, card, inputClass, labelClass } from "./ui";
 import { IconBtn } from "./icon-btn";
+
+// its own chunk: the page's controls do not wait for it
+const BlogPreview = dynamic(() => import("./blog-preview").then((m) => m.BlogPreview));
 
 export type BlogData = {
   title: string;

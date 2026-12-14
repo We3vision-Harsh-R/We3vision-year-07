@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
+import dynamic from "next/dynamic";
 import { saveTeam } from "@/actions/team";
 import type { ActionResult } from "@/actions/types";
 import { byDepartment, CORNER_CAPACITY, MAX_PEOPLE, tierOf, type TeamPerson } from "@/lib/team-shared";
-import { TeamOffice } from "../site/modern/team-office";
 import { ImageField } from "./image-field";
 import { GlassSuggest } from "../site/glass-select";
 import { SeatPicker } from "./seat-picker";
 import { btnDanger, btnIcon, btnPrimary, btnSecondary, card, inputClass, labelClass } from "./ui";
 import { IconBtn } from "./icon-btn";
+
+// its own chunk: the page's controls do not wait for it
+const TeamOffice = dynamic(() => import("../site/modern/team-office").then((m) => m.TeamOffice));
 
 // Team in the admin panel: the people of the office. Every change is drawn at once in the preview (the real office of the Team page);
 // nothing is on the live website until "Save team" is pressed.

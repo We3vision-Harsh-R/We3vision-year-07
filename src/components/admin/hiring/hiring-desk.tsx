@@ -1,14 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import dynamic from "next/dynamic";
 import { bulkApplications, moveApplication } from "@/actions/hiring";
 import { GlassSuggest } from "@/components/site/glass-select";
 import { GlowEdge } from "@/components/site/glow-edge";
 import { whoVars, type AdminOption, type AppMeta, type HireRow, PIPELINE, interviewLabel, isActiveStage, stageOf, toCsv } from "@/lib/hiring-shared";
 import { AdminSelect } from "../admin-select";
 import { btnSecondary, card, inputClass } from "../ui";
-import { ApplicationDrawer, type Dock } from "./application-drawer";
+import type { Dock } from "./application-drawer";
 import { BoardStrip } from "./board-strip";
+
+// its own chunk: the page's controls do not wait for it
+const ApplicationDrawer = dynamic(() => import("./application-drawer").then((m) => m.ApplicationDrawer));
 
 // Careers > Applications, the hiring desk. Two views of the same applications:
 //   Board: one column per step of the pipeline; drag a card to another column to move it.

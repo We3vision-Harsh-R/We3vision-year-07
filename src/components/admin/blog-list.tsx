@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+import dynamic from "next/dynamic";
 import { moveBlogPost, setBlogPostPublished } from "@/actions/blog";
 import { TILES } from "@/lib/blog-shared";
-import { BlogPreview } from "./blog-preview";
 import { CoverThumb } from "./cover-thumb";
 import { IconBtn } from "./icon-btn";
 import { btnSecondary, card } from "./ui";
+
+// its own chunk: the page's controls do not wait for it
+const BlogPreview = dynamic(() => import("./blog-preview").then((m) => m.BlogPreview));
 
 export type BlogRow = { id: string; title: string; category: string; cover: string; tile: string; published: boolean; dateLabel: string };
 
