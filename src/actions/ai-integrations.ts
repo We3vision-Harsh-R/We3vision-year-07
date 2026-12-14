@@ -9,7 +9,7 @@ import { checkAuthorize, issueCode, type AuthorizeParams } from "@/lib/ai-conten
 import { aiEnabled, getAiSettings, saveAiSettings } from "@/lib/ai-content/server/settings";
 import { SCOPES, hashToken, hintOf, newToken } from "@/lib/ai-content/server/tokens";
 import { rateLimit } from "@/lib/rate-limit";
-import type { ActionResult } from "./types";
+import { isId, type ActionResult } from "./types";
 
 // Admin > AI Integrations: the connections of AI tools. Every action first checks that the admin is logged in.
 
@@ -51,6 +51,7 @@ export async function createConnection(input: { name?: unknown; scopes?: unknown
 /** Stops a connection at once (its tokens do not work from the next request). The record stays for the history. */
 export async function revokeConnection(id: string): Promise<ActionResult> {
   const admin = await requireArea("ai-integrations");
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   try {
     const row = await db.aiConnection.update({ where: { id }, data: { revokedAt: new Date() }, select: { name: true } });
     alertLater({ level: "info", kind: "ai", title: `AI connection revoked: ${row.name}`, detail: `By ${admin.email}` });
@@ -64,6 +65,7 @@ export async function revokeConnection(id: string): Promise<ActionResult> {
 /** Removes a revoked connection from the list (its submissions stay, they keep the connection's name). */
 export async function removeConnection(id: string): Promise<ActionResult> {
   await requireArea("ai-integrations");
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   try {
     const row = await db.aiConnection.findUnique({ where: { id }, select: { revokedAt: true } });
     if (!row?.revokedAt) return { ok: false, error: "Revoke the connection first." };
@@ -159,6 +161,7 @@ export async function removeTool(clientId: string): Promise<ActionResult> {
 /** Deletes the record of a submission that is finished (approved, rejected or saved as a draft). The live item, if any, is not touched. */
 export async function deleteSubmissionRecord(id: string): Promise<ActionResult> {
   const admin = await requireArea("ai-integrations");
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   try {
     const row = await db.contentSubmission.findUnique({ where: { id }, select: { status: true, title: true } });
     if (!row) return { ok: false, error: "This submission does not exist any more." };

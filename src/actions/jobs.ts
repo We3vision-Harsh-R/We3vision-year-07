@@ -12,7 +12,7 @@ import { fieldProblem, isValidEmail, isValidPhone, leadPhone } from "@/lib/conta
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 import type { Prisma } from "@/generated/prisma/client";
-import type { ActionResult } from "./types";
+import { isId, type ActionResult } from "./types";
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // The jobs of the Careers page: the visitor applies on the page of a job (/careers/<slug>); the admin panel (Careers > Jobs) writes the jobs.
@@ -189,6 +189,7 @@ export async function saveJob(input: JobInput): Promise<ActionResult & { id?: st
 /** Opens or closes a job without losing it. */
 export async function setJobOpen(id: string, open: boolean): Promise<ActionResult> {
   await requireArea("jobs");
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   try {
     const row = await db.careerRole.update({ where: { id }, data: { active: open }, select: { slug: true } });
     revalidatePath("/careers");
@@ -202,6 +203,7 @@ export async function setJobOpen(id: string, open: boolean): Promise<ActionResul
 
 export async function deleteJob(id: string): Promise<ActionResult> {
   await requireArea("jobs");
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   try {
     const row = await db.careerRole.delete({ where: { id }, select: { slug: true } });
     revalidatePath("/careers");
@@ -216,6 +218,7 @@ export async function deleteJob(id: string): Promise<ActionResult> {
 /** A copy of a job (closed, so it can be checked before it goes on the site): the quick way to post a similar position. */
 export async function duplicateJob(id: string): Promise<ActionResult & { id?: string }> {
   await requireArea("jobs");
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   try {
     const r = await db.careerRole.findUnique({ where: { id } });
     if (!r) return { ok: false, error: "This job does not exist any more." };
@@ -258,6 +261,7 @@ export async function duplicateJob(id: string): Promise<ActionResult & { id?: st
 /** Moves a job one place up or down (the order of the Careers page). */
 export async function moveJob(id: string, direction: "up" | "down"): Promise<ActionResult> {
   await requireArea("jobs");
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   try {
     const list = await db.careerRole.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true } });
     const i = list.findIndex((r) => r.id === id);

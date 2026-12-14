@@ -1,5 +1,6 @@
 import "@/styles/industries-list.css";
 import { AiIndustries } from "../lazy";
+import { aiLook } from "../modern/ai-look";
 import { IndustryIcon } from "../icons";
 import { SectionHead } from "../ui";
 import type { SectionComponent } from "./shared";
@@ -9,7 +10,7 @@ import type { SectionComponent } from "./shared";
  * driving car was removed (owner, 2026-11-28); the list of the industries is the same CMS data as before.
  */
 export const Industries: SectionComponent<"industries"> = ({ data, page }) => {
-  if (page === "ai") return <AiIndustries data={data} />;
+  if (aiLook(page)) return <AiIndustries data={data} />;
   return (
     <section id="industries" className="py-24 sm:py-32">
       <div className="mx-auto w-full max-w-[1120px] px-4">

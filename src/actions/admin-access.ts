@@ -11,7 +11,7 @@ import { alertFailure, alertLater } from "@/lib/alerts";
 import { createSession, requireSuperAdmin, sessionVersion } from "@/lib/auth";
 import { SESSION_MAX_AGE } from "@/lib/session-token";
 import { db } from "@/lib/db";
-import type { ActionResult } from "./types";
+import { isId, type ActionResult } from "./types";
 
 // Admin access: only a master admin (Admin@, Harsh@ or Parth@) may use any of these (requireSuperAdmin). Master admins are fixed in lib/admin-access.ts; every other login is a team member made here.
 
@@ -66,6 +66,7 @@ export async function createAdminUser(input: { name?: unknown; email?: unknown; 
 /** A new password for a login (the old one stops working). */
 export async function setAdminPassword(id: string, password: unknown): Promise<ActionResult> {
   const me = await requireSuperAdmin();
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   const parsed = passwordRule.safeParse(password);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
   try {
@@ -88,6 +89,7 @@ export async function setAdminPassword(id: string, password: unknown): Promise<A
 /** Removes a login (it stops working at once, and its saved screens are forgotten). Never a master admin (Admin@, Harsh@, Parth@: nobody can remove them, not even each other), and not yourself. Also removes a leftover row of an e-mail that is not of the company. */
 export async function deleteAdminUser(id: string): Promise<ActionResult> {
   const me = await requireSuperAdmin();
+  if (!isId(id)) return { ok: false, error: "That item does not exist." };
   if (me.id === id) return { ok: false, error: "You cannot remove the user you are signed in with." };
   try {
     const target = await db.adminUser.findUnique({ where: { id }, select: { email: true } });
