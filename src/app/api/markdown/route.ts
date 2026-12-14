@@ -17,15 +17,21 @@ export async function GET(request: Request) {
   if (!path.startsWith("/") || path.startsWith("//") || path.includes("..") || PRIVATE.test(path) || path.length > 300) return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   if (!rateLimit(`markdown:${ipOf(request)}`, 90, 60_000)) return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
 
-  // the page is read from this same server (the address this request came to); the public address is only written into the Markdown
-  const self = new URL(request.url).origin;
+  // Where to read the page from, in this order. Behind the host's proxy the address a request "came to" is often not reachable from the server
+  // itself (that gave 502 on the live site), so the local port is tried first, then the public address, then the request's own address.
   const origin = siteOrigin(request);
-  let res: Response;
-  try {
-    res = await fetch(`${self}${path}`, { headers: { Accept: "text/html", "User-Agent": "We3vision-markdown/1.0" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
-  } catch {
-    return new Response("The page could not be read right now.", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  const local = process.env.PORT ? [`http://127.0.0.1:${process.env.PORT}`] : [];
+  let res: Response | null = null;
+  for (const base of new Set([...local, origin, new URL(request.url).origin])) {
+    try {
+      res = await fetch(`${base}${path}`, { headers: { Accept: "text/html", "User-Agent": "We3vision-markdown/1.0" }, redirect: "follow", signal: AbortSignal.timeout(8000) });
+    } catch (e) {
+      console.warn(`[markdown] ${base}${path} could not be read: ${e instanceof Error ? e.message : e}`);
+      continue;
+    }
+    if (res.ok || res.status === 404) break;
   }
+  if (!res) return new Response("The page could not be read right now.", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   if (!res.ok || !/text\/html/i.test(res.headers.get("content-type") ?? "")) return new Response("Not found", { status: res.status === 404 ? 404 : 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const markdown = htmlToMarkdown(await res.text(), `${origin}${path === "/" ? "" : path}` || origin);
   return new Response(markdown, {
@@ -34,7 +40,7 @@ export async function GET(request: Request) {
       "Content-Signal": "search=yes, ai-input=yes, ai-train=no",
       "X-Markdown-Tokens": String(Math.ceil(markdown.length / 4)),
       Vary: "Accept",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "private, max-age=3600",
       "X-Robots-Tag": "noindex",
     },
   });

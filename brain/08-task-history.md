@@ -543,3 +543,4 @@ leaf-pattern hero backgrounds · human guide on About · panda on Home services 
 
 - 2026-12-14 Snow theme, last traces (owner: remove its code from the whole website and from the admin panel): the code itself was already removed on main by v224. Removed the snow mentions from src/lib/version.ts (shown in Admin > Versions; the v171 entry, fully about snow, is gone) and one word in lib/lite.ts. An old uncommitted partial removal of 2026-12-05 in this folder is kept in git stash ("old uncommitted snow removal of 2026-12-05").
 - 2026-12-14: v225 released (version history tidy-up after the winter theme removal).
+- 2026-12-14 v226: agent-readiness check (owner list of 6): Content-Signal, pricing link, Link header, WebMCP, MCP server card already live (v215); only Markdown failed on live with 502 (self-fetch of the request origin) and was fixed in src/app/api/markdown/route.ts.

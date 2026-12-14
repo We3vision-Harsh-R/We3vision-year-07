@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 226,
+    date: "2026-12-14",
+    title: "Markdown copy for AI agents works on the live site",
+    notes: ["Fixed: a request for Markdown (Accept: text/markdown, or /index.md) answered 502 on the live server; the page is now read from the local port first, then the public address."],
+  },
+  {
     v: 225,
     date: "2026-12-14",
     title: "Version history tidy-up",
