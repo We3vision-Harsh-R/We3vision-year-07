@@ -32,6 +32,11 @@ export function LoginScreen({ image, next = "" }: { image: string; next?: string
   const [show, setShow] = useState(false);
   const [help, setHelp] = useState(false);
   const [n, setN] = useState(0);
+  // the typed values are kept here, so they stay when the login asks for the second step
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [askCode, setAskCode] = useState(false);
+  if (state.needCode && !askCode) setAskCode(true);
   const slide = SLIDES[n];
   const step = (d: number) => setN((cur) => (cur + d + SLIDES.length) % SLIDES.length);
 
@@ -50,12 +55,12 @@ export function LoginScreen({ image, next = "" }: { image: string; next?: string
             {next && <input type="hidden" name="next" value={next} />}
             <label className="al-field">
               <span>Email</span>
-              <input name="email" type="email" required autoComplete="username" autoFocus placeholder={`name@${ADMIN_DOMAIN}`} />
+              <input name="email" value={email} onChange={(e) => setEmail(e.target.value)} type="email" required autoComplete="username" autoFocus placeholder={`name@${ADMIN_DOMAIN}`} />
             </label>
             <label className="al-field">
               <span>Password</span>
               <span className="al-pass">
-                <input name="password" type={show ? "text" : "password"} required autoComplete="current-password" placeholder="Enter your password" />
+                <input name="password" value={password} onChange={(e) => setPassword(e.target.value)} type={show ? "text" : "password"} required autoComplete="current-password" placeholder="Enter your password" />
                 <button type="button" className="al-eye" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}>
                   <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
                     <path d="M1.7 10s2.7-5.8 8.3-5.8S18.3 10 18.3 10 15.6 15.8 10 15.8 1.7 10 1.7 10Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
@@ -65,6 +70,13 @@ export function LoginScreen({ image, next = "" }: { image: string; next?: string
                 </button>
               </span>
             </label>
+
+            {askCode && (
+              <label className="al-field">
+                <span>Code from your phone (or a backup code)</span>
+                <input name="code" type="text" required autoFocus autoComplete="one-time-code" maxLength={20} placeholder="123456" />
+              </label>
+            )}
 
             <div className="al-row">
               <label className="al-check">

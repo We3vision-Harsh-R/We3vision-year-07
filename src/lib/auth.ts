@@ -5,11 +5,12 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { AdminArea } from "@/components/admin/admin-menu";
 import { isCompanyEmail, isMasterEmail } from "@/lib/admin-access";
-import { cachedSession, rememberSession } from "@/lib/admin-cache";
+import { cachedSession, dropAdminSessions, rememberSession } from "@/lib/admin-cache";
 import { canOpen, resolveAccess, type Access } from "@/lib/admin-grants";
 import { readGrants } from "@/lib/admin-permissions";
 import { db, hasDb } from "@/lib/db";
-import { SESSION_COOKIE, SESSION_MAX_AGE, readSession, signSession } from "@/lib/session-token";
+import { readRevoked, revokeSession, tokenPrint } from "@/lib/revoked-sessions";
+import { REMEMBER_MAX_AGE, SESSION_COOKIE, SESSION_MAX_AGE, readSession, signSession } from "@/lib/session-token";
 
 /** A short fingerprint of the password hash, kept in the login cookie: when the password changes, every old login stops working. */
 export const sessionVersion = (passwordHash: string) => createHash("sha256").update(passwordHash).digest("base64url").slice(0, 16);
@@ -31,7 +32,14 @@ export async function createSession(userId: string, maxAge = SESSION_MAX_AGE, ve
 }
 
 export async function destroySession() {
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  const token = jar.get(SESSION_COOKIE)?.value;
+  // only a real login is written down (anybody can call "sign out" with a made-up cookie)
+  if (hasDb && token && (await readSession(token).catch(() => null))) {
+    await revokeSession(token, REMEMBER_MAX_AGE * 1000).catch((error) => console.error("revokeSession failed", error));
+    dropAdminSessions();
+  }
+  jar.delete(SESSION_COOKIE);
 }
 
 /** The signed-in admin and what they may open (see lib/admin-grants.ts). */
@@ -50,14 +58,17 @@ export const getAdmin = cache(async (): Promise<AdminSession | null> => {
   }
   if (!session) return null;
   // the last answer for this login is kept for a few seconds (lib/admin-cache.ts); every change of a login or of the rights drops it at once
-  const key = `${session.userId}:${session.v}`;
+  const print = tokenPrint(token!);
+  const key = `${session.userId}:${print}`;
   const kept = cachedSession<AdminSession>(key);
   if (kept) return kept;
   // the person and the rights are asked TOGETHER (one trip to the far database instead of two one after the other)
-  const [user, grants] = await Promise.all([
+  const [user, grants, revoked] = await Promise.all([
     db.adminUser.findUnique({ where: { id: session.userId }, select: { id: true, email: true, name: true, passwordHash: true } }),
     readGrants(),
+    readRevoked(),
   ]);
+  if (revoked[print]) return null; // signed out
   // only company e-mails work (a row of any other e-mail is ignored); a login made before the last password change does not work either
   if (!user || !isCompanyEmail(user.email) || session.v !== sessionVersion(user.passwordHash)) return null;
   const admin: AdminSession = { id: user.id, email: user.email.toLowerCase(), name: user.name, ...resolveAccess(user.email, isMasterEmail(user.email) ? {} : grants) };

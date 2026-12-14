@@ -1,4 +1,5 @@
 import "server-only";
+import { siteLimit } from "@/lib/rate-limit";
 import type { Prisma } from "@/generated/prisma/client";
 import { db, hasDb } from "@/lib/db";
 import { DEFAULT_PRESENCE, VISITOR_KEY, cleanPresence, type OtherCursor, type PresenceConfig, type VisitorRow } from "@/lib/presence";
@@ -89,6 +90,8 @@ export async function logVisit(id: string, name: string, device: string, path: s
     const now = new Date().toISOString();
     const row = await db.setting.findUnique({ where: { key } });
     const old = row?.value as Stored | null | undefined;
+    // made-up visitor ids must not fill the database: a ceiling on NEW rows
+    if (!old && !siteLimit("visitor-new", 1000, 60 * 60_000)) return;
     const value: Stored = {
       name: name || old?.name || "",
       first: old?.first ?? now,

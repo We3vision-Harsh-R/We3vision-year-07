@@ -6,13 +6,14 @@ import { z } from "zod";
 import { isCompanyEmail } from "@/lib/admin-access";
 import { alertFailure, alertLater } from "@/lib/alerts";
 import { createSession, destroySession, sessionVersion } from "@/lib/auth";
+import { checkTwoStep, twoStepStatus } from "@/lib/two-step";
 import { db, hasDb } from "@/lib/db";
 import { isLimited, rateLimit, resetLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 import { safeAdminNext } from "@/lib/safe-next";
 import { REMEMBER_MAX_AGE, SESSION_MAX_AGE } from "@/lib/session-token";
 
-export type LoginState = { error?: string };
+export type LoginState = { error?: string; needCode?: boolean };
 
 const credentials = z.object({ email: z.email().max(200), password: z.string().min(1).max(200) });
 
@@ -46,6 +47,16 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
       rateLimit(pairKey, 5, 15 * 60_000);
       rateLimit(emailKey, 30, 15 * 60_000);
       return { error: "Invalid email or password." };
+    }
+    // the second step (only for an admin who turned it on): asked after the right password, wrong codes count like wrong passwords
+    if ((await twoStepStatus(user.id)).on) {
+      const code = String(formData.get("code") ?? "").trim().slice(0, 20);
+      if (!code) return { needCode: true, error: "Enter the 6-digit code of your authenticator app." };
+      if (!(await checkTwoStep(user.id, code))) {
+        rateLimit(pairKey, 5, 15 * 60_000);
+        rateLimit(emailKey, 30, 15 * 60_000);
+        return { needCode: true, error: "That code is not correct." };
+      }
     }
     resetLimit(emailKey);
     resetLimit(pairKey);

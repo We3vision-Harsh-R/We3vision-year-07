@@ -18,6 +18,12 @@ export const VERSION_LOG: VersionEntry[] = [
   {
     v: 230,
     date: "2026-12-15",
+    title: "Two-step login for the admin panel",
+    notes: ["Every admin can turn on a second step for signing in (Admin > Account security): a 6-digit code from the phone, with backup codes.", "Signing out now also ends a copied login cookie.", "Stricter browser security rules, and limits against blocking interview slots or filling the database."],
+  },
+  {
+    v: 230,
+    date: "2026-12-15",
     title: "Pages for UK, Australia, Canada, Germany, France and New Zealand",
     notes: ["Six new pages, each with its own text for that market, plus the USA page: listed in a new Countries group in the footer, the sitemap and llms.txt.", "The USA time difference was corrected to 9.5 to 13.5 hours."],
   },

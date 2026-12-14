@@ -66,6 +66,9 @@ export function AdminShell({
               <small>{access.isSuper ? "Master admin" : "Team member"}</small>
             </span>
           </div>
+          <Link href="/admin/security" className="ads-site-link">
+            Account security
+          </Link>
           <form action={logout}>
             <button className="ads-logout">
               <span>Sign out</span>

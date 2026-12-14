@@ -10,7 +10,7 @@ import { wantsMarkdown } from "@/lib/markdown";
 //    browser does not change; the /m/ address itself redirects to the clean one). Everything else is untouched. See src/lib/device.ts and brain/03-architecture.md.
 // Security headers on every page answer. The CSP is wide enough for what the site loads (Next inline scripts, 3D blob workers, images/video, the
 // chat and AI endpoints on this origin) but closes plugins, <base> tricks, foreign forms and framing. next.config.ts adds its own (the browser applies both).
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: wss: blob: data:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'") + " blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: wss: blob: data:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 const HEADERS: Record<string, string> = {
   "Content-Security-Policy": CSP,
   "X-Content-Type-Options": "nosniff",
@@ -19,15 +19,17 @@ const HEADERS: Record<string, string> = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   "Strict-Transport-Security": "max-age=31536000",
 };
-const secure = (res: NextResponse) => {
+const secure = (res: NextResponse, pathname: string) => {
   for (const [k, v] of Object.entries(HEADERS)) res.headers.set(k, v);
+  // the drawing library of the Graphics page (p5) builds code from text; only that page may (its own address, the phone rewrite keeps it)
+  if (pathname === "/graphics") res.headers.set("Content-Security-Policy", CSP.replace("'unsafe-inline' ", "'unsafe-inline' 'unsafe-eval' "));
   // the same address gives HTML or Markdown depending on the Accept header: caches must know
   res.headers.append("Vary", "Accept");
   return res;
 };
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
-  return secure(await route(request, event));
+  return secure(await route(request, event), request.nextUrl.pathname);
 }
 
 async function route(request: NextRequest, event: NextFetchEvent) {

@@ -39,6 +39,8 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   }
   recent.push(now);
   hits.set(key, recent);
+  // forged addresses must not fill the memory: far above this, the per-visitor entries are forgotten (the all-visitor ceilings stay)
+  if (hits.size > 50_000) for (const k of hits.keys()) if (!k.startsWith("site:")) hits.delete(k);
   if (recent.length === limit) warn(key, windowMs, now);
   if (hits.size > 5000) {
     for (const [k, v] of hits) if (v.every((t) => now - t >= windowMs)) hits.delete(k);

@@ -34,6 +34,9 @@ export type BookInput = {
   resume?: unknown;
 };
 
+// a seat without a name and e-mail holds its interview slot for 2 hours only: otherwise anybody could block every slot by booking them all
+const slotHolder = () => ({ OR: [{ stage: "complete" }, { createdAt: { gt: new Date(Date.now() - 2 * 60 * 60_000) } }] });
+
 /** "Book your seat": creates the ticket (or updates it when the visitor changes their mind). Only the city is needed. */
 export async function bookSeat(input: BookInput): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   if (!hasDb) return { ok: false, error: "Booking is not available right now. Please email hr@we3vision.com." };
@@ -67,7 +70,7 @@ export async function bookSeat(input: BookInput): Promise<{ ok: true; id: string
     // one candidate per interview slot (a rejected or withdrawn application gives its slot back)
     if (callSlot) {
       const own = typeof input.id === "string" && /^[a-z0-9]{10,40}$/i.test(input.id) ? input.id : "";
-      const taken = await db.careerApplication.count({ where: { callSlot, status: { not: "rejected" }, ...(own ? { NOT: { id: own } } : {}) } });
+      const taken = await db.careerApplication.count({ where: { callSlot, status: { not: "rejected" }, ...slotHolder(), ...(own ? { NOT: { id: own } } : {}) } });
       if (taken > 0) return { ok: false, error: "This interview slot has just been taken. Please choose another one." };
     }
     const data = { city, currentStatus, roleId, roleTitle, joinDate, noticePeriod, callSlot, resume };
@@ -187,7 +190,7 @@ export async function saveCareerSetup(input: SetupInput): Promise<ActionResult> 
 export async function takenSlots(): Promise<string[]> {
   if (!hasDb) return [];
   try {
-    const rows = await db.careerApplication.findMany({ where: { callSlot: { not: "" }, status: { not: "rejected" } }, select: { callSlot: true }, take: 2000 });
+    const rows = await db.careerApplication.findMany({ where: { callSlot: { not: "" }, status: { not: "rejected" }, ...slotHolder() }, select: { callSlot: true }, take: 2000 });
     return [...new Set(rows.map((r) => r.callSlot))];
   } catch {
     return [];
