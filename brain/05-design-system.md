@@ -21,6 +21,7 @@ scenes (3D office, island, train, city, solar system, timeline).
 - The admin panel keeps its own fixed colours.
 
 ## Typography & sizes
+Since v210 (2026-11-29) the laptop CSS follows one system, applied by `tools/tidy-css.mjs` (safe to run again; skips admin/phone/mobile files): text sizes only 14/16/17/18/20/22/24 px (headings above 24 stay `clamp()`), no text under 14 px, weights ≤ 600, no uppercase+tracking labels (sentence case, tracking 0), padding and gaps on the 4 px grid (even 6/10/14… allowed in small controls; `.bm-item` keeps 7 px because blog-masonry.tsx reads it). New CSS must use these values. Colours were not touched.
 Poppins only (`--font-poppins`). Paragraph ≥ 1rem (usually 1.0625–1.25rem), chips/labels ≥ 0.875rem, headings `clamp()`-based,
 letter-spacing −0.02…−0.04em on headings, `line-height` 1.5–1.7 for text. Heading component: `SplitHeading`
 (`modern/split-heading.tsx`, words fade/blur in; class `.sh`, `.md-h2`); intro text `.md-intro`; chip `.md-chip`.
@@ -81,3 +82,7 @@ unused letters and check.
 ## Effects the owner liked (own builds)
 Neon Reveal, Dappled Light, Circle Gallery (draggable ring on a 3D floor), border glow, split-heading word reveal, blur-in entrances,
 glass "liquid" pills, depth-of-field blur, compulsory (snapping) pinned scroll.
+
+## Dropdowns and scroll bars: one look everywhere (2026-11-29)
+- **Dropdown menu** = the liquid-glass menu of `GlassSelect` (`components/site/glass-select.tsx`, `styles/glass-select.css`, prefix `gsel-`): blurred glass, bright rim, check mark on the chosen row, opens under the button or above it. Website: `GlassSelect` (variant glass). Admin: `<AdminSelect>` (`components/admin/admin-select.tsx`, written like a native `<select>`; variants field / inline / chip / bar) and `GlassSuggest` (text box with suggestions, instead of `<datalist>`). Never use a native `<select>` or `<datalist>` on the laptop site or in the admin. The careers form lists (`.cj-dd-list`) and the chat service list (`.pd-service-options`) get the same glass surface from the same css file.
+- **Scroll bar** = a thin frosted pill in the theme colour. The page bar is `SiteScrollbar` (website and admin); every other box that scrolls gets the same pill from the "GSB" block at the end of `globals.css` (laptops with a mouse; phones keep their own bars). Do not set `scrollbar-width` / `scrollbar-color` on any box (Chrome would then ignore it).

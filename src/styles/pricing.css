@@ -1,0 +1,114 @@
+/* Loaded only by: src/app/(site)/pricing/page.tsx. Prefix "prc-". Same glass cards and theme colours as the Services page (services-map.css). */
+.prc-grp {
+  position: relative;
+  padding: 80px 0 16px;
+}
+.prc-grp h2 {
+  margin: 0 0 32px;
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.prc-grp h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.prc-grp h2 a:hover,
+.prc-grp h2 a:focus-visible {
+  color: var(--v1);
+}
+.prc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px;
+  border: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 70% / 0.22);
+  border-radius: 20px;
+  background: hsl(calc(var(--th) + 350) calc(40% * var(--ts)) 8% / 0.6);
+}
+.prc-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.prc-card p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.prc-card .prc-tag {
+  font-size: 0.875rem;
+}
+.prc-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.prc-price span {
+  font-size: 0.875rem;
+}
+.prc-price strong {
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.prc-f {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prc-f li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--mute);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.prc-f li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v1);
+}
+.prc-card .prc-del {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.875rem;
+}
+.prc-more {
+  margin: 24px 0 0;
+  color: var(--mute);
+  font-size: 1rem;
+}
+.prc-more a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+.prc-more a:hover,
+.prc-more a:focus-visible {
+  color: var(--v1);
+}
+.prc-empty {
+  color: var(--mute);
+  font-size: 1.125rem;
+}

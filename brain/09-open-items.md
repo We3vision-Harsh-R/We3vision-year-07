@@ -206,7 +206,7 @@
 - src/components/site/home-diwali.tsx + src/styles/diwali.css ("dw-"): people celebrating between the services (sparkler boy, woman with a thali of diyas, girl + anar, couple with sparklers, chakri), a rangoli at every stop, toran lights from lamp to lamp, diyas at the lamps, fireworks above the street. It now follows Admin > Fest (shown only while html[data-fest="diwali"]); the DIWALI constant is gone.
 - Fixed with it: the street pieces (lamps, trees, benches, ticks) were all placed off screen because globals.css registers @property --n (Shopify styles, inherits: false); home-hero.css now hands --n down explicitly (.hub-rail > *, .hub-rail .st > *). Another page that uses an inherited --n has the same trap.
 
-## Fest: festival themes (2026-10-23)
+## Fest: festival themes (2026-10-23) - REMOVED in v140 (2026-11): there is no Admin > Fest, no lib/fest.ts and no fest code left; the notes below are history only
 - Admin > Fest (/admin/fest, components/admin/fest-manager.tsx): per festival a switch for the whole website, three effects (sky lanterns + fireworks, hanging kandils, sparkler cursor) and a switch per page (all CMS pages + the groups /blog/*, /portfolio/*, /careers/*). Stored in Setting key "fest" (lib/fest.ts, lib/fest-server.ts); saving revalidates the whole site.
 - The laptop site layout puts html[data-fest] (and data-fest-fx) before the first paint (RootShell boot script from festBootScript) and renders components/site/fest/fest-layer.tsx (sky behind the content, kandils at the top between the corner badges and the logo, cursor sparks, footer diyas). Festival CSS: src/styles/fest.css ("fs-"), the home street in diwali.css, the industries city (warm windows + still string lights) in fest.css.
 - Nothing is on by default: the site looks exactly as before until a festival is switched on. Only Diwali exists; a new festival = FESTIVALS + its pieces + CSS under html[data-fest="<id>"].
@@ -359,3 +359,72 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - Task 165 (blog): the 'Top story' banner shows the first article (UI/UX) whose cover is now portrait, so it is cropped (zoomed) in the wide banner; if that looks bad make that article landscape in blog-tiles.json + BUILT_IN_TILE in lib/blog.ts and run `node tools/make-blog-covers.mjs ui-ux`. Tall/portrait covers have a lot of sky and neon floor around the scene (the scenes are drawn 16:9): redraw the best ones for tall/portrait if the owner wants bigger subjects. Another chat is writing the game series (lib/blog-series, blog-rich): it may overwrite these covers when it re-runs the tool.
 - Phone home (task 167): only Why cards + products were stacked; more sections (AI work cards, industries bento) could be stacked the same way if the owner wants a taller page.
 - 2026-11-20 (clean-up, branch menu-light, not committed): removed 5 components nothing imports (admin/status-badge, site/contact-form, industries-orbit, modern/neon-reveal, panda-walker) and my git-ignored build copies (.next-audit*, tmp-shots). Left on purpose: their orphan CSS blocks in globals.css (industries-orbit, neon-reveal; remove only with node tools/style-diff.mjs check), public/images/industries/*.webp + team.webp (no code uses them, but CMS data in the database might), brand logo variants, global-not-found.tsx (Next convention).
+- Industry training fees: 9 month fees are empty (owner has not given them). Check the two odd cells of the fee sheet: Flutter 6 month 28,000 (3 month 9,000) and Project Management 12,000 / 11,000 (3 month higher than half). Sheet note "Total fee / 4" (instalments?) not used. Role flags (CareerRole.training) were set by me: all internships + roles matching a course; AI Content Creator job is off.
+- 2026-11-27 AUDIT (branch contact-partner-page, not pushed): found that a real phone gets the separate phone pages (src/app/(m)/m/*, own root layout, loads mobile.css and styles/nav-bar.css but NEVER globals.css), so three of my fixes did not reach phones: (1) /m/contact had no topics -> ContactTopics + LeadForm topic props added to the phone page (components/site/mobile/pages/custom/contact), (2) the dkc-/swd-/swn-/pgx- blocks (bar colour, wheel Open box, page blur) moved from globals.css to the end of styles/nav-bar.css, (3) PageFx is mounted in PhoneDock too. Rule: CSS for the bottom bar, wheel or anything shared with phones goes in styles/nav-bar.css, not globals.css. tsc (source), eslint, 170 tests pass. Test a phone page with ?view=mobile (or a phone User-Agent), not only a narrow window. MERGE PLAN (owner, 2026-11-27): do NOT merge now; when every chat has finished, merge all branches into main in one go: contact-partner-page (+ phone-contact-page, wheel-open-name stacked in it), remove-game-dev, services-page, site-static-hero, hiring-desk-redesign (worktree w-hire), plus the uncommitted files of the other chats; then tsc, eslint, vitest, build, fix what shows.
+
+- Optimize: `/software-development-services` CSS 123.5 KB gz > budget 122 (find more page-only CSS, e.g. hl/wpa families or contact-flow trim). Phase 3 (lazy GTA CSS) and Phase 4 (public/data/cities.json 1 MB) not started; ask owner before each. Phase 1+2 not committed yet.
+
+- GTA/industries-city removal (2026-11-28) not committed yet. The `/software-development-services` CSS budget item above is now solved (118 KB).
+
+## Open after the 2026-11-27 page rewrite
+- Look at every rewritten page at 1440 px (hero texts, cards and FAQs are 10-50% longer; a few cards grew more). Nothing was seen in a browser.
+- Pages published in Admin override these code defaults: re-save the wording there too.
+- Contact content was edited on main while the branch contact-partner-page has a new Contact page: expect a merge conflict in lib/cms/content/company.ts.
+- Physical Marketing says printing/production is done in India (my assumption): confirm.
+
+## Open after the 2026-11-28 hiring glow
+- Look at the real Hiring board once with a login and 2-3 tagged people (card glow, hover edge light, drag and drop, picked card ring, list row, profile panel). Only a fake board was seen.
+- Not pushed / no version entry: add the entry in lib/version.ts and run build when the owner says push (same batch as the contact redesign and the hiring colour task).
+- Dashboard (2026-11-28): the unused donut CSS (`.ads-card-donut`, `.ads-donut*`) is still in admin-shell.css; remove it in a clean-up task. Look at the real dashboard once after a login (not pushed, no version entry yet).
+
+## Open after task 167 (RBAC + dashboard v2)
+- BEFORE PUSH: the live database must have a login for `admin@we3vision.com` (and `parth@we3vision.com`); a login of any other e-mail stops working at once. Harsh@ keeps working (master). If Admin@ is missing, sign in as Harsh@ and create it in Admin access.
+- Sign in once as each account and check: Parth sees only ticked screens (menu, dashboard, typing a forbidden address goes back to the dashboard with a note); a master cannot remove a master; Latest applications shows the right people.
+- Run `npm run build` and add the version entry (lib/version.ts) when pushing; commit in one batch with the hiring glow, board and contact work (not pushed).
+- Optional: let the team member change his own password; delete the unused donut CSS.
+- Admin RBAC is live (v205). Task 168 (NOT pushed yet): Parth@ is a master admin, and a master can add any @we3vision.com user in Admin access (team member, screens ticked in 'Who can open what'). After the push: sign in as a master and add one test user, tick one screen, sign in as that user (incognito) and check the menu and the yellow 'no access' note. The saved rights of Parth@ (all 16 screens) in table Setting are now ignored (a master has no row) and disappear at the next save.
+- A build made with `NEXT_DIST_DIR=.next-rel` (the other chat's release build) writes `.next-rel/` and reformats tsconfig.json; `.next-rel/` is not in .gitignore: add it.
+
+## Open after the Careers form redo (2026-11-28, not pushed)
+- Press "Apply now" once on a test database (or ask the owner to test on the dev site) and watch: the pass opens, 3.4 s later the train leaves, the page rides 12 s to Surat Junction, the chosen position is lit and the page centres it. Only the pieces were seen in the browser (the application writes a row).
+- The HR questions of Admin > Careers > Setup and the fields skills / experience / salaries are no longer asked on the journey (only first name, e-mail, phone, city, status, position, date, notice, resume, slot). They still apply on the job page (/careers/[slug]) and the mobile form. Tell the owner if HR still wants them.
+- The job page apply form (job-apply.tsx, "Apply now" on a job row) still asks the full name again: the owner said ask the name once; decide whether it should read the name given on the Careers journey.
+- The name is a first name only now, so Admin > Careers shows first names for applications made on the journey.
+
+## Open after v210 (type and spacing)
+- Tailwind-sized text inside TSX: none found on the site pages. Phone/tablet CSS was done in v211 (`--phone`). Only the admin CSS was left out on purpose.
+- The footer legal line is 14 px (a paragraph under 16 px); the blog masonry padding is 7 px (read by JS).
+## Open after the dropdown + scroll bar unification (2026-11-29, not pushed)
+- Admin > Careers > Hiring (hiring-desk.tsx, application-drawer.tsx) still had native <select> / <datalist> when this was written: the chat that rebuilds the Kanban board swaps them for <AdminSelect> / <GlassSuggest> (grep `<select` and `<datalist` in src/components/admin to confirm none is left).
+- Not changed on purpose: the native date / time pickers in admin (`<input type="date|time|datetime-local">` in blog-form, job-form, interview-schedule-form, application-drawer: the browser draws that calendar, it cannot be styled; a custom picker would be a separate task) and the phone app select (site/mobile/app/lead-form.tsx: the phone's own picker is better there).
+- Look at the real admin with data once (a menu inside the profile panel, a long list, a table with chip selects) and at a Firefox window (thin bar, no glass pill there).
+- New rule: no box may set `scrollbar-width` / `scrollbar-color` (Chrome then ignores the glass bar of the GSB block); hide a bar with `::-webkit-scrollbar { display: none }` + `scrollbar-width: none` only on purpose.
+
+## Open after the 2026-11-29 hiring desk width + split profile
+- Look at the real Careers page once with a login at your own screen width (columns in view, text size, the blur + arrows at the edges, the profile split on the right, Layout menu: left / below / popup). Not pushed, no version entry yet.
+- A bottom split is sticky at the bottom of the window and covers the lower part of the board while the page is scrolled to the top: scroll the page to see the cards above it (by design, like docked developer tools).
+- The first column that scrolls under the blur edge is blurred on purpose; the arrows or the glass sideways bar move the board.
+
+## Open after v215 (agent-ready)
+- Owner decision: Content-Signal says ai-train=no (a preference, not a block). Change `CONTENT_SIGNAL` in `src/app/robots.txt/route.ts` if AI training should be allowed.
+- The Markdown is made from the HTML the server sends (no JavaScript): pages that fill content only in the browser give less text. The phone pages (/m) are not converted.
+- The WebMCP tools are only on the laptop layout. The MCP server card describes the existing content-submission server (login needed), not a public read-only server.
+- Verify on the live site after deploy: `curl -H "Accept: text/markdown" https://www.we3vision.com/` and `curl -I https://www.we3vision.com/` (Link header).
+
+## Open after the 2026-12-02 blog SEO pass
+- Database articles are live in the database, but the public pages may show the old text until their cache refreshes; saving one article in Admin > Blog refreshes it. The 10 code articles go live with the next push.
+- To reach 100 the rewritten articles need 800+ words (the length check is half-score at 300-799 words); the digital-services article needs a cover picture.
+
+## Open after the blog posting hardening (2026-12-02)
+- If an upload or save still fails on the live admin, read the exact new message (and Admin > Alerts: "Saving a blog article" / "Uploading a picture (admin)") to see the real cause. Needs a push to go live.
+- Admin speed (v219): the biggest remaining gain is the database region (Supabase is in Sydney, ~370 ms per query). Move the project to Mumbai (ap-south-1) or Singapore and update DATABASE_URL / DIRECT_URL (owner action). Also open: the admin still loads the whole website CSS (globals.css, 222 KB) in the browser.
+
+## Blog repair (2026-12-03)
+- Done: all 68 articles score 100 (2026-12-03). The 12 code articles go live with a push.
+- The AI agents playbook quotes McKinsey and Gartner figures from before this task: not verified, the owner should check them against the sources.
+- Admin upload/publish problem: needs the exact error or a signed-in try on the live admin.
+
+## Late deploy (2026-12-03), resolved
+- v219 (08:12 IST) and v220 (11:50 IST) went live only at about 12:07 IST. Cause not known (see hPanel > Deployments). After every push, check the live site itself before saying it is deployed.
+- Blog save error found and fixed in v221 (pushed 2026-12-03 on the owner's order, live about 3 minutes later). Save one article on the live admin to confirm. The owner still has to say which of the 5 copies of 6-Month College Internship Program 2026 stays. Projects (30) and job roles reorder with the same slow transaction (actions/projects.ts, actions/jobs.ts).
+- Branches (2026-12-03): site-static-hero merged into main on the owner's order, so every branch is inside main.

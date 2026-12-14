@@ -6,6 +6,7 @@ import { saveJob } from "@/actions/jobs";
 import type { ActionResult } from "@/actions/types";
 import { WORK_MODES, WORK_TYPES } from "@/lib/careers-shared";
 import { btnPrimary, card, inputClass, labelClass } from "./ui";
+import { AdminSelect } from "./admin-select";
 import { IconBtn } from "./icon-btn";
 
 // Careers > Jobs: one job. Everything that is on the card of the Careers page and on the page of the job (/careers/<address>) is written here.
@@ -25,6 +26,7 @@ export type JobFormValue = {
   workMode: string;
   experience: string;
   openings: number;
+  training: boolean;
   salary: string;
   closesAt: string;
   active: boolean;
@@ -45,6 +47,7 @@ export const EMPTY_JOB: JobFormValue = {
   workMode: "On-site",
   experience: "",
   openings: 1,
+  training: false,
   salary: "",
   closesAt: "",
   active: true,
@@ -112,19 +115,19 @@ export function JobForm({ initial, onSave, backHref }: { initial: JobFormValue; 
         <div className="grid gap-4 sm:grid-cols-3">
           <label className={labelClass}>
             Type
-            <select className={inputClass} value={v.workType} onChange={(e) => set("workType", e.target.value)}>
+            <AdminSelect label="Type" value={v.workType} onChange={(e) => set("workType", e.target.value)}>
               {WORK_TYPES.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </AdminSelect>
           </label>
           <label className={labelClass}>
             Work mode
-            <select className={inputClass} value={v.workMode} onChange={(e) => set("workMode", e.target.value)}>
+            <AdminSelect label="Work mode" value={v.workMode} onChange={(e) => set("workMode", e.target.value)}>
               {WORK_MODES.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </AdminSelect>
           </label>
           <label className={labelClass}>
             Location
@@ -178,6 +181,10 @@ export function JobForm({ initial, onSave, backHref }: { initial: JobFormValue; 
               Open: shown on the Careers page and open for applications
             </label>
           )}
+          <label className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+            <input type="checkbox" checked={v.training} onChange={(e) => set("training", e.target.checked)} />
+            Industry training is available in this role (shows a tag and a link to the training fees)
+          </label>
           <label className={labelClass}>
             Last day to apply (optional: the job closes by itself after it)
             <input className={inputClass} type="date" value={v.closesAt} onChange={(e) => set("closesAt", e.target.value)} />

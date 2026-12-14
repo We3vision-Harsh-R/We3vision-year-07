@@ -1,3 +1,4 @@
+import "@/styles/about-hero.css";
 import { ContactReception, AiHero } from "../lazy";
 import { HeroBadges } from "../hero-badges";
 import { AiHeroBg } from "../modern/ai-hero-bg";

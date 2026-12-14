@@ -1,7 +1,7 @@
+import { healedCareerRead } from "@/lib/db-heal";
 import "server-only";
-import { cache } from "react";
 import { db, hasDb } from "@/lib/db";
-import type { CareerQuestionView, CareerRoleView, JobView, QuestionKind } from "@/lib/careers-shared";
+import { DEFAULT_SCHEDULE, cleanSchedule, type CareerQuestionView, type CareerRoleView, type InterviewSchedule, type JobView, type QuestionKind } from "@/lib/careers-shared";
 
 // The positions and the questions of HR for the Careers page (Careers in the admin panel). Without a database the built-in positions are
 // the destinations of the ticket and there are no job pages.
@@ -49,6 +49,7 @@ const toJob = (r: Row): JobView => ({
   workMode: r.workMode,
   experience: r.experience,
   openings: r.openings,
+  training: r.training,
   salary: r.salary,
   closesAt: r.closesAt,
   postedAt: r.createdAt.toISOString(),
@@ -58,30 +59,41 @@ const toJob = (r: Row): JobView => ({
 /** the open jobs, in the order of the admin panel (a job whose closing day has passed is not open any more) */
 export async function getOpenJobs(): Promise<JobView[]> {
   if (!hasDb) return [];
-  const rows = await db.careerRole.findMany({ where: { active: true, slug: { not: "" } }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] });
+  const rows = await healedCareerRead(() => db.careerRole.findMany({ where: { active: true, slug: { not: "" } }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] }));
   const now = today();
   return rows.filter((r) => !r.closesAt || r.closesAt >= now).map(toJob);
 }
 
 /** one job by the address of its page; null when it does not exist or is closed */
-export const getOpenJob = cache(readOpenJob); // generateMetadata and the page read it once per request
-async function readOpenJob(slug: string): Promise<JobView | null> {
+export async function getOpenJob(slug: string): Promise<JobView | null> {
   if (!hasDb || !/^[a-z0-9-]{1,80}$/.test(slug)) return null;
-  const r = await db.careerRole.findUnique({ where: { slug } });
+  const r = await healedCareerRead(() => db.careerRole.findUnique({ where: { slug } }));
   if (!r || !r.active || (r.closesAt && r.closesAt < today())) return null;
   return toJob(r);
 }
 
-export async function getCareerSetup(): Promise<{ roles: CareerRoleView[]; questions: CareerQuestionView[] }> {
-  if (!hasDb) return { roles: BUILT_IN_ROLES.map(([title, team], i) => ({ id: `built-in-${i}`, title, team })), questions: [] };
-  const [roles, questions] = await Promise.all([
-    // only what the ticket needs (not the long texts of the job pages)
-    db.careerRole.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true, title: true, team: true, closesAt: true } }),
-    db.careerQuestion.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true, label: true, kind: true, options: true, required: true } }),
+/** When interviews can be booked (set in Admin > Careers > Interview schedule) */
+export async function getInterviewSchedule(): Promise<InterviewSchedule> {
+  if (!hasDb) return DEFAULT_SCHEDULE;
+  try {
+    const row = await db.setting.findUnique({ where: { key: "careers:schedule" } });
+    return row ? cleanSchedule(row.value) : DEFAULT_SCHEDULE;
+  } catch {
+    return DEFAULT_SCHEDULE;
+  }
+}
+
+export async function getCareerSetup(): Promise<{ roles: CareerRoleView[]; questions: CareerQuestionView[]; schedule: InterviewSchedule }> {
+  if (!hasDb) return { roles: BUILT_IN_ROLES.map(([title, team], i) => ({ id: `built-in-${i}`, title, team })), questions: [], schedule: DEFAULT_SCHEDULE };
+  const [roles, questions, schedule] = await Promise.all([
+    healedCareerRead(() => db.careerRole.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] })),
+    db.careerQuestion.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] }),
+    getInterviewSchedule(),
   ]);
   const now = today();
   return {
     roles: roles.filter((r) => !r.closesAt || r.closesAt >= now).map((r) => ({ id: r.id, title: r.title, team: r.team })),
+    schedule,
     questions: questions.map((q) => ({ id: q.id, label: q.label, kind: kindOf(q.kind), options: optionsOf(q.options), required: q.required })),
   };
 }

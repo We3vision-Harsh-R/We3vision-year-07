@@ -1,3 +1,4 @@
+import "@/styles/service-strip.css";
 import { RelatedLinks } from "../modern/related-links";
 import { aiLook } from "../modern/ai-look";
 import { RelatedVariant } from "../modern/related-variants";

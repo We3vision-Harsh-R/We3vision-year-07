@@ -1,14 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { bulkApplications, moveApplication } from "@/actions/hiring";
-import { type AdminOption, type AppMeta, type HireRow, PIPELINE, interviewLabel, isActiveStage, stageOf, toCsv } from "@/lib/hiring-shared";
+import { GlassSuggest } from "@/components/site/glass-select";
+import { GlowEdge } from "@/components/site/glow-edge";
+import { whoVars, type AdminOption, type AppMeta, type HireRow, PIPELINE, interviewLabel, isActiveStage, stageOf, toCsv } from "@/lib/hiring-shared";
+import { AdminSelect } from "../admin-select";
 import { btnSecondary, card, inputClass } from "../ui";
-
-// the drawer is only shown after a click on an application: its own chunk, fetched in the background right after the desk is on screen (so it opens at once)
-const loadDrawer = () => import("./application-drawer");
-const ApplicationDrawer = dynamic(() => loadDrawer().then((m) => m.ApplicationDrawer));
+import { ApplicationDrawer, type Dock } from "./application-drawer";
+import { BoardStrip } from "./board-strip";
 
 // Careers > Applications, the hiring desk. Two views of the same applications:
 //   Board: one column per step of the pipeline; drag a card to another column to move it.
@@ -16,7 +16,7 @@ const ApplicationDrawer = dynamic(() => loadDrawer().then((m) => m.ApplicationDr
 // Search, filters and sorting work on both. A click opens the application (application-drawer.tsx).
 // Seat-only tickets (a visitor booked a seat on the Careers page but did not give the details) are hidden unless "Seat-only tickets" is on.
 
-type Job = { id: string; title: string; active: boolean };
+type Job = { id: string; title: string; active: boolean; training: boolean };
 type Sort = "new" | "old" | "rating" | "name";
 
 const WEEK = 7 * 24 * 60 * 60_000;
@@ -24,9 +24,6 @@ const idKeys = (r: HireRow) => [r.email.trim().toLowerCase(), r.phone.replace(/\
 
 export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpen = "" }: { rows: HireRow[]; jobs: Job[]; admins: AdminOption[]; me: string; initialJob?: string; initialOpen?: string }) {
   const [list, setList] = useState(rows);
-  useEffect(() => {
-    void loadDrawer();
-  }, []);
   const [view, setView] = useState<"board" | "list">("board");
   const [q, setQ] = useState("");
   const [job, setJob] = useState(initialJob);
@@ -37,6 +34,8 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   const [sort, setSort] = useState<Sort>("new");
   const [starred, setStarred] = useState(false);
   const [seats, setSeats] = useState(false);
+  const [trainingOnly, setTrainingOnly] = useState(false);
+  const [withResume, setWithResume] = useState(false);
   const [open, setOpen] = useState(initialOpen && rows.some((r) => r.id === initialOpen) ? initialOpen : "");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [drag, setDrag] = useState("");
@@ -45,6 +44,21 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   const [bulkTag, setBulkTag] = useState("");
   const [pending, start] = useTransition();
   const [now] = useState(() => Date.now());
+  // where an opened application sits: a split inside the page (right, left, below the board) or a popup; the choice is remembered in this browser
+  const [dock, setDockState] = useState<Dock>("right");
+  useEffect(() => {
+    const saved = window.localStorage.getItem("we3.hire.dock");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read after hydration, so the server and the first browser render agree
+    if (saved === "right" || saved === "left" || saved === "bottom" || saved === "popup") setDockState(saved);
+  }, []);
+  const setDock = (d: Dock) => {
+    setDockState(d);
+    try {
+      window.localStorage.setItem("we3.hire.dock", d);
+    } catch {
+      /* private mode: the choice just is not remembered */
+    }
+  };
 
   const say = (ok: boolean, text: string) => {
     setToast({ ok, text });
@@ -59,7 +73,30 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   }, [list]);
   const dupOf = (r: HireRow) => Math.max(1, ...idKeys(r).map((k) => dupes.get(k) ?? 1));
   const allTags = useMemo(() => [...new Set(list.flatMap((r) => r.meta.tags))].sort((a, b) => a.localeCompare(b)), [list]);
+  // the jobs where Industrial Training (fee-based) is available: their applications get a tag and a filter
+  const trainingIds = useMemo(() => new Set(jobs.filter((j) => j.training).map((j) => j.id)), [jobs]);
+  const hasTraining = (r: HireRow) => trainingIds.has(r.roleId);
   const jobTitle = (r: HireRow) => r.roleTitle || jobs.find((j) => j.id === r.roleId)?.title || "General application";
+  // the job an application is for, as a coloured tag: one colour per job (the theme hue moved by the place of the job in the list), so a column is read at a glance
+  const jobHue = (r: HireRow) => (Math.max(0, jobs.findIndex((j) => j.id === r.roleId)) * 47 + (r.roleId ? 20 : 200)) % 360;
+  const jobStyle = (h: number) => ({ background: `hsl(calc(var(--th) + ${h}) calc(55% * var(--ts)) 22% / 0.75)`, color: `hsl(calc(var(--th) + ${h}) calc(90% * var(--ts)) 82%)`, borderColor: `hsl(calc(var(--th) + ${h}) calc(70% * var(--ts)) 60% / 0.35)` });
+  const jobTag = (r: HireRow) => (
+    <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-full border px-2.5 py-0.5 text-xs font-medium" style={jobStyle(jobHue(r))} title={`Applied for: ${jobTitle(r)}`}>
+      <svg viewBox="0 0 24 24" aria-hidden className="size-3 shrink-0 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM9 6V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" />
+      </svg>
+      <span className="truncate">{jobTitle(r)}</span>
+    </span>
+  );
+  // "2 d ago"
+  const ago = (iso: string) => {
+    const m = Math.max(0, Math.round((now - Date.parse(iso)) / 60_000));
+    return m < 60 ? `${m || 1} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 43200 ? `${Math.round(m / 1440)} d ago` : `${Math.round(m / 43200)} mo ago`;
+  };
+  const nextStep = (status: string) => {
+    const i = PIPELINE.findIndex((p) => p.value === status);
+    return i >= 0 && i < PIPELINE.length - 1 && PIPELINE[i + 1].value !== "rejected" ? PIPELINE[i + 1] : null;
+  };
 
   // everything except the step filter (the board shows every step; the counters count every step)
   const base = useMemo(() => {
@@ -70,6 +107,8 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       if (source === "job" && r.source !== "job") return false;
       if (source === "ticket" && r.source === "job") return false;
       if (starred && !r.meta.starred) return false;
+      if (trainingOnly && !trainingIds.has(r.roleId)) return false;
+      if (withResume && !r.resume) return false;
       if (tag && !r.meta.tags.includes(tag)) return false;
       if (who === "me" && r.meta.assignee !== me) return false;
       if (who === "none" && r.meta.assignee) return false;
@@ -87,12 +126,20 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       name: (a, b) => (a.name || "~").localeCompare(b.name || "~"),
     };
     return out.sort(by[sort]);
-  }, [list, q, job, source, starred, tag, who, me, seats, sort]);
+  }, [list, q, job, source, starred, trainingOnly, withResume, trainingIds, tag, who, me, seats, sort]);
   const shown = useMemo(() => (step === "all" ? base : step === "active" ? base.filter((r) => isActiveStage(r.status)) : base.filter((r) => r.status === step)), [base, step]);
   const count = (s: string) => base.filter((r) => r.status === s).length;
   const seatOnly = list.filter((r) => r.stage !== "complete").length;
   const thisWeek = base.filter((r) => now - Date.parse(r.createdAt) < WEEK).length;
   const interviews = base.filter((r) => r.meta.interview && Date.parse(r.meta.interview.at) >= now - 60 * 60_000).sort((a, b) => (a.meta.interview?.at ?? "").localeCompare(b.meta.interview?.at ?? ""));
+
+  // how many applications each job has (the quick filter above the board)
+  const perJob = useMemo(() => {
+    const visible = list.filter((r) => seats || r.stage === "complete");
+    const n = new Map<string, number>();
+    for (const r of visible) n.set(r.roleId, (n.get(r.roleId) ?? 0) + 1);
+    return { total: visible.length, n };
+  }, [list, seats]);
 
   const patch = useCallback((id: string, p: { meta?: AppMeta; status?: string }) => setList((l) => l.map((r) => (r.id === id ? { ...r, ...(p.meta ? { meta: p.meta } : {}), ...(p.status ? { status: p.status } : {}) } : r))), []);
 
@@ -180,68 +227,131 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   const at = order.findIndex((r) => r.id === open);
   const cur = list.find((r) => r.id === open);
 
-  const renderCard = (r: HireRow) => (
-    <button
-      key={r.id}
-      type="button"
-      draggable
-      onDragStart={(e) => {
-        e.dataTransfer.setData("text/plain", r.id);
-        e.dataTransfer.effectAllowed = "move";
-        setDrag(r.id);
-      }}
-      onDragEnd={() => {
-        setDrag("");
-        setOver("");
-      }}
-      onClick={() => setOpen(r.id)}
-      className={`block w-full rounded-xl border bg-white p-3 text-left shadow-sm transition hover:border-brand/40 hover:shadow ${drag === r.id ? "opacity-40" : ""} ${r.meta.starred ? "border-amber-300" : "border-zinc-200"}`}
-    >
-      <span className="flex items-start justify-between gap-2">
-        <span className="min-w-0 truncate text-sm font-semibold text-zinc-900">{r.name || "Seat only"}</span>
-        {r.meta.rating > 0 && <span className="shrink-0 text-xs text-amber-500">{"★".repeat(r.meta.rating)}</span>}
-      </span>
-      <span className="mt-0.5 block truncate text-xs text-zinc-500">{[jobTitle(r), r.city].filter(Boolean).join(" · ")}</span>
-      <span className="mt-2 flex flex-wrap gap-1 text-[11px]">
-        {r.meta.interview && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">{interviewLabel(r.meta.interview.at)}</span>}
-        {dupOf(r) > 1 && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-700">{dupOf(r)}×</span>}
-        {r.stage !== "complete" && <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-600">seat only</span>}
-        {r.meta.tags.slice(0, 2).map((t) => (
-          <span key={t} className="rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-600">
-            {t}
-          </span>
-        ))}
-      </span>
-      <span className="mt-2 block text-[11px] text-zinc-400">{r.created}</span>
-    </button>
-  );
-
-  return (
-    <div className="space-y-5">
-      {/* numbers */}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div className={card}>
-          <p className="text-sm text-zinc-500">Applications</p>
-          <p className="mt-1 text-3xl font-bold">{base.length}</p>
-          <p className="mt-1 text-xs text-zinc-400">{thisWeek} this week</p>
+  const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
+  const renderCard = (r: HireRow) => {
+    const nx = nextStep(r.status);
+    const sel = picked.has(r.id);
+    const waiting = r.status === "new" ? Math.floor((now - Date.parse(r.createdAt)) / 86_400_000) : 0;
+    const where = [r.city, r.experience].filter(Boolean).join(" · ");
+    const who = whoVars(admins, r.meta.assignee);
+    return (
+      <div
+        key={r.id}
+        role="button"
+        tabIndex={0}
+        draggable
+        onDragStart={(e) => {
+          e.dataTransfer.setData("text/plain", r.id);
+          e.dataTransfer.effectAllowed = "move";
+          setDrag(r.id);
+        }}
+        onDragEnd={() => {
+          setDrag("");
+          setOver("");
+        }}
+        style={who}
+        title={r.meta.assignee ? `Looked after by ${admins.find((a) => a.id === r.meta.assignee)?.name ?? ""}` : undefined}
+        onClick={() => setOpen(r.id)}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen(r.id);
+          }
+        }}
+        className={`hdk-card group relative block w-full cursor-pointer rounded-xl border bg-white p-4 text-left shadow-sm transition hover:border-brand/50 focus-visible:outline-2 focus-visible:outline-brand ${drag === r.id ? "opacity-40" : ""} ${sel ? "border-brand ring-2 ring-brand/30" : open === r.id ? "border-brand ring-2 ring-brand/40" : "border-zinc-200"} ${who ? `bglow hwg${sel ? " hwg-sel" : ""}` : ""}`}
+      >
+        {who && <GlowEdge />}
+        <input
+          type="checkbox"
+          checked={sel}
+          onClick={stop}
+          onChange={() => togglePick(r.id)}
+          aria-label={`Choose ${r.name || "ticket"}`}
+          className={`absolute right-3 top-3.5 size-4 cursor-pointer ${sel ? "" : "opacity-0 focus-visible:opacity-100 group-hover:opacity-100"}`}
+        />
+        <p className="hdk-name truncate pr-6 text-base font-semibold text-zinc-900">
+          {r.meta.starred && <span className="text-amber-500">★ </span>}
+          {r.name || "Seat only"}
+        </p>
+        <p className="hdk-line mt-1 flex items-center gap-2 text-sm text-zinc-600">
+          <span className="size-2 shrink-0 rounded-full" style={{ background: `hsl(calc(var(--th) + ${jobHue(r)}) calc(80% * var(--ts)) 60%)` }} aria-hidden />
+          <span className="truncate">{jobTitle(r)}</span>
+          {r.resume && <a href={r.resume} target="_blank" rel="noreferrer" onClick={stop} className="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800 hover:underline" title="Open the resume">Resume</a>}
+          {hasTraining(r) && <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Training</span>}
+        </p>
+        {(where || r.phone) && (
+          <p className="hdk-line mt-1 truncate text-sm text-zinc-500">{[where, r.phone].filter(Boolean).join(" · ")}</p>
+        )}
+        {(r.meta.interview || waiting >= 3 || dupOf(r) > 1 || r.meta.rating > 0) && (
+          <p className="hdk-line mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            {r.meta.interview && <span className="font-medium text-amber-600">Interview {interviewLabel(r.meta.interview.at)}</span>}
+            {waiting >= 3 && <span className="text-rose-500">Waiting {waiting} days</span>}
+            {dupOf(r) > 1 && <span className="text-zinc-500">{dupOf(r)}× applied</span>}
+            {r.meta.rating > 0 && <span className="text-amber-500">{"★".repeat(r.meta.rating)}</span>}
+          </p>
+        )}
+        <div className="hdk-line mt-3 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-2.5 text-sm text-zinc-500">
+          <span title={r.created}>{ago(r.createdAt)}</span>
+          {nx && (
+            <button
+              type="button"
+              disabled={pending}
+              onClick={(e) => {
+                e.stopPropagation();
+                move(r.id, nx.value);
+              }}
+              className="font-medium text-brand hover:underline"
+              title={`Move to ${nx.label}`}
+            >
+              {nx.label} →
+            </button>
+          )}
         </div>
-        <button type="button" className={`${card} text-left transition hover:border-brand/40`} onClick={() => {
+      </div>
+    );
+  };
+
+  const split = Boolean(cur) && dock !== "popup";
+  return (
+    <div className="hdk-root" data-dock={dock} data-split={split ? "true" : "false"}>
+      <div className="hdk-main space-y-5">
+      {/* numbers: one slim strip */}
+      <div className={`${card} !p-0 grid grid-cols-2 overflow-hidden xl:grid-cols-4 xl:divide-x xl:divide-zinc-200`}>
+        <div className="px-5 py-3.5">
+          <p className="text-sm text-zinc-500">Applications</p>
+          <p className="mt-0.5 flex items-baseline gap-2">
+            <span className="text-2xl font-bold">{base.length}</span>
+            <span className="text-xs text-zinc-400">{thisWeek} this week</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          className="px-5 py-3.5 text-left transition hover:bg-brand/5"
+          onClick={() => {
             setView("list");
             setStep("new");
-          }}>
+          }}
+        >
           <p className="text-sm text-zinc-500">Waiting for a reply</p>
-          <p className="mt-1 text-3xl font-bold text-brand">{count("new")}</p>
-          <p className="mt-1 text-xs text-zinc-400">step “New”</p>
+          <p className="mt-0.5 flex items-baseline gap-2">
+            <span className="text-2xl font-bold text-brand">{count("new")}</span>
+            <span className="text-xs text-zinc-400">step “New”</span>
+          </p>
         </button>
-        <div className={card}>
+        <div className="px-5 py-3.5">
           <p className="text-sm text-zinc-500">In process</p>
-          <p className="mt-1 text-3xl font-bold">{base.filter((r) => isActiveStage(r.status) && r.status !== "new").length}</p>
-          <p className="mt-1 text-xs text-zinc-400">contacted → offer</p>
+          <p className="mt-0.5 flex items-baseline gap-2">
+            <span className="text-2xl font-bold">{base.filter((r) => isActiveStage(r.status) && r.status !== "new").length}</span>
+            <span className="text-xs text-zinc-400">contacted → offer</span>
+          </p>
         </div>
-        <div className={card}>
+        <div className="px-5 py-3.5">
           <p className="text-sm text-zinc-500">Hired</p>
-          <p className="mt-1 text-3xl font-bold text-emerald-700">{count("hired")}</p>
-          <p className="mt-1 text-xs text-zinc-400">{count("rejected")} not now</p>
+          <p className="mt-0.5 flex items-baseline gap-2">
+            <span className="text-2xl font-bold text-emerald-700">{count("hired")}</span>
+            <span className="text-xs text-zinc-400">{count("rejected")} not now</span>
+          </p>
         </div>
       </div>
 
@@ -260,25 +370,35 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
         </section>
       )}
 
+      {/* the jobs as tags: tap one to see only the people who applied for it */}
+      {jobs.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by job">
+          <button type="button" aria-pressed={job === ""} onClick={() => setJob("")} className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${job === "" ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700 hover:bg-zinc-100"}`}>
+            All jobs <span className="opacity-70">{perJob.total}</span>
+          </button>
+          {jobs.map((j, i) => {
+            const on = job === j.id;
+            const h = (i * 47 + 20) % 360;
+            return (
+              <button key={j.id} type="button" aria-pressed={on} onClick={() => setJob(on ? "" : j.id)} className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition hover:brightness-125 ${on ? "ring-2 ring-white/70" : ""}`} style={jobStyle(h)}>
+                {j.title}
+                {j.active ? "" : " (closed)"} <span className="opacity-70">{perJob.n.get(j.id) ?? 0}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* tools */}
       <section className={`${card} !p-4 space-y-3`}>
         <div className="flex flex-wrap items-center gap-2">
           <input className={`${inputClass} !mt-0 !w-72`} type="search" placeholder="Search name, e-mail, phone, skills, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-          <select className={`${inputClass} !mt-0 !w-auto`} value={job} onChange={(e) => setJob(e.target.value)} aria-label="Job">
-            <option value="">All jobs</option>
-            {jobs.map((j) => (
-              <option key={j.id} value={j.id}>
-                {j.title}
-                {j.active ? "" : " (closed)"}
-              </option>
-            ))}
-          </select>
-          <select className={`${inputClass} !mt-0 !w-auto`} value={source} onChange={(e) => setSource(e.target.value as typeof source)} aria-label="Came from">
+          <AdminSelect variant="inline" label="Came from" value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
             <option value="all">Job page + ticket office</option>
             <option value="job">Job page</option>
             <option value="ticket">Ticket office</option>
-          </select>
-          <select className={`${inputClass} !mt-0 !w-auto`} value={who} onChange={(e) => setWho(e.target.value)} aria-label="Looked after by">
+          </AdminSelect>
+          <AdminSelect variant="inline" label="Looked after by" value={who} onChange={(e) => setWho(e.target.value)}>
             <option value="all">Everybody’s</option>
             <option value="me">Mine</option>
             <option value="none">Nobody looks after</option>
@@ -287,21 +407,31 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                 {a.name}
               </option>
             ))}
-          </select>
+          </AdminSelect>
+          {admins.length > 0 && (
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600" aria-label="Colour of each person">
+              {admins.map((a) => (
+                <span key={a.id} className="inline-flex items-center gap-1.5">
+                  <span className="hwg hwg-dot size-3 rounded-full border-2" style={whoVars(admins, a.id)} aria-hidden />
+                  {a.name}
+                </span>
+              ))}
+            </span>
+          )}
           {allTags.length > 0 && (
-            <select className={`${inputClass} !mt-0 !w-auto`} value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Tag">
+            <AdminSelect variant="inline" label="Tag" value={tag} onChange={(e) => setTag(e.target.value)}>
               <option value="">All tags</option>
               {allTags.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
+            </AdminSelect>
           )}
-          <select className={`${inputClass} !mt-0 !w-auto`} value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
+          <AdminSelect variant="inline" label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
             <option value="new">Newest first</option>
             <option value="old">Oldest first</option>
             <option value="rating">Best rated first</option>
             <option value="name">Name A–Z</option>
-          </select>
+          </AdminSelect>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-lg border border-zinc-300 p-0.5" role="group" aria-label="View">
@@ -311,12 +441,18 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700">
-            <input type="checkbox" checked={starred} onChange={(e) => setStarred(e.target.checked)} /> Starred only
-          </label>
-          <label className="flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700">
-            <input type="checkbox" checked={seats} onChange={(e) => setSeats(e.target.checked)} /> Seat-only tickets ({seatOnly})
-          </label>
+          <button type="button" aria-pressed={starred} onClick={() => setStarred(!starred)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${starred ? "border-amber-400 bg-amber-400/15 text-amber-500" : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"}`}>
+            ★ Starred only
+          </button>
+          <button type="button" aria-pressed={trainingOnly} onClick={() => setTrainingOnly(!trainingOnly)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${trainingOnly ? "border-emerald-500 bg-emerald-500/15 text-emerald-600" : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"}`}>
+            Industry training
+          </button>
+          <button type="button" aria-pressed={withResume} onClick={() => setWithResume(!withResume)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${withResume ? "border-sky-500 bg-sky-500/15 text-sky-500" : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"}`}>
+            With resume ({base.filter((r) => r.resume).length})
+          </button>
+          <button type="button" aria-pressed={seats} onClick={() => setSeats(!seats)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${seats ? "border-brand bg-brand/15 text-brand" : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"}`}>
+            Seat-only tickets ({seatOnly})
+          </button>
           <button type="button" className={`${btnSecondary} ml-auto`} onClick={() => exportCsv(shown)} disabled={!shown.length}>
             Export CSV ({shown.length})
           </button>
@@ -324,7 +460,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       </section>
 
       {view === "board" ? (
-        <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-3">
+        <BoardStrip>
           {PIPELINE.map((s) => {
             const col = base.filter((r) => r.status === s.value);
             return (
@@ -344,25 +480,25 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                   setDrag("");
                   if (id) move(id, s.value);
                 }}
-                className={`flex w-64 shrink-0 flex-col rounded-2xl border p-2 transition ${over === s.value ? "border-brand bg-brand/5" : "border-zinc-200 bg-zinc-50"}`}
+                className={`hdk-col flex min-w-0 flex-col rounded-2xl border p-3 transition-colors ${over === s.value ? "border-brand bg-brand/5" : "border-zinc-200 bg-zinc-50"}`}
               >
-                <h3 className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-zinc-800">
+                <h3 className="flex items-center gap-2 px-1 pb-3 text-base font-semibold text-zinc-800">
                   <span className={`size-2.5 rounded-full ${s.dot}`} aria-hidden="true" />
                   {s.label}
-                  <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-xs font-medium text-zinc-500">{col.length}</span>
+                  <span className="ml-auto text-sm font-medium text-zinc-400">{col.length}</span>
                 </h3>
-                <div className="mt-1 flex max-h-[62vh] min-h-24 flex-col gap-2 overflow-y-auto p-0.5">
+                <div className="hdk-list -m-3 flex min-h-20 flex-1 flex-col gap-3 overflow-y-auto p-3">
                   {col.map(renderCard)}
-                  {col.length === 0 && <p className="px-2 py-6 text-center text-xs text-zinc-400">Drop here</p>}
+                  {col.length === 0 && <p className="py-6 text-center text-sm text-zinc-400">Drop here</p>}
                 </div>
               </section>
             );
           })}
-        </div>
+        </BoardStrip>
       ) : (
         <section className={`${card} !p-0 overflow-hidden`}>
           <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 px-4 py-3">
-            <select className={`${inputClass} !mt-0 !w-auto`} value={step} onChange={(e) => setStep(e.target.value)} aria-label="Step">
+            <AdminSelect variant="inline" label="Step" value={step} onChange={(e) => setStep(e.target.value)}>
               <option value="all">Every step ({base.length})</option>
               <option value="active">Still in the race ({base.filter((r) => isActiveStage(r.status)).length})</option>
               {PIPELINE.map((s) => (
@@ -370,56 +506,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                   {s.label} ({count(s.value)})
                 </option>
               ))}
-            </select>
-            {picked.size > 0 && (
-              <div className="flex flex-wrap items-center gap-2 rounded-lg bg-zinc-900 px-3 py-1.5 text-sm text-white">
-                <b>{picked.size} chosen</b>
-                <select
-                  className="rounded-md bg-white/10 px-2 py-1 text-sm text-white"
-                  value=""
-                  disabled={pending}
-                  onChange={(e) => e.target.value && bulk({ status: e.target.value })}
-                  aria-label="Move the chosen to"
-                >
-                  <option value="" className="text-zinc-900">
-                    Move to…
-                  </option>
-                  {PIPELINE.map((s) => (
-                    <option key={s.value} value={s.value} className="text-zinc-900">
-                      {s.label}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  className="w-28 rounded-md bg-white/10 px-2 py-1 text-sm text-white placeholder:text-white/50"
-                  placeholder="Tag + Enter"
-                  value={bulkTag}
-                  maxLength={30}
-                  list="hire-tags-bulk"
-                  onChange={(e) => setBulkTag(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && bulkTag.trim()) {
-                      e.preventDefault();
-                      bulk({ tag: bulkTag.trim() });
-                    }
-                  }}
-                />
-                <datalist id="hire-tags-bulk">
-                  {allTags.map((t) => (
-                    <option key={t} value={t} />
-                  ))}
-                </datalist>
-                <button type="button" className="rounded-md bg-white/10 px-2 py-1 hover:bg-white/20" onClick={() => exportCsv(list.filter((r) => picked.has(r.id)))}>
-                  Export
-                </button>
-                <button type="button" className="rounded-md bg-rose-500/80 px-2 py-1 hover:bg-rose-500" disabled={pending} onClick={() => bulk({ remove: true })}>
-                  Remove
-                </button>
-                <button type="button" className="px-1 text-white/70 hover:text-white" onClick={() => setPicked(new Set())} aria-label="Clear the choice">
-                  ✕
-                </button>
-              </div>
-            )}
+            </AdminSelect>
           </div>
           {shown.length === 0 ? (
             <p className="px-4 py-10 text-center text-sm text-zinc-500">No applications here. Change the search or the filters.</p>
@@ -443,7 +530,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                   {shown.map((r) => {
                     const s = stageOf(r.status);
                     return (
-                      <tr key={r.id} className={`cursor-pointer hover:bg-zinc-50 ${picked.has(r.id) ? "bg-brand/5" : ""}`} onClick={() => setOpen(r.id)}>
+                      <tr key={r.id} className={`cursor-pointer hover:bg-zinc-50 ${picked.has(r.id) ? "bg-brand/5" : ""} ${r.meta.assignee && whoVars(admins, r.meta.assignee) ? "hwg hwg-row" : ""}`} style={whoVars(admins, r.meta.assignee)} onClick={() => setOpen(r.id)}>
                         <td className="px-4 py-2.5" onClick={(e) => e.stopPropagation()}>
                           <input type="checkbox" checked={picked.has(r.id)} onChange={() => togglePick(r.id)} aria-label={`Choose ${r.name || "ticket"}`} />
                         </td>
@@ -455,15 +542,19 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                           </p>
                           <p className="truncate text-xs text-zinc-500">{r.email || r.city}</p>
                         </td>
-                        <td className="max-w-48 truncate px-2 py-2.5 text-zinc-700">{jobTitle(r)}</td>
+                        <td className="max-w-56 px-2 py-2.5">
+                          {jobTag(r)}
+                          {r.resume && <a href={r.resume} target="_blank" rel="noreferrer" className="ml-1.5 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800 hover:underline" title="Open the resume">Resume</a>}
+                          {hasTraining(r) && <span className="ml-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Training</span>}
+                        </td>
                         <td className="px-2 py-2.5" onClick={(e) => e.stopPropagation()}>
-                          <select className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${s.chip}`} value={r.status} disabled={pending} onChange={(e) => move(r.id, e.target.value)} aria-label="Step">
+                          <AdminSelect variant="chip" label="Step" className={`text-xs font-medium ${s.chip}`} value={r.status} disabled={pending} onChange={(e) => move(r.id, e.target.value)}>
                             {PIPELINE.map((p) => (
                               <option key={p.value} value={p.value}>
                                 {p.label}
                               </option>
                             ))}
-                          </select>
+                          </AdminSelect>
                         </td>
                         <td className="px-2 py-2.5 text-amber-500">{r.meta.rating ? "★".repeat(r.meta.rating) : <span className="text-zinc-300">–</span>}</td>
                         <td className="max-w-40 px-2 py-2.5">
@@ -486,6 +577,56 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
         </section>
       )}
 
+            {picked.size > 0 && (
+        <div className="fixed bottom-6 left-1/2 z-40 flex max-w-[92vw] -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl bg-zinc-900 px-4 py-2.5 text-sm text-white shadow-2xl ring-1 ring-white/15" role="toolbar" aria-label="Chosen applications">
+                <b>{picked.size} chosen</b>
+                <AdminSelect variant="bar" label="Move the chosen to" value="" disabled={pending} onChange={(e) => e.target.value && bulk({ status: e.target.value })}>
+                  <option value="" hidden>
+                    Move to…
+                  </option>
+                  {PIPELINE.map((s) => (
+                    <option key={s.value} value={s.value} className="text-zinc-900">
+                      {s.label}
+                    </option>
+                  ))}
+                </AdminSelect>
+                <GlassSuggest
+                  className="w-28 rounded-md bg-white/10 px-2 py-1 text-sm text-white placeholder:text-white/50"
+                  placeholder="Tag + Enter"
+                  value={bulkTag}
+                  maxLength={30}
+                  options={allTags}
+                  onChange={setBulkTag}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && bulkTag.trim()) {
+                      e.preventDefault();
+                      bulk({ tag: bulkTag.trim() });
+                    }
+                  }}
+                />
+                <button type="button" className="rounded-md bg-white/10 px-2 py-1 hover:bg-white/20" onClick={() => exportCsv(list.filter((r) => picked.has(r.id)))}>
+                  Export
+                </button>
+                <button type="button" className="rounded-md bg-rose-500/80 px-2 py-1 hover:bg-rose-500" disabled={pending} onClick={() => bulk({ remove: true })}>
+                  Remove
+                </button>
+                <button type="button" className="px-1 text-white/70 hover:text-white" onClick={() => setPicked(new Set())} aria-label="Clear the choice">
+                  ✕
+                </button>
+              </div>
+            )}
+
+      {toast && (
+        <p role="status" className={`fixed bottom-5 right-5 z-[60] rounded-xl px-4 py-3 text-sm shadow-lg ${toast.ok ? "bg-zinc-900 text-white" : "bg-rose-600 text-white"}`}>
+          {toast.text}
+        </p>
+      )}
+      {pending && <span className="sr-only">Saving…</span>}
+      {!list.length && <p className={`${card} text-sm text-zinc-500`}>No applications yet. They come here when visitors apply on a job page or book a seat on the Careers page.</p>}
+      <p className="text-xs text-zinc-400">
+        Tip: drag a card to another column to move it. In an open application, ← and → go to the previous / next one, Esc closes it. The Layout button in the corner of the profile puts it on the right, on the left, below the board or in a popup.
+      </p>
+      </div>
       {cur && (
         <ApplicationDrawer
           key={cur.id}
@@ -493,6 +634,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
           admins={admins}
           allTags={allTags}
           duplicates={dupOf(cur)}
+          training={hasTraining(cur)}
           position={at >= 0 ? `${at + 1} of ${order.length}` : "1 of 1"}
           onChange={patch}
           onRemoved={(id) => {
@@ -503,19 +645,11 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
           onClose={() => setOpen("")}
           onPrev={at > 0 ? () => setOpen(order[at - 1].id) : undefined}
           onNext={at >= 0 && at < order.length - 1 ? () => setOpen(order[at + 1].id) : undefined}
+          mode={split ? "split" : "popup"}
+          dock={dock}
+          onDock={setDock}
         />
       )}
-
-      {toast && (
-        <p role="status" className={`fixed bottom-5 right-5 z-[60] rounded-xl px-4 py-3 text-sm shadow-lg ${toast.ok ? "bg-zinc-900 text-white" : "bg-rose-600 text-white"}`}>
-          {toast.text}
-        </p>
-      )}
-      {pending && <span className="sr-only">Saving…</span>}
-      {!list.length && <p className={`${card} text-sm text-zinc-500`}>No applications yet. They come here when visitors apply on a job page or book a seat on the Careers page.</p>}
-      <p className="text-xs text-zinc-400">
-        Tip: drag a card to another column to move it. In an open application, ← and → go to the previous / next one, Esc closes it.
-      </p>
     </div>
   );
 }

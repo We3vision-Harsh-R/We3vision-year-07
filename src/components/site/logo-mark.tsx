@@ -1,7 +1,7 @@
 "use client";
 
+import { HEADER_MARK, HEADER_TEXT } from "@/lib/hashed-assets";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { SmartLink } from "./smart-link";
 
@@ -32,8 +32,11 @@ export function LogoMark({ name }: { name: string }) {
   return (
     <div className="lm" data-scrolled={scrolled} data-faded={reading && faded}>
       <SmartLink href="/" aria-label={`${name} home`}>
-        <Image src="/brand/logo-white.webp" alt="" width={600} height={468} priority unoptimized className="lm-mark" />
-        <Image src="/brand/logo-text-white.webp" alt={name} width={700} height={277} priority unoptimized className="lm-text" />
+        {/* shown 44 px high: two sizes of each picture (srcset), hashed file names (lib/hashed-assets.ts), loaded first */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={HEADER_MARK.src} srcSet={HEADER_MARK.srcSet} sizes="56px" alt="" width={HEADER_MARK.width} height={HEADER_MARK.height} fetchPriority="high" decoding="async" className="lm-mark" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={HEADER_TEXT.src} srcSet={HEADER_TEXT.srcSet} sizes="112px" alt={name} width={HEADER_TEXT.width} height={HEADER_TEXT.height} fetchPriority="high" decoding="async" className="lm-text" />
       </SmartLink>
     </div>
   );

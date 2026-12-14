@@ -1,9 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isStoredResume } from "@/lib/resume-check";
 import { after } from "next/server";
 import { z } from "zod";
-import { requireAdmin } from "@/lib/auth";
+import { requireArea } from "@/lib/auth";
 import { WORK_MODES, WORK_TYPES, slugify } from "@/lib/careers-shared";
 import { alertFailure, notifyNewApplication } from "@/lib/alerts";
 import { db, hasDb } from "@/lib/db";
@@ -11,7 +12,7 @@ import { fieldProblem, isValidEmail, isValidPhone, leadPhone } from "@/lib/conta
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 import type { Prisma } from "@/generated/prisma/client";
-import { type ActionResult, isId } from "./types";
+import type { ActionResult } from "./types";
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // The jobs of the Careers page: the visitor applies on the page of a job (/careers/<slug>); the admin panel (Careers > Jobs) writes the jobs.
@@ -44,7 +45,7 @@ export async function applyForJob(input: ApplyInput): Promise<ActionResult> {
   const phone = f("phone", 30);
   const city = f("city", 120);
   const linkedin = f("linkedin", 300);
-  const resume = typeof input.resume === "string" && /^\/media\/[a-z0-9]{10,40}$/i.test(input.resume) ? input.resume : "";
+  const resume = isStoredResume(input.resume) ? input.resume : "";
   if (name.length < 2) return { ok: false, error: "Please enter your full name." };
   if (!emailRule.safeParse(email).success || !isValidEmail(email)) return { ok: false, error: "Please enter a valid email, like name@example.com." };
   if (!isValidPhone(phone)) { const p = leadPhone(phone); return { ok: false, error: p.ok ? "Please enter a valid phone number." : p.problem }; }
@@ -53,7 +54,7 @@ export async function applyForJob(input: ApplyInput): Promise<ActionResult> {
     const bad = fieldProblem(key, value);
     if (bad) return { ok: false, error: `${label}: ${bad}` };
   }
-  if (!resume && !linkedin) return { ok: false, error: "Please upload your resume, or add a link to your work." };
+  if (!resume && !linkedin) return { ok: false, error: "Please paste the Google Drive link of your resume, or add a link to your work." };
 
   try {
     const role = await db.careerRole.findUnique({ where: { id: input.roleId } });
@@ -112,6 +113,7 @@ export type JobInput = {
   workMode?: unknown;
   experience?: unknown;
   openings?: unknown;
+  training?: unknown;
   salary?: unknown;
   closesAt?: unknown;
   active?: unknown;
@@ -127,7 +129,7 @@ const lines = (v: unknown, max: number, each: number) =>
 
 /** Writes one job (new or changed). The address of its page comes from the title unless an address is given. */
 export async function saveJob(input: JobInput): Promise<ActionResult & { id?: string; slug?: string }> {
-  await requireAdmin();
+  await requireArea("jobs");
   const title = line(input.title, 100);
   if (title.length < 2) return { ok: false, error: "Please write the name of the position." };
   const workType = WORK_TYPES.find((w) => w === input.workType) ?? "Full-time";
@@ -148,6 +150,7 @@ export async function saveJob(input: JobInput): Promise<ActionResult & { id?: st
     workMode,
     experience: line(input.experience, 40),
     openings,
+    training: input.training === true,
     salary: line(input.salary, 60),
     closesAt,
     active: input.active !== false,
@@ -185,8 +188,7 @@ export async function saveJob(input: JobInput): Promise<ActionResult & { id?: st
 
 /** Opens or closes a job without losing it. */
 export async function setJobOpen(id: string, open: boolean): Promise<ActionResult> {
-  await requireAdmin();
-  if (!isId(id) || typeof open !== "boolean") return { ok: false, error: "Could not save. Please try again." };
+  await requireArea("jobs");
   try {
     const row = await db.careerRole.update({ where: { id }, data: { active: open }, select: { slug: true } });
     revalidatePath("/careers");
@@ -199,8 +201,7 @@ export async function setJobOpen(id: string, open: boolean): Promise<ActionResul
 }
 
 export async function deleteJob(id: string): Promise<ActionResult> {
-  await requireAdmin();
-  if (!isId(id)) return { ok: false, error: "Could not remove it. Please try again." };
+  await requireArea("jobs");
   try {
     const row = await db.careerRole.delete({ where: { id }, select: { slug: true } });
     revalidatePath("/careers");
@@ -214,8 +215,7 @@ export async function deleteJob(id: string): Promise<ActionResult> {
 
 /** A copy of a job (closed, so it can be checked before it goes on the site): the quick way to post a similar position. */
 export async function duplicateJob(id: string): Promise<ActionResult & { id?: string }> {
-  await requireAdmin();
-  if (!isId(id)) return { ok: false, error: "This job does not exist any more." };
+  await requireArea("jobs");
   try {
     const r = await db.careerRole.findUnique({ where: { id } });
     if (!r) return { ok: false, error: "This job does not exist any more." };
@@ -237,6 +237,7 @@ export async function duplicateJob(id: string): Promise<ActionResult & { id?: st
         workMode: r.workMode,
         experience: r.experience,
         openings: r.openings,
+        training: r.training,
         salary: r.salary,
         closesAt: "",
         active: false,
@@ -256,14 +257,16 @@ export async function duplicateJob(id: string): Promise<ActionResult & { id?: st
 
 /** Moves a job one place up or down (the order of the Careers page). */
 export async function moveJob(id: string, direction: "up" | "down"): Promise<ActionResult> {
-  await requireAdmin();
+  await requireArea("jobs");
   try {
     const list = await db.careerRole.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true } });
     const i = list.findIndex((r) => r.id === id);
     const j = direction === "up" ? i - 1 : i + 1;
     if (i < 0 || j < 0 || j >= list.length) return { ok: true, message: "" };
     [list[i], list[j]] = [list[j], list[i]];
-    await db.$transaction(list.map((r, n) => db.careerRole.update({ where: { id: r.id }, data: { sortOrder: n + 1 } })));
+    // one statement: one update per row inside a transaction can take longer than Prisma allows (5 s), the database is far away
+    const ids = list.map((x) => x.id);
+    await db.$executeRaw`UPDATE "CareerRole" AS t SET "sortOrder" = v.n::int FROM unnest(${ids}::text[]) WITH ORDINALITY AS v(id, n) WHERE t.id = v.id AND t."sortOrder" <> v.n`;
     revalidatePath("/careers");
     revalidatePath("/admin/careers/jobs");
     return { ok: true, message: "Moved." };

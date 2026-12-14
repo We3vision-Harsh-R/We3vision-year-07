@@ -16,6 +16,433 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 223,
+    date: "2026-12-04",
+    title: "Database: row level security on every table",
+    notes: [
+      "A database migration switches Row Level Security on for the seven tables (and the migration history) that Supabase showed as unrestricted; the website itself works as before.",
+    ],
+  },
+  {
+    v: 222,
+    date: "2026-12-03",
+    title: "All branches brought together",
+    notes: [
+      "The last open branch is merged: page texts come only from the code and the unused page draft preview is removed.",
+      "Moving projects and job openings up or down is done in one step, so it can no longer time out.",
+    ],
+  },
+  {
+    v: 221,
+    date: "2026-12-03",
+    title: "Posting blog articles works again, simpler editor",
+    notes: [
+      "Saving a blog article ended with an error although the article was stored, because putting it at its place in the list took too long. It is now done in one step.",
+      "The SEO check and score were removed from the blog editor and from AI submissions.",
+    ],
+  },
+  {
+    v: 220,
+    date: "2026-12-03",
+    title: "Every blog article passes the SEO check",
+    notes: [
+      "The 12 articles that live in the code (internships, training and choosing a software company in Surat) are longer and meet every point of the admin SEO check.",
+      "The articles written in the admin panel were improved directly in the database on the same day, and the two without a cover picture got one.",
+    ],
+  },
+  {
+    v: 219,
+    date: "2026-12-03",
+    title: "Faster admin panel",
+    notes: [
+      "The admin panel kept losing its database connection after 10 seconds of quiet, so almost every click opened a new one (about 3 seconds). Connections are now kept alive, so a click after a pause answers in under half a second.",
+      "Signing in and the menu numbers (new enquiries, alerts, applications, drafts) are asked in one trip and kept for a few seconds; the 150 KB alert list is no longer downloaded on every page.",
+      "Blog screens read only the titles and covers (13 KB instead of 410 KB), the dashboard asks everything at the same time, and the small blog and project pictures are made small (3 KB instead of 125 KB).",
+      "Blog articles follow the SEO rules, saving and publishing say clearly what went wrong, and the Site settings screen was removed.",
+    ],
+  },
+  {
+    v: 218,
+    date: "2026-12-01",
+    title: "Careers: resume as a Google Drive link, preview and download in the admin",
+    notes: [
+      "Candidates paste a Google Drive link (shared with Anyone with the link) instead of uploading a file.",
+      "The admin profile has Preview, Download and Open buttons for the resume; the board and the list show a Resume chip and a With resume filter.",
+    ],
+  },
+  {
+    v: 217,
+    date: "2026-12-01",
+    title: "Less unused CSS, cached logos",
+    notes: [
+      "About 80 KB of style rules that no page uses any more were removed, and the styles of the About, service-strip, technology and avatar scenes load only on the pages that show them.",
+      "The header logo, the footer logo and the two recognition badges have fingerprinted file names, so browsers keep them for a year; the logo pictures come in two sizes for sharp and normal screens.",
+      "The browser icons and the manifest are cached longer.",
+    ],
+  },
+  {
+    v: 216,
+    date: "2026-12-01",
+    title: "Lighter mobile loading",
+    notes: [
+      "The logo in the header and the small logo on the home page are now right-sized images (about 39 KB less on a phone).",
+      "A polyfill file for old browsers is no longer sent to modern browsers (12 KB less JavaScript on every page).",
+    ],
+  },
+  {
+    v: 215,
+    date: "2026-12-01",
+    title: "Ready for AI agents",
+    notes: [
+      "robots.txt now says how the content may be used (Content-Signal: search and AI answers yes, AI training no).",
+      "Any page gives a Markdown copy to a request with Accept: text/markdown; /index.md is the home page in Markdown.",
+      "The home page sends a Link header that points to llms.txt, the Markdown copy, the sitemap, the prices and the MCP server card.",
+      "New Pricing page with every plan and starting price in INR, with Offer structured data; linked from the footer, the sitemap and llms.txt.",
+      "Browser agents get four read-only WebMCP tools (services, contact details, pricing, open a page); the MCP server card is at /.well-known/mcp/server-card.json.",
+    ],
+  },
+  {
+    v: 214,
+    date: "2026-12-01",
+    title: "Job page: one Apply button, Share under the facts card, After you apply card, new favicon",
+    notes: [
+      "The job page has one Apply button (the card on the right); the second one on the left is gone.",
+      "Share this job (and a copy button) sits under the facts card, and every job page has the Share and Copy message buttons.",
+      "The apply form now shares the grid of the page, and the space on its right holds an After you apply card with three steps.",
+      "The browser icon (favicon, app icon) uses the new We3vision W logo.",
+    ],
+  },
+  {
+    v: 213,
+    date: "2026-11-30",
+    title: "Admin: Careers board by screen width, profile split, one glass dropdown and scroll bar",
+    notes: [
+      "Careers board shows 2 to 8 columns by the width of the screen, with soft blurred edges and arrows when it scrolls sideways.",
+      "An opened application opens as a split next to the board (right, left, below) or a popup, with the activity log last.",
+      "Every dropdown and scroll bar of the website and the admin panel now has the same glass look.",
+      "Admin access shows one team member at a time, so it stays clear with many users.",
+    ],
+  },
+  {
+    v: 212,
+    date: "2026-11-29",
+    title: "Website polish: contact links, titles, favicon, error colours, touch sizes",
+    notes: [
+      "Every e-mail address and phone number written inside a sentence (FAQs, privacy pages, careers) is now a tappable link.",
+      "Long page titles are cut at a whole word (under 60 characters); portfolio pages with the same summary get a different description.",
+      "New white favicon on the dark brand colour, also as the phone home-screen icon.",
+      "Error messages and fields with a problem follow the colour theme of the site; the copyright year is always the current year.",
+      "Links and buttons on phone and tablet are at least 44 px high.",
+    ],
+  },
+  {
+    v: 211,
+    date: "2026-11-29",
+    title: "Same type and spacing system on phone and tablet",
+    notes: [
+      "Phone and tablet pages now use the same text size scale, weights and 4 px spacing grid as the laptop site.",
+      "Small text on phone is no longer wide-spaced capitals or tightly squeezed; colours and layouts are unchanged.",
+    ],
+  },
+  {
+    v: 210,
+    date: "2026-11-29",
+    title: "One type and spacing system on the whole site",
+    notes: [
+      "Text now sits on one size scale (14, 16, 17, 18, 20, 22, 24 px): no text is smaller than 14 px, and the many in-between sizes are gone.",
+      "No font is heavier than semi-bold, and small labels are written in normal sentence case instead of wide-spaced capitals.",
+      "Padding and gaps follow a 4 px grid; headings break in balanced lines and paragraphs avoid a single word on the last line.",
+      "Colours, pictures and page layouts are unchanged.",
+    ],
+  },
+  {
+    v: 209,
+    date: "2026-11-28",
+    title: "Careers: step-by-step form, one train, boarding pass; glass dropdowns; admin access for the team",
+    notes: [
+      "Every dropdown on the website is a blurred glass menu (careers form, contact form, chat service list), keeps the blur in light mode and scrolls inside.",
+      "Careers: the interview slot shows the day and the time side by side, and the chosen slot is written in full.",
+      "Careers: the form now asks one small thing at a time: first name (it shows at once on your pointer), then your city (the train comes once and stays), then e-mail and phone, then your career status, the position and the rest.",
+      "Careers: \"Apply now\" opens a boarding pass with the seat, From (your career status) and To (the position). The train then leaves and the page rides slowly to Surat Junction, where the position you chose is lit and the others are soft.",
+      "Careers: the old passenger-details form and the Status row are gone; your name is asked only once. The train no longer starts again from the top when a field is filled in.",
+      "Admin access: Parth is a master admin, and a master can add any @we3vision.com team member and tick the screens that person may open.",
+    ],
+  },
+  {
+    v: 208,
+    date: "2026-11-28",
+    title: "Admin login: works on plain http addresses",
+    notes: [
+      "Admin login: the sign-in cookie is no longer marked Secure on a local or http address, so Chrome keeps the login there too (the live https site is unchanged).",
+    ],
+  },
+  {
+    v: 207,
+    date: "2026-11-28",
+    title: "Admin: Add article page fixed",
+    notes: [
+      "Admin > Blog > Add article opens without a server error (the empty form is now built in the page itself).",
+      "A visitor or admin who closes or reloads a page while it loads no longer creates a critical alert.",
+    ],
+  },
+  {
+    v: 206,
+    date: "2026-11-28",
+    title: "Contact page redesign",
+    notes: [
+      "Contact page: one design for laptop and phone, with a single bar to call, WhatsApp, e-mail or visit us.",
+      "The four topics and the form are now one card; each topic shows its own questions.",
+      "Phones now open the same Contact page as laptops.",
+    ],
+  },
+  {
+    v: 205,
+    date: "2026-11-28",
+    title: "Admin: master admins and page access, new dashboard, one-screen hiring board",
+    notes: [
+      "Admin access: only three logins can sign in (Admin, Harsh, Parth). Admin and Harsh are master admins with every screen who nobody can remove; Parth opens only the screens a master ticks.",
+      "Dashboard: full width, four counters in one row, smart cards for the latest enquiries and the latest hiring applications, and no sideways scroll for a long enquiry text.",
+      "Hiring board: the eight steps fit one screen (4 x 2), and an application glows in the colour of the person who looks after it.",
+    ],
+  },
+  {
+    v: 204,
+    date: "2026-11-28",
+    title: "Alerts fixed: lead delete, careers training column, settings read",
+    notes: [
+      "Admin > Leads: deleting or marking a message that is already gone (double click, second tab) no longer crashes.",
+      "Careers: the Industry training tag no longer takes the careers pages down when the database is one step behind (the column is added safely and the read is tried again); the migration file is added too.",
+      "Home and page reads of the settings try once more when a connection drops, and a closed tab while a page streams is no longer logged as an error.",
+    ],
+  },
+  {
+    v: 203,
+    date: "2026-11-28",
+    title: "Security headers, light mode for slow laptops, lighter loading",
+    notes: [
+      "Security: a content security policy and the usual safety headers on every page; resumes are never cached or indexed; admin pages are never cached.",
+      "Slow laptops: a light mode (fewer blurs, no snow or custom cursor, no smooth-scroll) switches on by itself, and animations pause when off-screen or the tab is hidden.",
+      "Loading: long sections paint only when near the screen, images and static files are cached longer, and the team page updates on phones at once.",
+    ],
+  },
+  {
+    v: 202,
+    date: "2026-11-28",
+    title: "GTA theme and 3D industries city removed, lighter pages",
+    notes: [
+      "The GTA theme (loading screen, stars, minimap, mission cards, game footer) and the 3D industries city are gone from every page.",
+      "Industries are now a simple section: a heading and one card for every industry we work in.",
+      "Page-only styles moved out of the main stylesheet, so pages download less CSS.",
+    ],
+  },
+  {
+    v: 201,
+    date: "2026-11-27",
+    title: "New Services page, no black shadows, plainer wording",
+    notes: [
+      "Services page: every service in five groups (Development, Creatives, Branding, E-commerce, Marketing) with one plain line each, the services that go well with it, and the usual combinations. Hovering a group in the sticky bar opens the list of its services.",
+      "The dark shadow under the cards and behind some text and icons is removed on the laptop pages (box, text and icon shadows).",
+      "A few stock phrases in the About and service texts were replaced with plain words.",
+    ],
+  },
+  {
+    v: 200,
+    date: "2026-11-27",
+    title: "Game Development removed from the website",
+    notes: [
+      "The Game Development page, its 20 blog articles (the GTA-style series) and their pictures are removed. /game-development goes to the home page and the old article addresses go to the Blog.",
+      "Game Development is also taken out of the menus, the footer, the service cards, the home FAQ, the chat fallback list and the search description.",
+    ],
+  },
+  {
+    v: 199,
+    date: "2026-11-27",
+    title: "Blog cards: a clearer icon in the corner",
+    notes: [
+      "The We3vision icon on the blog cards is bigger, has a soft shadow and sits on a stronger dark corner, so it is easy to see on every picture.",
+    ],
+  },
+  {
+    v: 198,
+    date: "2026-11-27",
+    title: "Blog cards: white icon on a dark corner",
+    notes: [
+      "The We3vision icon on every blog card is the white icon, on a dark gradient in the top right corner that fades out.",
+    ],
+  },
+  {
+    v: 197,
+    date: "2026-11-27",
+    title: "Blog cards: the small We3vision icon in the top right corner",
+    notes: [
+      "Every blog card (picture wall, grid and list) has the small We3vision icon in its top right corner.",
+    ],
+  },
+  {
+    v: 196,
+    date: "2026-11-27",
+    title: "Blog cards always show the topic and its tag",
+    notes: [
+      "On the laptop Blog page every card shows its tag and its topic at the bottom all the time, not only when the mouse is over it.",
+    ],
+  },
+  {
+    v: 195,
+    date: "2026-11-27",
+    title: "Snow on the page floor, whole bottom bar in the services wheel",
+    notes: [
+      "The falling snow now lands on the bottom of the window: a thin snow line along the floor and a heap in each bottom corner (laptop).",
+      "Phone and tablet: the bottom bar stays whole while the services wheel is open, and the Open button stands above it.",
+    ],
+  },
+  {
+    v: 194,
+    date: "2026-11-27",
+    title: "Careers job page and job rows fit phones",
+    notes: [
+      "On a small screen the job page is one column (it overlapped before) and each job row stacks, so the Industry training tag and the buttons fit.",
+    ],
+  },
+  {
+    v: 193,
+    date: "2026-11-27",
+    title: "Industry training: fees, role tags, new internships, cleaner applications board",
+    notes: [
+      "Industrial Training pages show the fees of 21 domains for the 3 and 6 month training (managed in Admin > Industrial Training; 9 month on request).",
+      "A role can carry the tag \"Industry training available\": set it in the job form; it shows on the Careers list, the job page, the phone pages and in Admin Careers (jobs, applications board filter, application drawer).",
+      "Six internships and two jobs (Brand Designer, AI Content Creator) are open on the Careers page.",
+      "Admin > Careers > Applications board is simpler and cleaner: bigger cards with name, job, city, phone and a Next button, and a floating bar to move or tag many at once.",
+    ],
+  },
+  {
+    v: 192,
+    date: "2026-11-26",
+    title: "Admin applications: job tags, job filter pills, one-click next step",
+    notes: [
+      "In Admin > Careers > Applications every application shows a coloured tag with the job it applied for, on the board cards and in the list.",
+      "Job pills above the board filter by job and show how many applications each job has; a card has a hover button that moves it to the next step.",
+    ],
+  },
+  {
+    v: 191,
+    date: "2026-11-26",
+    title: "Big menu on phones: service tags flow with one gap",
+    notes: [
+      "The seven service tags of the big menu on phones and tablets are as wide as their words, with the same 8px gap, and the next tag starts where one ends.",
+    ],
+  },
+  {
+    v: 190,
+    date: "2026-11-26",
+    title: "Phone footer scenery, portfolio albums, form cards, route boundaries",
+    notes: [
+      "The phone home footer shows the sun, the skyline, the palms and the neon word like the laptop footer.",
+      "Portfolio albums on phones glide by themselves at the home speed and the chosen album keeps its full ring; the form cards of the phone pages look like the home service cards; Phone, e-mail and offices is always open; the industry tags use the technology chip style.",
+      "Route architecture: a route audit tool, an error page for the admin panel and the phone app, a last-resort error page, and a route map in the project notes.",
+    ],
+  },
+  {
+    v: 189,
+    date: "2026-11-26",
+    title: "New home Contact section, FAQ as cards, GTA theme off",
+    notes: [
+      "Home Contact: a sentence the visitor completes (name, email, phone, what they want, the idea) that appears word by word, a glowing signal that lights up as the parts are right, and a card with the email and phone side by side.",
+      "Home FAQ: two columns of Q&A cards, all in regular weight.",
+      "The GTA theme is switched off on the whole website.",
+    ],
+  },
+  {
+    v: 188,
+    date: "2026-11-25",
+    title: "Book your interview slot: a calendar that HR sets in the admin panel",
+    notes: [
+      "Phone and tablet Careers: Book your interview slot is a small calendar (days, then time windows). A window that another candidate has booked is shown as full, and the server allows one candidate per window.",
+      "Admin > Careers > Interview schedule: every booked interview day by day with the free windows, and a form to set the open days, the time windows, how far ahead candidates can book, the first bookable day and the closed days. The laptop booking uses the same schedule.",
+    ],
+  },
+  {
+    v: 187,
+    date: "2026-11-25",
+    title: "Phone and tablet Careers: simple hero, team card, no ticket words",
+    notes: [
+      "New order: hero, About our team, Available roles, Start your application, What we value, Help desk, Contact HR, Contact details, footer.",
+      "The train-ticket wording is gone (Start your application, Send my application). The city card has no tags, only a search box with a step bar.",
+      "About our team is one glowing card with two drifting rows of team names. The position list shows only the open roles.",
+    ],
+  },
+  {
+    v: 186,
+    date: "2026-11-25",
+    title: "Phone and tablet Careers: location first, then the booking form, new section order",
+    notes: [
+      "The phone and tablet Careers page asks for your location first, then opens the same booking form as the laptop page (status, position, join date, notice period, resume, HR call, then your details). The train is removed.",
+      "Sections in this order: location and booking, About our team, Available roles, What we value, Help desk, Contact HR, Contact details, footer.",
+    ],
+  },
+  {
+    v: 185,
+    date: "2026-11-25",
+    title: "No /m/ in any address",
+    notes: [
+      "An address like /m/careers is no longer served: it goes to /careers. Phones still get their own page at the normal address (careers, about, contact ...).",
+      "The one link that pointed to /m/contact now points to /contact.",
+    ],
+  },
+  {
+    v: 184,
+    date: "2026-11-25",
+    title: "Phone Careers: the train journey in micro design",
+    notes: [
+      "A thin railway runs down the left edge of the phone Careers page: a small dot for every part of the page and a tiny train that rides down the line as you read.",
+      "The ticket at the top has its own little track with a train running to Your location.",
+    ],
+  },
+  {
+    v: 183,
+    date: "2026-11-25",
+    title: "Home FAQ (laptop): lilac theme colours and less space",
+    notes: [
+      "The questions phone uses the site accent (lilac and the light button gradient) instead of pink and orange; the selected question is a soft rounded chip.",
+      "All 13 questions now have an equal row (the last three were squeezed), the section has less padding above and below, and the phone is a little lower and wider so the answers fit.",
+    ],
+  },
+  {
+    v: 182,
+    date: "2026-11-21",
+    title: "Phone: solid theme buttons on one line, centred About, Contact with the Lucia map",
+    notes: [
+      "On phones every button is one solid button in the theme colour (no rainbow ring), icon and words on one line; the Login button of the big menu is one line too.",
+      "Home page on phones: the About statement is centred, the empty space under the lit disc and above the product heading is gone, and the Explore button is removed.",
+      "The Contact page on phones has the Send message to Lucia heading and the route map above the form, like the home page; the service wheel no longer cuts its icons.",
+    ],
+  },
+  {
+    v: 181,
+    date: "2026-11-21",
+    title: "Home service cards: Start project box",
+    notes: [
+      "On the laptop home page the service cards no longer show the small label after MISSION or the Start mission pill; every card has a pink Start project box that comes in with the objectives on hover.",
+    ],
+  },
+  {
+    v: 180,
+    date: "2026-11-21",
+    title: "Laptop big menu: no overlap on a small laptop",
+    notes: [
+      "Between 1024px and about 1280px wide the five service columns no longer run past the right edge (they share the width and a long name wraps) and the Coming soon tags no longer stand on the Explore list.",
+      "On the narrowest laptops the Recognised-by and Follow-us block moves under the lists. Wide laptops are unchanged.",
+    ],
+  },
+  {
+    v: 179,
+    date: "2026-11-21",
+    title: "Phone: every page in the home page theme",
+    notes: [
+      "On phones all service pages and the Explore pages (About, Portfolio, Products, Blog, Team, Contact, Careers) now use the home page theme: the home bottom bar and big menu instead of their own bars, one heading and text scale, the same buttons, plain labels and 80px between sections.",
+      "The About page was redesigned for the phone with the story, services, journey, reasons and leaders; Products no longer uses the app-store look. Laptop and tablet are unchanged.",
+    ],
+  },
+  {
     v: 178,
     date: "2026-11-20",
     title: "Phone AI page in the home page theme",

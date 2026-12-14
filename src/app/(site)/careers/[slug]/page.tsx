@@ -1,3 +1,4 @@
+import { clampTitle } from "@/lib/seo/title";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JobPage } from "@/components/site/career/job-page";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const raw = job.summary || `${job.title} at We3vision in ${job.location}. Read about the role and apply.`;
   const description = raw.length >= 70 ? raw : `${raw} Join We3vision Private Limited and apply online.`;
   return {
-    title: `${job.title}: Job in ${job.location} | We3vision`,
+    title: clampTitle(`${job.title}: Job in ${job.location} | We3vision`),
     description,
     alternates: { canonical: path },
     openGraph: { type: "website", url: path, locale: "en_IN", siteName: "We3vision Private Limited", title: `${job.title} at We3vision`, description, images: [SHARE_IMAGE] },

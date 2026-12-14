@@ -2,6 +2,10 @@
 
 import "@/styles/home-hero.css";
 import "@/styles/panda-chat.css";
+import "@/styles/avatar.css";
+
+
+
 
 
 

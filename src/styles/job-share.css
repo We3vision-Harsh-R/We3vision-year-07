@@ -1,0 +1,81 @@
+/* ---- jbs-: the Share this job buttons (owner, 2026-11-30); used by the laptop job page and the phone job page ---- */
+.jbs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.jbs-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 1px solid hsl(calc(var(--th) + 353.6) calc(100% * var(--ts)) 85% / 0.32);
+  border-radius: 14px;
+  background: hsl(calc(var(--th) + 350) calc(46% * var(--ts)) 14% / 0.7);
+  color: hsl(calc(var(--th) + 353.6) calc(100% * var(--ts)) 90%);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.jbs-btn:hover {
+  background: hsl(calc(var(--th) + 350) calc(46% * var(--ts)) 20% / 0.85);
+  transform: translateY(-1px);
+}
+.jbs-btn:focus-visible {
+  outline: 2px solid hsl(calc(var(--th) + 353.6) calc(100% * var(--ts)) 85%);
+  outline-offset: 2px;
+}
+.jbs-btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.jbs-note {
+  flex-basis: 100%;
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: hsl(calc(var(--th) + 353.6) calc(80% * var(--ts)) 82%);
+}
+.jbs-list {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 220px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid hsl(calc(var(--th) + 353.6) calc(100% * var(--ts)) 85% / 0.28);
+  border-radius: 16px;
+  background: hsl(calc(var(--th) + 348) calc(55% * var(--ts)) 9% / 0.96);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(14px);
+}
+.jbs-list a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.jbs-list a:hover,
+.jbs-list a:focus-visible {
+  background: hsl(calc(var(--th) + 350) calc(46% * var(--ts)) 20%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jbs-btn {
+    transition: none;
+  }
+}

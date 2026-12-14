@@ -8,6 +8,7 @@ import type { ActionResult } from "@/actions/types";
 import { GalleryField } from "./gallery-field";
 import { ImageField } from "./image-field";
 import { btnPrimary, card, inputClass, labelClass } from "./ui";
+import { AdminSelect } from "./admin-select";
 import { IconBtn } from "./icon-btn";
 
 export type ProjectData = {
@@ -84,13 +85,13 @@ export function ProjectForm({ id, initial, slug, onSave, backHref }: { id?: stri
           </label>
           <label className={labelClass}>
             Where it is shown
-            <select value={v.group} onChange={(e) => set("group", e.target.value)} className={inputClass}>
+            <AdminSelect label="Where it is shown" value={v.group} onChange={(e) => set("group", e.target.value)}>
               {PROJECT_GROUPS.map((g) => (
                 <option key={g.value} value={g.value}>
                   {g.label}
                 </option>
               ))}
-            </select>
+            </AdminSelect>
           </label>
         </div>
         <label className={labelClass}>

@@ -28,3 +28,18 @@ describe("resume file content", () => {
     expect(resumeContentProblem(bytes("PK word/document.xml word/vbaProject.bin"), "docx")).not.toBe("");
   });
 });
+
+import { isStoredResume, resumeLinkProblem } from "./resume-check";
+describe("resume as a Google Drive link", () => {
+  it("accepts Drive and Docs links and the old /media path", () => {
+    expect(resumeLinkProblem("https://drive.google.com/file/d/abc123/view?usp=sharing")).toBe("");
+    expect(isStoredResume("https://docs.google.com/document/d/abc/edit")).toBe(true);
+    expect(isStoredResume("/media/abcdefghij1234")).toBe(true);
+  });
+  it("refuses other sites, plain http and junk", () => {
+    expect(resumeLinkProblem("https://evil.example.com/cv.pdf")).not.toBe("");
+    expect(resumeLinkProblem("http://drive.google.com/file/d/x")).not.toBe("");
+    expect(resumeLinkProblem("https://drive.google.com.evil.com/x")).not.toBe("");
+    expect(isStoredResume("javascript:alert(1)")).toBe(false);
+  });
+});

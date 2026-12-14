@@ -3,12 +3,12 @@
 import { after } from "next/server";
 import { notifySearchEngines } from "@/lib/seo-ping";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/auth";
+import { requireArea } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Prisma } from "@/generated/prisma/client";
 import { isSafeHref } from "@/lib/cms/fields";
 import { PROJECT_GROUPS } from "@/lib/project-groups";
-import { type ActionResult, isId } from "./types";
+import type { ActionResult } from "./types";
 
 // The portfolio projects (Projects in the admin panel). Every action first checks that the admin is logged in, and cleans the input.
 
@@ -74,7 +74,7 @@ function refresh() {
 }
 
 export async function createProject(input: ProjectInput): Promise<ActionResult & { id?: string }> {
-  await requireAdmin();
+  await requireArea("projects");
   try {
     const data = clean(input);
     const last = await db.project.aggregate({ where: { group: data.group }, _max: { sortOrder: true } });
@@ -87,8 +87,7 @@ export async function createProject(input: ProjectInput): Promise<ActionResult &
 }
 
 export async function updateProject(id: string, input: ProjectInput): Promise<ActionResult> {
-  await requireAdmin();
-  if (!isId(id)) return { ok: false, error: "This project does not exist any more." };
+  await requireArea("projects");
   try {
     const data = clean(input);
     const old = await db.project.findUnique({ where: { id }, select: { title: true, slug: true } });
@@ -104,8 +103,7 @@ export async function updateProject(id: string, input: ProjectInput): Promise<Ac
 }
 
 export async function deleteProject(id: string): Promise<ActionResult> {
-  await requireAdmin();
-  if (!isId(id)) return { ok: false, error: "Could not delete the project." };
+  await requireArea("projects");
   try {
     await db.project.delete({ where: { id } });
     refresh();
@@ -117,8 +115,7 @@ export async function deleteProject(id: string): Promise<ActionResult> {
 
 /** Moves a project one place up or down inside its group (the order of the slider and of the Portfolio page). */
 export async function moveProject(id: string, direction: "up" | "down"): Promise<ActionResult> {
-  await requireAdmin();
-  if (!isId(id)) return { ok: false, error: "This project does not exist any more." };
+  await requireArea("projects");
   try {
     const me = await db.project.findUnique({ where: { id }, select: { group: true } });
     if (!me) return { ok: false, error: "This project does not exist any more." };
@@ -127,7 +124,9 @@ export async function moveProject(id: string, direction: "up" | "down"): Promise
     const j = direction === "up" ? i - 1 : i + 1;
     if (i < 0 || j < 0 || j >= list.length) return { ok: true, message: "" };
     [list[i], list[j]] = [list[j], list[i]];
-    await db.$transaction(list.map((p, n) => db.project.update({ where: { id: p.id }, data: { sortOrder: n + 1 } })));
+    // one statement: one update per row inside a transaction can take longer than Prisma allows (5 s), the database is far away
+    const ids = list.map((x) => x.id);
+    await db.$executeRaw`UPDATE "Project" AS t SET "sortOrder" = v.n::int FROM unnest(${ids}::text[]) WITH ORDINALITY AS v(id, n) WHERE t.id = v.id AND t."sortOrder" <> v.n`;
     refresh();
     return { ok: true, message: "Moved." };
   } catch {
@@ -136,8 +135,7 @@ export async function moveProject(id: string, direction: "up" | "down"): Promise
 }
 
 export async function setProjectPublished(id: string, published: boolean): Promise<ActionResult> {
-  await requireAdmin();
-  if (!isId(id) || typeof published !== "boolean") return { ok: false, error: "Could not change the project." };
+  await requireArea("projects");
   try {
     const project = await db.project.update({ where: { id }, data: { published }, select: { slug: true } });
     refresh();

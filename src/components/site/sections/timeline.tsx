@@ -1,5 +1,7 @@
 "use client";
 
+import "@/styles/office-timeline.css";
+
 import { useEffect, useMemo, useRef } from "react";
 import { GlowEdge } from "../glow-edge";
 import { Reveal } from "../reveal";

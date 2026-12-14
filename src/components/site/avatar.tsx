@@ -1,3 +1,4 @@
+import "@/styles/avatar.css";
 // The cartoon guide of the site as a RIGGED vector figure: every part that moves (head, hair, arms, forearms, legs, shins, feet) is its
 // own group with its pivot at the joint, so CSS can animate a real walk cycle, a wave, a cheer or typing (see .ch-* in globals.css).
 // Three views: front (stands, waves, cheers), side (walks, seen from the side, faces right) and top (seen from above, faces down).

@@ -1,3 +1,4 @@
+import { Linked } from "./linked";
 import { SplitHeading } from "./modern/split-heading";
 import { Reveal } from "./reveal";
 import { SmartLink } from "./smart-link";
@@ -59,7 +60,7 @@ export function SectionHead({ chip, heading, intro, children, split = false }: {
             {heading}
           </h2>
         ))}
-      {intro && <p className="mx-auto mt-6 max-w-[560px] text-base leading-relaxed text-orchid">{intro}</p>}
+      {intro && <p className="mx-auto mt-6 max-w-[560px] text-base leading-relaxed text-orchid"><Linked text={intro} /></p>}
       {children && <div className="mt-8 flex justify-center">{children}</div>}
     </Reveal>
   );

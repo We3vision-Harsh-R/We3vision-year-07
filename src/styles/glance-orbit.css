@@ -1,0 +1,343 @@
+/* Loaded only by: src/components/site/glance-orbit.tsx (see tools/css-split.config.mjs). Add new "go-" rules HERE, not in globals.css. */
+.go {
+  --a: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76%);
+  --soft: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 92% / 0.84);
+  --hair: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.2);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+.go-stage {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(2.4rem, 6vh, 4rem);
+}
+@media (min-width: 900px) {
+.go-stage {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(2.6rem, 4.5vw, 4.4rem);
+  }
+}
+.go-side {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 899px) {
+.go-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+.go-side {
+    display: contents;
+  }
+.go-ring {
+    order: -1;
+    grid-column: 1 / -1;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 520px) {
+.go-stage {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 900px) {
+.go-side[data-side="l"] {
+    justify-items: end;
+  }
+.go-side[data-side="r"] {
+    justify-items: start;
+  }
+}
+.go-ring {
+  position: relative;
+  width: clamp(290px, 36vw, 470px);
+  aspect-ratio: 1;
+}
+.go-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.go-track {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 2;
+}
+.go-dash {
+  fill: none;
+  stroke: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 85% / 0.28);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: go-spin 90s linear infinite reverse;
+}
+.go-arc {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 8px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 70% / 0.8));
+}
+.go-comet {
+  position: absolute;
+  inset: 0;
+  animation: go-spin 14s linear infinite;
+}
+.go-comet::before {
+  content: "";
+  position: absolute;
+  top: calc(12.5% - 5px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 14px 4px var(--a), 0 0 40px 10px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 70% / 0.45);
+}
+@keyframes go-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.go-tick {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.go-tick i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid var(--a);
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 16px 2px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 70% / 0.8);
+}
+.go-tick em {
+  position: absolute;
+  top: var(--ly);
+  left: var(--lx);
+  translate: -50% -50%;
+  color: var(--soft);
+  font-size: 1rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.go-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.go-core .go-num {
+  background: linear-gradient(180deg, #fff 25%, var(--a));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(5rem, 10vw, 8.4rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.go-core span {
+  margin-top: 0.5rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.go-core small {
+  margin-top: 0.3rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+.go-card {
+  --dir: 1;
+  position: relative;
+  width: min(100%, 330px);
+  overflow: hidden;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--hair);
+  border-radius: 22px;
+  background: linear-gradient(160deg, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.1), hsl(calc(var(--th) + 346) calc(60% * var(--ts)) 9% / 0.82) 70%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.4s;
+}
+.go-card[data-side="r"] {
+  --dir: -1;
+}
+@media (max-width: 899px) {
+.go-card {
+    --dir: 0;
+    width: 100%;
+  }
+}
+.go-card:hover {
+  border-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.5);
+  box-shadow: 0 24px 50px -26px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 60% / 0.6);
+  transform: translateY(-5px);
+}
+.go-ic {
+  display: block;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.go-card .go-num {
+  display: block;
+  margin-top: 0.9rem;
+  color: #fff;
+  font-size: clamp(2.2rem, 3.2vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.go-label {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--soft);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.go-line {
+  display: none;
+}
+@media (min-width: 900px) {
+.go-line {
+    display: block;
+    position: absolute;
+    top: 50%;
+    width: clamp(2.6rem, 4.5vw, 4.4rem);
+    height: 1px;
+    background: linear-gradient(90deg, var(--hair), var(--a));
+    transform-origin: left;
+  }
+.go-card[data-side="l"] .go-line {
+    left: 100%;
+  }
+.go-card[data-side="r"] .go-line {
+    right: 100%;
+    background: linear-gradient(270deg, var(--hair), var(--a));
+    transform-origin: right;
+  }
+.go-card {
+    overflow: visible;
+  }
+}
+.go[data-go="wait"] .go-arc {
+  stroke-dashoffset: 100;
+}
+.go[data-go="wait"] .go-tick i {
+  opacity: 0;
+  scale: 0.3;
+}
+.go[data-go="wait"] .go-tick em,
+.go[data-go="wait"] .go-core span,
+.go[data-go="wait"] .go-core small,
+.go[data-go="wait"] .go-comet,
+.go[data-go="wait"] .go-track,
+.go[data-go="wait"] .go-dash {
+  opacity: 0;
+}
+.go[data-go="wait"] .go-card {
+  opacity: 0;
+}
+.go[data-go="in"] .go-arc {
+  animation: go-draw 2.3s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+@keyframes go-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+.go[data-go="in"] .go-tick i {
+  animation: go-pop 0.6s cubic-bezier(0.22, 1.5, 0.36, 1) calc(0.45s + var(--i) * 0.27s) both;
+}
+@keyframes go-pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+.go-comet,
+.go-dash {
+  transition: opacity 1.2s ease 0.6s;
+}
+.go[data-go="in"] .go-tick em {
+  animation: go-fade 0.6s ease-out calc(0.55s + var(--i) * 0.27s) both;
+}
+.go[data-go="in"] .go-core span,
+.go[data-go="in"] .go-core small {
+  animation: go-fade 0.8s ease-out 0.9s both;
+}
+.go[data-go="in"] .go-track {
+  animation: go-fade 0.8s ease-out both;
+}
+@keyframes go-fade {
+  from {
+    opacity: 0;
+  }
+}
+.go[data-go="in"] .go-card {
+  animation: go-fly 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) calc(1.15s + var(--k) * 0.18s) both;
+}
+@keyframes go-fly {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--dir) * 90px), 26px) scale(0.7);
+  }
+}
+.go[data-go="in"] .go-line {
+  animation: go-line 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(1.55s + var(--k) * 0.18s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+.go-comet,
+.go-dash {
+    animation: none;
+  }
+}
+.go-card {
+  background:
+    radial-gradient(130% 100% at 0% 0%, hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 62% / 0.24), transparent 62%),
+    radial-gradient(120% 100% at 100% 100%, hsl(calc(var(--th) + 326) calc(85% * var(--ts)) 56% / 0.2), transparent 64%),
+    linear-gradient(160deg, hsl(calc(var(--th) + 349) calc(46% * var(--ts)) 11% / 0.9), hsl(calc(var(--th) + 346) calc(60% * var(--ts)) 8% / 0.92));
+}
+.go-card {
+  background:
+    linear-gradient(155deg, hsl(0 0% 100% / 0.075) 0%, hsl(0 0% 100% / 0.025) 42%, hsl(0 0% 100% / 0.01) 100%),
+    hsl(calc(var(--th) + 347) calc(38% * var(--ts)) 9% / 0.52);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.11),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.035);
+}
+@media (max-width: 1023px), (hover: none) {
+.go-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

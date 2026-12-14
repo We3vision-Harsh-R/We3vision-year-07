@@ -40,8 +40,7 @@
     -webkit-backdrop-filter: blur(30px) saturate(1.9);
     backdrop-filter: blur(30px) saturate(1.9);
     box-shadow:
-      inset 0 0.5px 0 rgba(255, 255, 255, 0.3),
-      0 12px 32px -8px rgba(0, 0, 0, 0.5);
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.3);
     transform: translate(-50%, 0);
     animation: dk-in 0.8s var(--ap) 0.15s backwards;
   }
@@ -101,14 +100,14 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 4px;
     min-width: 0;
     border: 0;
     border-radius: 999px;
     background: none;
     color: rgba(255, 255, 255, 0.58);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
     -webkit-tap-highlight-color: transparent;
@@ -225,7 +224,7 @@
     background: rgba(255, 255, 255, 0.08);
     color: rgba(255, 255, 255, 0.78);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
@@ -418,7 +417,7 @@
   }
   /* the names of the services: smaller */
   :root .sw-t {
-    font-size: 15px;
+    font-size: 16px;
   }
   :root .sw-ic {
     height: 38px;
@@ -469,12 +468,12 @@
     position: relative;
     height: 34px;
     padding: 0;
-    gap: 5px;
+    gap: 4px;
     border: 0;
     background: none;
     color: rgba(255, 255, 255, 0.5);
-    font-size: 15px;
-    letter-spacing: -0.01em;
+    font-size: 16px;
+    letter-spacing: 0;
   }
   :root .sw-chip i {
     color: rgba(255, 255, 255, 0.38);
@@ -512,7 +511,7 @@
     height: 62px;
     margin: 6px 20px 0 94px;
     padding: 0 18px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   /* the bar folds to the Home icon, at the left, while the wheel is open (a width + position change, once) */
@@ -595,73 +594,19 @@
 }
 
 /* dk3- / mm4- (2026-11-10, owner): phone + tablet only.
-   1. the lit tab of the bottom bar is a glass box with a slowly turning light ring (like the glass button of the reference);
+   1. the lit tab of the bottom bar is a SOLID pill in the colour of the theme (2026-11-21, owner: no rainbow ring on any button);
    2. in the big menu the seven main services are the tiles at the top (where the products were), the products are a list under Explore. */
-@property --dk-a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
 @media (max-width: 1023.98px) {
   :root:root .dk-pill i {
     position: relative;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
-    -webkit-backdrop-filter: blur(10px) saturate(1.8);
-    backdrop-filter: blur(10px) saturate(1.8);
+    background: linear-gradient(180deg, hsl(calc(var(--th) + 0) calc(88% * var(--ts)) 64%), hsl(calc(var(--th) + 358) calc(78% * var(--ts)) 46%));
     box-shadow:
-      inset 0 0.5px 0 rgba(255, 255, 255, 0.45),
-      inset 0 -8px 14px -10px rgba(255, 255, 255, 0.25),
-      0 6px 18px -8px rgba(0, 0, 0, 0.6);
-  }
-  :root:root .dk-pill i::before,
-  :root:root .dk-pill i::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: conic-gradient(
-      from var(--dk-a),
-      hsl(calc(var(--th) + 20) 95% 62%),
-      hsl(calc(var(--th) + 70) 95% 66%),
-      hsl(calc(var(--th) + 160) 90% 62%),
-      hsl(calc(var(--th) + 230) 95% 66%),
-      hsl(calc(var(--th) + 330) 95% 66%),
-      hsl(calc(var(--th) + 20) 95% 62%)
-    );
-    animation: dk-ring 5s linear infinite;
-  }
-  /* the thin ring on the edge */
-  :root:root .dk-pill i::before {
-    padding: 1.5px;
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-  }
-  /* the soft glow it throws */
-  :root:root .dk-pill i::after {
-    z-index: -1;
-    filter: blur(12px);
-    opacity: 0.32;
-  }
-  @keyframes dk-ring {
-    to {
-      --dk-a: 360deg;
-    }
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.4),
+      0 6px 18px -6px hsl(calc(var(--th) + 0) calc(80% * var(--ts)) 40% / 0.6);
   }
 
   /* the menu: the order of the blocks */
   /* the services tiles are the highlight of the menu: a glow behind them and a brighter ring on every tile */
-}
-@media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
-  :root:root .dk-pill i::before,
-  :root:root .dk-pill i::after {
-    animation: none;
-  }
 }
 @media (max-width: 1023.98px) {
   /* long service names wrap inside the tile instead of being cut */
@@ -672,5 +617,111 @@
   :root:root .dk-ul li:last-child .dk-b,
   :root:root .dk-ul li:last-child .dk-b span {
     color: #fff;
+  }
+}
+
+/* ---- moved here from globals.css on 2026-11-27 so the phone pages (which never load globals.css) get them too ---- */
+/* ---- swd-: the bottom bar stays whole while the services wheel is open (owner, 2026-11-27); the "Open" button stands above the bar */
+@media (max-width: 1023.98px) {
+  :root:root .sw-panel {
+    inset: 0 0 calc(88px + env(safe-area-inset-bottom)) 0;
+  }
+  :root:root .sw-go {
+    height: 54px;
+    margin: 6px 20px 8px;
+    padding: 0 20px;
+    font-size: 17px;
+  }
+}
+
+/* ---- swn-: the white "Open <service>" box of the services wheel: a long name wraps inside the box (never outside), and the name glides in when it changes */
+@media (max-width: 1023.98px) {
+  :root:root:root .sw-go {
+    height: auto;
+    min-height: 54px;
+    min-width: 0;
+    padding: 8px 20px;
+    overflow: hidden;
+  }
+  .swn {
+    display: block;
+    max-width: 100%;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    animation: swn-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes swn-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swn {
+    animation: none;
+  }
+}
+
+/* ---- dkc-: the bottom bar of phones and tablets (owner, 2026-11-27): no box behind the active tab; the icon and the name of the page you are on are in the main (theme) colour */
+@media (max-width: 1023.98px) {
+  :root:root:root .dk-pill {
+    display: none;
+  }
+  :root:root:root .dk-ul li[data-on="true"] .dk-b,
+  :root:root:root .dk-ul li[data-on="true"] .dk-b span {
+    color: hsl(calc(var(--th) + 0) calc(92% * var(--ts)) 72%);
+  }
+  :root:root:root .dk-ul li:last-child:not([data-on="true"]) .dk-b,
+  :root:root:root .dk-ul li:last-child:not([data-on="true"]) .dk-b span {
+    color: rgba(255, 255, 255, 0.58);
+  }
+  :root:root:root .dk-ul li[data-on="true"] .dk-ic {
+    filter: drop-shadow(0 0 8px hsl(calc(var(--th) + 0) calc(90% * var(--ts)) 60% / 0.55));
+  }
+}
+
+/* ---- pgx-: the change from one page to another (owner, 2026-11-27): ease in-out with a blur; one fixed layer under the bars (page-fx.tsx) ---- */
+.pgx {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  background: hsl(calc(var(--th) + 350) calc(40% * var(--ts)) 4% / 0.3);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition:
+    opacity 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+    backdrop-filter 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+    -webkit-backdrop-filter 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0s 0.5s;
+}
+.pgx[data-on="true"] {
+  visibility: visible;
+  opacity: 1;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    opacity 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+    backdrop-filter 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+    -webkit-backdrop-filter 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0s;
+}
+@media (max-width: 1023.98px) {
+  .pgx[data-on="true"] {
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgx {
+    display: none;
   }
 }

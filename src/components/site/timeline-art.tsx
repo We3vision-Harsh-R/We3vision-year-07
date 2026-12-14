@@ -1,3 +1,4 @@
+import "@/styles/office-timeline.css";
 // Artwork of the timeline (sections/timeline.tsx), everything seen from ABOVE: the people (the cartoon guide of the site), the park
 // benches and the trees of the garden. All colours come from CSS classes (.tl-*, see globals.css) that follow the visitor's theme.
 import { GuideTop } from "./avatar";

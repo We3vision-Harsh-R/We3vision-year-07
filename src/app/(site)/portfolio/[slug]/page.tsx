@@ -15,7 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = await getProjectBySlug((await params).slug);
   if (!p) return {};
   const path = `/portfolio/${p.slug}`;
-  const description = p.summary || `${p.title}: a project by We3vision.`;
+  // several projects can share one summary (a carousel series): the title in front makes every description different, kept under 160 characters
+  const lead = p.summary && p.summary.toLowerCase().includes(p.title.toLowerCase()) ? p.summary : p.summary ? `${p.title}: ${p.summary}` : `${p.title}: a project by We3vision.`;
+  const description = lead.length <= 160 ? lead : `${lead.slice(0, 157).replace(/s+S*$/, "")}...`;
   return {
     title: `${p.title} | Portfolio | We3vision`.length <= 60 ? `${p.title} | Portfolio | We3vision` : `${p.title} | We3vision`,
     description,

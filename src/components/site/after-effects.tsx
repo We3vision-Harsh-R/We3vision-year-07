@@ -4,6 +4,8 @@ import "@/styles/animation.css";
 
 
 
+
+
 import { useEffect, useRef, useState } from "react";
 
 // The box of the Animation page (the "guide" section with the scene "aftereffects"): a small After Effects: the composition with a bouncing ball
@@ -35,34 +37,27 @@ function ball(t: number) {
   return { x: 70 + (t / 100) * 340, y: 206 - hop * 112, hop };
 }
 
-// the path the ball flies never changes: built once, not on every frame
-const PATH = Array.from({ length: 61 }, (_, i) => {
-  const p = ball((i / 60) * 100);
-  return `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${(p.y).toFixed(1)}`;
-}).join("");
-
 export function AfterEffects() {
   const [t, setT] = useState(8);
   const [play, setPlay] = useState(true);
-  const [onScreen, setOnScreen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false); // the 25 Hz ticker below runs only while the box is on the screen
 
-  // the clock only ticks while the box is on the screen (off the screen nobody sees the ball)
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!play || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setT((v) => (v + 0.9) % 100), 40);
+    if (!play || !seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => !document.hidden && setT((v) => (v + 0.9) % 100), 40);
     return () => window.clearInterval(id);
-  }, [play, onScreen]);
+  }, [play, seen]);
 
   const at = (clientX: number) => {
     const r = trackRef.current?.getBoundingClientRect();
@@ -72,7 +67,10 @@ export function AfterEffects() {
 
   const { x, y, hop } = ball(t);
   const sq = 1 - hop; // squashed when it touches the ground
-  const path = PATH;
+  const path = Array.from({ length: 61 }, (_, i) => {
+    const p = ball((i / 60) * 100);
+    return `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${(p.y).toFixed(1)}`;
+  }).join("");
 
   return (
     <div ref={rootRef} className="ae" data-play={play}>

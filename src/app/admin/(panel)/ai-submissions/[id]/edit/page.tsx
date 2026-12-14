@@ -2,14 +2,15 @@ import { notFound, redirect } from "next/navigation";
 import { SubmissionEditForm } from "@/components/admin/submission-edit-form";
 import type { OtherPost } from "@/components/admin/blog-form";
 import { CONTENT_TYPE_KEYS, getContentType, type ContentTypeKey } from "@/lib/ai-content/registry";
-import { requireAdmin } from "@/lib/auth";
+import { requireArea } from "@/lib/auth";
+import { listBlogLite } from "@/lib/blog-admin";
 import { db } from "@/lib/db";
 
 export const metadata = { title: "Edit AI submission" };
 
 // The normal admin form of the content type, filled with the draft an AI tool sent. Saving keeps the changes in the submission only.
 export default async function EditSubmissionPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireArea("ai-submissions");
   const { id } = await params;
   if (!/^[a-z0-9]{10,40}$/i.test(id)) notFound();
   const sub = await db.contentSubmission.findUnique({ where: { id } });
@@ -23,7 +24,7 @@ export default async function EditSubmissionPage({ params }: { params: Promise<{
 
   let others: OtherPost[] = [];
   if (def.key === "blog") {
-    const posts = await db.blogPost.findMany({ orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }] });
+    const posts = await listBlogLite();
     others = posts.map((p) => ({ id: p.id, title: p.title, category: p.category, image: p.cover, tile: p.tile, href: "#", published: p.published }));
     form.position = posts.length + 1;
     form.published = true;

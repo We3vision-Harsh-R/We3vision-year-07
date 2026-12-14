@@ -38,7 +38,7 @@
 }
 .hbd-for li {
   padding: 8px 16px;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ink);
   border-radius: 999px;
   border: 1px solid hsl(calc(var(--th) + 0) calc(70% * var(--ts)) 70% / 0.28);
@@ -178,10 +178,10 @@
 /* what you get, and the problems */
 .hbd-h3 {
   margin: 72px 0 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute);
 }
 .hbd-get,
@@ -206,7 +206,7 @@
   background: linear-gradient(to bottom, hsl(calc(var(--th) + 350) calc(35% * var(--ts)) 9%), hsl(calc(var(--th) + 350) calc(42% * var(--ts)) 5%));
 }
 .hbd-no {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--v1);
 }
 .hbd-get h4 {
@@ -301,7 +301,7 @@
     margin: 0;
   }
   .hbd-for li {
-    padding: 7px 13px;
+    padding: 8px 12px;
     font-size: 14px;
   }
   .hbd-board {
@@ -355,7 +355,7 @@
   }
   .hbd-h3:first-of-type::after {
     content: "4 included";
-    padding: 5px 12px;
+    padding: 4px 12px;
     border: 1px solid hsl(calc(var(--th) + 0) calc(70% * var(--ts)) 70% / 0.35);
     border-radius: 999px;
     font-size: 14px;
@@ -440,8 +440,8 @@
     margin-bottom: 4px;
     font-size: 14px;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .hbd-q::before {
     content: "Problem";
@@ -596,8 +596,8 @@
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .hbd-q::before {
   content: "\2715  Problem";

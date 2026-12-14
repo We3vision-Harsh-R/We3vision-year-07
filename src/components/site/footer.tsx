@@ -1,7 +1,8 @@
+import { FOOTER_LOGO } from "@/lib/hashed-assets";
 import "@/styles/footer-redesign.css";
 import type { SiteSettings } from "@/lib/cms/settings";
-import Image from "next/image";
-import { FooterConsole, FooterGlow, FooterWord, ToTop } from "./footer-console";
+import { FooterConsole, FooterGlow } from "./footer-console";
+import { FooterWord, ToTop } from "./footer-word";
 import { SmartLink } from "./smart-link";
 
 // More command groups of the footer console, next to the three menus of the admin panel (services, technology, company): the other pages and the
@@ -29,7 +30,8 @@ const MORE_GROUPS = [
     label: "Software",
     items: [
       { label: "Software Development", href: "/software-development-services" },
-      { label: "Game Development", href: "/game-development" },
+      { label: "Software Company in Surat", href: "/software-company-in-surat" },
+      { label: "Internship in Surat", href: "/internship-in-surat" },
       { label: "Shopify Plugin Development", href: "/shopify-plugin-development-services" },
       { label: "WordPress Plugin Development", href: "/wordpress-plugin-development-company" },
     ],
@@ -52,6 +54,7 @@ const MORE_GROUPS = [
       { label: "Industries", href: "/#industries" },
       { label: "Tools & Technologies", href: "/#tools" },
       { label: "Global Reach", href: "/#reach" },
+      { label: "Pricing", href: "/pricing" },
       { label: "Contact", href: "/#contact" },
     ],
   },
@@ -111,7 +114,8 @@ export function Footer({ site }: { site: SiteSettings }) {
         <div className="fx-row">
           <FooterConsole menus={groups} />
           <div className="fx-side">
-            <Image src="/brand/logo-stacked-dark.webp" alt={site.name} width={600} height={642} className="h-auto w-32" unoptimized />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={FOOTER_LOGO.src} srcSet={FOOTER_LOGO.srcSet} sizes="128px" alt={site.name} width={FOOTER_LOGO.width} height={FOOTER_LOGO.height} loading="lazy" decoding="async" className="h-auto w-32" />
             <p className="ft-brand-t">{site.tagline}</p>
             {site.menuNote && <p className="ft-note">{site.menuNote}</p>}
             {site.social.length > 0 && (

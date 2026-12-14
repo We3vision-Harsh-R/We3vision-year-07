@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { saveTraining } from "@/actions/training";
 import type { ActionResult } from "@/actions/types";
 import { AREAS, MAX_COURSES, type Course } from "@/lib/training-shared";
+import { GlassSuggest } from "../site/glass-select";
 import { btnDanger, btnIcon, btnPrimary, btnSecondary, card, inputClass, labelClass } from "./ui";
 
 // Admin > Industrial Training: the list of courses (technology domains) with the fee of each for the 3, 6 and 9 month training.
@@ -54,12 +55,6 @@ export function TrainingManager({ initial }: { initial: Course[] }) {
         {result && <p className={`text-sm ${result.ok ? "text-emerald-600" : "text-rose-600"}`}>{result.ok ? result.message : result.error}</p>}
       </div>
 
-      <datalist id="training-areas">
-        {AREAS.map((a) => (
-          <option key={a} value={a} />
-        ))}
-      </datalist>
-
       {list.length === 0 && <p className={`${card} text-sm text-zinc-500`}>No courses yet. Press &quot;Add a course&quot;.</p>}
 
       {list.map((c, i) => (
@@ -90,7 +85,7 @@ export function TrainingManager({ initial }: { initial: Course[] }) {
             </label>
             <label className={labelClass}>
               Group
-              <input className={inputClass} list="training-areas" value={c.area} maxLength={40} onChange={(e) => patch(i, { area: e.target.value })} />
+              <GlassSuggest className={inputClass} options={AREAS} value={c.area} maxLength={40} onChange={(v) => patch(i, { area: v })} />
             </label>
           </div>
 

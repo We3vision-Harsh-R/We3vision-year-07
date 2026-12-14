@@ -12,13 +12,12 @@
   align-items: center;
   gap: 10px;
   height: 54px;
-  padding: 0 9px 0 10px;
+  padding: 0 8px 0 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   background: hsl(calc(var(--th) + 347) calc(45% * var(--ts)) 11% / 0.92);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 14px 36px -14px rgba(0, 0, 0, 0.8);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition: border-color 0.25s;
 }
 .pd[data-open="true"] .pd-bar {
@@ -146,7 +145,7 @@
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 24px;
   background: hsl(calc(var(--th) + 347) calc(45% * var(--ts)) 9% / 0.97);
-  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.85);
+  box-shadow: none;
   opacity: 0;
   clip-path: inset(86% 4% 0 4% round 24px);
   transform: translateY(18px);
@@ -192,7 +191,7 @@
   max-width: min(90%, 48rem);
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: 4px;
 }
 .pd-message-group[data-role="user"] {
   align-self: flex-end;
@@ -205,13 +204,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-inline: 3px;
+  padding-inline: 4px;
 }
 .pd-service-links a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
+  gap: 4px;
+  padding: 4px 8px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.3);
   border-radius: 999px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 84%);
@@ -270,7 +269,7 @@
 .pd-service-picker {
   display: grid;
   flex: none;
-  gap: 5px;
+  gap: 4px;
   width: min(calc(100% - 32px), 420px);
   margin: 10px 16px 0;
   color: hsl(calc(var(--th) + 350) calc(37% * var(--ts)) 80%);
@@ -292,7 +291,7 @@
   border: 0;
   background: none;
   color: hsl(calc(var(--th) + 350) calc(60% * var(--ts)) 84% / 0.85);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -306,13 +305,13 @@
   display: block;
   width: 100%;
   min-height: 38px;
-  padding: 7px 32px 7px 11px;
+  padding: 8px 32px 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   background: hsl(calc(var(--th) + 347) calc(42% * var(--ts)) 14%);
   color: #fff;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 .pd-service-combobox::placeholder {
   color: hsl(calc(var(--th) + 350) calc(37% * var(--ts)) 80%);
@@ -341,13 +340,11 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
   background: hsl(calc(var(--th) + 347) calc(42% * var(--ts)) 12% / 0.99);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  box-shadow: none;
 }
 .pd-service-options button {
   width: 100%;
-  padding: 7px 9px;
+  padding: 8px 8px;
   border-radius: 7px;
   background: transparent;
   color: #fff;
@@ -363,14 +360,14 @@
 }
 .pd-service-group > span {
   display: block;
-  padding: 8px 9px 4px;
+  padding: 8px 8px 4px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 82%);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .pd-service-empty {
   margin: 0;
-  padding: 9px;
+  padding: 8px;
   color: hsl(calc(var(--th) + 350) calc(37% * var(--ts)) 80%);
   font-size: 0.875rem;
 }
@@ -382,15 +379,13 @@
   gap: 8px;
   padding: 14px 16px 16px;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
 }
 .pd-msg {
   max-width: min(86%, 46rem);
   margin: 0;
   padding: 10px 14px;
   border-radius: 18px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
   white-space: normal;      /* was: pre-wrap */
   word-break: break-word;
@@ -400,13 +395,6 @@
 .pd-msg b {
   font-weight: 600;
   color: #fff;
-}
-.pd-msg-heading {
-  display: block;
-  font-weight: 600;
-  color: #fff;
-  margin-top: 6px;
-  margin-bottom: 2px;
 }
 .pd-msg-divider {
   display: block;
@@ -439,7 +427,7 @@
   border-radius: 999px;
   background: transparent;
   color: hsl(calc(var(--th) + 350) calc(100% * var(--ts)) 93%);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   text-align: left;
   transition: background 0.2s, border-color 0.2s;
 }
@@ -544,14 +532,6 @@
 .pd-panel {
   overflow: visible;
 }
-.pd-in {
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: inherit;
-}
 .pd[data-open="true"] .pd-panel {
   clip-path: inset(-44px -44px -44px -44px round 24px);
 }
@@ -586,25 +566,25 @@
 .pd-msg h5, .pd-msg h6 {
   display: block !important;
   color: #fff !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   line-height: 1.35 !important;
   letter-spacing: 0.01em !important;
 }
 
 .pd-msg h1, .pd-msg .pd-msg-h1 {
-  font-size: 1.18rem !important;
+  font-size: 1.125rem !important;
   margin: 16px 0 8px !important;
 }
 
 .pd-msg h2, .pd-msg .pd-msg-h2 {
-  font-size: 1.08rem !important;
+  font-size: 1.0625rem !important;
   margin: 14px 0 6px !important;
 }
 
 .pd-msg h3, .pd-msg .pd-msg-h3,
 .pd-msg h4, .pd-msg .pd-msg-h4,
 .pd-msg h5, .pd-msg h6 {
-  font-size: 0.98rem !important;
+  font-size: 1rem !important;
   margin: 10px 0 4px !important;
 }
 
@@ -640,7 +620,7 @@
 }
 
 .pd-msg strong, .pd-msg b, .pd-msg .pd-msg-strong {
-  font-weight: 650 !important;
+  font-weight: 600 !important;
   color: #fff !important;
 }
 
@@ -681,7 +661,7 @@
   background: transparent !important;
   color: #fff !important;
   font-family: ui-monospace, monospace !important;
-  font-size: 0.85rem !important;
+  font-size: 0.875rem !important;
 }
 
 .pd-msg blockquote {
@@ -711,14 +691,14 @@
 .pd-msg th, .pd-msg td, .pd-msg .pd-msg-table th, .pd-msg .pd-msg-table td {
   padding: 6px 10px !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  font-size: 0.88rem !important;
+  font-size: 0.875rem !important;
   text-align: left !important;
   vertical-align: top !important;
 }
 
 .pd-msg th, .pd-msg .pd-msg-table th {
   background: rgba(255, 255, 255, 0.08) !important;
-  font-weight: 650 !important;
+  font-weight: 600 !important;
   color: #fff !important;
 }
 
@@ -728,4 +708,10 @@
   border: 0 !important;
   background: rgba(255, 255, 255, 0.15) !important;
   margin: 14px 0 !important;
+}
+/* ptg-: the service list of the chat is a glass menu like every dropdown of the site (the glass itself is in styles/glass-select.css; the rows stay compact in the small chat) */
+
+html[data-lite] .pd-service-options {
+  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+  backdrop-filter: blur(22px) saturate(1.6) !important;
 }

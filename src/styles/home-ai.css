@@ -76,7 +76,7 @@
   list-style: none;
 }
 .hba-col li {
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid hsl(calc(var(--th) + 0) calc(35% * var(--ts)) 68% / 0.2);
   background: hsl(calc(var(--th) + 350) calc(40% * var(--ts)) 12% / 0.9);
@@ -89,8 +89,8 @@
   background: none;
   padding: 0 2px;
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute);
 }
 .hba-core {
@@ -120,10 +120,10 @@
 
 .hba-h3 {
   margin: 72px 0 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute);
 }
 .hba-work,
@@ -148,7 +148,7 @@
   background: linear-gradient(to bottom, hsl(calc(var(--th) + 350) calc(35% * var(--ts)) 9%), hsl(calc(var(--th) + 350) calc(42% * var(--ts)) 5%));
 }
 .hba-no {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--v1);
 }
 .hba-work h4 {
@@ -167,8 +167,8 @@
 .hba-work .hba-gl {
   margin-top: 18px;
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--v1);
 }
 .hba-work ul {
@@ -263,7 +263,7 @@
     padding: 8px 14px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.4;
     color: var(--mute);
   }
@@ -297,7 +297,7 @@
     gap: 8px;
   }
   .hba-col li {
-    padding: 7px 12px;
+    padding: 8px 12px;
     border-radius: 999px;
     font-size: 14px;
   }
@@ -363,7 +363,7 @@
   }
   .hba-work h4 {
     margin-top: 8px;
-    font-size: 19px;
+    font-size: 18px;
   }
   .hba-work .hba-gl {
     margin-top: 14px;
@@ -442,8 +442,8 @@
     margin-bottom: 4px;
     font-size: 14px;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .hba-q::before {
     content: "Problem";
@@ -535,8 +535,8 @@
   padding: 0;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .hba-q::before {
   content: "\2715  Problem";

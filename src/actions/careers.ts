@@ -1,10 +1,13 @@
 "use server";
 
+import { dropAdminBadges } from "@/lib/admin-cache";
 import { revalidatePath } from "next/cache";
+import { isStoredResume } from "@/lib/resume-check";
 import { after } from "next/server";
 import { z } from "zod";
-import { requireAdmin } from "@/lib/auth";
-import { COMMON_FIELDS, NOTICE_PERIODS, callSlots } from "@/lib/careers-shared";
+import { requireArea } from "@/lib/auth";
+import { COMMON_FIELDS, NOTICE_PERIODS, callSlots, cleanSchedule } from "@/lib/careers-shared";
+import { getInterviewSchedule } from "@/lib/careers";
 import { alertFailure, notifyNewApplication } from "@/lib/alerts";
 import { db, hasDb } from "@/lib/db";
 import { cityProblem, fieldProblem, isValidEmail, isValidPhone, joinDateProblem, leadPhone, statusProblem } from "@/lib/contact-validation";
@@ -48,8 +51,9 @@ export async function bookSeat(input: BookInput): Promise<{ ok: true; id: string
   const noticePeriod = line(input.noticePeriod, 40);
   if (noticePeriod && !NOTICE_PERIODS.includes(noticePeriod)) return { ok: false, error: "Arrival time: please choose one of the options." };
   const callSlot = line(input.callSlot, 60);
-  if (callSlot && !callSlots(new Date(Date.now() - 86_400_000), 8).some((d) => d.times.some((t) => `${d.label}, ${t}` === callSlot))) return { ok: false, error: "A call with HR: please choose a slot from the list." };
-  if (input.resume && !(typeof input.resume === "string" && /^\/media\/[a-z0-9]{10,40}$/i.test(input.resume))) return { ok: false, error: "Please upload your resume again." };
+  const schedule = callSlot ? await getInterviewSchedule() : null;
+  if (callSlot && schedule && !callSlots(new Date(Date.now() - 86_400_000), { ...schedule, daysAhead: schedule.daysAhead + 2 }).some((d) => d.times.some((t) => `${d.label}, ${t}` === callSlot))) return { ok: false, error: "Interview slot: please choose a slot from the calendar." };
+  if (input.resume && !isStoredResume(input.resume)) return { ok: false, error: "Please paste the Google Drive link of your resume (shared with \"Anyone with the link\")." };
   const resume = typeof input.resume === "string" ? input.resume : "";
   try {
     let roleTitle = "";
@@ -60,12 +64,19 @@ export async function bookSeat(input: BookInput): Promise<{ ok: true; id: string
       roleId = role.id;
       roleTitle = role.title;
     }
+    // one candidate per interview slot (a rejected or withdrawn application gives its slot back)
+    if (callSlot) {
+      const own = typeof input.id === "string" && /^[a-z0-9]{10,40}$/i.test(input.id) ? input.id : "";
+      const taken = await db.careerApplication.count({ where: { callSlot, status: { not: "rejected" }, ...(own ? { NOT: { id: own } } : {}) } });
+      if (taken > 0) return { ok: false, error: "This interview slot has just been taken. Please choose another one." };
+    }
     const data = { city, currentStatus, roleId, roleTitle, joinDate, noticePeriod, callSlot, resume };
     if (typeof input.id === "string" && /^[a-z0-9]{10,40}$/i.test(input.id)) {
       const hit = await db.careerApplication.updateMany({ where: { id: input.id, stage: "booked" }, data });
       if (hit.count > 0) return { ok: true, id: input.id };
     }
     const row = await db.careerApplication.create({ data, select: { id: true } });
+    dropAdminBadges();
     revalidatePath("/admin/careers");
     return { ok: true, id: row.id };
   } catch (error) {
@@ -80,6 +91,8 @@ export type PassengerInput = {
   fields: Record<string, unknown>;
   custom: Record<string, unknown>;
   website?: unknown;
+  /** the short ticket of the Careers page (first name, e-mail and phone only): the skills and the extra questions of HR are not asked */
+  lean?: boolean;
 };
 
 const emailRule = z.email().max(200);
@@ -99,7 +112,7 @@ export async function completeTicket(input: PassengerInput): Promise<ActionResul
   if (name.length < 2) return { ok: false, error: "Please enter your full name." };
   if (!emailRule.safeParse(email).success || !isValidEmail(email)) return { ok: false, error: "Please enter a valid email, like name@example.com." };
   if (!isValidPhone(phone)) { const p = leadPhone(phone); return { ok: false, error: p.ok ? "Please enter a valid phone number." : p.problem }; }
-  if (skills.length < 2) return { ok: false, error: "Please tell us your skills." };
+  if (!input.lean && skills.length < 2) return { ok: false, error: "Please tell us your skills." };
   // the same rules as the form: name, link, experience, salaries and the texts (no < >, no rows of symbols)
   for (const c of COMMON_FIELDS) {
     const bad = fieldProblem(c.key, c.key === "skills" || c.key === "about" ? para(input.fields?.[c.key], 1000) : f(c.key, 300));
@@ -116,7 +129,7 @@ export async function completeTicket(input: PassengerInput): Promise<ActionResul
     }
     for (const q of questions) {
       const a = q.kind === "textarea" ? para(input.custom?.[q.id], 1000) : line(input.custom?.[q.id], 300);
-      if (q.required && !a) return { ok: false, error: `Please answer: ${q.label}` };
+      if (q.required && !a && !input.lean) return { ok: false, error: `Please answer: ${q.label}` };
       if (a) answers.push({ q: q.label, a });
     }
     const hit = await db.careerApplication.updateMany({
@@ -126,6 +139,7 @@ export async function completeTicket(input: PassengerInput): Promise<ActionResul
     if (hit.count === 0) return { ok: false, error: "Your ticket was not found. Please book your seat again." };
     const ticket = input.id;
     after(() => notifyNewApplication(ticket));
+    dropAdminBadges();
     revalidatePath("/admin/careers");
     return { ok: true, message: "Your ticket is booked. See you at Surat Junction!" };
   } catch (error) {
@@ -145,7 +159,7 @@ export type SetupInput = {
 
 /** The questions of HR: the whole list is saved in the order it has. (The positions are written one by one, see jobs.ts.) */
 export async function saveCareerSetup(input: SetupInput): Promise<ActionResult> {
-  await requireAdmin();
+  await requireArea("setup");
   const questions = (Array.isArray(input.questions) ? input.questions : [])
     .slice(0, 30)
     .map((q) => {
@@ -165,6 +179,35 @@ export async function saveCareerSetup(input: SetupInput): Promise<ActionResult> 
   } catch (error) {
     console.error("saveCareerSetup failed", error);
     alertFailure("Saving the Careers setup (admin)", error, "warning");
+    return { ok: false, error: "Could not save. Please try again." };
+  }
+}
+
+/** The interview slots that are already booked ("Wed, 26 Nov, 11:00 – 12:00"), so that the calendar can show them as full. Names are never sent. */
+export async function takenSlots(): Promise<string[]> {
+  if (!hasDb) return [];
+  try {
+    const rows = await db.careerApplication.findMany({ where: { callSlot: { not: "" }, status: { not: "rejected" } }, select: { callSlot: true }, take: 2000 });
+    return [...new Set(rows.map((r) => r.callSlot))];
+  } catch {
+    return [];
+  }
+}
+
+/** Admin > Careers > Interview schedule: the days and windows that candidates can book. */
+export async function saveInterviewSchedule(input: unknown): Promise<ActionResult> {
+  await requireArea("careers");
+  const schedule = cleanSchedule(input);
+  try {
+    const value = schedule as unknown as Prisma.InputJsonValue;
+    await db.setting.upsert({ where: { key: "careers:schedule" }, update: { value }, create: { key: "careers:schedule", value } });
+    revalidatePath("/careers");
+    revalidatePath("/m/careers");
+    revalidatePath("/admin/careers/interviews");
+    return { ok: true, message: "Saved. The calendar on the Careers page is updated." };
+  } catch (error) {
+    console.error("saveInterviewSchedule failed", error);
+    alertFailure("Saving the interview schedule (admin)", error, "warning");
     return { ok: false, error: "Could not save. Please try again." };
   }
 }

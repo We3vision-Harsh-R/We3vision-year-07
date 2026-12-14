@@ -1,3 +1,4 @@
+import { hashedSrc } from "@/lib/hashed-assets";
 import Image from "next/image";
 
 type Badge = { label: string; image: string };
@@ -15,7 +16,7 @@ export function HeroBadges({ badges }: { badges: Badge[] }) {
     <ul>
       {items.map((b) => (
         <li key={b.label + b.image}>
-          <Image src={b.image} alt={b.label} title={b.label} width={300} height={110} unoptimized />
+          <Image src={hashedSrc(b.image)} alt={b.label} title={b.label} width={300} height={110} unoptimized />
         </li>
       ))}
     </ul>

@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { BlogList, type BlogRow } from "@/components/admin/blog-list";
 import { btnPrimary } from "@/components/admin/ui";
-import { requireAdmin } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { requireArea } from "@/lib/auth";
+import { listBlogLite } from "@/lib/blog-admin";
 import { dateLabel } from "@/lib/blog-shared";
 
 export const metadata = { title: "Blog" };
 
 export default async function BlogAdminPage() {
-  await requireAdmin();
-  const posts = await db.blogPost.findMany({ orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }] });
+  await requireArea("blog");
+  const posts = await listBlogLite();
   const rows: BlogRow[] = posts.map((p) => ({
     id: p.id,
     title: p.title,

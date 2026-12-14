@@ -1,6 +1,9 @@
 "use client";
 
 import "@/styles/careers.css";
+import "@/styles/glass-select.css"; // the glass of the lists (.cj-dd-list)
+
+
 
 
 
@@ -64,7 +67,7 @@ export function Dropdown({ value, options, placeholder, onChange, disabled, labe
         <span>{cur ? cur.label : placeholder}</span>
       </button>
       {open && (
-        <ul className="cj-dd-list" role="listbox" aria-label={label}>
+        <ul data-lenis-prevent className="cj-dd-list" role="listbox" aria-label={label}>
           {options.map((o, i) => (
             <li key={o.value} role="presentation" style={{ display: "contents" }}>
               {o.group && o.group !== options[i - 1]?.group && <span className="cj-dd-group">{o.group}</span>}
@@ -110,7 +113,7 @@ export function Combo({ value, suggestions, placeholder, onChange, disabled, lab
         }}
       />
       {open && list.length > 0 && (
-        <ul className="cj-dd-list" role="listbox" aria-label={label}>
+        <ul data-lenis-prevent className="cj-dd-list" role="listbox" aria-label={label}>
           {list.map((s) => (
             <li key={s} role="presentation" style={{ display: "contents" }}>
               <button
@@ -174,7 +177,7 @@ export function DatePick({ value, onChange, disabled, placeholder, label }: { va
         <span>{shown || placeholder}</span>
       </button>
       {open && (
-        <div className="cj-dd-list cj-cal" role="dialog" aria-label={label}>
+        <div data-lenis-prevent className="cj-dd-list cj-cal" role="dialog" aria-label={label}>
           <div className="cj-cal-head">
             <button type="button" disabled={!canBack} onClick={() => step(-1)} aria-label="Previous month">
               ‹
@@ -230,47 +233,59 @@ export function DatePick({ value, onChange, disabled, placeholder, label }: { va
   );
 }
 
-/** the call with HR: a button that opens the next working days and the three windows of a day */
+/** the call with HR: one panel with the next working days on the left and the times of the chosen day on the right, so day and time are seen together;
+ *  the chosen slot is written in full under them ("Tue 3 Dec · 11:00 AM") and on the button. */
 export function SlotPick({ value, days, onChange, disabled, label }: { value: string; days: { label: string; times: string[] }[]; onChange: (v: string) => void; disabled?: boolean; label: string }) {
   const [open, setOpen] = useState(false);
-  const [day, setDay] = useState(0);
+  const [day, setDay] = useState(() => Math.max(0, days.findIndex((d) => value.startsWith(`${d.label}, `))));
   const ref = useRef<HTMLDivElement>(null);
   useOutside(open, () => setOpen(false), ref);
   const cur = days[day] ?? days[0];
+  const pop = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (open) pop.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [open]);
+  const nice = (v: string) => v.replace(/, ([^,]*)$/, " · $1");
   return (
     <div ref={ref} className="cj-dd" data-open={open}>
       <button type="button" className="cj-in cj-dd-btn cj-call" aria-label={label} aria-haspopup="dialog" aria-expanded={open} data-empty={!value} disabled={disabled} onClick={() => setOpen(!open)}>
         <i aria-hidden />
-        <span>{value || "Book a call slot with HR"}</span>
+        <span>{value ? nice(value) : "Book a call slot with HR"}</span>
       </button>
       {open && cur && (
-        <div className="cj-dd-list cj-slotpop" role="dialog" aria-label={label}>
-          <p className="cj-pop-k">Choose a day</p>
-          <div className="cj-chips">
-            {days.map((d, i) => (
-              <button key={d.label} type="button" data-on={i === day} onClick={() => setDay(i)}>
-                {d.label}
-              </button>
-            ))}
+        <div ref={pop} data-lenis-prevent className="cj-dd-list cj-slotpop" role="dialog" aria-label={label}>
+          <div className="cj-sp">
+            <div className="cj-sp-col">
+              <p className="cj-pop-k">1 · Day</p>
+              <div className="cj-sp-days">
+                {days.map((d, i) => (
+                  <button key={d.label} type="button" data-on={i === day} onClick={() => setDay(i)}>
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="cj-sp-col">
+              <p className="cj-pop-k">2 · Time on {cur.label}</p>
+              <div className="cj-sp-times">
+                {cur.times.map((t) => {
+                  const v = `${cur.label}, ${t}`;
+                  return (
+                    <button key={t} type="button" data-on={v === value} onClick={() => onChange(v)}>
+                      {t}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-          <p className="cj-pop-k">Choose a time</p>
-          <div className="cj-chips">
-            {cur.times.map((t) => {
-              const v = `${cur.label}, ${t}`;
-              return (
-                <button
-                  key={t}
-                  type="button"
-                  data-on={v === value}
-                  onClick={() => {
-                    onChange(v);
-                    setOpen(false);
-                  }}
-                >
-                  {t}
-                </button>
-              );
-            })}
+          <div className="cj-sp-sum" data-set={Boolean(value)}>
+            <span>{value ? <>Your slot: <b>{nice(value)}</b></> : "Pick a day, then a time"}</span>
+            {value && (
+              <button type="button" className="cj-sp-done" onClick={() => setOpen(false)}>
+                Done
+              </button>
+            )}
           </div>
           {value && (
             <button
@@ -291,49 +306,11 @@ export function SlotPick({ value, days, onChange, disabled, label }: { value: st
 }
 
 /** the box for the resume: a click or a file dropped on it */
-export function ResumeBox({ file, busy, error, onFile, onClear, disabled }: { file: { name: string } | null; busy: boolean; error: string; onFile: (f: File | undefined) => void; onClear: () => void; disabled?: boolean }) {
-  const input = useRef<HTMLInputElement>(null);
-  const [over, setOver] = useState(false);
+export function ResumeLinkBox({ value, onChange, error, disabled }: { value: string; onChange: (v: string) => void; error: string; disabled?: boolean }) {
   return (
     <div className="cj-up-wrap">
-      <div
-        className="cj-up"
-        data-over={over}
-        data-has={Boolean(file)}
-        onDragOver={(e) => {
-          if (disabled || file) return;
-          e.preventDefault();
-          setOver(true);
-        }}
-        onDragLeave={() => setOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setOver(false);
-          if (!disabled && !file) onFile(e.dataTransfer.files?.[0]);
-        }}
-      >
-        {file ? (
-          <>
-            <span className="cj-up-ic" data-ok aria-hidden />
-            <b>{file.name}</b>
-            <button type="button" disabled={disabled} onClick={onClear}>
-              Remove
-            </button>
-          </>
-        ) : (
-          <button type="button" className="cj-up-btn" disabled={disabled || busy} onClick={() => input.current?.click()}>
-            <span className="cj-up-ic" aria-hidden />
-            <b>{busy ? "Uploading…" : "Upload your resume"}</b>
-            <small>Drop a PDF, DOC or DOCX here, or click to choose (up to 5 MB)</small>
-          </button>
-        )}
-        <input ref={input} type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden onChange={(e) => {
-            const f = e.target.files?.[0];
-            e.target.value = "";
-            onFile(f);
-          }}
-        />
-      </div>
+      <input className="cj-in" type="url" inputMode="url" autoComplete="off" placeholder="https://drive.google.com/file/d/…" value={value} disabled={disabled} maxLength={500} aria-invalid={error ? true : undefined} onChange={(e) => onChange(e.target.value)} />
+      <small className="cj-up-help">Upload your resume (PDF) to your Google Drive, open Share, choose &quot;Anyone with the link&quot; (Viewer), copy the link and paste it here.</small>
       {error && <em className="cj-err-s">{error}</em>}
     </div>
   );

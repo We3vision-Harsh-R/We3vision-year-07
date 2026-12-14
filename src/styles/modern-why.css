@@ -32,7 +32,7 @@
 }
 .vw-gd-card h3 {
   margin-top: 18px;
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -79,11 +79,11 @@
 .vw-ls-no {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.5);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 .vw-ls-rows h3 {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -150,12 +150,12 @@
 .vw-cr-card span {
   color: var(--a);
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
 }
 .vw-cr-card h3 {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -261,7 +261,7 @@
   right: 14px;
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.09);
   font-size: 6rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 1;
 }
@@ -313,9 +313,9 @@
   background: var(--card);
 }
 .vw-mq-card h3 {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .vw-mq-card p {
   margin: 8px 0 0;
@@ -351,7 +351,7 @@
   background: none;
   color: hsl(calc(var(--th) + 354) calc(40% * var(--ts)) 94% / 0.65);
   font: inherit;
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -359,7 +359,7 @@
 }
 .vw-sp-list button span {
   color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76% / 0.45);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .vw-sp-list button[data-on="true"] {
   border-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 80% / 0.4);

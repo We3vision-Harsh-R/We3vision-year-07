@@ -1,6 +1,6 @@
 import { deleteLead, markLeadRead } from "@/actions/leads";
 import { card } from "@/components/admin/ui";
-import { requireAdmin } from "@/lib/auth";
+import { requireArea } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 import { IconBtn } from "@/components/admin/icon-btn";
@@ -8,7 +8,7 @@ import { IconBtn } from "@/components/admin/icon-btn";
 export const metadata = { title: "Leads" };
 
 export default async function LeadsPage() {
-  await requireAdmin();
+  await requireArea("leads");
   const leads = await db.lead.findMany({ orderBy: { createdAt: "desc" }, take: 100 });
   return (
     <div className="max-w-4xl space-y-6">
@@ -24,6 +24,9 @@ export default async function LeadsPage() {
               <div>
                 <p className="font-semibold">
                   {lead.name} {!lead.isRead && <span className="ml-1 rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-white">new</span>}
+                  {/^Topic: (.+)$/m.exec(lead.message)?.[1] && (
+                    <span className="ml-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">{/^Topic: (.+)$/m.exec(lead.message)?.[1]}</span>
+                  )}
                 </p>
                 <p className="mt-0.5 text-sm text-zinc-500">
                   <a className="hover:text-brand" href={`mailto:${lead.email}`}>

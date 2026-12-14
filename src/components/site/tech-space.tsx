@@ -1,5 +1,10 @@
 "use client";
 
+import "@/styles/tech-space.css";
+import "@/styles/tech-tags.css";
+
+
+
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";

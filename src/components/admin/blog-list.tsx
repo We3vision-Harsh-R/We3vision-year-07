@@ -1,16 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { moveBlogPost, setBlogPostPublished } from "@/actions/blog";
 import { TILES } from "@/lib/blog-shared";
+import { BlogPreview } from "./blog-preview";
+import { CoverThumb } from "./cover-thumb";
 import { IconBtn } from "./icon-btn";
 import { btnSecondary, card } from "./ui";
-
-// the preview (the masonry of the Blog page + blog.css) is its own chunk; still rendered on the server, so it looks the same
-const BlogPreview = dynamic(() => import("./blog-preview").then((m) => m.BlogPreview));
 
 export type BlogRow = { id: string; title: string; category: string; cover: string; tile: string; published: boolean; dateLabel: string };
 
@@ -54,8 +52,7 @@ export function BlogList({ rows }: { rows: BlogRow[] }) {
               <span className="w-6 shrink-0 text-center text-sm font-semibold text-zinc-400">{i + 1}</span>
               <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-zinc-100 text-[10px] text-zinc-400">
                 {r.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.cover} alt="" className="size-full object-cover" loading="lazy" />
+                  <CoverThumb src={r.cover} />
                 ) : (
                   "no picture"
                 )}

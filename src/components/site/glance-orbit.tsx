@@ -1,5 +1,7 @@
 "use client";
 
+import "@/styles/glance-orbit.css";
+
 import { useEffect, useRef } from "react";
 import { GlanceMin } from "./glance-min";
 import { GlowEdge } from "./glow-edge";

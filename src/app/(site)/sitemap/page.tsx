@@ -1,3 +1,4 @@
+import "@/styles/sitemap.css";
 import type { Metadata } from "next";
 import { getBlogEntries } from "@/lib/blog";
 import { getOpenJobs } from "@/lib/careers";

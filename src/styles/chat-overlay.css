@@ -31,7 +31,6 @@ html.chx-lock {
     radial-gradient(60% 40% at 50% 0%, hsl(calc(var(--th) + 40) calc(90% * var(--ts)) 60% / 0.12), transparent 70%),
     hsl(calc(var(--th) + 348) calc(55% * var(--ts)) 5.5% / 0.94);
   box-shadow:
-    0 40px 120px -30px #000,
     0 0 90px hsl(calc(var(--th) + 40) calc(100% * var(--ts)) 62% / 0.16);
   color: var(--ink, #f8f0f9);
   animation: chx-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -145,7 +144,7 @@ html.chx-lock {
 }
 .chx-topics button {
   flex: none;
-  padding: 7px 15px;
+  padding: 8px 16px;
   font: inherit;
   font-size: 14px;
   color: var(--mute, hsl(300 15% 72%));
@@ -174,8 +173,6 @@ html.chx-lock {
   min-height: 0;
   padding: 28px 32px;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--chx-pink-a) transparent;
 }
 .chx-m {
   max-width: min(780px, 88%);
@@ -247,7 +244,7 @@ html.chx-lock {
 }
 .chx-md code {
   padding: 1px 6px;
-  font-size: 15px;
+  font-size: 16px;
   border-radius: 6px;
   background: hsl(0 0% 100% / 0.08);
 }
@@ -255,7 +252,7 @@ html.chx-lock {
   margin: 8px 0 12px;
   padding: 12px 14px;
   overflow-x: auto;
-  font-size: 15px;
+  font-size: 16px;
   border-radius: 12px;
   background: hsl(0 0% 0% / 0.35);
 }
@@ -282,7 +279,7 @@ html.chx-lock {
   margin-top: 14px;
 }
 .chx-links a {
-  padding: 6px 15px;
+  padding: 6px 16px;
   font-size: 14px;
   color: var(--chx-pink);
   text-decoration: none;

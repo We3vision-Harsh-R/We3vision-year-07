@@ -14,11 +14,11 @@ const two = (n: number) => String(n).padStart(2, "0");
 
 /** The ticket office of the Careers page and the railway that runs through the whole page (see career/journey.tsx and career/railway.tsx). */
 export const CareerJourneySection: SectionComponent<"careerJourney"> = async ({ data }) => {
-  const { roles, questions } = await getCareerSetup();
+  const { roles, questions, schedule } = await getCareerSetup();
   return (
     <>
       <CareerRailway />
-      <CareerJourney chip={data.chip} heading={data.heading} text={data.text} locationLabel={data.locationLabel || "Your location"} roles={roles} questions={questions} />
+      <CareerJourney chip={data.chip} heading={data.heading} text={data.text} locationLabel={data.locationLabel || "Your location"} roles={roles} questions={questions} schedule={schedule} />
     </>
   );
 };
@@ -70,6 +70,11 @@ export const CareerOpeningsSection: SectionComponent<"careerOpenings"> = async (
                     <Link href={`/careers/${j.slug}`}>{j.title}</Link>
                   </h3>
                   {j.summary && <p className="ro-sum">{j.summary}</p>}
+                  {j.training && (
+                    <Link href="/industrial-training/6-month" className="itg-tag" title="Industry training is available in this role: see the fees">
+                      Industry training available
+                    </Link>
+                  )}
                   <ul className="ro-facts">
                     {[j.workType, j.workMode, j.location, j.experience].filter(Boolean).map((f) => (
                       <li key={f}>{f}</li>

@@ -2,8 +2,8 @@
    the help desk form as one grouped field. Regular type (500 only for row titles, 600 only for headings). Kit tokens only. */
 
 .ma-root[data-page="careers"] .ma-h2 { font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: 0.36px; text-wrap: balance; }
-.ma-root[data-page="careers"] .ma-intro { font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; font-weight: 400; color: var(--ma-text2); text-wrap: pretty; }
-.ma-root[data-page="careers"] .ma-chip { font-size: 13px; font-weight: 500; letter-spacing: -0.08px; }
+.ma-root[data-page="careers"] .ma-intro { font-size: 17px; line-height: 1.45; letter-spacing: 0; font-weight: 400; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root[data-page="careers"] .ma-chip { font-size: 14px; font-weight: 500; letter-spacing: 0; }
 .ma-root[data-page="careers"] .ma-sec { margin-top: 72px; }
 .ma-root[data-page="careers"] .ma-sec-head { margin-bottom: 28px; }
 
@@ -11,8 +11,8 @@
 .ma-root .mp-car-hero { padding: 22px 0 8px; }
 .ma-root .mp-car-h { margin: 16px 0 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: 0.37px; text-wrap: balance; overflow-wrap: anywhere; }
 .ma-root .mp-car-h span + span { color: var(--ma-tint); }
-.ma-root .mp-car-t { margin: 16px 0 0; max-width: 38ch; font-size: 17px; line-height: 1.45; letter-spacing: -0.43px; color: var(--ma-text2); text-wrap: pretty; }
-.ma-root .mp-car-loc { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 26px; padding: 0 16px 0 14px; border-radius: 999px; font-size: 17px; font-weight: 400; letter-spacing: -0.43px; color: var(--ma-text); text-decoration: none;
+.ma-root .mp-car-t { margin: 16px 0 0; max-width: 38ch; font-size: 17px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-car-loc { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 26px; padding: 0 16px 0 14px; border-radius: 999px; font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--ma-text); text-decoration: none;
   background: linear-gradient(180deg, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.06)); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
   box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.22), inset 0 1px 0 hsl(0 0% 100% / 0.28), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, 0 10px 30px hsl(0 0% 0% / 0.22);
   transition: transform 0.3s var(--ma-spring); }
@@ -30,32 +30,32 @@
 .ma-root .mp-car-vals li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 20px 0; }
 .ma-root .mp-car-vals li:first-child { padding-top: 0; }
 .ma-root .mp-car-vals li + li { border-top: 1px solid var(--ma-line); }
-.ma-root .mp-car-vn { padding-top: 3px; font-size: 13px; font-weight: 500; letter-spacing: 0.4px; color: var(--ma-tint); font-variant-numeric: tabular-nums; }
+.ma-root .mp-car-vn { padding-top: 4px; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; color: var(--ma-tint); font-variant-numeric: tabular-nums; }
 .ma-root .mp-car-vals h3 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: 0.38px; text-wrap: balance; }
-.ma-root .mp-car-vals p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-car-vals p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 
 /* ---- teams: list rows ---- */
 .ma-root .mp-car-teams { margin: 0; padding: 0; list-style: none; }
 .ma-root .mp-car-teams li + li .mp-car-team { border-top: 1px solid var(--ma-line); }
 .ma-root .mp-car-team { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 0; color: inherit; text-decoration: none; transition: opacity 0.2s; }
 .ma-root a.mp-car-team:active { opacity: 0.55; }
-.ma-root .mp-car-pf { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; font-size: 15px; font-weight: 500; color: var(--ma-tint); background: var(--ma-wash); font-variant-numeric: tabular-nums; }
+.ma-root .mp-car-pf { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; font-size: 16px; font-weight: 500; color: var(--ma-tint); background: var(--ma-wash); font-variant-numeric: tabular-nums; }
 .ma-root .mp-car-tb { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.ma-root .mp-car-tb b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; }
-.ma-root .mp-car-tb span { font-size: 15px; line-height: 1.4; letter-spacing: -0.24px; color: var(--ma-text2); text-wrap: pretty; }
+.ma-root .mp-car-tb b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.ma-root .mp-car-tb span { font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--ma-text2); text-wrap: pretty; }
 
 /* ---- station ---- */
 .ma-root .mp-car-station { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
 .ma-root .mp-car-sp { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: var(--ma-tint-bg); }
 .ma-root .mp-car-sp svg { width: 20px; height: 20px; }
 .ma-root .mp-car-sn { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: 0.38px; }
-.ma-root .mp-car-sa { margin: 4px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: var(--ma-text2); }
+.ma-root .mp-car-sa { margin: 4px 0 0; font-size: 16px; line-height: 1.5; letter-spacing: 0; color: var(--ma-text2); }
 
 /* ---- jobs: team filter + open list ---- */
 .ma-root .mp-car-empty { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ma-text2); }
 .ma-root .mp-car-seg { display: flex; gap: 8px; margin: 0 calc(-1 * var(--ma-gut)) 20px; padding: 2px var(--ma-gut) 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
 .ma-root .mp-car-seg::-webkit-scrollbar { display: none; }
-.ma-root .mp-car-seg button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 400; letter-spacing: -0.24px; white-space: nowrap; color: var(--ma-text2); cursor: pointer; scroll-snap-align: center; background: hsl(240 6% 50% / 0.2); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.1); transition: background-color 0.35s var(--ma-ease), color 0.3s, transform 0.3s var(--ma-spring); }
+.ma-root .mp-car-seg button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 400; letter-spacing: 0; white-space: nowrap; color: var(--ma-text2); cursor: pointer; scroll-snap-align: center; background: hsl(240 6% 50% / 0.2); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.1); transition: background-color 0.35s var(--ma-ease), color 0.3s, transform 0.3s var(--ma-spring); }
 .ma-root .mp-car-seg button:active { transform: scale(0.95); }
 .ma-root .mp-car-seg button:focus-visible { outline: 2px solid var(--ma-tint); outline-offset: 2px; }
 .ma-root .mp-car-seg button.is-on { color: #fff; font-weight: 500; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 4) calc(88% * var(--ts)) 58%), var(--ma-tint-bg)); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.2), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, inset 0 1px 0 hsl(0 0% 100% / 0.3); }
@@ -65,21 +65,21 @@
 .ma-root .mp-car-job { display: flex; align-items: center; gap: 14px; padding: 18px 0; color: inherit; text-decoration: none; transition: opacity 0.2s; }
 .ma-root .mp-car-job:active { opacity: 0.55; }
 .ma-root .mp-car-jb { flex: 1; min-width: 0; display: grid; gap: 4px; }
-.ma-root .mp-car-tag { font-size: 13px; line-height: 1.35; font-weight: 500; letter-spacing: -0.08px; color: var(--ma-tint); }
-.ma-root .mp-car-jb b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.43px; overflow-wrap: anywhere; }
-.ma-root .mp-car-js { font-size: 16px; line-height: 1.45; letter-spacing: -0.32px; color: var(--ma-text2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-.ma-root .mp-car-meta { font-size: 13px; line-height: 1.35; letter-spacing: -0.08px; color: var(--ma-text3); }
-.ma-root .mp-car-apply { flex: none; display: inline-grid; place-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -0.24px; color: var(--ma-tint); background: var(--ma-wash); transition: transform 0.3s var(--ma-spring); }
+.ma-root .mp-car-tag { font-size: 14px; line-height: 1.35; font-weight: 500; letter-spacing: 0; color: var(--ma-tint); }
+.ma-root .mp-car-jb b { font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: 0; overflow-wrap: anywhere; }
+.ma-root .mp-car-js { font-size: 16px; line-height: 1.45; letter-spacing: 0; color: var(--ma-text2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.ma-root .mp-car-meta { font-size: 14px; line-height: 1.35; letter-spacing: 0; color: var(--ma-text3); }
+.ma-root .mp-car-apply { flex: none; display: inline-grid; place-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--ma-tint); background: var(--ma-wash); transition: transform 0.3s var(--ma-spring); }
 .ma-root .mp-car-job:active .mp-car-apply { transform: scale(0.94); }
 
 /* ---- help desk ---- */
 .ma-root .mp-car-fields { margin-top: 32px; }
-.ma-root .mp-car-fh { margin: 0 0 6px; padding: 0 16px; font-size: 13px; line-height: 1.35; font-weight: 400; letter-spacing: -0.08px; color: var(--ma-text3); }
+.ma-root .mp-car-fh { margin: 0 0 6px; padding: 0 16px; font-size: 14px; line-height: 1.35; font-weight: 400; letter-spacing: 0; color: var(--ma-text3); }
 .ma-root .mp-car-fields ul { margin: 0; padding: 0; list-style: none; border-radius: 26px; background: hsl(240 6% 50% / 0.16); box-shadow: inset 0 0 0 0.5px hsl(0 0% 100% / 0.06); overflow: hidden; }
 .ma-root .mp-car-fields li + li .mp-car-f { border-top: 1px solid var(--ma-line); }
 .ma-root .mp-car-fields li + li { margin-left: 16px; }
 .ma-root .mp-car-fields li + li .mp-car-f { padding-left: 0; }
-.ma-root .mp-car-f { display: flex; align-items: center; min-height: 52px; padding: 13px 16px; font-size: 17px; line-height: 1.35; letter-spacing: -0.43px; color: var(--ma-text); overflow-wrap: anywhere; text-decoration: none; }
+.ma-root .mp-car-f { display: flex; align-items: center; min-height: 52px; padding: 12px 16px; font-size: 17px; line-height: 1.35; letter-spacing: 0; color: var(--ma-text); overflow-wrap: anywhere; text-decoration: none; }
 .ma-root .mp-car-f.is-link { color: var(--ma-tint); }
 .ma-root a.mp-car-f:active { background: hsl(0 0% 100% / 0.06); }
 
@@ -91,7 +91,7 @@
 /* ---- iOS 27 apps round (2026-10-18): the top as a Wallet pass, values as Tips cards, the station as a Maps card, jobs open a sheet ---- */
 .ma-root .mp-car-pass { position: relative; overflow: hidden; display: grid; gap: 14px; padding: 20px 20px 22px; border-radius: 22px; color: #fff; background: radial-gradient(120% 90% at 0% 0%, hsl(calc(var(--ma-h) + 18) calc(85% * var(--ts)) 56%), transparent 60%), linear-gradient(160deg, hsl(var(--ma-h) calc(70% * var(--ts)) 40%), hsl(calc(var(--ma-h) - 40) calc(70% * var(--ts)) 22%)); box-shadow: 0 24px 56px hsl(0 0% 0% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.3); }
 .ma-root .mp-car-pass-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ma-root .mp-car-pass-k { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(0 0% 100% / 0.85); }
+.ma-root .mp-car-pass-k { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: hsl(0 0% 100% / 0.85); }
 .ma-root .mp-car-pass-logo { width: 34px; height: auto; opacity: 0.95; }
 .ma-root .mp-car-pass .mp-car-h { margin: 0; }
 .ma-root .mp-car-perf { height: 0; margin: 2px -20px; border-top: 2px dashed hsl(0 0% 100% / 0.32); position: relative; }
@@ -118,3 +118,162 @@
 .ma-root button.mp-car-job:active { opacity: 0.6; }
 .ma-root .mp-car-applyb { margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { .ma-root .mp-car-pin::after { animation: none; } }
+
+/* cah-: the Careers page in the theme of the home page (app/home-theme.css): one 80px space between sections (the 72px margin of the app look is gone). */
+@media (max-width: 699.98px) {
+  .ma-root.ma-home[data-page="careers"] .ma-sec {
+    margin-top: 0;
+  }
+}
+
+/* ---- the booking (owner, 2026-11-25): "Your location" inside the pass, then the seat form and the details (booking.tsx) ---- */
+.ma-root .mp-car-where { display: grid; gap: 12px; }
+.ma-root .mp-car-q { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: 0.38px; color: #fff; }
+.ma-root .mp-car-sub { margin: 0; font-size: 16px; line-height: 1.45; color: hsl(0 0% 100% / 0.82); }
+.ma-root .mp-car-cin { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid hsl(0 0% 100% / 0.3); border-radius: 16px; background: hsl(0 0% 100% / 0.14); color: #fff; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.ma-root .mp-car-cin::placeholder { color: hsl(0 0% 100% / 0.62); }
+.ma-root .mp-car-cin:focus { outline: 2px solid #fff; outline-offset: 0; background: hsl(0 0% 100% / 0.2); }
+.ma-root .mp-car-cities { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ma-root .mp-car-cities button { min-height: 44px; padding: 0 16px; border: 1px solid hsl(0 0% 100% / 0.28); border-radius: 999px; background: hsl(0 0% 100% / 0.12); color: #fff; font: inherit; font-size: 16px; font-weight: 400; transition: transform 0.2s var(--ma-ease), background-color 0.2s; }
+.ma-root .mp-car-cities button:active { transform: scale(0.96); background: hsl(0 0% 100% / 0.24); }
+.ma-root .mp-car-none { margin: 0; font-size: 16px; color: hsl(0 0% 100% / 0.82); }
+.ma-root .mp-car-picked { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 14px; border-radius: 999px; background: hsl(0 0% 100% / 0.16); box-shadow: 0 0 0 0.5px hsl(0 0% 100% / 0.28); }
+.ma-root .mp-car-picked b { flex: 1; min-width: 0; font-size: 17px; font-weight: 500; letter-spacing: 0; color: #fff; overflow-wrap: anywhere; }
+.ma-root .mp-car-picked button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: hsl(0 0% 100% / 0.2); color: #fff; font: inherit; font-size: 16px; }
+.ma-root .mp-car-slot { display: grid; gap: 10px; }
+.ma-root .mp-car-fm { display: grid; gap: 20px; padding: 22px 18px; border-radius: 24px; background: var(--ma-card); border: 1px solid var(--ma-line); }
+.ma-root .mp-car-fm .ma-field { display: grid; gap: 8px; }
+.ma-root .mp-car-fm .ma-field > span { margin: 0 0 0 4px; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--ma-text); }
+.ma-root .mp-car-fm .ma-input { background: var(--ma-fill); border: 1px solid var(--ma-line); border-radius: 16px; }
+.ma-root .mp-car-fm .ma-note { margin: 0; }
+.ma-root .mp-car-sum { display: grid; gap: 0; margin: 0 0 6px; padding: 4px 16px; border-radius: 18px; background: var(--ma-card); border: 1px solid var(--ma-line); }
+.ma-root .mp-car-sum > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.ma-root .mp-car-sum > div + div { border-top: 1px solid var(--ma-line); }
+.ma-root .mp-car-sum dt { flex: none; font-size: 16px; color: var(--ma-text2); }
+.ma-root .mp-car-sum dd { margin: 0; min-width: 0; text-align: right; font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.ma-root .mp-car-edit { display: inline-block; margin: 0 0 14px 4px; font-size: 16px; }
+.ma-root .mp-car-ferr { margin-left: 4px; font-size: 14px; color: hsl(2 90% 72%); }
+.ma-root .mp-car-pd [aria-invalid="true"] { border-color: hsl(2 80% 62%); }
+
+/* ---- Contact HR, the contact details and the footer ---- */
+.ma-root .mp-car-hr { display: grid; gap: 12px; }
+.ma-root .mp-car-det { margin: 0; padding: 0; list-style: none; border-radius: 18px; background: var(--ma-card); border: 1px solid var(--ma-line); }
+.ma-root .mp-car-det li { display: grid; gap: 2px; padding: 14px 18px; }
+.ma-root .mp-car-det li + li { border-top: 1px solid var(--ma-line); }
+.ma-root .mp-car-det span { font-size: 14px; color: var(--ma-text2); }
+.ma-root .mp-car-det a { font-size: 18px; font-weight: 500; color: var(--ma-tint); text-decoration: none; overflow-wrap: anywhere; }
+.ma-root .mp-car-foot { margin: 72px 0 0; padding: 28px 0 calc(120px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--ma-line); text-align: center; display: grid; justify-items: center; gap: 14px; }
+.ma-root .mp-car-foot-logo { width: 44px; height: auto; opacity: 0.9; }
+.ma-root .mp-car-foot-n { margin: 0; font-size: 17px; font-weight: 600; }
+.ma-root .mp-car-foot ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin: 0; padding: 0; list-style: none; }
+.ma-root .mp-car-foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 16px; color: var(--ma-text2); text-decoration: none; }
+.ma-root .mp-car-foot-s a { color: var(--ma-tint); }
+.ma-root .mp-car-foot-c { margin: 0; max-width: 34ch; font-size: 14px; line-height: 1.5; color: var(--ma-text3); text-wrap: balance; }
+
+/* v187: the careers page, easier to follow (step bar, jump links, readable team lines) */
+.ma-root .mp-car-steps { display: flex; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.ma-root .mp-car-steps li { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.2; color: hsl(0 0% 100% / 0.62); }
+.ma-root .mp-car-steps i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-size: 14px; font-weight: 600; border: 1px solid hsl(0 0% 100% / 0.4); }
+.ma-root .mp-car-steps span { overflow-wrap: anywhere; }
+.ma-root .mp-car-steps li[data-state="now"] { color: #fff; font-weight: 600; }
+.ma-root .mp-car-steps li[data-state="now"] i { background: #fff; color: hsl(calc(var(--th) + 0) calc(60% * var(--ts)) 30%); border-color: #fff; }
+.ma-root .mp-car-steps li[data-state="done"] i { background: hsl(0 0% 100% / 0.24); color: #fff; }
+.ma-root .mp-car-jump { display: flex; gap: 8px; margin: 18px 0 0; padding: 0 var(--ma-gut, 16px) 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.ma-root .mp-car-jump::-webkit-scrollbar { display: none; }
+.ma-root .mp-car-jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ma-line); background: var(--ma-card2); color: var(--ma-text); font-size: 16px; font-weight: 500; text-decoration: none; scroll-snap-align: start; }
+.ma-root .mp-car-jump a:active { transform: scale(0.97); }
+.ma-root #careerTeams, .ma-root #jobs, .ma-root #why-we3vision, .ma-root #contact-hr, .ma-root #book { scroll-margin-top: 72px; }
+.ma-root #careerTeams .ma-ap-rt small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ma-root .mp-car-fm .ma-dd-btn { font-weight: 500; }
+.ma-root .mp-car-pass { border-radius: 30px; padding: 26px 22px 24px; color: var(--ma-text); background: linear-gradient(160deg, hsl(0 0% 100% / 0.16), hsl(0 0% 100% / 0.05) 45%, hsl(var(--ma-h) 80% 60% / 0.1)); border: 1px solid var(--ma-rim); -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7); box-shadow: inset 0 1.5px 1px hsl(0 0% 100% / 0.4), 0 22px 56px hsl(0 0% 0% / 0.35); }
+.ma-root .mp-car-pass .mp-car-t, .ma-root .mp-car-pass .mp-car-sub { color: var(--ma-text2); }
+.ma-root .mp-car-pass .mp-car-pass-k { color: var(--ma-tint); }
+.ma-root .mp-car-pass .mp-car-h span + span { color: var(--ma-tint); }
+.ma-root .mp-car-steps li { color: var(--ma-text3); }
+.ma-root .mp-car-steps li[data-state="now"] { color: var(--ma-text); }
+.ma-root .mp-car-steps i { border-color: var(--ma-rim); }
+.ma-root .mp-car-steps li[data-state="now"] i { background: var(--ma-tint); color: #fff; border-color: var(--ma-tint); }
+.ma-root .mp-car-steps li[data-state="done"] i { background: var(--ma-fill2); color: var(--ma-text); }
+.ma-root .mp-car-pass .mp-car-picked, .ma-root .mp-car-pass .mp-car-cin { background: var(--ma-fill); color: var(--ma-text); box-shadow: none; border: 1px solid var(--ma-line); }
+.ma-root .mp-car-pass .mp-car-picked b, .ma-root .mp-car-pass .mp-car-picked button, .ma-root .mp-car-pass .mp-car-cities button { color: var(--ma-text); }
+.ma-root .mp-car-pass .mp-car-cities button { background: var(--ma-fill); border-color: var(--ma-line); }
+.ma-root .mp-car-pass .mp-car-picked button { background: var(--ma-fill2); }
+.ma-root .mp-car-pass .mp-car-q { color: var(--ma-text); }
+
+/* v187: the teams as glass cards (like the Industries card on the laptop home) */
+.ma-root .mp-car-teams { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ma-root .mp-car-team { display: grid; gap: 10px; padding: 20px; border-radius: 24px; border: 1px solid var(--ma-rim); background: linear-gradient(160deg, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.04) 50%, hsl(var(--ma-h) 80% 60% / 0.1)); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: inset 0 1px 1px hsl(0 0% 100% / 0.3), 0 16px 40px hsl(0 0% 0% / 0.3); }
+.ma-root .mp-car-team-top { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ma-text3); }
+.ma-root .mp-car-team h3 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.3px; color: var(--ma-text); }
+.ma-root .mp-car-team-t { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ma-text2); }
+.ma-root .mp-car-team-a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--ma-tint); text-decoration: none; }
+.ma-root .mp-car-team-a svg { width: 16px; height: 16px; }
+
+/* v187: a hero of its own, no city tags, the teams as quiet glowing cards */
+.ma-root .mp-car-top { position: relative; display: grid; gap: 16px; padding: 34px 4px 8px; text-align: left; }
+.ma-root .mp-car-top::before { content: ""; position: absolute; z-index: -1; inset: -20px -24px auto; height: 260px; background: radial-gradient(70% 80% at 30% 0%, hsl(var(--ma-h) calc(80% * var(--ts)) 55% / 0.35), transparent 70%); pointer-events: none; }
+.ma-root .mp-car-top .mp-car-h { margin: 0; font-size: 38px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: var(--ma-text); text-wrap: balance; }
+.ma-root .mp-car-top .mp-car-h span + span { color: var(--ma-tint); }
+.ma-root .mp-car-top .mp-car-t { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ma-text2); }
+.ma-root .mp-car-top .mp-car-pass-k { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ma-tint); }
+.ma-root .mp-car-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.ma-root .mp-car-cta .ma-btn { flex: 1 1 150px; text-align: center; text-decoration: none; }
+.ma-root #mp-car-start { scroll-margin-top: 72px; }
+.ma-root .mp-car-team { gap: 8px; padding: 18px 18px 14px; border-radius: 20px; background: hsl(0 0% 100% / 0.03); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid hsl(var(--ma-h) calc(80% * var(--ts)) 62% / 0.45); box-shadow: 0 0 0 1px hsl(var(--ma-h) calc(80% * var(--ts)) 62% / 0.08), 0 0 22px hsl(var(--ma-h) calc(80% * var(--ts)) 55% / 0.28), inset 0 0 18px hsl(var(--ma-h) calc(80% * var(--ts)) 55% / 0.08); }
+.ma-root .mp-car-team h3 { font-size: 20px; font-weight: 600; }
+.ma-root .mp-car-team-top { font-size: 14px; letter-spacing: 0.06em; }
+.ma-root .mp-car-team .ma-ap-ic { width: 32px; height: 32px; border-radius: 10px; font-size: 16px; }
+.ma-root .mp-car-team-a { min-height: 40px; }
+
+/* v187: the city card, calmer */
+.ma-root .mp-car-prog { display: grid; gap: 10px; }
+.ma-root .mp-car-prog p { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-size: 14px; line-height: 1.3; color: var(--ma-text3); }
+.ma-root .mp-car-prog p b { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ma-tint); }
+.ma-root .mp-car-prog .mp-car-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
+.ma-root .mp-car-steps li { display: block; height: 4px; border-radius: 4px; background: var(--ma-fill2); }
+.ma-root .mp-car-steps li[data-state="now"], .ma-root .mp-car-steps li[data-state="done"] { background: var(--ma-tint); }
+.ma-root .mp-car-steps li[data-state="done"] { opacity: 0.55; }
+.ma-root .mp-car-pass .mp-car-q { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; }
+.ma-root .mp-car-inp { position: relative; display: block; }
+.ma-root .mp-car-inp .mp-car-ic { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--ma-tint); pointer-events: none; }
+.ma-root .mp-car-inp .mp-car-cin { padding-left: 46px; }
+.ma-root .mp-car-pass .mp-car-cin:focus { outline: 2px solid var(--ma-tint); background: var(--ma-fill2); }
+
+/* v187: our team as one glowing card with two drifting rows of team names (like Global reach on the home page) */
+.ma-root .mp-car-gr-sec { padding-top: 56px; }
+.ma-root .mp-car-gr { position: relative; overflow: hidden; display: grid; gap: 14px; padding: 24px 0 22px; border-radius: 28px; border: 1px solid hsl(var(--ma-h) calc(80% * var(--ts)) 62% / 0.4); background: linear-gradient(160deg, hsl(0 0% 100% / 0.08), hsl(0 0% 100% / 0.02) 55%, hsl(var(--ma-h) 80% 60% / 0.1)); box-shadow: 0 0 26px hsl(var(--ma-h) calc(80% * var(--ts)) 55% / 0.26), inset 0 0 22px hsl(var(--ma-h) calc(80% * var(--ts)) 55% / 0.08); }
+.ma-root .mp-car-gr > :not(.mp-car-gr-rows) { margin: 0 22px; }
+.ma-root .mp-car-gr-k { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ma-tint); }
+.ma-root .mp-car-gr-h { font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: var(--ma-text); }
+.ma-root .mp-car-gr-h em { font-style: italic; font-weight: 500; color: var(--ma-tint); }
+.ma-root .mp-car-gr-p { font-size: 17px; line-height: 1.55; color: var(--ma-text2); }
+.ma-root .mp-car-gr-b { justify-self: start; text-decoration: none; }
+.ma-root .mp-car-gr-rows { display: grid; gap: 10px; margin-top: 8px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ma-root .mp-car-gr-row { display: flex; gap: 10px; width: max-content; margin: 0; padding: 0; list-style: none; animation: mp-car-drift 36s linear infinite; }
+.ma-root .mp-car-gr-row[data-r="1"] { animation-direction: reverse; animation-duration: 42s; }
+.ma-root .mp-car-gr-row li { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 16px; border: 1px solid var(--ma-line); background: var(--ma-fill); font-size: 17px; font-weight: 500; color: var(--ma-text); white-space: nowrap; }
+.ma-root .mp-car-gr-row i { width: 8px; height: 8px; border-radius: 50%; background: var(--ma-tint); box-shadow: 0 0 10px var(--ma-tint); }
+@keyframes mp-car-drift { to { transform: translate3d(-33.333%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .ma-root .mp-car-gr-row { animation: none; } }
+.ma-root .mp-car-gr > :not(.mp-car-gr-rows) { margin: 0; margin-inline: 22px; max-width: calc(100% - 44px); }
+.ma-root .mp-car-gr-b { width: auto; max-width: calc(100% - 44px); }
+
+/* v188: the interview calendar */
+.ma-root .mp-car-cal { display: grid; gap: 12px; padding: 14px; border-radius: 20px; border: 1px solid var(--ma-line); background: var(--ma-fill); }
+.ma-root .mp-car-cal-t { margin: 0; font-size: 17px; font-weight: 600; color: var(--ma-text); }
+.ma-root .mp-car-cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.ma-root .mp-car-cal-h { text-align: center; font-size: 14px; color: var(--ma-text3); padding-bottom: 4px; }
+.ma-root .mp-car-cal-x { min-height: 44px; }
+.ma-root .mp-car-cal-d { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 12px; background: var(--ma-card2); color: var(--ma-text); font: inherit; font-size: 16px; font-weight: 600; }
+.ma-root .mp-car-cal-d small { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font-size: 14px; line-height: 1; font-weight: 500; color: var(--ma-tint); }
+.ma-root .mp-car-cal-d:disabled { opacity: 0.35; text-decoration: line-through; }
+.ma-root .mp-car-cal-d[data-on="true"] { border-color: var(--ma-tint); box-shadow: 0 0 14px hsl(var(--ma-h) calc(80% * var(--ts)) 55% / 0.45); }
+.ma-root .mp-car-cal-d[data-pick="true"] { background: var(--ma-tint); color: #fff; }
+.ma-root .mp-car-cal-times { display: grid; gap: 8px; }
+.ma-root .mp-car-cal-times > p { margin: 0; font-size: 16px; font-weight: 600; color: var(--ma-text2); }
+.ma-root .mp-car-cal-times > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.ma-root .mp-car-cal-times button { display: grid; place-items: center; gap: 0; min-height: 48px; padding: 4px 8px; border: 1px solid var(--ma-line); border-radius: 14px; background: var(--ma-card2); color: var(--ma-text); font: inherit; font-size: 16px; font-weight: 500; }
+.ma-root .mp-car-cal-times button small { font-size: 14px; color: var(--ma-text3); }
+.ma-root .mp-car-cal-times button:disabled { opacity: 0.45; }
+.ma-root .mp-car-cal-times button[data-on="true"] { background: var(--ma-tint); border-color: var(--ma-tint); color: #fff; font-weight: 600; }
+.ma-root .mp-car-cal-v { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ma-text2); }

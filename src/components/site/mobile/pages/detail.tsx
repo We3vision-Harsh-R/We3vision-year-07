@@ -13,6 +13,7 @@ import { JobApplyForm } from "../../lazy";
 import type { NavTab } from "../app/nav-types";
 import { APPS } from "../launcher-data";
 import { ShareButton } from "../../lazy";
+import { JobShare } from "../../career/job-share";
 import "./detail.css";
 
 // The mobile twins of the three "one item" pages: an article (/blog/<slug>), a project (/portfolio/<slug>) and a job (/careers/<slug>).
@@ -48,7 +49,7 @@ export async function renderMobileBlogPost(slug: string) {
   return (
     <>
       <JsonLd graph={articleGraph(post)} />
-      <AppScreen page="post-detail" title={post.title} subtitle={`${post.category} · ${post.dateLabel}`} glyph={app?.glyph} hue={app?.off} contact={contactFrom(site)} messageHref="#contact" nav={{ tabs, mega: megaFrom(site) }}>
+      <AppScreen page="post-detail" title={post.title} subtitle={`${post.category} · ${post.dateLabel}`} glyph={app?.glyph} hue={app?.off} contact={contactFrom(site)} messageHref="#contact" nav={{ tabs, mega: megaFrom(site) }} home>
         <article className="ma-sec mp-dt-art">
           {post.summary && <p className="ma-lead mp-dt-lead">{post.summary}</p>}
           <div className="mp-dt-bar">
@@ -126,7 +127,7 @@ export async function renderMobileProject(slug: string) {
   return (
     <>
       <JsonLd graph={ld} />
-      <AppScreen page="project-detail" title={p.title} subtitle={p.category || undefined} glyph={app?.glyph} hue={app?.off} contact={contactFrom(site)} messageHref="#contact" nav={{ tabs, mega: megaFrom(site) }}>
+      <AppScreen home page="project-detail" title={p.title} subtitle={p.category || undefined} glyph={app?.glyph} hue={app?.off} contact={contactFrom(site)} messageHref="#contact" nav={{ tabs, mega: megaFrom(site) }}>
         <article className="ma-sec mp-dt-art">
           {cover && <Pic src={cover} alt={p.title} ratio="3 / 2" />}
           <div className="mp-dt-bar">
@@ -184,7 +185,7 @@ export async function renderMobileJob(slug: string) {
   if (!job) notFound();
   const { questions } = await getCareerSetup();
   const app = APPS.careers;
-  const facts = [job.workType, job.workMode, job.location, job.experience, job.openings > 1 ? `${job.openings} openings` : "1 opening"].filter(Boolean);
+  const facts = [job.workType, job.workMode, job.location, job.experience, job.openings > 1 ? `${job.openings} openings` : "1 opening", job.training ? "Industry training available" : ""].filter(Boolean);
   const intro = job.description.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
   const blocks: { id: string; title: string; items: string[] }[] = [
     { id: "do", title: "What you will do", items: job.responsibilities },
@@ -210,8 +211,9 @@ export async function renderMobileJob(slug: string) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(ld)} />
-      <AppScreen page="job-detail" title={job.title} subtitle={job.team ? `Position · ${job.team}` : "Position"} glyph={app?.glyph} hue={app?.off} contact={contactFrom(site)} messageHref="#apply" nav={{ tabs, mega: megaFrom(site) }}>
+      <AppScreen page="job-detail" title={job.title} subtitle={job.team ? `Position · ${job.team}` : "Position"} glyph={app?.glyph} hue={app?.off} contact={contactFrom(site)} messageHref="#apply" nav={{ tabs, mega: megaFrom(site) }} home>
         <section className="ma-sec mp-dt-art">
+          <p className="ma-meta mp-dt-meta">{job.team ? `Position · ${job.team}` : "Position"}</p>
           {job.summary && <p className="ma-lead mp-dt-lead">{job.summary}</p>}
           <ul className="ma-tags mp-dt-facts" aria-label="Facts">
             {facts.map((f) => (
@@ -224,8 +226,8 @@ export async function renderMobileJob(slug: string) {
           </p>
           <div className="ma-actions mp-dt-two">
             <Button href="#apply">Apply now</Button>
-            <ShareButton title={job.title} glyph={app?.glyph} off={app?.off} />
           </div>
+          <JobShare job={{ title: job.title, location: job.location, workType: job.workType, workMode: job.workMode, slug: job.slug }} />
           {intro.length > 0 && (
             <div className="ma-prose ma-article mp-dt-body">
               {intro.map((t, i) => (

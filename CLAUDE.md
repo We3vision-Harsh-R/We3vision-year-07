@@ -16,3 +16,4 @@
 
 ## Every new piece of code (owner, 2026-11-21)
 - New code must be fast AND safe before it is pushed: `npm run guard` (tools/security-guard.mjs: secrets, eval, unsafe HTML, child_process, bad packages; `git:push` runs it) and `node tools/perf-budget.mjs` after a build. Server actions/API routes check the admin session and validate input (zod); never trust form data; no secret in `NEXT_PUBLIC_*`; heavy client code goes through `lazy.tsx`. Fix what the guard says; never switch it off.
+- Task observer (installed skill `.claude/skills/task-observer`): at the start of every multi-step task invoke it; it logs corrections and proposes skill updates, never applies them without the owner approval.

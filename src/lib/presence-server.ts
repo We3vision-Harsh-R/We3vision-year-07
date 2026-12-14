@@ -99,9 +99,20 @@ export async function logVisit(id: string, name: string, device: string, path: s
     };
     const json = value as unknown as Prisma.InputJsonValue;
     await db.setting.upsert({ where: { key }, update: { value: json }, create: { key, value: json } });
+    pruneVisitors();
   } catch (error) {
     console.error("logVisit failed", error);
   }
+}
+
+// The visitor log lives in the table Setting (one row per visitor) and never shrank, so it only grew (949 rows and counting) and every Setting read had more to
+// scan. A visitor who has not come back for 180 days is forgotten; this runs at most once an hour per server process and never blocks a visit.
+let lastPrune = 0;
+function pruneVisitors() {
+  const now = Date.now();
+  if (now - lastPrune < 3_600_000) return;
+  lastPrune = now;
+  db.setting.deleteMany({ where: { key: { startsWith: VISITOR_KEY }, updatedAt: { lt: new Date(now - 180 * 86_400_000) } } }).catch((error) => console.error("pruneVisitors failed", error));
 }
 
 export async function listVisitors(limit = 300): Promise<VisitorRow[]> {

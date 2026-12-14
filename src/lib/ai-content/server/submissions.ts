@@ -1,4 +1,5 @@
 import "server-only";
+import { dropAdminBadges } from "@/lib/admin-cache";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import type { ContentTypeDef, DraftData } from "../types";
@@ -48,6 +49,7 @@ export async function createSubmission(ctx: McpContext, def: ContentTypeDef, dat
     },
     select: { id: true },
   });
+  dropAdminBadges();
   return { id: row.id, duplicate: false };
 }
 

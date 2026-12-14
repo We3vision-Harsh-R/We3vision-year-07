@@ -45,26 +45,14 @@ export function HomeFx() {
     root.querySelectorAll("[data-r]").forEach((el) => io.observe(el));
 
     // a light that follows the mouse on the cards (written on the one card under the mouse only)
-    // (batched: the last pointer position is applied once per frame, so a fast mouse costs one rect read per frame, not one per event)
     let lit: HTMLElement | null = null;
-    let mx = 0;
-    let my = 0;
-    let moveRaf = 0;
-    const light = () => {
-      moveRaf = 0;
-      const c = lit;
-      if (!c) return;
-      const r = c.getBoundingClientRect();
-      c.style.setProperty("--mx", `${(mx - r.left).toFixed(0)}px`);
-      c.style.setProperty("--my", `${(my - r.top).toFixed(0)}px`);
-    };
     const onMove = (e: PointerEvent) => {
       const c = (e.target as HTMLElement | null)?.closest<HTMLElement>(".hb2-m-bc, .hb2-card");
-      lit = c ?? null;
+      if (c !== lit) lit = c ?? null;
       if (!c) return;
-      mx = e.clientX;
-      my = e.clientY;
-      if (!moveRaf) moveRaf = requestAnimationFrame(light);
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
+      c.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
     };
     root.addEventListener("pointermove", onMove, { passive: true });
     // "Explore": fly through the door on a long eased scroll and land on the About part (instead of a jump to the anchor)
@@ -106,9 +94,10 @@ export function HomeFx() {
       if (el && el.style[prop] !== v) el.style[prop] = v;
     };
     let lastP = -1;
-    const draw = (p: number, mid: number) => {
+    const draw = (p: number) => {
       if (p === lastP) return;
       lastP = p;
+      const mid = phone && pin ? pin.offsetHeight / 2 : Math.max(window.innerHeight, 780) / 2;
       // phase 1 (p 0..0.52): in through the door, towards the vanishing point in the middle of the door (the door slides to the middle as we go)
       const t = clamp(p / 0.52);
       // phone: a smoothstep ease (starts and ends slowly) and a shorter zoom than the laptop's 835px
@@ -138,26 +127,31 @@ export function HomeFx() {
     // slow drifts tied to the scroll: the tile grid floats up and down
     
     const tiles = q(".hb2-m-grid");
-    const tilesBox = tiles?.parentElement ?? null;
-    const drift = (el: HTMLElement | null, r: DOMRect | null, x: number, y: number, base: string) => {
-      if (!el || !r) return;
+    let tilesOn = false; // the tile box is near the screen (no layout read for it while it is far away)
+    const tio = new IntersectionObserver(
+      ([e]) => {
+        tilesOn = e.isIntersecting;
+        on();
+      },
+      { rootMargin: "20% 0px" },
+    );
+    if (tiles?.parentElement) tio.observe(tiles.parentElement);
+    const drift = (el: HTMLElement | null, x: number, y: number, base: string) => {
+      const box = el?.parentElement;
+      if (!el || !box || !tilesOn) return;
+      const r = box.getBoundingClientRect();
       const prog = (innerHeight - r.top) / (innerHeight + r.height);
       if (prog < -0.1 || prog > 1.1) return;
-      put(el, "transform", `${base} translate3d(${((prog - 0.5) * x).toFixed(1)}px,${((prog - 0.5) * y).toFixed(1)}px,0)`);
+      el.style.transform = `${base} translate3d(${((prog - 0.5) * x).toFixed(1)}px,${((prog - 0.5) * y).toFixed(1)}px,0)`;
     };
     let raf = 0;
     const frame = () => {
       raf = 0;
-      // all layout reads of the frame first, then the writes (a read after a write would force a second layout in the same frame)
-      const tilesRect = tiles && tilesBox ? tilesBox.getBoundingClientRect() : null;
-      const flyRect = fly ? fly.getBoundingClientRect() : null;
-      const mid = fly ? (phone && pin ? pin.offsetHeight / 2 : Math.max(window.innerHeight, 780) / 2) : 0;
-      const heroRect = !fly && phone && hero ? hero.getBoundingClientRect() : null;
-      drift(tiles, tilesRect, 0, 50, "");
-      if (!fly || !flyRect) {
+      drift(tiles, 0, 50, "");
+      if (!fly) {
         // phone: walking in through the door while the first screen scrolls away (the door grows and the words fade)
-        if (heroRect) {
-          const h = heroRect;
+        if (phone && hero) {
+          const h = hero.getBoundingClientRect();
           const p = clamp(-h.top / Math.max(1, h.height * 0.85));
           put(world, "transform", p === 0 ? "" : `translate3d(0,${(p * 40).toFixed(1)}px,0) scale(${(1 + p * 0.9).toFixed(3)})`);
           const o = (1 - Math.min(1, p * 1.7)).toFixed(2);
@@ -165,7 +159,8 @@ export function HomeFx() {
         }
         return;
       }
-      draw(clamp(-flyRect.top / Math.max(1, flyRect.height - window.innerHeight)), mid);
+      const r = fly.getBoundingClientRect();
+      draw(clamp(-r.top / Math.max(1, r.height - window.innerHeight)));
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(frame);
@@ -186,8 +181,8 @@ export function HomeFx() {
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("click", onGo);
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(moveRaf);
       io.disconnect();
+      tio.disconnect();
       root.removeAttribute("data-fx");
       for (const el of [world, hero, flood, s1, disc, discWorld, wish, ...heroTexts, ...aboutTexts]) el?.removeAttribute("style");
     };
