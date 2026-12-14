@@ -551,5 +551,5 @@ leaf-pattern hero backgrounds · human guide on About · panda on Home services 
 - 2026-12-15 v231: optional two-step login (lib/totp.ts, lib/two-step.ts, /admin/security), sign-out revokes the session, no unsafe-eval (except /graphics for p5), abuse limits.
 - 2026-12-15 v232: SEO master prompt Module 0 (seo/AUDIT.md) and Module 1. LazyHydrate must use <Activity>, not <Suspense> (Suspense moved section text after </main> into hidden blocks). Next: Module 2; answers needed in seo/OPEN-QUESTIONS.md.
 
-## 2026-12-15 SEO plan modules 2-11 (branch seo-global, not pushed)
+## 2026-12-15 v233: SEO plan modules 2-11 (pushed with the owner's yes)
 Country data files (src/lib/cms/content/countries), hreflang only between country pages, NZ privacy page, Service schema, one buying guide, country/budget/landing page on enquiries, GA4 behind consent (NEXT_PUBLIC_GA_ID), npm run seo:check (also in CI), documents in seo/. Deploy steps: seo/DEPLOY.md. Waiting on the owner: seo/OPEN-QUESTIONS.md.

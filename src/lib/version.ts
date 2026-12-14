@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 233,
+    date: "2026-12-15",
+    title: "Country pages, privacy updates and better enquiries",
+    notes: ["Each country page now has its own text, and search engines are told which page is for which country.", "New privacy policy page for New Zealand and a note for clients in France.", "A new guide on choosing between an in-house developer, an agency and a freelancer.", "The contact form asks for country and budget, and records the page the visit started on."],
+  },
+  {
     v: 232,
     date: "2026-12-15",
     title: "Page text readable by every search and AI crawler",
