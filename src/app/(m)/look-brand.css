@@ -1,4 +1,4 @@
-/* PHONE SERVICE PAGES, looks of the brand family (owner, 2026-11-13): each page gets its own section-head design, same content. Loaded by (m)/layout.tsx. Theme variables only. */
+/* PHONE SERVICE PAGES, looks of the brand family (owner, 2026-11-13): each page gets its own section-head design, same content. Loaded by each of its pages (each phone page.tsx under src/app/(m)/m, first import), not by the layout. Theme variables only. */
 
 /* Brand Development: chapters of a book. A thick double rule over the heading, the label is the chapter number in roman numerals */
 .ma-root[data-page="brand-development"] { counter-reset: bdch; }

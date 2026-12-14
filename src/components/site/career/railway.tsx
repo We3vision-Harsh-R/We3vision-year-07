@@ -639,6 +639,7 @@ export function CareerRailway() {
   const avRef = useRef<HTMLDivElement>(null);
   const youRef = useRef<HTMLSpanElement>(null);
   const geoRef = useRef<Geo | null>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
 
   // measure the page (and again when it changes size)
   useEffect(() => {
@@ -646,10 +647,15 @@ export function CareerRailway() {
     const main = root?.parentElement;
     if (!root || !main) return;
     let raf = 0;
+    let lastKey = "";
     const run = () => {
       raf = 0;
       root.style.height = `${main.scrollHeight}px`;
       const g = measure(root);
+      // (the same geometry again: nothing to draw again, and the train keeps its place)
+      const key = g ? JSON.stringify({ ...g, sample: g.sample.n }) : "null";
+      if (key === lastKey) return;
+      lastKey = key;
       geoRef.current = g;
       setGeo(g);
     };
@@ -684,6 +690,18 @@ export function CareerRailway() {
     let exit = 0; // 0 = sits .. 1 = at the door of the office
     const sm = geo.sample;
     const top0 = rootRef.current ? rootRef.current.getBoundingClientRect().top + window.scrollY : 0;
+    const carT: string[] = []; // (the last transform written on every car: the same one is not written again)
+    // when the train, the passenger and the lamps have come to rest the loop sleeps; a scroll, a resize or a change of the booking wakes it
+    let asleep = false;
+    const wake = () => {
+      if (!asleep) return;
+      asleep = false;
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    };
+    wakeRef.current = wake;
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
@@ -712,6 +730,8 @@ export function CareerRailway() {
         trainRef.current?.setAttribute("data-motion", m);
       }
       const sway = Math.min(1, speed / 240) * 0.8;
+      // (at rest: the nose is where it wants to be and the sway is gone; the passenger is checked below)
+      let settled = Math.abs(target - sCur) < 0.05 && speed < 0.05;
 
       // the cars: the engine first, the coaches behind it, the engine at the back, every one turned with the line
       const cars: { x: number; y: number; a: number }[] = [];
@@ -728,7 +748,11 @@ export function CareerRailway() {
         const cx = p.x - Math.sin(p.a) * wob;
         const cy = p.y + Math.cos(p.a) * wob;
         const g = carRefs.current[i];
-        if (g) g.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(2)})`);
+        const tf = `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(2)})`;
+        if (g && carT[i] !== tf) {
+          carT[i] = tf;
+          g.setAttribute("transform", tf);
+        }
         // the name on the engines stays upright
         const pl = plateRefs.current[i === 0 ? 0 : i === CARS - 1 ? 1 : -1];
         if (i === 0 || i === CARS - 1) pl?.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
@@ -752,6 +776,7 @@ export function CareerRailway() {
         seat += (wantSeat - seat) * (reduce ? 1 : 1 - Math.exp(-dt * 3));
         const wantExit = c.stage === "arrived" ? 1 : 0;
         exit += (wantExit - exit) * (reduce ? 1 : 1 - Math.exp(-dt * 0.9));
+        if (Math.abs(wantSeat - seat) > 1e-4 || Math.abs(wantExit - exit) > 1e-5) settled = false;
         // the door of the last station and the office there
         const endCar1 = at(sm, geo.sEnd - ENGINE_L - GAP - COACH_L / 2);
         const platDoor = { x: endCar1.x - CAR_W / 2 - 24, y: endCar1.y };
@@ -788,10 +813,25 @@ export function CareerRailway() {
       // the stages that follow the train
       if ((c.stage === "departing" || c.stage === "booked") && sCur > geo.sEnd - 900 && c.stage === "departing") setCareer({ stage: "arriving" });
       if ((c.stage === "arriving" || c.stage === "departing") && sCur > geo.sEnd - 6) setCareer({ stage: "arrived" });
+      // (nothing moves any more: the last frame stays on the page and the loop sleeps until it is woken)
+      if (settled && getCareer() === c) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        asleep = true;
+      }
     };
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", wake);
+      if (wakeRef.current === wake) wakeRef.current = null;
+    };
   }, [geo]);
+  // a change of the booking (the city, the answers, the stage) wakes the loop
+  useEffect(() => {
+    wakeRef.current?.();
+  }, [career]);
 
   const summoned = career.summoned;
 

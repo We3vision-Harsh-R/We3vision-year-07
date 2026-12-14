@@ -1,13 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { moveBlogPost, setBlogPostPublished } from "@/actions/blog";
 import { TILES } from "@/lib/blog-shared";
-import { BlogPreview } from "./blog-preview";
 import { IconBtn } from "./icon-btn";
 import { btnSecondary, card } from "./ui";
+
+// the preview (the masonry of the Blog page + blog.css) is its own chunk; still rendered on the server, so it looks the same
+const BlogPreview = dynamic(() => import("./blog-preview").then((m) => m.BlogPreview));
 
 export type BlogRow = { id: string; title: string; category: string; cover: string; tile: string; published: boolean; dateLabel: string };
 

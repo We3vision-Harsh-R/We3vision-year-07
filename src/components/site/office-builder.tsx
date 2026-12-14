@@ -201,12 +201,16 @@ export function OfficeBuilder({ chip, heading, tips }: { chip: string; heading: 
     let idx = 1;
     let dwell = 0;
     const loop = (now: number) => {
+      if (!visible.current) {
+        raf = 0; // off the screen: the loop stops; the observer below starts it again when the office comes back into view
+        return;
+      }
       raf = requestAnimationFrame(loop);
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       const inner = innerRef.current;
       const vp = vpRef.current;
-      if (!inner || !vp || !visible.current) return;
+      if (!inner || !vp) return;
       const sc = scaleRef.current || 1;
       const vh = vp.clientHeight / sc;
       const total = inner.scrollHeight;
@@ -240,7 +244,24 @@ export function OfficeBuilder({ chip, heading, tips }: { chip: string; heading: 
       }
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    const root = rootRef.current;
+    const wake = root
+      ? new IntersectionObserver(
+          ([e]) => {
+            visible.current = e.isIntersecting; // the same element and threshold as the observer of the look effect, so both agree
+            if (e.isIntersecting && !raf) {
+              last = performance.now();
+              raf = requestAnimationFrame(loop);
+            }
+          },
+          { threshold: 0.05 },
+        )
+      : null;
+    if (root) wake?.observe(root);
+    return () => {
+      cancelAnimationFrame(raf);
+      wake?.disconnect();
+    };
   }, []);
 
   // ---- look at the pointer, or at the screen while working; talk

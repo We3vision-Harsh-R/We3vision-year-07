@@ -1,3 +1,4 @@
+import "../../look-grow.css"; // this page's section-head look (was loaded by (m)/layout.tsx for every phone page); first, so the cascade order is unchanged
 import { mobileMetadata, renderMobilePage } from "@/components/site/mobile/pages/render";
 import { AnAdvantages, AnFaq, AnGuide, AnHero, AnIndustries, AnProcess, AnServices, AnStory, AnTags } from "@/components/site/mobile/pages/custom/animation/sections";
 import "./page.css";

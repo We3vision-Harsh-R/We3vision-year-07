@@ -82,6 +82,11 @@ const jobWire = (i: number) => {
   const x0 = KX + KW;
   return `M${x0} ${KY[ki]} C ${x0 + 50} ${KY[ki]} ${p.x - 50} ${p.y} ${p.x} ${p.y}`;
 };
+// the lines never move, so their paths (and where every job stands) are worked out once, not on every change of the awake kind
+const SRC_W = SOURCES.map((_, si) => srcWire(si));
+const CORE_W = KINDS.map((_, ki) => coreWire(ki));
+const JOB_W = JOBS.map((j) => jobWire(j.i));
+const JOB_P = JOBS.map((j) => jobPos(j.i));
 
 export function AiHero({ data, site }: Pick<Props, "data" | "site">) {
   const [on, setOn] = useState(0);
@@ -132,7 +137,8 @@ export function AiHero({ data, site }: Pick<Props, "data" | "site">) {
         </div>
       </div>
 
-      <div className="aih animate-rise" style={rise(650)} ref={root} aria-hidden data-pause-off>
+      {/* data-off is written by PauseOffscreen (pause-offscreen.tsx), which can reach this box before it is hydrated: not a real mismatch */}
+      <div className="aih animate-rise" style={rise(650)} ref={root} aria-hidden data-pause-off suppressHydrationWarning>
         <div className="aih-stage" data-hold={hold ? "" : undefined}>
           {/* the heading of each column, with a hairline over it */}
           {COLS.map((c) => (
@@ -147,25 +153,25 @@ export function AiHero({ data, site }: Pick<Props, "data" | "site">) {
           {/* the lines */}
           <svg className="aih-wires" viewBox="0 0 1440 490" fill="none">
             {SOURCES.map((n, si) => (
-              <path key={n} d={srcWire(si)} className={USES[on].includes(si) ? "on" : undefined} />
+              <path key={n} d={SRC_W[si]} className={USES[on].includes(si) ? "on" : undefined} />
             ))}
             {KINDS.map((k, ki) => (
-              <path key={k.name} d={coreWire(ki)} className={ki === on ? "on" : undefined} />
+              <path key={k.name} d={CORE_W[ki]} className={ki === on ? "on" : undefined} />
             ))}
             {JOBS.map((j) => (
-              <path key={j.i} d={jobWire(j.i)} className={j.ki === on ? "on" : undefined} />
+              <path key={j.i} d={JOB_W[j.i]} className={j.ki === on ? "on" : undefined} />
             ))}
           </svg>
 
           {/* light that runs along the lines */}
           {SOURCES.map((n, si) => (
-            <span key={`${n}${USES[on].includes(si)}`} className={`aih-dot${USES[on].includes(si) ? " aih-dot-hot" : ""}`} style={{ offsetPath: `path("${srcWire(si)}")`, "--d": `${si * 0.37}s`, "--t": "2.2s" } as CSSProperties} />
+            <span key={`${n}${USES[on].includes(si)}`} className={`aih-dot${USES[on].includes(si) ? " aih-dot-hot" : ""}`} style={{ offsetPath: `path("${SRC_W[si]}")`, "--d": `${si * 0.37}s`, "--t": "2.2s" } as CSSProperties} />
           ))}
           {KINDS.map((k, ki) => (
-            <span key={k.name} className="aih-dot" style={{ offsetPath: `path("${coreWire(ki)}")`, "--d": `${ki * 0.55}s`, "--t": "2.8s" } as CSSProperties} />
+            <span key={k.name} className="aih-dot" style={{ offsetPath: `path("${CORE_W[ki]}")`, "--d": `${ki * 0.55}s`, "--t": "2.8s" } as CSSProperties} />
           ))}
           {JOBS.filter((j) => j.ki === on).map((j, n) => (
-            <span key={`${on}-${j.i}`} className="aih-dot aih-dot-hot" style={{ offsetPath: `path("${jobWire(j.i)}")`, "--d": `${n * 0.28}s`, "--t": "1.7s" } as CSSProperties} />
+            <span key={`${on}-${j.i}`} className="aih-dot aih-dot-hot" style={{ offsetPath: `path("${JOB_W[j.i]}")`, "--d": `${n * 0.28}s`, "--t": "1.7s" } as CSSProperties} />
           ))}
 
           {/* where the information comes from */}
@@ -209,7 +215,7 @@ export function AiHero({ data, site }: Pick<Props, "data" | "site">) {
 
           {/* the jobs */}
           {JOBS.map((j) => {
-            const p = jobPos(j.i);
+            const p = JOB_P[j.i];
             return (
               <span key={j.i} className={`aih-job${j.ki === on ? " on" : ""}`} style={{ left: p.x, top: p.y - 13 }}>
                 <i />

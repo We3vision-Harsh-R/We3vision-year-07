@@ -48,9 +48,11 @@ export default async function CareerJob({ params }: { params: Promise<{ slug: st
     hiringOrganization: { "@type": "Organization", name: "We3vision Private Limited" },
     jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location } },
   };
+  // (the texts of the job come from the admin panel: the JSON is escaped so that no text can close the script tag or start HTML in it)
+  const json = JSON.stringify(ld).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
       <JobPage job={job} questions={questions} />
     </>
   );

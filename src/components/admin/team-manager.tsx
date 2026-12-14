@@ -1,11 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { saveTeam } from "@/actions/team";
 import type { ActionResult } from "@/actions/types";
 import { byDepartment, CORNER_CAPACITY, MAX_PEOPLE, tierOf, type TeamPerson } from "@/lib/team-shared";
-import { TeamOffice } from "../site/modern/team-office";
 import { ImageField } from "./image-field";
+
+// the office preview (the real office of the Team page, with its own CSS) is its own chunk; still rendered on the server, so it looks the same
+const TeamOffice = dynamic(() => import("../site/modern/team-office").then((m) => m.TeamOffice));
 import { SeatPicker } from "./seat-picker";
 import { btnDanger, btnIcon, btnPrimary, btnSecondary, card, inputClass, labelClass } from "./ui";
 import { IconBtn } from "./icon-btn";

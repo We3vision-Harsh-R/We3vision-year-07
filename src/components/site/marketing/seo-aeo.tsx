@@ -1,8 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { LazyHydrate } from "../lazy-hydrate";
 import type { TechData } from "../tech/data";
-import { KeywordFinder } from "./keyword-puzzle";
 import { Btn, EndCta, Faq, Note, Sec, Tabs, useMkt, v } from "./kit";
 import { SXO_AUDIT, SXO_AUDIT_FIELDS, SXO_FAQ, SXO_FLOW, SXO_JOURNEY, SXO_METRICS, SXO_MODES, SXO_NODES, SXO_SERVICES, SXO_SHARED } from "./seo-data";
 
@@ -15,53 +16,25 @@ const SXO_SHORT = ["Discover", "Audit", "Research", "Strategy", "Implement", "Mo
 const QUERIES = ["best accounting software for small business", "how do I choose a web agency in Surat?", "what is answer engine optimization?"];
 const PILLARS = [["Be found", "Pages that search engines can reach and index"], ["Be understood", "Clear content and structure for people and machines"], ["Be chosen", "Useful answers that earn the click"]];
 
-export function SeoAeoPage({ d }: { d: TechData }) {
-  void d;
-  const root = useRef<HTMLDivElement>(null);
-  useMkt(root);
-  const [node, setNode] = useState(0);
+// The keyword puzzle is below the first screen: it is rendered on the server as before, but its code is downloaded and hydrated only when it comes
+// near the screen (LazyHydrate). `late` = dynamic through a helper, so no preload link is added (same trick as lazy.tsx).
+const late: typeof dynamic = (load) => dynamic(load, {});
+const KeywordFinder = late(() => import("./keyword-puzzle").then((m) => m.KeywordFinder));
+
+/** the hero search bar: its own state, so the query that changes every 4.2 s re-renders only this bar, not the whole page */
+function QueryBar() {
   const [qi, setQi] = useState(0);
-  const [auto, setAuto] = useState(true);
-  const jrRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const t = setInterval(() => setQi((q) => (q + 1) % QUERIES.length), 4200);
     return () => clearInterval(t);
   }, []);
-  const [mode, setMode] = useState(0);
-  const [audit, setAudit] = useState(0);
-  const [svc, setSvc] = useState(0);
-  const [stage, setStage] = useState(0);
-  const [flow, setFlow] = useState(0);
-  useEffect(() => {
-    const el = jrRef.current;
-    if (!el || !auto) return;
-    let seen = false;
-    const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: 0.5 });
-    io.observe(el);
-    const t = setInterval(() => { if (seen) setStage((x) => (x + 1) % SXO_JOURNEY.length); }, 3600);
-    return () => { clearInterval(t); io.disconnect(); };
-  }, [auto]);
-  const m = SXO_MODES[mode];
-  const a = SXO_AUDIT[audit];
-  const j = SXO_JOURNEY[stage];
+  return <div className="sxo-bar" aria-hidden="true"><i /><span key={qi} className="sxo-type">{QUERIES[qi]}</span><u /></div>;
+}
 
+/** the Search Visibility Lab band (hovering a node re-renders only this band) */
+function LabBand() {
+  const [node, setNode] = useState(0);
   return (
-    <div className="mkt sxo" ref={root}>
-      <div className="mkt-ruler" aria-hidden="true"><i /></div>
-
-      {/* ------------------------------------------------------------ hero */}
-      <section className="mkt-hero">
-        <div className="mkt-hero-l">
-          <p className="mkt-chip">SEO &amp; AEO</p>
-          <h1 className="mkt-h1"><span>Be Found Where</span><span>Your Customers Search.</span></h1>
-          <p className="mkt-sub">SEO &amp; AEO That Connect Visibility With Growth.</p>
-          <div className="sxo-bar" aria-hidden="true"><i /><span key={qi} className="sxo-type">{QUERIES[qi]}</span><u /></div>
-          <p className="mkt-body">Build a stronger search presence through technical SEO, useful content, keyword strategy and answer-focused optimization. We help businesses improve how their websites are discovered, understood and presented across relevant search experiences.</p>
-          <div className="mkt-cta"><Btn href="#contact">Request an SEO Audit</Btn><Btn href="#sxo-audit" ghost>Explore Our SEO Approach</Btn></div>
-          <ul className="sxo-pil">{PILLARS.map(([t, d], i) => <li key={t}><b>{i + 1}</b><span><strong>{t}</strong>{d}</span></li>)}</ul>
-        </div>
-      </section>
-
         <div className="sxo-labband">
           <div className="sxo-stage">
             <div className="sxo-orb" role="group" aria-label="Search Visibility Lab: a website connected to search engines, queries, content, structured information and AI answers">
@@ -86,6 +59,74 @@ export function SeoAeoPage({ d }: { d: TechData }) {
             <p className="sxo-illus">Illustration of how the parts connect. It is not live data.</p>
           </div>
         </div>
+  );
+}
+
+/** the search-intent journey: it plays by itself while on screen (every 3.6 s); its own state, so only this block re-renders */
+function Journey() {
+  const [auto, setAuto] = useState(true);
+  const [stage, setStage] = useState(0);
+  const jrRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = jrRef.current;
+    if (!el || !auto) return;
+    let seen = false;
+    const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: 0.5 });
+    io.observe(el);
+    const t = setInterval(() => { if (seen) setStage((x) => (x + 1) % SXO_JOURNEY.length); }, 3600);
+    return () => { clearInterval(t); io.disconnect(); };
+  }, [auto]);
+  const j = SXO_JOURNEY[stage];
+  return (
+        <div className="sxo-jr mkt-rv" ref={jrRef} onMouseEnter={() => setAuto(false)}>
+          <ol className="sxo-path" aria-label="Customer search journey" style={v({ "--k": stage, "--n": SXO_JOURNEY.length })}>
+            <i className="sxo-path-fill" aria-hidden="true" />
+            <i className="sxo-path-token" aria-hidden="true" />
+            {SXO_JOURNEY.map((s, i) => (
+              <li key={s.t} className={`${stage === i ? "is-on" : ""} ${i < stage ? "is-done" : ""}`}>
+                <button type="button" aria-pressed={stage === i} onClick={() => { setAuto(false); setStage(i); }}><b>{i + 1}</b><span>{s.t}</span></button>
+              </li>
+            ))}
+          </ol>
+          <div className="sxo-jr-body" key={j.t} aria-live="polite">
+            <div><p className="mkt-label">Example user intent</p><p className="sxo-q">{j.intent}</p></div>
+            <div><p className="mkt-label">Content format</p><p>{j.format}</p></div>
+            <div><p className="mkt-label">Potential target page</p><p>{j.page}</p></div>
+            <div><p className="mkt-label">Suitable CTA</p><p className="sxo-cta-s">{j.cta}</p></div>
+          </div>
+        </div>
+  );
+}
+
+export function SeoAeoPage({ d }: { d: TechData }) {
+  void d;
+  const root = useRef<HTMLDivElement>(null);
+  useMkt(root);
+  const [mode, setMode] = useState(0);
+  const [audit, setAudit] = useState(0);
+  const [svc, setSvc] = useState(0);
+  const [flow, setFlow] = useState(0);
+  const m = SXO_MODES[mode];
+  const a = SXO_AUDIT[audit];
+
+  return (
+    <div className="mkt sxo" ref={root}>
+      <div className="mkt-ruler" aria-hidden="true"><i /></div>
+
+      {/* ------------------------------------------------------------ hero */}
+      <section className="mkt-hero">
+        <div className="mkt-hero-l">
+          <p className="mkt-chip">SEO &amp; AEO</p>
+          <h1 className="mkt-h1"><span>Be Found Where</span><span>Your Customers Search.</span></h1>
+          <p className="mkt-sub">SEO &amp; AEO That Connect Visibility With Growth.</p>
+          <QueryBar />
+          <p className="mkt-body">Build a stronger search presence through technical SEO, useful content, keyword strategy and answer-focused optimization. We help businesses improve how their websites are discovered, understood and presented across relevant search experiences.</p>
+          <div className="mkt-cta"><Btn href="#contact">Request an SEO Audit</Btn><Btn href="#sxo-audit" ghost>Explore Our SEO Approach</Btn></div>
+          <ul className="sxo-pil">{PILLARS.map(([t, d], i) => <li key={t}><b>{i + 1}</b><span><strong>{t}</strong>{d}</span></li>)}</ul>
+        </div>
+      </section>
+
+      <LabBand />
 
       {/* ------------------------------------------------------------ 02 landscape */}
       <Sec n="02" title={"Search Is Evolving.\nYour Visibility Strategy Should Too."} intro="Two ways of looking at the same goal: being found, and being understood well enough to be useful." id="sxo-land" q="seo vs aeo: what is the difference">
@@ -122,7 +163,7 @@ export function SeoAeoPage({ d }: { d: TechData }) {
 
       {/* ------------------------------------------------------------ 03 keyword finder */}
       <Sec n="03" q="how do i find keywords for my website" title={"Find the Keywords\nYour Customers Use."} intro="A small puzzle. Type your website, tell us the kind of business and what it sells. The jar fills with keywords. Drag them into the search box to plan your pages." id="sxo-kw">
-        <div className="mkt-rv"><KeywordFinder /></div>
+        <div className="mkt-rv"><LazyHydrate><KeywordFinder /></LazyHydrate></div>
       </Sec>
 
       {/* ------------------------------------------------------------ 03 audit explorer */}
@@ -172,23 +213,7 @@ export function SeoAeoPage({ d }: { d: TechData }) {
 
       {/* ------------------------------------------------------------ 05 journey */}
       <Sec n="06" title={"Turn Search Intent Into Useful\nLanding Experiences."} intro="The same person searches differently at each stage. Watch it play, or choose a stage to see the intent, the content and the page that fits. The examples are illustrative; no search volumes are shown." id="sxo-jr" q="how do customers search before they buy">
-        <div className="sxo-jr mkt-rv" ref={jrRef} onMouseEnter={() => setAuto(false)}>
-          <ol className="sxo-path" aria-label="Customer search journey" style={v({ "--k": stage, "--n": SXO_JOURNEY.length })}>
-            <i className="sxo-path-fill" aria-hidden="true" />
-            <i className="sxo-path-token" aria-hidden="true" />
-            {SXO_JOURNEY.map((s, i) => (
-              <li key={s.t} className={`${stage === i ? "is-on" : ""} ${i < stage ? "is-done" : ""}`}>
-                <button type="button" aria-pressed={stage === i} onClick={() => { setAuto(false); setStage(i); }}><b>{i + 1}</b><span>{s.t}</span></button>
-              </li>
-            ))}
-          </ol>
-          <div className="sxo-jr-body" key={j.t} aria-live="polite">
-            <div><p className="mkt-label">Example user intent</p><p className="sxo-q">{j.intent}</p></div>
-            <div><p className="mkt-label">Content format</p><p>{j.format}</p></div>
-            <div><p className="mkt-label">Potential target page</p><p>{j.page}</p></div>
-            <div><p className="mkt-label">Suitable CTA</p><p className="sxo-cta-s">{j.cta}</p></div>
-          </div>
-        </div>
+        <Journey />
       </Sec>
 
       {/* ------------------------------------------------------------ 06 workflow */}

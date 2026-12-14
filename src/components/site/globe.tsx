@@ -115,12 +115,12 @@ export function Globe({ places, label, focus }: { places: Place[]; label: string
     phi = phiOf(origin.lng);
 
     const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
       if (!visible) {
-        last = now;
+        frame = 0; // off the screen: the loop stops (it starts again, from now, when the globe comes back into view)
         return;
       }
-      const dt = Math.min(0.1, (now - last) / 1000);
+      frame = requestAnimationFrame(tick);
+      const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
       last = now;
       const t = now - start;
       const f = focusRef.current;
@@ -175,6 +175,10 @@ export function Globe({ places, label, focus }: { places: Place[]; label: string
     frame = requestAnimationFrame(tick);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
     });
     observer.observe(canvas);
 

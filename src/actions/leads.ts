@@ -8,6 +8,7 @@ import { db, hasDb } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import { cleanLeadName, leadPhone, leadProblems } from "@/lib/contact-validation";
 import { clientIp } from "@/lib/request";
+import { isId } from "./types";
 
 export type LeadState = { status: "idle" | "success" | "error"; message?: string };
 
@@ -43,14 +44,18 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
 
 export async function markLeadRead(formData: FormData) {
   await requireAdmin();
-  await db.lead.update({ where: { id: String(formData.get("id")) }, data: { isRead: true } });
+  const id = formData.get("id");
+  if (!isId(id)) return;
+  await db.lead.update({ where: { id }, data: { isRead: true } });
   revalidatePath("/admin/leads");
   revalidatePath("/admin");
 }
 
 export async function deleteLead(formData: FormData) {
   await requireAdmin();
-  await db.lead.delete({ where: { id: String(formData.get("id")) } });
+  const id = formData.get("id");
+  if (!isId(id)) return;
+  await db.lead.delete({ where: { id } });
   revalidatePath("/admin/leads");
   revalidatePath("/admin");
 }

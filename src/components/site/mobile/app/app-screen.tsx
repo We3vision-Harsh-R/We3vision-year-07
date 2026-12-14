@@ -11,7 +11,6 @@ import { Motion } from "../../lazy";
 import { ShareHost } from "../../lazy";
 import { CtaBar } from "./cta-bar";
 import { PhoneDock } from "./phone-dock";
-import "./home-theme.css";
 import type { ContactInfo } from "./contact";
 import type { NavTab } from "./nav-types";
 import type { MegaData } from "@/components/site/mega-menu";

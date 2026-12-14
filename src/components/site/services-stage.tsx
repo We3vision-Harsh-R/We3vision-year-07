@@ -239,12 +239,14 @@ export function ServicesStage({ cards }: { cards: ServiceCard[] }) {
       // the track is as high as the stage plus a part of the screen for every service
       track.style.height = `${sticky.getBoundingClientRect().height + n * window.innerHeight * STEP}px`;
     };
+    let dead = false; // after the cleanup: a late font load or the delayed redraw below must not touch the track again
     size();
-    document.fonts?.ready.then(size);
+    document.fonts?.ready.then(() => !dead && size());
     window.addEventListener("resize", size);
     let raf = 0;
     let last = -1;
     let snapTimer = 0;
+    let redraw = 0;
     const tick = () => {
       raf = 0;
       const { p } = measure();
@@ -253,7 +255,8 @@ export function ServicesStage({ cards }: { cards: ServiceCard[] }) {
       if (idx !== last) {
         last = idx;
         setAt(idx);
-        window.setTimeout(schedule, 80); // the new line is drawn after React has swapped the row
+        window.clearTimeout(redraw);
+        redraw = window.setTimeout(schedule, 80); // the new line is drawn after React has swapped the row
       }
       // how far the open service is: the thin line under its name
       const bar = track.querySelector<HTMLElement>(".sv-prog");
@@ -286,10 +289,12 @@ export function ServicesStage({ cards }: { cards: ServiceCard[] }) {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
+      dead = true;
       window.removeEventListener("resize", size);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.clearTimeout(snapTimer);
+      window.clearTimeout(redraw);
       if (raf) cancelAnimationFrame(raf);
       track.style.height = "";
       fit.style.zoom = "";

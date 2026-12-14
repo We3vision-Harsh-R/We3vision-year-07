@@ -1,10 +1,14 @@
 "use client";
 
-import { useCallback, useMemo, useState, useTransition } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { bulkApplications, moveApplication } from "@/actions/hiring";
 import { type AdminOption, type AppMeta, type HireRow, PIPELINE, interviewLabel, isActiveStage, stageOf, toCsv } from "@/lib/hiring-shared";
 import { btnSecondary, card, inputClass } from "../ui";
-import { ApplicationDrawer } from "./application-drawer";
+
+// the drawer is only shown after a click on an application: its own chunk, fetched in the background right after the desk is on screen (so it opens at once)
+const loadDrawer = () => import("./application-drawer");
+const ApplicationDrawer = dynamic(() => loadDrawer().then((m) => m.ApplicationDrawer));
 
 // Careers > Applications, the hiring desk. Two views of the same applications:
 //   Board: one column per step of the pipeline; drag a card to another column to move it.
@@ -20,6 +24,9 @@ const idKeys = (r: HireRow) => [r.email.trim().toLowerCase(), r.phone.replace(/\
 
 export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpen = "" }: { rows: HireRow[]; jobs: Job[]; admins: AdminOption[]; me: string; initialJob?: string; initialOpen?: string }) {
   const [list, setList] = useState(rows);
+  useEffect(() => {
+    void loadDrawer();
+  }, []);
   const [view, setView] = useState<"board" | "list">("board");
   const [q, setQ] = useState("");
   const [job, setJob] = useState(initialJob);

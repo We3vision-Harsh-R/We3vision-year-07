@@ -293,12 +293,22 @@ export function TeamOffice({ people, chip = "The office", heading = "Meet The Te
         [tx, ny],
       ];
     };
+    // the width is read only when the box changes size (not on every frame, right after the writes of the frame before)
+    let W = root.clientWidth;
+    const ro = new ResizeObserver(() => {
+      W = root.clientWidth;
+    });
+    ro.observe(root);
     const frame = (now: number) => {
+      // off the screen the loop stops altogether; the observer starts it again when the office comes back
+      if (!visible) {
+        raf = 0;
+        last = 0;
+        return;
+      }
       raf = requestAnimationFrame(frame);
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      if (!visible) return;
-      const W = root.clientWidth;
       const ys = aisleRef.current;
       walkers.forEach((el, i) => {
         const s = st[i];
@@ -341,12 +351,19 @@ export function TeamOffice({ people, chip = "The office", heading = "Meet The Te
         (el.firstElementChild as HTMLElement).style.transform = `rotate(${s.cur.toFixed(1)}deg)`;
       });
     };
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "100px" });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(frame);
+      },
+      { rootMargin: "100px" },
+    );
     io.observe(root);
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      ro.disconnect();
     };
   }, []);
 

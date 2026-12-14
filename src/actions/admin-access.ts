@@ -8,7 +8,7 @@ import { alertFailure, alertLater } from "@/lib/alerts";
 import { createSession, requireAdmin, sessionVersion } from "@/lib/auth";
 import { SESSION_MAX_AGE } from "@/lib/session-token";
 import { db } from "@/lib/db";
-import type { ActionResult } from "./types";
+import { type ActionResult, isId } from "./types";
 
 const passwordRule = z.string().min(12, "The password needs at least 12 characters.").max(200);
 const nameRule = z.string().trim().min(1, "Enter a name.").max(80);
@@ -33,8 +33,8 @@ export async function saveLoginImage(input: unknown): Promise<ActionResult> {
 /** Adds an admin user. Only e-mail addresses of the company domain are accepted. */
 export async function createAdminUser(input: { name?: unknown; email?: unknown; password?: unknown }): Promise<ActionResult> {
   const me = await requireAdmin();
-  const email = String(input.email ?? "").trim().toLowerCase();
-  if (!isCompanyEmail(email)) return { ok: false, error: `Only an e-mail address ending in @${ADMIN_DOMAIN} can be added.` };
+  const email = (typeof input.email === "string" ? input.email : "").trim().toLowerCase();
+  if (email.length > 200 || !isCompanyEmail(email)) return { ok: false, error: `Only an e-mail address ending in @${ADMIN_DOMAIN} can be added.` };
   const name = nameRule.safeParse(input.name);
   if (!name.success) return { ok: false, error: name.error.issues[0].message };
   const password = passwordRule.safeParse(input.password);
@@ -55,6 +55,7 @@ export async function createAdminUser(input: { name?: unknown; email?: unknown; 
 /** A new password for a user (the old one stops working). */
 export async function setAdminPassword(id: string, password: unknown): Promise<ActionResult> {
   const me = await requireAdmin();
+  if (!isId(id)) return { ok: false, error: "Could not change the password. Please try again." };
   const parsed = passwordRule.safeParse(password);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
   try {
@@ -74,6 +75,7 @@ export async function setAdminPassword(id: string, password: unknown): Promise<A
 /** Removes an admin user (their login stops working at once). You cannot remove yourself, and the last user cannot be removed. */
 export async function deleteAdminUser(id: string): Promise<ActionResult> {
   const me = await requireAdmin();
+  if (!isId(id)) return { ok: false, error: "Could not remove the user. Please try again." };
   if (me.id === id) return { ok: false, error: "You cannot remove the user you are signed in with." };
   try {
     if ((await db.adminUser.count()) <= 1) return { ok: false, error: "The last user cannot be removed." };

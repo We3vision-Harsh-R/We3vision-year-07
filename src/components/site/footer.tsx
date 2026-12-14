@@ -1,8 +1,7 @@
 import "@/styles/footer-redesign.css";
 import type { SiteSettings } from "@/lib/cms/settings";
 import Image from "next/image";
-import { FooterConsole, FooterGlow } from "./footer-console";
-import { FooterWord, ToTop } from "./footer-word";
+import { FooterConsole, FooterGlow, FooterWord, ToTop } from "./footer-console";
 import { SmartLink } from "./smart-link";
 
 // More command groups of the footer console, next to the three menus of the admin panel (services, technology, company): the other pages and the

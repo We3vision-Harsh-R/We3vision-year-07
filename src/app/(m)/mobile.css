@@ -151,7 +151,6 @@
   /* the picture: three layers */
   .lnc-glyph { width: 56%; height: 56%; overflow: visible; filter: none; }
   .lnc-glyph path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .lnc-glyph .g-back { stroke-width: 3.4; transform: translate(0.7px, 1px); opacity: 0.55; }
   .lnc-glyph .g-body { stroke-width: 2.5; }
   .lnc-glyph .g-edge { stroke-width: 0.9; opacity: 0.85; transform: translate(-0.35px, -0.45px); }
 
@@ -212,14 +211,6 @@
 
   /* ---- the Customize panel: it sits at the bottom and leaves the screen visible, so the new look can be seen at once ---- */
   /* the small pictures of the four looks (their own rules, so the look of the screen behind does not change them) */
-  .pv-default { background: radial-gradient(85% 60% at 50% 112%, hsl(calc(var(--hue) + 14) 100% 72% / 0.8), transparent 70%), linear-gradient(172deg, hsl(calc(var(--hue) + 6) 92% 64%), hsl(calc(var(--hue) - 12) 88% 44%)); box-shadow: 0 6px 12px hsl(var(--hue) 60% 10% / 0.45), inset 0 1.5px 1px hsl(0 0% 100% / 0.7); }
-  .pv-default { --gf: #fff; --gc: hsl(var(--hue) 88% 52%); }
-  .pv-dark { background: radial-gradient(80% 60% at 50% 125%, hsl(var(--hue) 70% 30% / 0.85), transparent 72%), linear-gradient(170deg, hsl(var(--hue) 26% 18%), hsl(var(--hue) 32% 8%)); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 1.5px 1px hsl(0 0% 100% / 0.2); }
-  .pv-dark { --gf: hsl(var(--hue) 95% 76%); --gc: hsl(var(--hue) 34% 11%); }
-  .pv-clear { background: linear-gradient(160deg, hsl(0 0% 100% / 0.34), hsl(0 0% 100% / 0.1) 60%, hsl(0 0% 100% / 0.2)); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.26), inset 0 1.5px 1px hsl(0 0% 100% / 0.7), inset 0 0 0 0.5px hsl(0 0% 100% / 0.4); }
-  .pv-clear { --gf: hsl(0 0% 100% / 0.97); --gc: hsl(0 0% 12% / 0.5); }
-  .pv-tint { background: radial-gradient(85% 60% at 50% 118%, hsl(var(--tint) 85% 55% / 0.55), transparent 72%), linear-gradient(172deg, hsl(var(--tint) 60% 36%), hsl(var(--tint) 70% 17%)); box-shadow: 0 6px 12px hsl(var(--tint) 70% 8% / 0.5), inset 0 1.5px 1px hsl(0 0% 100% / 0.4); }
-  .pv-tint { --gf: hsl(var(--tint) 100% 93%); --gc: hsl(var(--tint) 62% 27%); }
 }
 
 

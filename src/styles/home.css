@@ -92,44 +92,6 @@
   mask-image: linear-gradient(to bottom, #000 50%, transparent 90%);
 }
 
-.hb2-bar {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 6;
-  display: grid;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: min(1200px, calc(100% - 96px));
-  margin: 0 auto;
-  padding: 30px 0;
-}
-.hb2-bar nav {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-}
-.hb2-bar nav a,
-.hb2-bar-cta {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-  opacity: 0.85;
-  transition: opacity 0.25s ease;
-}
-.hb2-bar nav a:hover,
-.hb2-bar-cta:hover {
-  opacity: 1;
-}
-.hb2-bar-cta {
-  margin-left: 6px;
-  padding: 10px 20px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: hsl(calc(var(--th) + 0) calc(60% * var(--ts)) 70% / 0.06);
-}
-
 /* the door: a glowing arch with three thinner arches around it */
 .hb2-arch {
   position: absolute;
@@ -383,13 +345,6 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-}
-.hb2[data-fx] .hb2-disc {
-}
-.hb2[data-fx] .hb2-disc-world {
-}
-.hb2[data-fx] .hb2-bar {
-  z-index: 8;
 }
 
 .hb2-points {
@@ -2471,8 +2426,7 @@ body:has(.hb2) footer.ft {
     height: calc(100% - 104px);
     margin-left: calc(min(44vw, 190px) / -2);
   }
-  .hb2-dunes,
-  .fdr {
+  .hb2-dunes {
     height: 130px;
   }
   .hb2-copy,

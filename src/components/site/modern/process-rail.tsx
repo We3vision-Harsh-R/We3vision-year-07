@@ -39,14 +39,25 @@ export function ProcessRail({ chip, heading, intro, items }: { chip: string; hea
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.5 - r.top) / Math.max(1, r.height)));
       list.style.setProperty("--p", p.toFixed(4));
     };
+    // the box is measured only while the list is near the screen (one more time when it leaves, so the line ends full or empty)
+    let near = true;
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(draw);
+      if (near && !raf) raf = requestAnimationFrame(draw);
     };
+    const nearIo = new IntersectionObserver(
+      ([e]) => {
+        near = e.isIntersecting;
+        if (!raf) raf = requestAnimationFrame(draw);
+      },
+      { rootMargin: "100% 0px" },
+    );
+    nearIo.observe(list);
     draw();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       io.disconnect();
+      nearIo.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);

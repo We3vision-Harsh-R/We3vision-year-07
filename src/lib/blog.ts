@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { db, hasDb } from "@/lib/db";
 import { POSTS } from "@/lib/blog-posts";
 import { SERIES } from "@/lib/blog-series";
@@ -96,7 +97,9 @@ const seriesEntries = (): BlogEntry[] =>
   }));
 
 /** The published articles in the order of the Blog page (position first, then the newest), then the game series. */
-export async function getBlogEntries(): Promise<BlogEntry[]> {
+// cache(): generateMetadata and the page of an article ask for the same rows; React runs each read once per request.
+export const getBlogEntries = cache(readBlogEntries);
+async function readBlogEntries(): Promise<BlogEntry[]> {
   if (!hasDb) return [...builtIn(), ...seriesEntries().filter((s) => !POSTS.some((p) => p.slug === s.slug))];
   const [rows, hidden] = await Promise.all([
     db.blogPost.findMany({ where: { published: true }, orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }] }),
@@ -106,7 +109,8 @@ export async function getBlogEntries(): Promise<BlogEntry[]> {
   return [...rows.map(rowToEntry), ...seriesEntries().filter((s) => !taken.has(s.slug))];
 }
 
-export async function getBlogEntry(slug: string): Promise<BlogEntry | null> {
+export const getBlogEntry = cache(readBlogEntry);
+async function readBlogEntry(slug: string): Promise<BlogEntry | null> {
   if (!hasDb) return [...builtIn(), ...seriesEntries()].find((p) => p.slug === slug) ?? null;
   const row = await db.blogPost.findFirst({ where: { slug } });
   if (row) return row.published ? rowToEntry(row) : null;

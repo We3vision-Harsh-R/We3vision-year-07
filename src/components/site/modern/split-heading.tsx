@@ -16,11 +16,7 @@ export function SplitHeading({ text, className = "", as: Tag = "h2" }: { text: s
     const show = () => {
       el.dataset.sh = "in";
       io.disconnect();
-      window.removeEventListener("scroll", past);
-    };
-    // a jump (an anchor link) can take the visitor past the heading without it ever being seen: then it is shown at once
-    const past = () => {
-      if (el.getBoundingClientRect().bottom < 0) show();
+      pastIo.disconnect();
     };
     const io = new IntersectionObserver(
       ([e]) => {
@@ -28,11 +24,19 @@ export function SplitHeading({ text, className = "", as: Tag = "h2" }: { text: s
       },
       { threshold: 0.3 },
     );
+    // a jump (an anchor link) can take the visitor past the heading without it ever being seen: then it is shown at once. A second observer
+    // watches the band above the screen (no scroll listener and no measuring on every scroll): the heading is past once it is wholly in it.
+    const pastIo = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && e.intersectionRatio >= 1) show();
+      },
+      { rootMargin: "100000px 0px -100% 0px", threshold: 1 },
+    );
     io.observe(el);
-    window.addEventListener("scroll", past, { passive: true });
+    pastIo.observe(el);
     return () => {
       io.disconnect();
-      window.removeEventListener("scroll", past);
+      pastIo.disconnect();
     };
   }, []);
   const lines = text.split("\n");

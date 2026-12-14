@@ -224,10 +224,15 @@ export function OfficeStage({ teams, finalYear, goalTitle, goalText, names }: { 
 
     const rnd = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
     const frame = (now: number) => {
+      if (!visible) {
+        // off the screen: the loop stops; it starts again when the office comes back into view
+        raf = 0;
+        last = 0;
+        return;
+      }
       raf = requestAnimationFrame(frame);
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      if (!visible) return;
       const places = tall ? PLACES_TALL : PLACES_WIDE;
       const count = tall ? 3 : walkers.length;
       const scale = Math.min(5, Math.max(0.6, W / 1440));
@@ -289,7 +294,13 @@ export function OfficeStage({ teams, finalYear, goalTitle, goalText, names }: { 
     // zooming the page or resizing the window must redraw the office at once, without a reload
     window.addEventListener("resize", measure);
     window.visualViewport?.addEventListener("resize", measure);
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "100px" });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf && !reduce) raf = requestAnimationFrame(frame);
+      },
+      { rootMargin: "100px" },
+    );
     io.observe(root);
     if (!reduce) raf = requestAnimationFrame(frame);
     return () => {

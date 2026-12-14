@@ -26,9 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getProjectBySlug((await params).slug);
+  // the project and the settings are read at the same time (not one after the other)
+  const [p, site] = await Promise.all([getProjectBySlug((await params).slug), getSiteSettings()]);
   if (!p) notFound();
-  const site = await getSiteSettings();
   const cover = coverOf(p);
   const base = siteBase();
   const url = `${base}/portfolio/${p.slug}`;

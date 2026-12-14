@@ -13,7 +13,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
     headers: {
       "Content-Type": row.mime,
       ...(isImage ? {} : { "Content-Disposition": `attachment; filename="${row.name.replace(/[^\w.-]+/g, "_")}"` }),
-      "Cache-Control": "public, max-age=31536000, immutable",
+      // a resume holds personal data: never kept by a shared cache (CDN), only by the browser that opened it
+      "Cache-Control": isImage ? "public, max-age=31536000, immutable" : "private, no-store",
       "X-Content-Type-Options": "nosniff",
       "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'",
     },

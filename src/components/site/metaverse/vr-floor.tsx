@@ -482,10 +482,16 @@ export function VrFloor({ heading, hint, name, tipTitle, tipText, industriesTitl
       return { x, y: cy + (row ? 30 : -6) * U, face: side < 0 ? -90 : 90 };
     };
     const frame = (now: number) => {
+      // off the screen the loop stops; the IntersectionObserver below starts it again
+      if (!visible) {
+        raf = 0;
+        last = 0;
+        return;
+      }
       raf = requestAnimationFrame(frame);
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      if (!visible || W <= 1) return;
+      if (W <= 1) return;
       const scale = Math.min(5, Math.max(0.6, W / 1440));
       const places = tall ? PLACES_TALL : PLACES_WIDE;
       const count = tall ? 3 : randoms.length;
@@ -635,7 +641,13 @@ export function VrFloor({ heading, hint, name, tipTitle, tipText, industriesTitl
     const ro = new ResizeObserver(onResize);
     ro.observe(root);
     if (outEl) ro.observe(outEl);
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "100px" });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf && !reduce) raf = requestAnimationFrame(frame);
+      },
+      { rootMargin: "100px" },
+    );
     io.observe(root);
     document.fonts.ready.then(onResize, onResize);
     if (!reduce) raf = requestAnimationFrame(frame);

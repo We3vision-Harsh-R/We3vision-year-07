@@ -526,6 +526,8 @@ export function createWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World
   const up = new THREE.Vector3(0, 1, 0);
   const fwd = new THREE.Vector3();
   const rgt = new THREE.Vector3();
+  const lookV = new THREE.Vector3(); // scratch vector (no new object every frame)
+  const flameObj = rocketBody.getObjectByName("flame"); // found once, not searched every frame
 
   const angDiff = (a: number, b: number) => {
     let d = b - a;
@@ -561,7 +563,7 @@ export function createWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World
     // the picture is a bit "alive": a very slow float
     camPos.y += Math.sin(time * 0.35) * 0.05;
     camera.position.copy(camPos);
-    camera.lookAt(lookAt.clone().add(shiftV));
+    camera.lookAt(lookV.copy(lookAt).add(shiftV));
     camera.fov = portrait ? 56 : 42;
     camera.updateProjectionMatrix();
 
@@ -612,8 +614,7 @@ export function createWorld(canvas: HTMLCanvasElement, opt: WorldOptions): World
     pin.position.y = 1.35 + Math.sin(time * 1.8) * 0.07;
     pin.rotation.y = time * 0.9;
     rocketBody.position.y = 0.12 + Math.sin(time * 1.4) * 0.025 + (fNow > 4.6 && fNow < 5.4 ? 0.06 : 0);
-    const fl = rocketBody.getObjectByName("flame");
-    if (fl) fl.scale.set(1, 0.85 + Math.sin(time * 22) * 0.18, 1);
+    if (flameObj) flameObj.scale.set(1, 0.85 + Math.sin(time * 22) * 0.18, 1);
     rocks.forEach((m, k) => {
       m.position.y += Math.sin(time * 0.5 + k) * 0.0012;
       m.rotation.y += dt * 0.1;

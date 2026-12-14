@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { db, hasDb } from "@/lib/db";
 import { PAGES, normalizeContent, type PageContent, type PageSlug } from "./pages";
 import { SITE_DEFAULTS, normalizeSite, type SiteSettings } from "./settings";
@@ -11,7 +12,9 @@ import { SITE_DEFAULTS, normalizeSite, type SiteSettings } from "./settings";
 
 export type PageView = { title: string; description: string; content: PageContent };
 
-export async function getPublishedPage(slug: PageSlug): Promise<PageView> {
+// cache(): the layout, generateMetadata, the page and its sections ask for the same rows in one render; React runs each read once per request.
+export const getPublishedPage = cache(readPublishedPage);
+async function readPublishedPage(slug: PageSlug): Promise<PageView> {
   const def = PAGES[slug];
   const fallback: PageView = { title: def.defaultSeo.title, description: def.defaultSeo.description, content: def.defaultContent };
   if (!hasDb) return fallback;
@@ -55,9 +58,10 @@ export async function getDraftPage(slug: PageSlug) {
   };
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export const getSiteSettings = cache(readSiteSettings);
+async function readSiteSettings(): Promise<SiteSettings> {
   if (!hasDb) return SITE_DEFAULTS;
-  const row = await db.setting.findUnique({ where: { key: "site" } });
+  const row = await db.setting.findUnique({ where: { key: "site" }, select: { value: true } });
   return row ? normalizeSite(row.value) : SITE_DEFAULTS;
 }
 

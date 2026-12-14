@@ -2,14 +2,17 @@
 
 import "@/styles/admin.css";
 
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { createBlogPost, deleteBlogPost, updateBlogPost } from "@/actions/blog";
 import type { MasonryItem } from "@/components/site/modern/blog-masonry";
 import { TILES, type TileValue } from "@/lib/blog-shared";
-import { BlogPreview } from "./blog-preview";
-import { BlogSeoPanel } from "./blog-seo-panel";
 import { ImageField } from "./image-field";
+
+// the Blog page preview (masonry + blog.css) and the SEO check are their own chunks; both are still rendered on the server, so nothing looks different
+const BlogPreview = dynamic(() => import("./blog-preview").then((m) => m.BlogPreview));
+const BlogSeoPanel = dynamic(() => import("./blog-seo-panel").then((m) => m.BlogSeoPanel));
 import { btnPrimary, card, inputClass, labelClass } from "./ui";
 import { IconBtn } from "./icon-btn";
 

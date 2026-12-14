@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
+// The site footer takes its big name and "Back to top" button from here, not straight from ./footer-word: the home page also imports
+// ./footer-word (TopLink), and a client module that the layout and the home page both reference makes every page fetch the home page chunk.
+export { FooterWord, ToTop } from "./footer-word";
+
 type Menu = { label: string; items: { label: string; href: string }[] };
 type Out = { id: number; cmd: string; lines: ReactNode[] };
 

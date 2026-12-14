@@ -9,11 +9,11 @@ import { CHAT_FULL_ON } from "@/lib/chat-overlay"; // the full-screen chat (task
 
 /**
  * The extras that are not needed to see and use the first screen: the custom mouse cursor, the colour picker and the pause of off-screen
- * figures. Their code is a separate chunk that the browser fetches when it is idle, right after the first paint, instead of with every page.
+ * figures, the gliding card rows of phones and tablets (home/home-glide.tsx). Their code is a separate chunk that the browser fetches when it is idle, right after the first paint, instead of with every page.
  * `picker` is what Admin > Settings > "Colour picker" says (when the card opens, which colours).
  */
 export function LateExtras({ picker }: { picker?: PickerConfig }) {
-  const [parts, setParts] = useState<{ Cursor: ComponentType; Theme: ComponentType<{ config?: PickerConfig }>; Pause: ComponentType; Presence: ComponentType; Winter: ComponentType | null; Gta: ComponentType | null; Chat: ComponentType | null } | null>(null);
+  const [parts, setParts] = useState<{ Cursor: ComponentType; Theme: ComponentType<{ config?: PickerConfig }>; Pause: ComponentType; Presence: ComponentType; Winter: ComponentType | null; Gta: ComponentType | null; Chat: ComponentType | null; Glide: ComponentType } | null>(null);
   useEffect(() => {
     let off = false;
     const load = () => {
@@ -25,8 +25,8 @@ export function LateExtras({ picker }: { picker?: PickerConfig }) {
       const gta = GTA_ON && desk ? import("./gta-stars").then((m) => m.GtaStars) : Promise.resolve(null);
       // the full-screen chat (task 160): every chat box of the site opens its conversation in it
       const chat = CHAT_FULL_ON && desk ? import("./chat-overlay").then((m) => m.ChatOverlay) : Promise.resolve(null);
-      void Promise.all([import("./custom-cursor"), import("./theme-picker"), import("./pause-offscreen"), import("./presence"), winter, gta, chat]).then(([cursor, theme, pause, presence, Winter, Gta, Chat]) => {
-        if (!off) setParts({ Cursor: cursor.CustomCursor, Theme: theme.ThemeProvider, Pause: pause.PauseOffscreen, Presence: presence.PresenceLive, Winter, Gta, Chat });
+      void Promise.all([import("./custom-cursor"), import("./theme-picker"), import("./pause-offscreen"), import("./presence"), winter, gta, chat, import("./home/home-glide")]).then(([cursor, theme, pause, presence, Winter, Gta, Chat, glide]) => {
+        if (!off) setParts({ Cursor: cursor.CustomCursor, Theme: theme.ThemeProvider, Pause: pause.PauseOffscreen, Presence: presence.PresenceLive, Winter, Gta, Chat, Glide: glide.HomeGlide });
       });
     };
     const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
@@ -38,13 +38,14 @@ export function LateExtras({ picker }: { picker?: PickerConfig }) {
     };
   }, []);
   if (!parts) return null;
-  const { Cursor, Theme, Pause, Presence, Winter, Gta, Chat } = parts;
+  const { Cursor, Theme, Pause, Presence, Winter, Gta, Chat, Glide } = parts;
   return (
     <>
       <Cursor />
       <Theme config={picker} />
       <Pause />
       <Presence />
+      <Glide />
       {Winter && <Winter />}
       {Gta && <Gta />}
       {Chat && <Chat />}

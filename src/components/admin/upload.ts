@@ -2,6 +2,7 @@
 // several MB from a phone becomes about 300-600 KB: the website stays fast. A GIF is sent as it is (to keep its movement).
 
 const MAX_SIDE = 2400;
+const MAX_BYTES = 6 * 1024 * 1024;
 
 async function shrink(file: File): Promise<Blob> {
   if (file.type === "image/gif") return file;
@@ -31,6 +32,8 @@ async function shrink(file: File): Promise<Blob> {
 export async function uploadPicture(file: File): Promise<{ url: string } | { error: string }> {
   if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) return { error: "Please choose a JPG, PNG, WEBP or GIF picture." };
   const blob = await shrink(file);
+  // the same limit as /api/admin/upload (6 MB): say it here, without sending the picture
+  if (blob.size > MAX_BYTES) return { error: "The picture is too big (6 MB at most)." };
   const form = new FormData();
   form.append("file", blob, file.name.replace(/\.[^.]+$/, "") + (blob.type === "image/webp" ? ".webp" : ""));
   try {

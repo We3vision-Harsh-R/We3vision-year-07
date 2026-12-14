@@ -58,27 +58,11 @@ function Win({ title, children, className = "" }: { title: string; children: Rea
   );
 }
 
-export function MetaPage({ d }: { d: TechData }) {
-  void d;
-  const root = useRef<HTMLDivElement>(null);
-  useMkt(root);
-  const [obj, setObj] = useState(4);
-  const [place, setPlace] = useState(0);
-  const [aud, setAud] = useState(0);
-  const [lvl, setLvl] = useState(0);
-  const [dir, setDir] = useState(0);
-  const [stage, setStage] = useState(0);
+/** the budget planner of section 06: the sliders keep their own state, so dragging re-renders only this window, not the whole page */
+function BudgetPlanner({ bObj, setBObj }: { bObj: number; setBObj: (i: number) => void }) {
   const [budget, setBudget] = useState(50000);
-  const [bObj, setBObj] = useState(4);
   const [months, setMonths] = useState(3);
   const [pref, setPref] = useState(0);
-  const [flow, setFlow] = useState(0);
-  const o = MTA_OBJ[obj];
-  const dr = MTA_DIRS[dir];
-  const st = MTA_STAGES[stage];
-  const level = MTA_LEVELS[lvl];
-  const pick = (i: number) => { setObj(i); setBObj(i); };
-
   const alloc = useMemo(() => {
     const a = [...MTA_BUDGET_OBJ[bObj].a];
     const move = (to: number, n: number) => { const take = Math.min(n, a[1]); a[1] -= take; a[to] += take; };
@@ -90,6 +74,45 @@ export function MetaPage({ d }: { d: TechData }) {
     const sum = a.reduce((x, y) => x + y, 0);
     return a.map((x) => (x / sum) * 100);
   }, [bObj, pref, months]);
+  return (
+    <Win title="Budget & schedule" className="mtb-bud-win">
+      <div className="mtb-bud">
+        <div className="mtb-form">
+          <label className="mta-field"><span>Monthly budget (illustrative)</span><b>{inr(budget)}</b><input type="range" min={10000} max={500000} step={5000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-label="Monthly budget" /></label>
+          <div className="mta-field"><span>Objective</span><GlassSelect label="Objective" value={String(bObj)} options={MTA_BUDGET_OBJ.map((x, i) => ({ value: String(i), label: x.k }))} onChange={(v) => setBObj(Number(v))} /></div>
+          <label className="mta-field"><span>Duration</span><b>{months} {months === 1 ? "month" : "months"}</b><input type="range" min={1} max={6} step={1} value={months} onChange={(e) => setMonths(Number(e.target.value))} aria-label="Duration in months" /></label>
+          <div className="mta-field"><span>Preference</span><div role="group" aria-label="Allocation preference" className="mta-prefs">{MTA_PREFS.map((x, i) => <button key={x} type="button" aria-pressed={pref === i} className={pref === i ? "is-on" : ""} onClick={() => setPref(i)}>{x}</button>)}</div></div>
+        </div>
+        <div className="mtb-res" aria-live="polite">
+          <p className="mta-total">Total for {months} {months === 1 ? "month" : "months"}: <b>{inr(budget * months)}</b></p>
+          <div className="mtb-stack" aria-hidden="true">{alloc.map((a, i) => <i key={i} className={`s${i}`} style={{ width: `${a}%` }} />)}</div>
+          <ul className="mtb-legend">
+            {MTA_BUCKETS.map((b, i) => <li key={b.k}><i className={`s${i}`} aria-hidden="true" /><span><b>{b.k}</b><small>{b.d}</small></span><em>{alloc[i].toFixed(0)}%<small>{inr((budget * alloc[i]) / 100)} / month</small></em></li>)}
+          </ul>
+          <p className="mkt-note-s">Actual allocation depends on your goals, audience size, campaign data and conditions. Media spend is paid to the platform and is separate from our fee.</p>
+        </div>
+      </div>
+    </Win>
+  );
+}
+
+export function MetaPage({ d }: { d: TechData }) {
+  void d;
+  const root = useRef<HTMLDivElement>(null);
+  useMkt(root);
+  const [obj, setObj] = useState(4);
+  const [place, setPlace] = useState(0);
+  const [aud, setAud] = useState(0);
+  const [lvl, setLvl] = useState(0);
+  const [dir, setDir] = useState(0);
+  const [stage, setStage] = useState(0);
+  const [bObj, setBObj] = useState(4);
+  const [flow, setFlow] = useState(0);
+  const o = MTA_OBJ[obj];
+  const dr = MTA_DIRS[dir];
+  const st = MTA_STAGES[stage];
+  const level = MTA_LEVELS[lvl];
+  const pick = (i: number) => { setObj(i); setBObj(i); };
 
   return (
     <div className="mkt mta mtb" ref={root}>
@@ -226,24 +249,7 @@ export function MetaPage({ d }: { d: TechData }) {
 
       {/* ------------------------------------------------------------ 06 budget planner */}
       <Sec n="06" q="how much should i spend on facebook and instagram ads" title={"Explore How a Campaign\nBudget Can Be Planned."} intro="Move the controls to see how a budget could be split. It illustrates how we think; it is not a live recommendation and not a forecast." id="mtb-bud">
-        <Win title="Budget & schedule" className="mtb-bud-win">
-          <div className="mtb-bud">
-            <div className="mtb-form">
-              <label className="mta-field"><span>Monthly budget (illustrative)</span><b>{inr(budget)}</b><input type="range" min={10000} max={500000} step={5000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-label="Monthly budget" /></label>
-              <div className="mta-field"><span>Objective</span><GlassSelect label="Objective" value={String(bObj)} options={MTA_BUDGET_OBJ.map((x, i) => ({ value: String(i), label: x.k }))} onChange={(v) => setBObj(Number(v))} /></div>
-              <label className="mta-field"><span>Duration</span><b>{months} {months === 1 ? "month" : "months"}</b><input type="range" min={1} max={6} step={1} value={months} onChange={(e) => setMonths(Number(e.target.value))} aria-label="Duration in months" /></label>
-              <div className="mta-field"><span>Preference</span><div role="group" aria-label="Allocation preference" className="mta-prefs">{MTA_PREFS.map((x, i) => <button key={x} type="button" aria-pressed={pref === i} className={pref === i ? "is-on" : ""} onClick={() => setPref(i)}>{x}</button>)}</div></div>
-            </div>
-            <div className="mtb-res" aria-live="polite">
-              <p className="mta-total">Total for {months} {months === 1 ? "month" : "months"}: <b>{inr(budget * months)}</b></p>
-              <div className="mtb-stack" aria-hidden="true">{alloc.map((a, i) => <i key={i} className={`s${i}`} style={{ width: `${a}%` }} />)}</div>
-              <ul className="mtb-legend">
-                {MTA_BUCKETS.map((b, i) => <li key={b.k}><i className={`s${i}`} aria-hidden="true" /><span><b>{b.k}</b><small>{b.d}</small></span><em>{alloc[i].toFixed(0)}%<small>{inr((budget * alloc[i]) / 100)} / month</small></em></li>)}
-              </ul>
-              <p className="mkt-note-s">Actual allocation depends on your goals, audience size, campaign data and conditions. Media spend is paid to the platform and is separate from our fee.</p>
-            </div>
-          </div>
-        </Win>
+        <BudgetPlanner bObj={bObj} setBObj={setBObj} />
       </Sec>
 
       {/* ------------------------------------------------------------ 07 workflow (pinned) */}

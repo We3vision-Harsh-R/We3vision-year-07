@@ -77,7 +77,6 @@
 .ma-stack { display: grid; gap: 12px; }
 .ma-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ma-row-t, .ma-row-s { display: block; }
-.ma-nowrap { white-space: nowrap; }
 .ma-gap { margin-top: 14px; }
 
 /* ---- a card: a flat, quiet surface with a hairline and a light top edge (no backdrop blur: many cards scroll) ---- */
@@ -144,7 +143,6 @@ details.ma-acc[open] .ma-acc-body { animation: ma-open 0.35s var(--ma-ease) back
 .ma-pts { display: grid; gap: 8px; margin-top: 12px; }
 .ma-pts li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.55; color: var(--ma-text2); }
 .ma-pts li::before { content: ""; position: absolute; left: 3px; top: 0.5em; width: 12px; height: 7px; border-left: 2px solid var(--ma-tint); border-bottom: 2px solid var(--ma-tint); transform: rotate(-45deg); }
-.ma-sublabel { margin: 14px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ma-text3); }
 
 /* ---- stepper / timeline ---- */
 .ma-steps { display: grid; }
@@ -157,7 +155,6 @@ details.ma-acc[open] .ma-acc-body { animation: ma-open 0.35s var(--ma-ease) back
 .ma-step-b { min-width: 0; padding-top: 5px; }
 .ma-step-b h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; }
 .ma-step-b p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--ma-text2); }
-.ma-steps-grid { grid-template-columns: 1fr; }
 
 /* ---- stats ---- */
 .ma-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -273,13 +270,6 @@ textarea.ma-input { min-height: 120px; resize: vertical; line-height: 1.5; }
 .ma-sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 8px; }
 .ma-sheet-head b { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
 .ma-sheet-x { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--ma-tint); font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
-.ma-sheet-search { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 16px 4px; padding: 0 12px; min-height: 44px; border-radius: 14px; background: var(--ma-fill2); color: var(--ma-text3); }
-.ma-sheet-search svg { width: 19px; height: 19px; flex: none; }
-.ma-sheet-search input { flex: 1; min-width: 0; height: 44px; border: 0; background: none; color: var(--ma-text); font: inherit; font-size: 16px; }
-.ma-sheet-search input:focus { outline: none; }
-.ma-sheet-search:focus-within { outline: 2px solid var(--ma-tint); }
-.ma-sheet-search input::placeholder { color: var(--ma-text3); }
-.ma-sheet-search input::-webkit-search-cancel-button { filter: invert(1); opacity: 0.6; }
 .ma-sheet-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; padding: 0 14px 18px; }
 .ma-sheet-scroll::-webkit-scrollbar { display: none; }
 .ma-sheet-h { margin: 18px 8px 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ma-text3); }
@@ -292,10 +282,6 @@ textarea.ma-input { min-height: 120px; resize: vertical; line-height: 1.5; }
 .ma-sheet-txt b { font-size: 17px; line-height: 1.3; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ma-sheet-txt small { font-size: 14px; line-height: 1.35; color: var(--ma-text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ma-sheet-chev { flex: none; width: 18px; height: 18px; color: var(--ma-text3); }
-.ma-sheet-dot { flex: none; width: 10px; height: 10px; margin: 0 15px; border-radius: 50%; background: var(--ma-tint-bg); }
-.ma-sheet-here { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ma-tint); box-shadow: 0 0 10px var(--ma-tint); }
-.ma-sheet-row.is-here { background: var(--ma-wash); }
-.ma-sheet-empty { padding: 28px 12px; text-align: center; font-size: 16px; color: var(--ma-text3); }
 .ma-appic.is-s { width: 40px; height: 40px; box-shadow: 0 1px 2px hsl(0 0% 0% / 0.3), inset 0 0.5px 0 hsl(0 0% 100% / 0.6), inset 0 -0.5px 0 hsl(0 0% 0% / 0.16); }
 .ma-sheet-tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff; }
 .ma-sheet-tile svg { width: 22px; height: 22px; }
@@ -439,7 +425,6 @@ textarea.ma-input { min-height: 92px; }
 .ma-prose p { line-height: 1.74; }
 .ma-prose p + p { margin-top: 18px; }
 .ma-pts { gap: 10px; margin-top: 14px; }
-.ma-sublabel { margin-top: 18px; }
 
 /* the hero card */
 .ma-hero { padding: 30px 24px 28px; }
@@ -468,10 +453,7 @@ details.ma-acc > summary { min-height: 60px; padding: 16px 18px; }
 
 /* the section help text under big headings in the pages that have their own header styles */
 .ma-root .mp-wd-hero { padding: 28px 22px 24px; }
-.ma-root .mp-wd-row { padding: 18px 18px; gap: 16px; }
 .ma-root .mp-wd-story { padding: 26px 22px; gap: 18px; }
-.ma-root .mp-wd-fb { padding: 0 18px 22px 78px; }
-.ma-root .mp-wd-chipbox { padding: 20px 18px; }
 
 @media (min-width: 700px) {
   .ma-sec { padding-top: 60px; }
@@ -528,7 +510,6 @@ details.ma-acc > summary:active, .mp-wd-fold > summary:active, .ma-dg > summary:
 .ma-kick { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ma-tint); }
 .ma-large .ma-title { font-size: clamp(26px, 8vw, 32px); line-height: 1.1; letter-spacing: -0.028em; text-wrap: pretty; }
 .ma-large.is-long .ma-title { font-size: 28px; }
-.ma-sheet-first { margin-top: 4px; }
 
 /* "Show more": a glowing border that breathes, so it is clear this can be tapped */
 .ma-collapse > .ma-more[aria-expanded="false"] { border-color: hsl(var(--ma-h) calc(100% * var(--ts)) 76% / 0.7); animation: ma-glow 2.6s ease-in-out infinite; }
@@ -577,9 +558,6 @@ details.ma-acc > summary:active, .mp-wd-fold > summary:active, .ma-dg > summary:
 /* the "Contact us" row is made like every other app row: the same 40 px squircle icon with its shadow and rim, only in green */
 .ma-appic.ma-tile-green { background: linear-gradient(180deg, hsl(140 62% 55%), hsl(145 66% 38%)); }
 .ma-appic.is-s > svg { width: 22px; height: 22px; stroke-width: 1.9; }
-.ma-sheet-first { margin-top: 0; }
-.ma-sheet-scroll > section:first-child .ma-sheet-first { margin-top: 14px; }
-.ma-sheet-first .ma-sheet-row { min-height: 64px; }
 
 /* =========================== SHARE SHEET (iOS) ===========================
    Header (icon, title, address, round close), a row of apps, a row of round actions, a grouped list. Slides up with a spring over the blurred page.
@@ -673,9 +651,6 @@ details.ma-acc > summary:active, .mp-wd-fold > summary:active, .ma-dg > summary:
 .ma-sheet-head b { font-size: 17px; font-weight: 590; line-height: 44px; letter-spacing: -0.43px; }
 .ma-sheet-head .ma-sheet-x { width: 44px; height: 44px; }
 .ma-sheet-head .ma-sheet-x::before, .ma-sheet-head .ma-sheet-x::after { left: 14px; top: 21px; }
-.ma-sheet-act { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 6) calc(85% * var(--ts)) 54%), var(--ma-tint-bg)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.4), 0 6px 14px hsl(0 0% 0% / 0.25); cursor: pointer; transition: transform 0.25s var(--ma-spring); }
-.ma-sheet-act:active { transform: scale(0.9); }
-.ma-sheet-act svg { width: 20px; height: 20px; }
 .ma-sheet.ma-share { padding-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) { .ma-sheet[data-state="in"] .ma-sheet-panel { animation: ma-sheet-fade 0.2s linear backwards; } .ma-sheet[data-state="out"] .ma-sheet-panel { animation: none; opacity: 0; } }
 
@@ -699,10 +674,7 @@ details.ma-acc > summary:active, .mp-wd-fold > summary:active, .ma-dg > summary:
   background: linear-gradient(180deg, hsl(calc(var(--ma-h) + 4) calc(88% * var(--ts)) 58%), var(--ma-tint-bg));
   box-shadow: 1.25px 0 0 0 hsl(var(--ma-h) calc(80% * var(--ts)) 70% / 0.5), -1.25px 0 0 0 hsl(var(--ma-h) calc(80% * var(--ts)) 70% / 0.5), 0 8px 15px hsl(var(--ma-h) calc(80% * var(--ts)) 20% / 0.3), inset 0 3px 0.5px -2.25px #282828, inset 0 -3px 0.5px -2.25px #282828, inset 0 1px 0 hsl(0 0% 100% / 0.35);
 }
-.ma-btn-danger { color: #ff383c; }
-.ma-btn-fill.ma-btn-danger { color: #fff; background: linear-gradient(180deg, #ff5a5d, #ff383c); }
 .ma-btn-md { min-height: 34px; padding: 8px 12px; }
-.ma-btn-sm { min-height: 28px; padding: 5px 10px; font-size: 15px; }
 .ma-btn[disabled], .ma-btn[aria-disabled="true"], .mp-wd-pp-send[disabled] { opacity: 0.5; pointer-events: none; }
 .ma-btn-plain { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; min-height: 44px; }
 .ma-collapse > .ma-more { min-height: 44px; padding: 10px 20px; font-size: 16px; color: var(--ma-tint); }
@@ -852,7 +824,6 @@ details.ma-acc[open] > summary { font-weight: 500; }
 
 /* ---- buttons: Liquid Glass label 17 / medium, never clipped (a long label wraps, centred) ---- */
 .ma-btn { max-width: 100%; font-weight: 500; line-height: 1.2; letter-spacing: -0.43px; text-align: center; text-wrap: balance; }
-.ma-btn-sm { letter-spacing: -0.24px; }
 .ma-link { font-size: 17px; font-weight: 400; letter-spacing: -0.43px; }
 
 /* ---- segmented tabs inside a page ---- */
@@ -871,8 +842,6 @@ details.ma-acc[open] > summary { font-weight: 500; }
 .ma-sheet-txt small { font-size: 15px; letter-spacing: -0.24px; }
 .ma-sheet-h { margin: 22px 14px 8px; }
 .ma-sheet-list, .ma-share .ma-sh-list { border-radius: 26px; }
-.ma-sheet-search { border-radius: 100px; background: var(--ma-fill3); }
-.ma-sheet-search input { font-size: 17px; letter-spacing: -0.43px; }
 .ma-share .ma-sh-t { font-weight: 600; }
 .ma-share .ma-sh-head b { letter-spacing: -0.43px; }
 .ma-dd-btn { font-weight: 500; letter-spacing: -0.43px; }

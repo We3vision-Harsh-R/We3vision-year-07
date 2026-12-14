@@ -1,10 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { AskAi } from "./ask-ai";
 import { SmartLink } from "../smart-link";
 import { oneLine, storyParts, type TechData } from "./data";
 import { AppWindow, useStage } from "./stage";
+
+// The AI box (react-markdown + remark-gfm + the chat client) is shown only on the last tab ("refs"), so its code is downloaded when that tab
+// opens, not with the page. Called through a helper so the build adds no <link rel="preload"> for the chunk (same trick as `late` in lazy.tsx).
+const later: typeof dynamic = (load) => dynamic(load, {});
+const AskAi = later(() => import("./ask-ai").then((m) => m.AskAi));
 
 // HEADLESS CMS page ("hl-"): a content studio. One entry is written once, served as JSON and shown on five channels at the same time.
 

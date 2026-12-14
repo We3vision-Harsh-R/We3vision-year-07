@@ -93,11 +93,19 @@ export default function CursorGrid({
     let running = false;
     let lastFrame = 0;
 
+    // the colour is worked out once (getComputedStyle is not cheap on every frame) and again when the theme, the color prop or a new run asks for it
+    let col: [number, number, number] | null = null;
+    let colFor: string | undefined;
     const rgb = (): [number, number, number] => {
       const p = propsRef.current;
-      if (p.color) return hexToRgb(p.color);
-      const t = liveTheme();
-      return shiftRgb([211, 135, 255], t.h, t.s) as [number, number, number];
+      if (col && colFor === p.color) return col;
+      colFor = p.color;
+      if (p.color) col = hexToRgb(p.color);
+      else {
+        const t = liveTheme();
+        col = shiftRgb([211, 135, 255], t.h, t.s) as [number, number, number];
+      }
+      return col;
     };
 
     const rebuild = () => {
@@ -249,6 +257,7 @@ export default function CursorGrid({
     const wake = () => {
       if (running) return;
       running = true;
+      col = null;
       lastFrame = performance.now();
       raf = requestAnimationFrame(draw);
     };
@@ -282,7 +291,10 @@ export default function CursorGrid({
     const host: HTMLElement = follow ? container.closest<HTMLElement>("section") ?? container : container;
     host.addEventListener("pointermove", onPointerMove);
     host.addEventListener("pointerdown", onPointerDown);
-    const onTheme = () => wake();
+    const onTheme = () => {
+      col = null;
+      wake();
+    };
     window.addEventListener(THEME_EVENT, onTheme);
 
     return () => {

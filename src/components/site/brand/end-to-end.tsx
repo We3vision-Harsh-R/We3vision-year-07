@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SmartLink } from "../smart-link";
 import type { TechData } from "../tech/data";
+import { useVisible } from "./use-visible";
 import { E2E_AUDIENCE, E2E_ECOSYSTEM, E2E_JOURNEY, E2E_OPTIONAL, E2E_PROCESS, E2E_SCOPE, E2E_STAGES_HERO, E2E_STANDARD, E2E_WHY } from "./end-to-end-data";
 
 // END-TO-END BRAND DEVELOPMENT page ("e2e-"). The concept is a number line from 0 to N: a ruler runs through the page, every section is a mark on it, and the
@@ -10,20 +11,44 @@ import { E2E_AUDIENCE, E2E_ECOSYSTEM, E2E_JOURNEY, E2E_OPTIONAL, E2E_PROCESS, E2
 
 const GROW = ["Idea", "Strategy", "Name", "Identity", "Digital", "Launch"];
 
+/** The hero board. Its own component, so the 1.3 s step only re-renders the board (not the whole page), and it pauses while off screen or the tab is hidden. */
+function E2EBoard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useVisible(ref);
+  const [step, setStep] = useState(0);
+
+  // the hero ruler grows through six marks, again and again
+  useEffect(() => {
+    if (!shown) return;
+    const t = setInterval(() => setStep((s) => (s + 1) % (GROW.length + 2)), 1300);
+    return () => clearInterval(t);
+  }, [shown]);
+
+  return (
+    <div className="e2e-hero-r" ref={ref} role="img" aria-label="A brand grows from zero to N: idea, strategy, name, identity, digital and launch">
+      <div className="e2e-board">
+        <div className="e2e-board-top"><b>0</b><i /><b>N</b></div>
+        <ol className="e2e-grow">
+          {GROW.map((g, i) => (
+            <li key={g} className={step > i ? "is-on" : ""} style={{ "--i": i } as React.CSSProperties}>
+              <span className="e2e-grow-dot" /><span className="e2e-grow-t">{g}</span>
+              <span className="e2e-grow-bar" style={{ "--w": `${42 + ((i * 17) % 50)}%` } as React.CSSProperties} />
+            </li>
+          ))}
+        </ol>
+        <p className="e2e-board-cap">{step === 0 ? "Zero. Just an idea." : step <= GROW.length ? GROW[step - 1] : "A brand that leads."}</p>
+      </div>
+    </div>
+  );
+}
+
 export function E2EPage({ d }: { d: TechData }) {
   const root = useRef<HTMLDivElement>(null);
   const prRef = useRef<HTMLElement>(null);
   const [tab, setTab] = useState(0);
   const [faq, setFaq] = useState(0);
-  const [step, setStep] = useState(0);
   const [lit, setLit] = useState(0);
   const heading = d.hero.heading.split("\n");
-
-  // the hero ruler grows through six marks, again and again
-  useEffect(() => {
-    const t = setInterval(() => setStep((s) => (s + 1) % (GROW.length + 2)), 1300);
-    return () => clearInterval(t);
-  }, []);
 
   // things appear when they come into view; the process steps light up one by one
   useEffect(() => {
@@ -54,7 +79,6 @@ export function E2EPage({ d }: { d: TechData }) {
       { rootMargin: "-30% 0px -55% 0px" },
     );
     el.querySelectorAll(".e2e-sec").forEach((n) => so.observe(n));
-    const steps: HTMLElement[] = [];
     // the process section stays on screen until every step has lit up
     const pr = prRef.current;
     let praf = 0;
@@ -69,12 +93,7 @@ export function E2EPage({ d }: { d: TechData }) {
     };
     window.addEventListener("scroll", onPin, { passive: true });
     onPin();
-    const po = new IntersectionObserver(
-      (es) => es.forEach((e) => { if (e.isIntersecting) setLit((l) => Math.max(l, Number((e.target as HTMLElement).dataset.i) + 1)); }),
-      { threshold: 0.6 },
-    );
-    steps.forEach((n) => po.observe(n));
-    return () => { io.disconnect(); po.disconnect(); so.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("scroll", onPin); if (praf) cancelAnimationFrame(praf); if (raf) cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); so.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("scroll", onPin); if (praf) cancelAnimationFrame(praf); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
   const cur = E2E_SCOPE[tab];
@@ -96,20 +115,7 @@ export function E2EPage({ d }: { d: TechData }) {
             <SmartLink href="/portfolio" className="e2e-btn e2e-btn-g">Explore Our Work</SmartLink>
           </div>
         </div>
-        <div className="e2e-hero-r" role="img" aria-label="A brand grows from zero to N: idea, strategy, name, identity, digital and launch">
-          <div className="e2e-board">
-            <div className="e2e-board-top"><b>0</b><i /><b>N</b></div>
-            <ol className="e2e-grow">
-              {GROW.map((g, i) => (
-                <li key={g} className={step > i ? "is-on" : ""} style={{ "--i": i } as React.CSSProperties}>
-                  <span className="e2e-grow-dot" /><span className="e2e-grow-t">{g}</span>
-                  <span className="e2e-grow-bar" style={{ "--w": `${42 + ((i * 17) % 50)}%` } as React.CSSProperties} />
-                </li>
-              ))}
-            </ol>
-            <p className="e2e-board-cap">{step === 0 ? "Zero. Just an idea." : step <= GROW.length ? GROW[step - 1] : "A brand that leads."}</p>
-          </div>
-        </div>
+        <E2EBoard />
       </section>
 
       {/* ------------------------------------------------------------------ 02 overview */}

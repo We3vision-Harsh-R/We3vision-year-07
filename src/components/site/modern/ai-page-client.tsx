@@ -36,7 +36,8 @@ export function AiProcess({ chip, heading, intro, items }: { chip?: string; head
     <section id="process" className="aip aip-sec">
       <div className="aip-wrap">
         <AiHead chip={chip} heading={heading} intro={intro} />
-        <div className="aip-pr" ref={root} data-pause-off data-hold={hold ? "" : undefined}>
+        {/* data-off is written by PauseOffscreen (pause-offscreen.tsx), which can reach this box before it is hydrated: not a real mismatch */}
+        <div className="aip-pr" ref={root} data-pause-off data-hold={hold ? "" : undefined} suppressHydrationWarning>
           <i className="aip-gd aip-gd1" />
           <i className="aip-gd aip-gd2" />
           <i className="aip-gd aip-gd3" />

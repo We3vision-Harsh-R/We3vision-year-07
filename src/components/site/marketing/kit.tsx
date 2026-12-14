@@ -20,13 +20,15 @@ export function useMkt(root: RefObject<HTMLElement | null>) {
     const so = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-act", e.isIntersecting)), { rootMargin: "-30% 0px -55% 0px" });
     el.querySelectorAll(".mkt-sec").forEach((n) => so.observe(n));
     let raf = 0;
+    let lastP = "";
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
         const r = el.getBoundingClientRect();
         const total = Math.max(1, r.height - window.innerHeight);
-        el.style.setProperty("--p", Math.min(1, Math.max(0, -r.top / total)).toFixed(4));
+        const p = Math.min(1, Math.max(0, -r.top / total)).toFixed(4);
+        if (p !== lastP) { lastP = p; el.style.setProperty("--p", p); } // no style write (and no style recalc of the page) when the value is the same
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });

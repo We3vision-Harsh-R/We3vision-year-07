@@ -82,12 +82,13 @@ export function AboutWorld({ hero, chapters, meet }: { hero: AboutHero; chapters
       });
     };
 
+    // the loop stops when the story is off the screen or the tab is hidden, and wake() starts it again
     const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
       if (!world || !visible || document.hidden) {
-        last = now;
+        raf = 0;
         return;
       }
+      raf = requestAnimationFrame(frame);
       const dt = now - last;
       last = now;
       const r = track.getBoundingClientRect();
@@ -95,6 +96,11 @@ export function AboutWorld({ hero, chapters, meet }: { hero: AboutHero; chapters
       world.setProgress(clamp(-r.top / dist));
       world.render(dt);
       overlays(world.f);
+    };
+    const wake = () => {
+      if (disposed || raf || !world || !visible || document.hidden) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
     };
 
     (async () => {
@@ -120,8 +126,15 @@ export function AboutWorld({ hero, chapters, meet }: { hero: AboutHero; chapters
           w.setTint(n.hue, n.sat);
         };
         window.addEventListener(THEME_EVENT, onTheme);
-        const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0 });
+        const io = new IntersectionObserver(
+          ([e]) => {
+            visible = e.isIntersecting;
+            wake();
+          },
+          { threshold: 0 },
+        );
         io.observe(track);
+        document.addEventListener("visibilitychange", wake);
         const onMove = (e: PointerEvent) => {
           const b = stage.getBoundingClientRect();
           w.setPointer((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height);
@@ -130,6 +143,7 @@ export function AboutWorld({ hero, chapters, meet }: { hero: AboutHero; chapters
         cleanups.push(() => {
           ro.disconnect();
           io.disconnect();
+          document.removeEventListener("visibilitychange", wake);
           window.removeEventListener(THEME_EVENT, onTheme);
           window.removeEventListener("pointermove", onMove);
           w.dispose();
@@ -139,8 +153,7 @@ export function AboutWorld({ hero, chapters, meet }: { hero: AboutHero; chapters
         for (let i = 0; i < 30; i++) w.render(16);
         overlays(w.f);
         setState("ready");
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
+        wake();
       } catch {
         if (!disposed) setState("flat");
       }

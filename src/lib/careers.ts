@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { db, hasDb } from "@/lib/db";
 import type { CareerQuestionView, CareerRoleView, JobView, QuestionKind } from "@/lib/careers-shared";
 
@@ -63,7 +64,8 @@ export async function getOpenJobs(): Promise<JobView[]> {
 }
 
 /** one job by the address of its page; null when it does not exist or is closed */
-export async function getOpenJob(slug: string): Promise<JobView | null> {
+export const getOpenJob = cache(readOpenJob); // generateMetadata and the page read it once per request
+async function readOpenJob(slug: string): Promise<JobView | null> {
   if (!hasDb || !/^[a-z0-9-]{1,80}$/.test(slug)) return null;
   const r = await db.careerRole.findUnique({ where: { slug } });
   if (!r || !r.active || (r.closesAt && r.closesAt < today())) return null;
@@ -73,8 +75,9 @@ export async function getOpenJob(slug: string): Promise<JobView | null> {
 export async function getCareerSetup(): Promise<{ roles: CareerRoleView[]; questions: CareerQuestionView[] }> {
   if (!hasDb) return { roles: BUILT_IN_ROLES.map(([title, team], i) => ({ id: `built-in-${i}`, title, team })), questions: [] };
   const [roles, questions] = await Promise.all([
-    db.careerRole.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] }),
-    db.careerQuestion.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] }),
+    // only what the ticket needs (not the long texts of the job pages)
+    db.careerRole.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true, title: true, team: true, closesAt: true } }),
+    db.careerQuestion.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true, label: true, kind: true, options: true, required: true } }),
   ]);
   const now = today();
   return {

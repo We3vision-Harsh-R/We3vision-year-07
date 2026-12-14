@@ -1,4 +1,5 @@
 import { mobileMetadata, renderMobilePage } from "@/components/site/mobile/pages/render";
+import "@/components/site/mobile/app/home-theme.css"; // the only page with <AppScreen home> (.ma-home); was imported by app-screen.tsx for every phone page
 import { AiAdvantages, AiAutomate, AiContact, AiFaq, AiFlow, AiGuide, AiHero, AiIndustries, AiProcess, AiServices, AiStory, AiTags } from "@/components/site/mobile/pages/custom/ai/sections";
 import "./page.css";
 

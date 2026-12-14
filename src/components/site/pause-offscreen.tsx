@@ -18,9 +18,19 @@ export function PauseOffscreen() {
       { rootMargin: "160px 0px" },
     );
     const seen = new WeakSet<Element>();
+    // An element inside a section that React has not hydrated yet (LazyHydrate, a streamed part) must not get data-off before React reaches
+    // it: the server HTML had no such attribute, so React would report a hydration mismatch. React tags every node it has hydrated with an
+    // own "__reactFiber$..." key; until a node has one it is left alone and looked at again on a later scan (scroll, page change).
+    const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
+    let waiting = false;
     const scan = () => {
+      waiting = false;
       document.querySelectorAll(".ch, [data-pause-off]").forEach((el) => {
         if (seen.has(el)) return;
+        if (!hydrated(el)) {
+          waiting = true;
+          return;
+        }
         seen.add(el);
         io.observe(el);
       });
@@ -37,7 +47,18 @@ export function PauseOffscreen() {
       }
     });
     mo.observe(document.body, { childList: true, subtree: true });
+    // a lazily hydrated section wakes up on scroll without changing the DOM, so while some figures still wait, scroll looks again (throttled too)
+    const onScroll = () => {
+      if (waiting && !timer) {
+        timer = window.setTimeout(() => {
+          timer = 0;
+          scan();
+        }, 350);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      window.removeEventListener("scroll", onScroll);
       mo.disconnect();
       io.disconnect();
       if (timer) window.clearTimeout(timer);

@@ -1,4 +1,4 @@
-/* PHONE SERVICE PAGES, looks of the growth and software family (owner, 2026-11-13). Loaded by (m)/layout.tsx. Theme variables only. */
+/* PHONE SERVICE PAGES, looks of the growth and software family (owner, 2026-11-13). Loaded by each of its pages (each phone page.tsx under src/app/(m)/m, first import), not by the layout. Theme variables only. */
 
 /* SEO: rankings. Rising bars before the label, the heading carries a small "position 1" medal */
 .ma-root[data-page="seo"] .ma-chip::before { content: ""; width: 14px; height: 12px; margin-right: 9px; background: linear-gradient(var(--ma-tint), var(--ma-tint)) 0 100% / 3px 4px no-repeat, linear-gradient(var(--ma-tint), var(--ma-tint)) 5px 100% / 3px 8px no-repeat, linear-gradient(var(--ma-tint), var(--ma-tint)) 10px 100% / 3px 12px no-repeat; }

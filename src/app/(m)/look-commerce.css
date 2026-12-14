@@ -1,4 +1,4 @@
-/* PHONE SERVICE PAGES, looks of the web and shop family (owner, 2026-11-13). Loaded by (m)/layout.tsx. Theme variables only. */
+/* PHONE SERVICE PAGES, looks of the web and shop family (owner, 2026-11-13). Loaded by each of its pages (each phone page.tsx under src/app/(m)/m, first import), not by the layout. Theme variables only. */
 
 /* WooCommerce: a price tag. The label is a tag with a punched hole, a dashed cart line under the heading */
 .ma-root[data-page="custom-woocommerce"] .ma-chip { border-radius: 0; border: 0; min-height: 30px; padding: 3px 14px 3px 28px; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); background: hsl(var(--ma-h) calc(70% * var(--ts)) 42% / 0.45); position: relative; }

@@ -5,6 +5,7 @@ import { Walker } from "./walker";
 import { SmartLink } from "../smart-link";
 import { oneLine, plainStory, type TechData } from "../tech/data";
 import { CHAPTERS, LINES, MATRIX, PACKAGES, totalItems } from "./brand-data";
+import { useVisible } from "./use-visible";
 
 // BRAND DEVELOPMENT page ("bdv-"): the page is a blueprint of a brand. A technical drawing (grid, rings, dimension marks) that explains the service
 // in this order: the statement (a brand is not a logo), the seven service lines as a stack of drawings, the twelve chapters of the work as one long
@@ -38,17 +39,20 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 
 function Orbit() {
   const [active, setActive] = useState(0);
-  // it cycles through the service lines by itself
+  const wrap = useRef<HTMLDivElement>(null);
+  const shown = useVisible(wrap);
+  // it cycles through the service lines by itself (only while it is on screen and the tab is visible)
   useEffect(() => {
+    if (!shown) return;
     const t = setInterval(() => setActive((a) => (a + 1) % LINES.length), 2600);
     return () => clearInterval(t);
-  }, []);
+  }, [shown]);
   const nodes = LINES.map((l, i) => {
     const a = (i / LINES.length) * Math.PI * 2 - Math.PI / 2;
     return { ...l, x: r2(Math.cos(a) * 170), y: r2(Math.sin(a) * 170) };
   });
   return (
-    <div className="bdv-orbit-wrap">
+    <div className="bdv-orbit-wrap" ref={wrap}>
       <svg className="bdv-orbit" viewBox="-270 -270 540 540" role="img" aria-label="The seven service lines of brand development around the brand">
         <g className="bdv-o-ring">
           <circle r="250" className="is-dash" />
@@ -115,7 +119,11 @@ export function BrandDevPage({ d }: { d: TechData }) {
         gsap.from(".bdv-h1 > span > span", { yPercent: 115, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.15 });
         gsap.from(".bdv-hero-fade", { opacity: 0, y: 24, duration: 0.9, ease: "power3.out", stagger: 0.1, delay: 0.55 });
         gsap.from(".bdv-orbit-wrap", { opacity: 0, scale: 0.9, duration: 1.4, ease: "power3.out", delay: 0.3 });
-        if (!reduce) gsap.to(".bdv-o-ring", { rotation: 360, duration: 140, repeat: -1, ease: "none", transformOrigin: "50% 50%" });
+        if (!reduce) {
+          const ring = gsap.to(".bdv-o-ring", { rotation: 360, duration: 140, repeat: -1, ease: "none", transformOrigin: "50% 50%" });
+          // the ring only turns while the hero drawing is on screen
+          ScrollTrigger.create({ trigger: ".bdv-orbit-wrap", start: "top bottom", end: "bottom top", onToggle: (self) => { if (self.isActive) ring.play(); else ring.pause(); } });
+        }
         el.querySelectorAll<HTMLElement>("[data-count]").forEach((n) => {
           const end = parseInt(n.dataset.count ?? "0", 10);
           const o = { v: 0 };
@@ -147,7 +155,11 @@ export function BrandDevPage({ d }: { d: TechData }) {
           const near = el.querySelector<HTMLElement>(".bdv-scene-near");
           let rw = road?.clientWidth ?? 0;
           let stopT = 0;
-          ScrollTrigger.addEventListener("refresh", () => { rw = road?.clientWidth ?? 0; });
+          const onRefresh = () => { rw = road?.clientWidth ?? 0; };
+          ScrollTrigger.addEventListener("refresh", onRefresh);
+          // removed again when the page unmounts (the listener and the last "stop walking" timer used to stay behind)
+          const prevJr = stopTick;
+          stopTick = () => { prevJr?.(); ScrollTrigger.removeEventListener("refresh", onRefresh); window.clearTimeout(stopT); };
           const num = el.querySelector<HTMLElement>(".bdv-rail-n");
           const ttl = el.querySelector<HTMLElement>(".bdv-rail-t");
           const ticks = gsap.utils.toArray<HTMLElement>(".bdv-rail-ticks i");
@@ -192,14 +204,23 @@ export function BrandDevPage({ d }: { d: TechData }) {
         const tweens = belts.map((b, i) => gsap.fromTo(b, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 70, repeat: -1, ease: "none" }));
         let target = 1;
         let speed = 1;
-        ScrollTrigger.create({ trigger: ".bdv-belts", start: "top bottom", end: "bottom top", onUpdate: (self) => { target = Math.min(4, 1 + Math.abs(self.getVelocity()) / 500); } });
+        let beltsOn = true;
         const tick = () => {
+          if (!beltsOn) return;
           target += (1 - target) * 0.04;
           speed += (target - speed) * 0.08;
           tweens.forEach((t) => t.timeScale(speed));
         };
+        // the belts (and their speed tick) only run while the section is on screen
+        const beltSt = ScrollTrigger.create({
+          trigger: ".bdv-belts", start: "top bottom", end: "bottom top",
+          onUpdate: (self) => { target = Math.min(4, 1 + Math.abs(self.getVelocity()) / 500); },
+          onToggle: (self) => { beltsOn = self.isActive; tweens.forEach((t) => (beltsOn ? t.play() : t.pause())); },
+        });
+        if (!beltSt.isActive) { beltsOn = false; tweens.forEach((t) => t.pause()); }
         gsap.ticker.add(tick);
-        stopTick = () => gsap.ticker.remove(tick);
+        const prevStop = stopTick;
+        stopTick = () => { prevStop?.(); gsap.ticker.remove(tick); };
 
         // ---- the rest: parts rise when they come into view
         gsap.utils.toArray<HTMLElement>(".bdv-rise").forEach((x) => gsap.from(x, { opacity: 0, y: 44, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: x, start: "top 88%" } }));

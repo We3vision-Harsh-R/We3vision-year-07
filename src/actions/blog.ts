@@ -8,7 +8,7 @@ import { db } from "@/lib/db";
 import { Prisma } from "@/generated/prisma/client";
 import { isSafeHref } from "@/lib/cms/fields";
 import { parseFaq, parseTags, tileOf } from "@/lib/blog-shared";
-import type { ActionResult } from "./types";
+import { type ActionResult, isId } from "./types";
 
 // The articles of the blog (Blog in the admin panel). Every action first checks that the admin is logged in, and cleans the input.
 
@@ -114,6 +114,7 @@ export async function createBlogPost(input: BlogInput): Promise<ActionResult & {
 
 export async function updateBlogPost(id: string, input: BlogInput): Promise<ActionResult> {
   await requireAdmin();
+  if (!isId(id)) return { ok: false, error: "This article does not exist any more." };
   try {
     const data = clean(input);
     const old = await db.blogPost.findUnique({ where: { id }, select: { title: true, slug: true } });
@@ -132,6 +133,7 @@ export async function updateBlogPost(id: string, input: BlogInput): Promise<Acti
 
 export async function deleteBlogPost(id: string): Promise<ActionResult> {
   await requireAdmin();
+  if (!isId(id)) return { ok: false, error: "Could not delete the article." };
   try {
     await db.blogPost.delete({ where: { id } });
     refresh();
@@ -160,6 +162,7 @@ export async function moveBlogPost(id: string, direction: "up" | "down"): Promis
 
 export async function setBlogPostPublished(id: string, published: boolean): Promise<ActionResult> {
   await requireAdmin();
+  if (!isId(id) || typeof published !== "boolean") return { ok: false, error: "Could not change the article." };
   try {
     const post = await db.blogPost.update({ where: { id }, data: { published }, select: { slug: true } });
     refresh();

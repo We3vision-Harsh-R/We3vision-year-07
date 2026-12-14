@@ -43,8 +43,14 @@ export function PolicyView({ version, updated, tags, variants }: Props) {
   const v = variants.find((x) => x.code === lang) ?? variants[0];
   const { ui, sections } = v;
   const q = query.trim();
-  const shown = useMemo(() => (q ? sections.filter((s) => flat(s).includes(q.toLowerCase())) : sections), [q, sections]);
-  const index = (id: string) => sections.findIndex((s) => s.id === id) + 1;
+  // the lower-case text of every section is made once per language, not again on every key press
+  const texts = useMemo(() => sections.map(flat), [sections]);
+  const shown = useMemo(() => {
+    const ql = q.toLowerCase();
+    return q ? sections.filter((_, i) => texts[i].includes(ql)) : sections;
+  }, [q, sections, texts]);
+  const order = useMemo(() => new Map(sections.map((s, i) => [s.id, i + 1])), [sections]);
+  const index = (id: string) => order.get(id) ?? 0;
 
   return (
     <article className="pvp">
@@ -68,7 +74,7 @@ export function PolicyView({ version, updated, tags, variants }: Props) {
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ui.placeholder} aria-label={ui.searchAria} />
+          <input type="search" maxLength={100} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ui.placeholder} aria-label={ui.searchAria} />
           {q && (
             <button type="button" onClick={() => setQuery("")} aria-label={ui.clear}>
               {ui.clear}

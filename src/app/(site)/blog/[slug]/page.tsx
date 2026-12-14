@@ -32,12 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
-  const post = await getBlogEntry((await params).slug);
+  // the article, the settings and the list of articles are read at the same time (not one after the other)
+  const [post, site, all] = await Promise.all([getBlogEntry((await params).slug), getSiteSettings(), getBlogEntries().catch(() => [])]);
   if (!post) notFound();
-  const site = await getSiteSettings();
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
   // related articles: the same topic first, then the newest others (three at most)
-  const all = await getBlogEntries().catch(() => []);
   const same = all.filter((p) => p.category === post.category);
   const at = same.findIndex((p) => p.slug === post.slug);
   const near = same.length > 4 && at >= 0 ? [1, 2, 3].map((k) => same[(at + k) % same.length]) : same.filter((p) => p.slug !== post.slug);

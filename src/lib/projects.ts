@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { db, hasDb } from "@/lib/db";
 
 // The portfolio projects of the admin panel (Projects). Read rules like the pages: without a database nothing is returned (the sections then
@@ -26,15 +27,21 @@ const toView = (r: Row): ProjectView => ({ id: r.id, slug: r.slug, title: r.titl
 export const isPlaceholderProject = (p: Pick<ProjectView, "title" | "summary">) => /^a short description of the project/i.test(p.summary.trim()) || /^project\s*\d+$/i.test(p.title.trim());
 
 /** The published projects in the order of the admin panel (every group; the sections pick their own). */
-export async function getProjects(): Promise<ProjectView[]> {
+// only the columns of ProjectView are read (not sortOrder, published, the dates)
+const VIEW = { id: true, slug: true, title: true, category: true, summary: true, content: true, cover: true, images: true, group: true } as const;
+
+// cache(): one read per request even when several sections of a page ask for the projects
+export const getProjects = cache(readProjects);
+async function readProjects(): Promise<ProjectView[]> {
   if (!hasDb) return [];
-  const rows = await db.project.findMany({ where: { published: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] });
+  const rows = await db.project.findMany({ where: { published: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: VIEW });
   return rows.map(toView).filter((p) => !isPlaceholderProject(p));
 }
 
-export async function getProjectBySlug(slug: string): Promise<ProjectView | null> {
+export const getProjectBySlug = cache(readProjectBySlug);
+async function readProjectBySlug(slug: string): Promise<ProjectView | null> {
   if (!hasDb) return null;
-  const row = await db.project.findFirst({ where: { slug, published: true } });
+  const row = await db.project.findFirst({ where: { slug, published: true }, select: VIEW });
   const view = row ? toView(row) : null;
   return view && !isPlaceholderProject(view) ? view : null;
 }

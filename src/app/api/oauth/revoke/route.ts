@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const OPTIONS = preflight;
 
 export async function POST(request: Request) {
-  if (hasDb && rateLimit(`oauth-revoke:${ipOf(request)}`, 30, 10 * 60_000)) {
+  if (hasDb && Number(request.headers.get("content-length") ?? 0) <= 10_000 && rateLimit(`oauth-revoke:${ipOf(request)}`, 30, 10 * 60_000)) {
     try {
       const type = request.headers.get("content-type") ?? "";
       const token = type.includes("json") ? String(((await request.json()) as { token?: unknown }).token ?? "") : (new URLSearchParams(await request.text()).get("token") ?? "");

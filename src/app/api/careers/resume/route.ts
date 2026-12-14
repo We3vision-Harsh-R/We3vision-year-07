@@ -18,6 +18,8 @@ function kind(b: Uint8Array): { mime: string; ext: string } | null {
 export async function POST(req: Request) {
   if (!hasDb) return Response.json({ error: "Uploading is not available right now." }, { status: 503 });
   if (!rateLimit(`resume:${await clientIp()}`, 6, 60 * 60_000)) return Response.json({ error: "Too many uploads. Please try again later." }, { status: 429 });
+  // a body far bigger than the limit is refused before it is read (64 KB extra for the form fields around the file)
+  if (Number(req.headers.get("content-length") ?? 0) > MAX + 64 * 1024) return Response.json({ error: "The file is too big (5 MB at most)." }, { status: 413 });
   try {
     const form = await req.formData();
     const file = form.get("file");

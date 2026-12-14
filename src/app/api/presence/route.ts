@@ -12,9 +12,12 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "ip";
   if (!rateLimit(`presence:${ip}`, 900, 60_000)) return Response.json({ ok: false }, { status: 429, headers: NO_STORE });
+  // a cursor report is a few hundred bytes: a big body is refused before it is read
+  if (Number(req.headers.get("content-length") ?? 0) > 8 * 1024) return Response.json({ ok: false }, { status: 413, headers: NO_STORE });
   let b: Record<string, unknown>;
   try {
     b = await req.json();
+    if (typeof b !== "object" || b === null) throw new Error("not an object");
   } catch {
     return Response.json({ ok: false }, { status: 400, headers: NO_STORE });
   }

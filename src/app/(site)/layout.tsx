@@ -17,7 +17,6 @@ import { LateExtras } from "@/components/site/late-extras";
 import { LogoMark } from "@/components/site/logo-mark";
 import { SiteScrollbar } from "@/components/site/site-scrollbar";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { HomeGlide } from "@/components/site/home/home-glide";
 import { GtaLoading, GTA_LOAD_BOOT } from "@/components/site/gta-loading";
 import { GTA_ON } from "@/lib/gta";
 import { getSiteSettings } from "@/lib/cms/queries";
@@ -25,7 +24,7 @@ import { getPresenceConfig } from "@/lib/presence-server";
 import { RootShell, baseMetadata } from "@/lib/root-shell";
 
 // ROOT LAYOUT of the laptop website (see src/lib/root-shell.tsx): the only one that loads globals.css and the desktop scenes.
-// LateExtras (cursor, colour picker, pause of off-screen figures) is loaded after the first paint (optimize branch).
+// LateExtras (cursor, colour picker, pause of off-screen figures, the gliding card rows of small screens) is loaded after the first paint (optimize branch).
 export const metadata = baseMetadata;
 
 // the colour picker is switched off in Admin > Settings: a colour a visitor saved earlier is not put on the page before the first paint
@@ -44,7 +43,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <SmoothScroll />
-        <HomeGlide />
         <SiteScrollbar />
         <LateExtras picker={picker} />
         <Background />
