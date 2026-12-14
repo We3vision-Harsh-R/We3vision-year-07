@@ -118,7 +118,7 @@ const after = (): Section[] => [
     id: "cookies",
     title: "Cookies",
     paras: [
-      "Our website uses the cookies that it needs to work (for example to remember your choices). Where the law needs your consent for other cookies, we ask first and you can change your mind at any time in your browser. We do not use cookies to sell data.",
+      "Our website uses the cookies that it needs to work (for example to remember your choices). Where the law needs your consent for other cookies, we ask first and you can change your mind at any time in your browser. We do not use cookies to sell data. If we count visits with Google Analytics, its cookies start only after you accept them, and declining changes nothing else.",
     ],
   },
   {

@@ -23,6 +23,7 @@ import { getSiteSettings } from "@/lib/cms/queries";
 import { getPresenceConfig } from "@/lib/presence-server";
 import { LITE_BOOT } from "@/lib/lite";
 import { SERVICE_GROUPS } from "@/lib/site-menu";
+import { Tracking } from "@/components/site/tracking";
 import { RootShell, baseMetadata } from "@/lib/root-shell";
 
 // ROOT LAYOUT of the laptop website (see src/lib/root-shell.tsx): the only one that loads globals.css and the desktop scenes.
@@ -58,6 +59,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           mega={{ nav: site.nav, menus: site.menus, title: site.megaTitle, text: site.megaText, cta: site.megaCta, ctaHref: site.megaCtaHref, badges: site.badges, social: site.social }}
         />
       </div>
+      <Tracking />
     </RootShell>
   );
 }

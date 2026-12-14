@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useEffect, useActionState, useState } from "react";
+import { track } from "@/lib/track";
 import { submitLead, type LeadState } from "@/actions/leads";
 import { limitPhone } from "@/lib/contact-validation";
 
@@ -19,6 +20,7 @@ export function PaperForm({ label }: { label?: string }) {
 
 function Sheet({ label, again }: { label?: string; again: () => void }) {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
+  useEffect(() => { if (state.status === "success") track("generate_lead"); }, [state.status]);
   const [v, setV] = useState({ name: "", email: "", phone: "", message: "" }); // kept in state: a form action empties an uncontrolled form after an error
   const sent = state.status === "success";
   return (

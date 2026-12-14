@@ -10,7 +10,7 @@ import { wantsMarkdown } from "@/lib/markdown";
 //    browser does not change; the /m/ address itself redirects to the clean one). Everything else is untouched. See src/lib/device.ts and brain/03-architecture.md.
 // Security headers on every page answer. The CSP is wide enough for what the site loads (Next inline scripts, 3D blob workers, images/video, the
 // chat and AI endpoints on this origin) but closes plugins, <base> tricks, foreign forms and framing. next.config.ts adds its own (the browser applies both).
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'") + " blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: wss: blob: data:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'") + (process.env.NEXT_PUBLIC_GA_ID ? " https://www.googletagmanager.com" : "") + " blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: wss: blob: data:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 const HEADERS: Record<string, string> = {
   "Content-Security-Policy": CSP,
   "X-Content-Type-Options": "nosniff",

@@ -5,6 +5,7 @@ import "@/styles/contact-flow.css";
 
 import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
+import { track } from "@/lib/track";
 import { submitLead, type LeadState } from "@/actions/leads";
 import { leadProblems, type LeadProblems } from "@/lib/contact-validation";
 import { GlowEdge } from "./glow-edge";
@@ -64,10 +65,15 @@ const briefName = (n: string) => {
   return w.length > 18 ? `${w.slice(0, 18)}…` : w;
 };
 
+const COUNTRIES = ["United States", "United Kingdom", "Canada", "Australia", "Germany", "New Zealand", "France", "United Arab Emirates", "Singapore", "India", "Other"];
+// no "$" here: the message rule of the form refuses it
+const BUDGETS = ["Under USD 5,000", "USD 5,000 to 15,000", "USD 15,000 to 50,000", "Over USD 50,000", "Not sure yet"];
+
 export function ContactFlow({ buttonLabel }: Props) {
   // the fields get the iPhone look on every page except the Home page (it keeps its own look)
   const ios = usePathname() === "/" ? "" : " ios-in";
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
+  useEffect(() => { if (state.status === "success") track("generate_lead"); }, [state.status]);
   const [step, setStep] = useState(0);
   const [needs, setNeeds] = useState<string[]>([]);
   const [when, setWhen] = useState("");
@@ -75,6 +81,8 @@ export function ContactFlow({ buttonLabel }: Props) {
   const [size, setSize] = useState(1);
   const [sized, setSized] = useState(false);
   const [name, setName] = useState("");
+  const [country, setCountry] = useState("");
+  const [budget, setBudget] = useState("");
   const [errs, setErrs] = useState<LeadProblems>({});
 
   // the sketch canvas can put a first message into the form ("Send to our artist")
@@ -97,6 +105,8 @@ export function ContactFlow({ buttonLabel }: Props) {
     needs.length ? `Interested in: ${needs.join(", ")}.` : "",
     when ? `Start: ${when}.` : "",
     sized ? `Size: ${SIZES[size].name}.` : "",
+    country ? `Country: ${country}.` : "",
+    budget ? `Budget: ${budget}.` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -246,8 +256,22 @@ export function ContactFlow({ buttonLabel }: Props) {
               </label>
               <label className="cf-fld cf-wide">
                 <span className="cf-lab">Phone (optional)</span>
-                <input name="phone" type="tel" inputMode="tel" maxLength={20} autoComplete="tel" aria-invalid={errs.phone ? true : undefined} aria-describedby={errs.phone ? "cf-phone-err" : undefined} onChange={() => setErrs((x) => ({ ...x, phone: undefined }))} className={`cf-in${ios}${errs.phone ? " cfx-bad" : ""}`} placeholder="+91 …" />
+                <input name="phone" type="tel" inputMode="tel" maxLength={20} autoComplete="tel" aria-invalid={errs.phone ? true : undefined} aria-describedby={errs.phone ? "cf-phone-err" : undefined} onChange={() => setErrs((x) => ({ ...x, phone: undefined }))} className={`cf-in${ios}${errs.phone ? " cfx-bad" : ""}`} placeholder="+1, +44, +91 …" />
                 {errs.phone && <em id="cf-phone-err" role="alert" className="cfx-err">{errs.phone}</em>}
+              </label>
+              <label className="cf-fld">
+                <span className="cf-lab">Country (optional)</span>
+                <select value={country} onChange={(e) => setCountry(e.target.value)} autoComplete="country-name" className={`cf-in${ios}`}>
+                  <option value="">Choose</option>
+                  {COUNTRIES.map((x) => <option key={x}>{x}</option>)}
+                </select>
+              </label>
+              <label className="cf-fld">
+                <span className="cf-lab">Budget (optional)</span>
+                <select value={budget} onChange={(e) => setBudget(e.target.value)} className={`cf-in${ios}`}>
+                  <option value="">Choose</option>
+                  {BUDGETS.map((x) => <option key={x}>{x}</option>)}
+                </select>
               </label>
               <label className="cf-fld cf-wide">
                 <span className="cf-lab">Message (optional)</span>

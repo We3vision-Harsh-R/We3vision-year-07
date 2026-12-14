@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useRef, useState, type FormEvent } from "react";
+import { useEffect, useActionState, useRef, useState, type FormEvent } from "react";
+import { track } from "@/lib/track";
 import { GlassSelect } from "@/components/site/glass-select";
 import { GlimmerArt } from "@/components/site/glimmer-art";
 import { submitLead, type LeadState } from "@/actions/leads";
@@ -26,6 +27,7 @@ function PickOne({ name, opts, label }: { name: string; opts: string[]; label: s
 
 export function HomeContact({ topic, courses = [], ticked = [] }: { topic?: Topic; courses?: string[]; ticked?: string[] } = {}) {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
+  useEffect(() => { if (state.status === "success") track("generate_lead"); }, [state.status]);
   const [v, setV] = useState<LeadValues>({ name: "", email: "", phone: "", message: "" });
   const [seen, setSeen] = useState<Partial<Record<Key, boolean>>>({});
   const ref = useRef<HTMLFormElement>(null);

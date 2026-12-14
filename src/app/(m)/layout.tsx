@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./mobile.css";
 import "./ux-fixes.css";
 import "./ux-auto.css";
+import { Tracking } from "@/components/site/tracking";
 import { RootShell, baseMetadata } from "@/lib/root-shell";
 import { fontVars } from "./fonts";
 
@@ -24,6 +25,7 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
   return (
     <RootShell htmlClass={fontVars} boot={DESKTOP_GUARD}>
       <div className="m-root">{children}</div>
+      <Tracking />
     </RootShell>
   );
 }

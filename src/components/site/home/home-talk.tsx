@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { track } from "@/lib/track";
 import { submitLead, type LeadState } from "@/actions/leads";
 import { SmartLink } from "@/components/site/smart-link";
 import { leadProblems, limitPhone, type LeadProblems, type LeadValues } from "@/lib/contact-validation";
@@ -32,6 +33,7 @@ const IcPhone = () => (
 
 export function HomeTalk({ lines }: { lines: string[] }) {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
+  useEffect(() => { if (state.status === "success") track("generate_lead"); }, [state.status]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");

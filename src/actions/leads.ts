@@ -31,7 +31,10 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   // the Contact page topics (project / partner / internship and job / industry training): the topic and its extra answers go at the top of the message
   const topic = typeof formData.get("topic") === "string" ? String(formData.get("topic")) : "";
   const header = topicHeader(topic, (k) => formData.getAll(`d_${k}`).filter((x): x is string => typeof x === "string"));
-  const body = input.message.trim();
+  // the page the visit started on (components/site/tracking.tsx): only a plain path of this site is kept
+  const landing = str("landing", 120);
+  const from = /^\/[A-Za-z0-9/_-]*$/.test(landing) ? `Landing page: ${landing}` : "";
+  const body = [from, input.message.trim()].filter(Boolean).join("\n");
   const message = header ? `${header}
 
 ${body.slice(0, 2000 - header.length - 2)}` : body.slice(0, 2000);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type CSSProperties } from "react";
+import { track } from "@/lib/track";
 import { submitLead, type LeadState } from "@/actions/leads";
 import { limitPhone } from "@/lib/contact-validation";
 import { useCalm } from "../../../app/use-calm";
@@ -155,6 +156,7 @@ export function Ask({ items }: { items: { name: string; description: string }[] 
 /** the contact as a prompt box: write what you want, the name and e-mail slide in when you start; it sends the same lead as the other forms */
 export function Prompt({ label }: { label?: string }) {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
+  useEffect(() => { if (state.status === "success") track("generate_lead"); }, [state.status]);
   const [open, setOpen] = useState(false);
   const [v, setV] = useState({ name: "", email: "", phone: "", message: "" }); // kept in state: a form action empties an uncontrolled form after an error
   if (state.status === "success") {

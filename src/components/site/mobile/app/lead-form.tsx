@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useRef, useState, type FormEvent } from "react";
+import { useEffect, useActionState, useRef, useState, type FormEvent } from "react";
+import { track } from "@/lib/track";
 import { submitLead, type LeadState } from "@/actions/leads";
 import { leadProblems, limitPhone, type LeadProblems, type LeadValues } from "@/lib/contact-validation";
 import type { Topic } from "@/lib/contact-topics";
@@ -15,6 +16,7 @@ const ORDER: Key[] = ["name", "email", "phone", "message"];
  */
 export function LeadForm({ buttonLabel = "Send a Message", topic, courses = [], ticked = [] }: { buttonLabel?: string; topic?: Topic; courses?: string[]; ticked?: string[] }) {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
+  useEffect(() => { if (state.status === "success") track("generate_lead"); }, [state.status]);
   const [v, setV] = useState<LeadValues>({ name: "", email: "", phone: "", message: "" });
   const [seen, setSeen] = useState<Partial<Record<Key, boolean>>>({});
   const ref = useRef<HTMLFormElement>(null);

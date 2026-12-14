@@ -3746,3 +3746,11 @@ html:has(.ads) .sb-track {
   }
 }
 
+
+/* gac: the analytics consent question (components/site/tracking.tsx); only shown when NEXT_PUBLIC_GA_ID is set */
+.gac-box { position: fixed; left: 24px; bottom: 24px; z-index: 90; width: min(380px, calc(100vw - 48px)); padding: 18px; border-radius: 18px; background: #14101f; color: #fff; box-shadow: 0 18px 50px rgb(0 0 0 / 0.3); }
+.gac-text { font-size: 16px; line-height: 1.5; }
+.gac-text a { text-decoration: underline; }
+.gac-row { display: flex; gap: 10px; margin-top: 14px; }
+.gac-btn { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.35); font-size: 15px; font-weight: 600; cursor: pointer; }
+.gac-yes { border-color: transparent; background: hsl(calc(var(--th) + 265) calc(80% * var(--ts)) 55%); }

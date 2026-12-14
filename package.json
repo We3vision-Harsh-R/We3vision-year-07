@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev -p 1010",
     "build": "next build --webpack",
+    "seo:check": "node tools/seo-audit.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
