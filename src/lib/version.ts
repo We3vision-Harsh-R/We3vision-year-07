@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 232,
+    date: "2026-12-15",
+    title: "Page text readable by every search and AI crawler",
+    notes: ["The text of every section is now part of the main page as the server sends it, so crawlers without JavaScript and the Markdown copy read the whole page.", "Old menu addresses, the sitemap, share language of the country pages and five long descriptions were tidied."],
+  },
+  {
     v: 231,
     date: "2026-12-15",
     title: "Two-step login for the admin panel",
