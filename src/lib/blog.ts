@@ -3,6 +3,7 @@ import { cache } from "react";
 import { db, hasDb } from "@/lib/db";
 import { POSTS } from "@/lib/blog-posts";
 import { SERIES } from "@/lib/blog-series";
+import MERGED from "@/lib/blog-merged.json"; // copies of an article that now redirect to the first one (next.config.ts)
 import BLOG_TILES from "@/lib/blog-tiles.json"; // the box shape of every article (landscape / square / portrait / tall): the covers are drawn for it by tools/make-blog-covers.mjs
 import { dateLabel, tileOf, type BlogEntry, type FaqItem, parseContent } from "@/lib/blog-shared";
 
@@ -106,7 +107,7 @@ async function readBlogEntries(): Promise<BlogEntry[]> {
     db.blogPost.findMany({ where: { published: false }, select: { slug: true } }),
   ]);
   const taken = new Set([...rows.map((r) => r.slug), ...hidden.map((r) => r.slug)]);
-  return [...rows.map(rowToEntry), ...seriesEntries().filter((s) => !taken.has(s.slug))];
+  return [...rows.filter((r) => !(r.slug in MERGED)).map(rowToEntry), ...seriesEntries().filter((s) => !taken.has(s.slug))];
 }
 
 export const getBlogEntry = cache(readBlogEntry);

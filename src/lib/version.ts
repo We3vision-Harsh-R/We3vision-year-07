@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 234,
+    date: "2026-12-15",
+    title: "Repeated blog article merged",
+    notes: ["The four copies of the 6-month college internship article now redirect to the first one and are no longer listed."],
+  },
+  {
     v: 233,
     date: "2026-12-15",
     title: "Country pages, privacy updates and better enquiries",

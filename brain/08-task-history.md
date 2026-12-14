@@ -553,3 +553,6 @@ leaf-pattern hero backgrounds · human guide on About · panda on Home services 
 
 ## 2026-12-15 v233: SEO plan modules 2-11 (pushed with the owner's yes)
 Country data files (src/lib/cms/content/countries), hreflang only between country pages, NZ privacy page, Service schema, one buying guide, country/budget/landing page on enquiries, GA4 behind consent (NEXT_PUBLIC_GA_ID), npm run seo:check (also in CI), documents in seo/. Deploy steps: seo/DEPLOY.md. Waiting on the owner: seo/OPEN-QUESTIONS.md.
+
+## 2026-12-15 v234: 4 copies of the 6-month internship article redirect (301) to the first
+List: src/lib/blog-merged.json (next.config redirects + lib/blog.ts hides them). Database rows are untouched; remove the line to bring one back.
