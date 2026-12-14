@@ -19,3 +19,8 @@ jobs:
       - run: npx eslint src
       - run: npm run build
       - run: node tools/perf-budget.mjs
+      - name: SEO check (titles, canonicals, links, hreflang)
+        run: |
+          npx next start -p 1010 &
+          npx --yes wait-on@8 http://localhost:1010/sitemap.xml
+          node tools/seo-audit.mjs http://localhost:1010
