@@ -139,6 +139,7 @@ function Model({ cards }: { cards: TechData["services"]["cards"] }) {
           </li>
         ))}
       </ul>
+      {cards.map((x, n) => n !== i && <div key={x.title} hidden><h3>{oneLine(x.title)}</h3><p>{x.description}</p></div>)}
       <div className="hl-entry" key={i}>
         <p className="hl-entry-top"><span>collection</span> <b>{name}</b></p>
         <h3>{oneLine(c.title)}</h3>
@@ -157,7 +158,6 @@ function Pipeline({ process }: { process: NonNullable<TechData["process"]> }) {
     const t = setInterval(() => setI((x) => (x + 1) % process.items.length), 3000);
     return () => clearInterval(t);
   }, [auto, process.items.length]);
-  const it = process.items[i];
   return (
     <div className="hl-pipe" onMouseEnter={() => setAuto(false)} onMouseLeave={() => setAuto(true)}>
       <div className="hl-pipe-line">
@@ -169,11 +169,13 @@ function Pipeline({ process }: { process: NonNullable<TechData["process"]> }) {
         <b className="hl-pipe-fill" style={{ "--f": i / Math.max(1, process.items.length - 1) } as React.CSSProperties} />
         <em style={{ "--f": i / Math.max(1, process.items.length - 1) } as React.CSSProperties} />
       </div>
-      <div className="hl-pipe-card" key={i}>
-        <h4>{it.title}</h4>
-        <p>{it.text}</p>
-        {it.points.length > 0 && <ul>{it.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-      </div>
+      {process.items.map((it, n) => (
+        <div className="hl-pipe-card" key={it.title} hidden={n !== i}>
+          <h4>{it.title}</h4>
+          <p>{it.text}</p>
+          {it.points.length > 0 && <ul>{it.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -181,7 +183,6 @@ function Pipeline({ process }: { process: NonNullable<TechData["process"]> }) {
 function Hub({ why }: { why: TechData["why"] }) {
   const [i, setI] = useState(0);
   const n = why.items.length;
-  const cur = why.items[i];
   const [paused, setPaused] = useState(false);
   // moves on by itself every 2.5 seconds; stops while the pointer is on it
   useEffect(() => {
@@ -210,8 +211,12 @@ function Hub({ why }: { why: TechData["why"] }) {
       </div>
       <div className="hl-hub-text" key={i}>
         <p className="hl-kicker">benefit {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</p>
-        <h3>{cur.title}</h3>
-        <p>{cur.description}</p>
+        {why.items.map((w, k) => (
+          <div key={w.title} hidden={k !== i}>
+            <h3>{w.title}</h3>
+            <p>{w.description}</p>
+          </div>
+        ))}
         <ul>{why.items.map((w, k) => <li key={w.title}><button type="button" className={k === i ? "is-on" : ""} onClick={() => setI(k)}>{w.title}</button></li>)}</ul>
       </div>
     </div>
@@ -229,7 +234,7 @@ function Table({ ind }: { ind: NonNullable<TechData["industries"]> }) {
         {rows.map((r) => (
           <div key={r.name} className={`hl-row ${open === r.n ? "is-on" : ""}`}>
             <button type="button" onClick={() => setOpen(open === r.n ? -1 : r.n)}><i>{String(r.n + 1).padStart(2, "0")}</i><b>{r.name}</b><u>{open === r.n ? "−" : "+"}</u></button>
-            {open === r.n && <p>{r.description}</p>}
+            <p hidden={open !== r.n}>{r.description}</p>
           </div>
         ))}
         {rows.length === 0 && <p className="hl-empty">No rows match.</p>}
@@ -252,7 +257,7 @@ function Console({ faq }: { faq: TechData["faq"] }) {
     <div className="hl-gql">
       <ul>
         {faq.map((f, n) => (
-          <li key={f.question}><button type="button" className={n === i ? "is-on" : ""} onClick={() => pick(n)}><code>faq[{n}]</code>{f.question}</button></li>
+          <li key={f.question}><button type="button" className={n === i ? "is-on" : ""} onClick={() => pick(n)}><code>faq[{n}]</code>{f.question}</button><p hidden>{f.answer}</p></li>
         ))}
       </ul>
       <div className="hl-gql-out">
@@ -283,8 +288,7 @@ export function HeadlessPage({ d }: { d: TechData }) {
     <div className="hl tpin" ref={setOuter} style={stageStyle}>
       <div className="tpin-in" ref={setInner}>
         <AppWindow p="hl" title="cms-studio" tabs={tabs.map((t) => "/" + t.label)} index={stageIndex} onPick={stageGoto}>
-          {cur === "overview" && (
-            <div className="hl-pn hl-ov">
+          <div hidden={cur !== "overview"}><div className="hl-pn hl-ov">
               <p className="hl-chip">{d.hero.chip}</p>
               <h1>{d.hero.heading}</h1>
               <p className="hl-ov-t">{d.hero.text}</p>
@@ -297,25 +301,20 @@ export function HeadlessPage({ d }: { d: TechData }) {
                   <p key={n} className={n === 0 ? "hl-big" : "hl-small"}>{p.map((x, k) => (x.em ? <mark key={k}>{x.text}</mark> : <span key={k}>{x.text}</span>))}</p>
                 ))}
               </div>
-            </div>
-          )}
-          {cur === "studio" && (<div className="hl-pn"><p className="hl-kicker">/studio</p><h2>{"Write It Once, Show It Everywhere"}</h2><Studio /></div>)}
-          {cur === "model" && (<div className="hl-pn"><p className="hl-kicker">/content-model</p><h2>{d.services.heading}</h2><p className="hl-lead">{d.services.intro}</p><Model cards={d.services.cards} /></div>)}
-          {cur === "pipe" && d.process && (<div className="hl-pn"><p className="hl-kicker">/request-lifecycle</p><h2>{d.process.heading}</h2><p className="hl-lead">{d.process.intro}</p><Pipeline process={d.process} /></div>)}
-          {cur === "routes" && (
-            <div className="hl-pn"><p className="hl-kicker">/routes</p><h2>{d.tools.heading}</h2>
+            </div></div>
+          <div hidden={cur !== "studio"}><div className="hl-pn"><p className="hl-kicker">/studio</p><h2>{"Write It Once, Show It Everywhere"}</h2><Studio /></div></div>
+          <div hidden={cur !== "model"}><div className="hl-pn"><p className="hl-kicker">/content-model</p><h2>{d.services.heading}</h2><p className="hl-lead">{d.services.intro}</p><Model cards={d.services.cards} /></div></div>
+          {d.process && <div hidden={cur !== "pipe"}><div className="hl-pn"><p className="hl-kicker">/request-lifecycle</p><h2>{d.process.heading}</h2><p className="hl-lead">{d.process.intro}</p><Pipeline process={d.process} /></div></div>}
+          <div hidden={cur !== "routes"}><div className="hl-pn"><p className="hl-kicker">/routes</p><h2>{d.tools.heading}</h2>
               <div className="hl-routes">{d.tools.items.map((t, n) => (<div key={t} style={{ "--i": n } as React.CSSProperties}><b>GET</b><span>/{t.toLowerCase().replace(/[^a-z0-9]+/g, "-")}</span><em>200</em></div>))}</div>
-            </div>
-          )}
-          {cur === "benefits" && (<div className="hl-pn"><p className="hl-kicker">/benefits</p><h2>{d.why.heading}</h2><Hub why={d.why} /></div>)}
-          {cur === "ind" && d.industries && (<div className="hl-pn"><p className="hl-kicker">/industries</p><h2>{d.industries.heading}</h2><p className="hl-lead">{d.industries.intro}</p><Table ind={d.industries} /></div>)}
-          {cur === "faq" && (<div className="hl-pn"><p className="hl-kicker">/graphql</p><h2>{"Questions We Often Hear"}</h2><Console faq={d.faq} /></div>)}
-          {cur === "refs" && (
-            <div className="hl-pn hl-rel"><p className="hl-kicker">/references</p>
+            </div></div>
+          <div hidden={cur !== "benefits"}><div className="hl-pn"><p className="hl-kicker">/benefits</p><h2>{d.why.heading}</h2><Hub why={d.why} /></div></div>
+          {d.industries && <div hidden={cur !== "ind"}><div className="hl-pn"><p className="hl-kicker">/industries</p><h2>{d.industries.heading}</h2><p className="hl-lead">{d.industries.intro}</p><Table ind={d.industries} /></div></div>}
+          <div hidden={cur !== "faq"}><div className="hl-pn"><p className="hl-kicker">/graphql</p><h2>{"Questions We Often Hear"}</h2><Console faq={d.faq} /></div></div>
+          <div hidden={cur !== "refs"}><div className="hl-pn hl-rel"><p className="hl-kicker">/references</p>
               <div>{d.related.map((r) => (<SmartLink key={r.href} href={r.href} className="hl-ref"><small>reference →</small><b>{oneLine(r.title)}</b><span>{r.description}</span></SmartLink>))}</div>
               <AskAi d={d} />
-            </div>
-          )}
+            </div></div>
         </AppWindow>
       </div>
     </div>

@@ -3754,3 +3754,6 @@ html:has(.ads) .sb-track {
 .gac-row { display: flex; gap: 10px; margin-top: 14px; }
 .gac-btn { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.35); font-size: 15px; font-weight: 600; cursor: pointer; }
 .gac-yes { border-color: transparent; background: hsl(calc(var(--th) + 265) calc(80% * var(--ts)) 55%); }
+
+/* tpin: a tab or answer that is closed stays in the page for search engines and screen readers to find when opened; it must not show */
+.tpin [hidden] { display: none !important; }

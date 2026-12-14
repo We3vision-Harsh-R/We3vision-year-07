@@ -510,8 +510,8 @@
 .sxo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .sxo-card { padding: 18px 22px 18px; border: 1px solid var(--m-line); border-radius: 20px; background: var(--m-card); opacity: 0; animation: mkt-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(var(--i) * 100ms + 80ms); transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
 .sxo-card:hover { transform: translateY(-4px); border-color: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.5); box-shadow: 0 0 26px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.14); }
-.sxo-card h4 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 1.0625rem; font-weight: 600; }
-.sxo-card h4 b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.2); color: var(--m-a); font-size: 0.875rem; }
+.sxo-card :is(h4, .tw-h4) { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 1.0625rem; font-weight: 600; }
+.sxo-card :is(h4, .tw-h4) b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.2); color: var(--m-a); font-size: 0.875rem; }
 .sxo-card ul { margin: 0; padding: 0; list-style: none; }
 .sxo-card li { position: relative; padding: 4px 0 4px 24px; font-size: 1rem; line-height: 1.4; }
 .sxo-card li::before { position: absolute; left: 0; top: 5px; font-weight: 600; color: var(--m-a); }

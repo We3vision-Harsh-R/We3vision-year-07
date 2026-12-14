@@ -139,7 +139,7 @@ export function ShopifyPage({ d }: { d: TechData }) {
               <div className="shp-two">
                 {steps.length > 0 ? (
                   <div className="shp-card">
-                    <div className="shp-chead"><h3>Setup guide</h3><span>{done.size} of {steps.length} tasks complete</span></div>
+                    <div className="shp-chead"><p className="tw-h3">Setup guide</p><span>{done.size} of {steps.length} tasks complete</span></div>
                     <div className="shp-meter"><i style={{ width: `${steps.length ? (done.size / steps.length) * 100 : 0}%` }} /></div>
                     <ul className="shp-guide">
                       {steps.map((s, n) => (
@@ -155,20 +155,20 @@ export function ShopifyPage({ d }: { d: TechData }) {
                   </div>
                   ) : (
                 <div className="shp-card">
-                  <div className="shp-chead"><h3>Today</h3><span>Demo store</span></div>
+                  <div className="shp-chead"><p className="tw-h3">Today</p><span>Demo store</span></div>
                   <div className="shp-today"><div><p>Total sales</p><b className="shp-count shp-usd" style={{ "--to": sales } as React.CSSProperties} aria-label={`$${sales}`} /></div><div><p>Orders</p><b className="shp-count" style={{ "--to": orders.length } as React.CSSProperties} aria-label={String(orders.length)} /></div></div>
                   <p className="shp-p">Open the theme editor, add a product to the cart and check out: the order shows up in Orders and Analytics.</p>
                   <button type="button" className="shp-btn shp-btn-p" onClick={() => go("store")}>Customize theme</button>
                 </div>
                 )}
                 <div className="shp-card">
-                  <div className="shp-chead"><h3>{d.process ? oneLine(d.process.heading) : "About this store"}</h3></div>
+                  <div className="shp-chead"><p className="tw-h3">{d.process ? oneLine(d.process.heading) : "About this store"}</p></div>
                   {story.map((p, n) => <p key={n} className="shp-p">{p}</p>)}
                 </div>
               </div>
               {d.related.length > 0 && (
                 <div className="shp-card">
-                  <div className="shp-chead"><h3>More ways to grow</h3></div>
+                  <div className="shp-chead"><p className="tw-h3">More ways to grow</p></div>
                   <ul className="shp-rel">{d.related.map((r) => <li key={r.href}><SmartLink href={r.href}>{oneLine(r.title)}</SmartLink><span>{r.description}</span></li>)}</ul>
                 </div>
               )}
@@ -246,7 +246,7 @@ export function ShopifyPage({ d }: { d: TechData }) {
                 <div className="shp-card"><p>Average order</p><b className="shp-count shp-usd" style={{ "--to": orders.length ? Math.round(sales / orders.length) : 0 } as React.CSSProperties} aria-label="average order" /></div>
               </div>
               <div className="shp-card">
-                <div className="shp-chead"><h3>Sold by product</h3></div>
+                <div className="shp-chead"><p className="tw-h3">Sold by product</p></div>
                 <div className="shp-bars">
                   {perGood.map((g) => <div key={g.id}><i style={{ height: `${(g.n / maxN) * 100}%` }} /><b>{g.n}</b><span>{g.name}</span></div>)}
                 </div>
@@ -258,7 +258,7 @@ export function ShopifyPage({ d }: { d: TechData }) {
               <h2 className="shp-h">Online Store <span>Customize theme</span></h2>
               <div className="shp-editor">
                 <div className="shp-side">
-                  <h4>Sections</h4>
+                  <p className="tw-h4">Sections</p>
                   <ul>
                     {order.map((s, i) => (
                       <li key={s} className={hidden.has(s) ? "is-off" : ""}>
@@ -269,7 +269,7 @@ export function ShopifyPage({ d }: { d: TechData }) {
                       </li>
                     ))}
                   </ul>
-                  <h4>Theme settings</h4>
+                  <p className="tw-h4">Theme settings</p>
                   <div className="shp-set">Accent colour<div>{ACCENTS.map((c) => <button key={c} type="button" aria-label={`Colour ${c}`} className={accent === c ? "is-on" : ""} style={{ background: c }} onClick={() => setAccent(c)} />)}</div></div>
                   <div className="shp-set">Corners<div className="shp-sw"><button type="button" className={round ? "is-on" : ""} onClick={() => setRound(true)}>Round</button><button type="button" className={!round ? "is-on" : ""} onClick={() => setRound(false)}>Square</button></div></div>
                   <div className="shp-set">Products per row<div className="shp-sw"><button type="button" className={cols === 2 ? "is-on" : ""} onClick={() => setCols(2)}>2</button><button type="button" className={cols === 4 ? "is-on" : ""} onClick={() => setCols(4)}>4</button></div></div>
@@ -280,7 +280,7 @@ export function ShopifyPage({ d }: { d: TechData }) {
                   </div>
                   {order.filter((s) => !hidden.has(s)).map((s) => {
                     if (s === "announce") return <div key={s} className="shp-ann">Free shipping on orders over $50</div>;
-                    if (s === "hero") return <div key={s} className="shp-fhero"><h5>Made to last</h5><p>Simple things for every day.</p><i>Shop all</i></div>;
+                    if (s === "hero") return <div key={s} className="shp-fhero"><p className="tw-h5">Made to last</p><p>Simple things for every day.</p><i>Shop all</i></div>;
                     if (s === "grid") return (
                       <div key={s} className="shp-fgrid" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
                         {GOODS.map((g) => (

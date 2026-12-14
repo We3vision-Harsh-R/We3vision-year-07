@@ -242,7 +242,7 @@ function Detail({ chip, heading, intro, items }: P) {
         <div className="vt-dt-list">
           {groups.map(([c, names]) => (
             <div key={c}>
-              <h4>{c}</h4>
+              <p className="tw-h4">{c}</p>
               <ul>
                 {names.map((n) => {
                   const i = ++idx;

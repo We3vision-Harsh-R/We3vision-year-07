@@ -152,7 +152,7 @@ function GitLog({ process }: { process: NonNullable<TechData["process"]> }) {
           <li key={p.title} className={open === n ? "is-on" : ""}>
             <span className="wpp-dot" />
             <button type="button" onClick={() => setOpen(open === n ? -1 : n)}><code>{hash(p.title)}</code><b>{p.title}</b><em>{n === process.items.length - 1 ? "HEAD → main" : ""}</em></button>
-            {open === n && <div><p>{p.text}</p>{p.points.length > 0 && <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>}</div>}
+            <div hidden={open !== n}><p>{p.text}</p>{p.points.length > 0 && <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>}</div>
           </li>
         );
       })}
@@ -166,22 +166,23 @@ function Readme({ d }: { d: TechData }) {
   return (
     <div className="wpp-readme">
       <div className="wpp-rtabs"><button type="button" className={tab === "why" ? "is-on" : ""} onClick={() => setTab("why")}>Description</button><button type="button" className={tab === "faq" ? "is-on" : ""} onClick={() => setTab("faq")}>FAQ</button><span>readme.txt</span></div>
-      {tab === "why" ? (
+      <div hidden={tab !== "why"}>
         <div className="wpp-rbody">
           <h3>{oneLine(d.why.heading)}</h3>
           {d.why.intro && <p className="wpp-rintro">{d.why.intro}</p>}
           <ul>{d.why.items.map((w) => <li key={w.title}><b>{w.title}</b><span>{w.description}</span></li>)}</ul>
         </div>
-      ) : (
+      </div>
+      <div hidden={tab !== "faq"}>
         <div className="wpp-rbody wpp-faq">
           {d.faq.map((f, n) => (
             <div key={f.question} className={open === n ? "is-on" : ""}>
               <button type="button" onClick={() => setOpen(open === n ? -1 : n)}>= {f.question} =</button>
-              {open === n && <p>{f.answer}</p>}
+              <p hidden={open !== n}>{f.answer}</p>
             </div>
           ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -204,8 +205,7 @@ export function PluginPage({ d }: { d: TechData }) {
     <div className="wpp tpin" ref={setOuter} style={stageStyle}>
       <div className="tpin-in" ref={setInner}>
         <AppWindow p="wpp" title="my-custom-plugin · editor" tabs={tabs.map((t) => t.label)} index={stageIndex} onPick={stageGoto}>
-          {cur === "ide" && (
-            <div className="wpp-pn wpp-hero">
+          <div hidden={cur !== "ide"}><div className="wpp-pn wpp-hero">
               <div className="wpp-hero-t">
                 <p className="wpp-chip">{d.hero.chip}</p>
                 <h1>{d.hero.heading}</h1>
@@ -216,31 +216,24 @@ export function PluginPage({ d }: { d: TechData }) {
                 </div>
               </div>
               <Ide />
-            </div>
-          )}
-          {cur === "doc" && (
-            <div className="wpp-pn wpp-doc">
+            </div></div>
+          <div hidden={cur !== "doc"}><div className="wpp-pn wpp-doc">
               <pre>
                 <span className="wpp-c">{"/**\n * Plugin Name: "}</span><span className="wpp-s">{oneLine(d.hero.heading)}</span>
                 <span className="wpp-c">{"\n * Description: "}</span>{story[0]}
                 {story[1] && <><span className="wpp-c">{"\n *\n * "}</span>{story[1]}</>}
                 <span className="wpp-c">{"\n */"}</span>
               </pre>
-            </div>
-          )}
-          {cur === "dir" && (<div className="wpp-pn"><p className="wpp-eyebrow">Plugin directory</p><h2>{d.services.heading}</h2><p className="wpp-sub">{d.services.intro}</p><Directory cards={d.services.cards} /></div>)}
-          {cur === "git" && d.process && (<div className="wpp-pn"><p className="wpp-eyebrow">git log --graph</p><h2>{d.process.heading}</h2><p className="wpp-sub">{d.process.intro}</p><GitLog process={d.process} /></div>)}
-          {cur === "badges" && (
-            <div className="wpp-pn"><p className="wpp-eyebrow">README badges</p><h2>{d.tools.heading}</h2>
+            </div></div>
+          <div hidden={cur !== "dir"}><div className="wpp-pn"><p className="wpp-eyebrow">Plugin directory</p><h2>{d.services.heading}</h2><p className="wpp-sub">{d.services.intro}</p><Directory cards={d.services.cards} /></div></div>
+          {d.process && <div hidden={cur !== "git"}><div className="wpp-pn"><p className="wpp-eyebrow">git log --graph</p><h2>{d.process.heading}</h2><p className="wpp-sub">{d.process.intro}</p><GitLog process={d.process} /></div></div>}
+          <div hidden={cur !== "badges"}><div className="wpp-pn"><p className="wpp-eyebrow">README badges</p><h2>{d.tools.heading}</h2>
               <ul className="wpp-badges">{d.tools.items.map((t, n) => <li key={t}><span>{t}</span><b style={{ background: `hsl(calc(var(--th) + ${300 + n * 17}) calc(55% * var(--ts)) 42%)` }}>in use</b></li>)}</ul>
-            </div>
-          )}
-          {cur === "page" && (<div className="wpp-pn"><p className="wpp-eyebrow">Plugin page</p><h2>{oneLine(d.why.heading)}</h2><Readme d={d} /></div>)}
-          {cur === "rel" && (
-            <div className="wpp-pn"><p className="wpp-eyebrow">Related plugins</p>
+            </div></div>
+          <div hidden={cur !== "page"}><div className="wpp-pn"><p className="wpp-eyebrow">Plugin page</p><h2>{oneLine(d.why.heading)}</h2><Readme d={d} /></div></div>
+          <div hidden={cur !== "rel"}><div className="wpp-pn"><p className="wpp-eyebrow">Related plugins</p>
               <ul className="wpp-rel">{d.related.map((r) => <li key={r.href}><SmartLink href={r.href}><b>{oneLine(r.title)}</b><span>{r.description}</span><em>More Details</em></SmartLink></li>)}</ul>
-            </div>
-          )}
+            </div></div>
         </AppWindow>
       </div>
     </div>

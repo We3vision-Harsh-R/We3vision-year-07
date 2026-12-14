@@ -182,7 +182,7 @@ export function SeoAeoPage({ d }: { d: TechData }) {
             <div className="sxo-cards">
               {SXO_AUDIT_FIELDS.filter(([f]) => f !== "means").map(([f, label], i) => (
                 <div key={f} className={`sxo-card f-${f}`} style={v({ "--i": i })}>
-                  <h4><b>{i + 1}</b>{label}</h4>
+                  <p className="tw-h4"><b>{i + 1}</b>{label}</p>
                   <ul>{(a[f] as string[]).map((x) => <li key={x}>{x}</li>)}</ul>
                 </div>
               ))}

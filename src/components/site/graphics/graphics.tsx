@@ -254,7 +254,7 @@ function Workspace({ d }: { d: TechData }) {
 
         <aside className="gfx-panels" aria-label="Panels">
           <div className="gfx-panel">
-            <h3>Layers</h3>
+            <p className="tw-h3">Layers</p>
             <ul>
               {LAYERS.map(([id, name]) => (
                 <li key={id} className={hidden.has(id) ? "is-off" : ""}>

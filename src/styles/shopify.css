@@ -32,7 +32,7 @@
 .shp-card { background: #fff; border-radius: 14px; padding: 18px 20px; box-shadow: 0 1px 0 #0001; margin-bottom: 16px; }
 .shp-flush { padding: 0; overflow: hidden; }
 .shp-chead { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-.shp-chead h3 { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--tw-dk); }
+.shp-chead :is(h3, .tw-h3) { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--tw-dk); }
 .shp-chead span { font-size: 1rem; color: var(--ss); }
 .shp-p { margin: 0 0 12px; font-size: 1.0625rem; line-height: 1.7; color: var(--tw-ink); }
 .shp-btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -76,13 +76,13 @@
 .shp-thumb { width: 100%; height: 86px; border-radius: 10px; display: grid; place-items: center; font: 700 1.5rem inherit; font-family: inherit; color: #fff9; }
 .shp-modal { position: fixed; inset: 0; z-index: 60; background: #0007; display: grid; place-items: center; }
 .shp-modal > div { width: min(520px, 90vw); background: #fff; border-radius: 16px; padding: 26px; }
-.shp-modal h3 { margin: 0 0 10px; font-size: 1.375rem; color: var(--tw-dk); }
+.shp-modal :is(h3, .tw-h3) { margin: 0 0 10px; font-size: 1.375rem; color: var(--tw-dk); }
 .shp-modal p { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.65; color: var(--tw-ink); }
 .shp-seg { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
 .shp-seg ul { list-style: none; margin: 0; padding: 6px; background: #fff; border-radius: 14px; box-shadow: none; }
 .shp-seg li button { width: 100%; text-align: left; padding: 12px 12px; border-radius: 9px; border: 0; background: none; font: 500 1rem inherit; font-family: inherit; cursor: pointer; color: var(--sk); }
 .shp-seg li button.is-on { background: var(--tw-bg); font-weight: 600; }
-.shp-seg .shp-card h3 { margin: 0 0 10px; font-size: 1.5rem; color: var(--tw-dk); }
+.shp-seg .shp-card :is(h3, .tw-h3) { margin: 0 0 10px; font-size: 1.5rem; color: var(--tw-dk); }
 .shp-eyebrow { margin: 0 0 4px; font-size: 0.875rem; color: var(--ss); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .shp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .shp-stats p { margin: 0 0 6px; color: var(--ss); font-size: 1rem; }
@@ -94,7 +94,7 @@
 .shp-bars span { font-size: 1rem; color: var(--ss); }
 .shp-editor { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
 .shp-side { background: #fff; border-radius: 14px; padding: 6px 16px 18px; box-shadow: none; }
-.shp-side h4 { margin: 14px 0 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ss); }
+.shp-side :is(h4, .tw-h4) { margin: 14px 0 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ss); }
 .shp-side ul { list-style: none; margin: 0; padding: 0; }
 .shp-side li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--tw-bg); font-size: 1rem; }
 .shp-side li.is-off span { opacity: 0.4; text-decoration: line-through; }
@@ -114,7 +114,7 @@
 .shp-cartbtn { padding: 8px 14px; border-radius: var(--rd); border: 1px solid var(--ac); background: none; color: var(--ac); font: 600 0.95rem inherit; font-family: inherit; cursor: pointer; }
 .shp-ann { text-align: center; padding: 8px; background: var(--ac); color: #fff; font-size: 1rem; }
 .shp-fhero { padding: 50px 30px; background: color-mix(in srgb, var(--ac) 14%, #fff); }
-.shp-fhero h5 { margin: 0 0 6px; font-size: 2.2rem; letter-spacing: -0.02em; }
+.shp-fhero :is(h5, .tw-h5) { margin: 0 0 6px; font-size: 2.2rem; letter-spacing: -0.02em; }
 .shp-fhero p { margin: 0 0 16px; font-size: 1.0625rem; color: var(--tw-mu); }
 .shp-fhero i { display: inline-block; padding: 10px 20px; background: var(--ac); color: #fff; font-style: normal; font-weight: 600; border-radius: var(--rd); }
 .shp-fgrid { display: grid; gap: 14px; padding: 22px; }

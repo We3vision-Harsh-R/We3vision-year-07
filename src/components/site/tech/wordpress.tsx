@@ -33,13 +33,13 @@ function Preview({ theme, color, serif, title }: { theme: string; color: string;
       <div className="wpa-site-nav"><b>{title || "My Site"}</b><span>Home</span><span>About</span><span>Shop</span><span>Contact</span></div>
       {theme === "biz" && (
         <>
-          <div className="wpa-site-hero"><h5>We build things that last</h5><p>A short line about what your business does.</p><i>Get in touch</i></div>
+          <div className="wpa-site-hero"><p className="tw-h5">We build things that last</p><p>A short line about what your business does.</p><i>Get in touch</i></div>
           <div className="wpa-site-cards"><u /><u /><u /></div>
         </>
       )}
       {theme === "blog" && (
         <div className="wpa-site-posts">
-          {[0, 1, 2].map((n) => <div key={n}><u /><h5>A post title goes here</h5><p>The first lines of the post, easy to read.</p></div>)}
+          {[0, 1, 2].map((n) => <div key={n}><u /><p className="tw-h5">A post title goes here</p><p>The first lines of the post, easy to read.</p></div>)}
         </div>
       )}
       {theme === "folio" && <div className="wpa-site-grid">{[0, 1, 2, 3, 4, 5].map((n) => <u key={n} />)}</div>}
@@ -166,7 +166,7 @@ export function WordpressPage({ d }: { d: TechData }) {
                   </div>
                 </div>
                 <div className="wpa-wcol">
-                  <h3>Next steps</h3>
+                  <p className="tw-h3">Next steps</p>
                   <button type="button" onClick={() => go("theme")}>✎ Try a theme on your site</button>
                   <button type="button" onClick={() => go("plugins")}>⚙ See the plugins and tools</button>
                   <button type="button" onClick={() => go("health")}>♥ Check the health of your site</button>
@@ -174,7 +174,7 @@ export function WordpressPage({ d }: { d: TechData }) {
               </div>
               <div className="wpa-grid">
                 <div className="wpa-box">
-                  <h3>At a Glance</h3>
+                  <p className="tw-h3">At a Glance</p>
                   <ul className="wpa-glance">
                     <li><b>{d.services.cards.length}</b> services</li>
                     {steps.length > 0 && <li><b>{steps.length}</b> steps in our process</li>}
@@ -184,19 +184,19 @@ export function WordpressPage({ d }: { d: TechData }) {
                   <p className="wpa-foot">WordPress running the <a>{d.hero.chip}</a> theme.</p>
                 </div>
                 <div className="wpa-box">
-                  <h3>Quick Draft</h3>
+                  <p className="tw-h3">Quick Draft</p>
                   <input value={draftTitle} onChange={(e) => setDraftTitle(e.target.value)} placeholder="Title" aria-label="Post title" />
                   <textarea value={draftBody} onChange={(e) => setDraftBody(e.target.value)} placeholder="What’s on your mind?" aria-label="Post text" rows={3} />
                   <button type="button" className="wpa-btn" disabled={!draftTitle.trim()} onClick={() => { setDrafts((x) => [{ t: draftTitle.trim(), b: draftBody.trim() }, ...x]); setDraftTitle(""); setDraftBody(""); }}>Save Draft</button>
                   {drafts.length > 0 && <ul className="wpa-drafts">{drafts.map((x, n) => <li key={n}><b>{x.t}</b><span>Draft</span>{x.b && <p>{x.b}</p>}</li>)}</ul>}
                 </div>
                 <div className="wpa-box wpa-wide">
-                  <h3>WordPress Events and News</h3>
+                  <p className="tw-h3">WordPress Events and News</p>
                   {story.map((p, n) => <p key={n} className="wpa-news">{p}</p>)}
                 </div>
                 {d.related.length > 0 && (
                   <div className="wpa-box wpa-wide">
-                    <h3>More From We3vision</h3>
+                    <p className="tw-h3">More From We3vision</p>
                     <ul className="wpa-rel">{d.related.map((r) => <li key={r.href}><SmartLink href={r.href}>{oneLine(r.title)}</SmartLink><span>{r.description}</span></li>)}</ul>
                   </div>
                 )}
@@ -226,7 +226,7 @@ export function WordpressPage({ d }: { d: TechData }) {
                   </tbody>
                 </table>
                 <aside className="wpa-quick">
-                  <h3>Quick Edit</h3>
+                  <p className="tw-h3">Quick Edit</p>
                   <p className="wpa-q-t">{oneLine(d.services.cards[edit]?.title ?? "")}</p>
                   <p>{d.services.cards[edit]?.description}</p>
                   <SmartLink href="#contact" className="wpa-btn">Ask us about this</SmartLink>
@@ -249,7 +249,7 @@ export function WordpressPage({ d }: { d: TechData }) {
               </div>
               <div className="wpa-custom">
                 <div className="wpa-panel">
-                  <h3>Customize</h3>
+                  <p className="tw-h3">Customize</p>
                   <label>Site title<input value={siteTitle} maxLength={24} onChange={(e) => setSiteTitle(e.target.value)} /></label>
                   <div className="wpa-lab">Accent colour
                     <div>{COLORS.map((c) => <button key={c} type="button" aria-label={`Colour ${c}`} className={color === c ? "is-on" : ""} style={{ background: c }} onClick={() => setColor(c)} />)}</div>

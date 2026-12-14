@@ -133,7 +133,6 @@ function Tracker({ process }: { process: NonNullable<TechData["process"]> }) {
     return () => clearInterval(t);
   }, [auto, process.items.length]);
   const n = process.items.length;
-  const it = process.items[i];
   return (
     <div className="woo-track" ref={ref} onMouseEnter={() => setAuto(false)}>
       <div className="woo-rail">
@@ -141,12 +140,14 @@ function Tracker({ process }: { process: NonNullable<TechData["process"]> }) {
         <span className="woo-van" style={{ left: `${(i / Math.max(1, n - 1)) * 100}%` }}>🚚</span>
         {process.items.map((p, k) => <button key={p.title} type="button" className={`${k <= i ? "is-done" : ""} ${k === i ? "is-on" : ""}`} style={{ left: `${(k / Math.max(1, n - 1)) * 100}%` }} onClick={() => { setI(k); setAuto(false); }} aria-label={p.title}>{k + 1}</button>)}
       </div>
-      <div className="woo-status" key={i}>
-        <small>Order status · step {i + 1} of {n}</small>
-        <h4>{it.title}</h4>
-        <p>{it.text}</p>
-        {it.points.length > 0 && <ul>{it.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-      </div>
+      {process.items.map((it, k) => (
+        <div className="woo-status" key={it.title} hidden={k !== i}>
+          <small>Order status · step {k + 1} of {n}</small>
+          <h4>{it.title}</h4>
+          <p>{it.text}</p>
+          {it.points.length > 0 && <ul>{it.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -158,7 +159,7 @@ function Qa({ faq }: { faq: TechData["faq"] }) {
       {faq.map((f, n) => (
         <div key={f.question} className={open === n ? "is-on" : ""}>
           <button type="button" onClick={() => setOpen(open === n ? -1 : n)}><span>Q</span>{f.question}</button>
-          {open === n && <p><span>A</span>{f.answer}</p>}
+          <p hidden={open !== n}><span>A</span>{f.answer}</p>
         </div>
       ))}
     </div>
@@ -184,8 +185,7 @@ export function WoocommercePage({ d }: { d: TechData }) {
     <div className="woo tpin" ref={setOuter} style={stageStyle}>
       <div className="tpin-in" ref={setInner}>
         <AppWindow p="woo" title="shop.we3vision.demo" tabs={tabs.map((t) => t.label)} index={stageIndex} onPick={stageGoto}>
-          {cur === "home" && (
-            <div className="woo-pn woo-hero">
+          <div hidden={cur !== "home"}><div className="woo-pn woo-hero">
               <div className="woo-hero-l">
                 <p className="woo-crumb">Home / Shop / <b>{d.hero.chip}</b></p>
                 <h1>{d.hero.heading}</h1>
@@ -197,37 +197,27 @@ export function WoocommercePage({ d }: { d: TechData }) {
                 <ul className="woo-badges"><li>Open source</li><li>Secure payments</li><li>Shipping options</li></ul>
               </div>
               <Checkout />
-            </div>
-          )}
-          {cur === "shop" && (
-            <div className="woo-pn"><p className="woo-eyebrow">Shop</p><h2>{d.services.heading}</h2><p className="woo-lead">{d.services.intro}</p><Shop d={d} /></div>
-          )}
-          {cur === "track" && d.process && (
-            <div className="woo-pn"><p className="woo-eyebrow">Track your order</p><h2>{d.process.heading}</h2><p className="woo-lead">{d.process.intro}</p><Tracker process={d.process} /></div>
-          )}
-          {cur === "about" && (
-            <div className="woo-pn">
+            </div></div>
+          <div hidden={cur !== "shop"}><div className="woo-pn"><p className="woo-eyebrow">Shop</p><h2>{d.services.heading}</h2><p className="woo-lead">{d.services.intro}</p><Shop d={d} /></div></div>
+          {d.process && <div hidden={cur !== "track"}><div className="woo-pn"><p className="woo-eyebrow">Track your order</p><h2>{d.process.heading}</h2><p className="woo-lead">{d.process.intro}</p><Tracker process={d.process} /></div></div>}
+          <div hidden={cur !== "about"}><div className="woo-pn">
               <div className="woo-tabs"><button type="button" className={tab === 0 ? "is-on" : ""} onClick={() => setTab(0)}>Description</button><button type="button" className={tab === 1 ? "is-on" : ""} onClick={() => setTab(1)}>Tech stack</button></div>
-              {tab === 0 ? (
+              <div hidden={tab !== 0}>
                 <div className="woo-descbody">{parts.map((p, n) => <p key={n}>{p.map((x, k) => (x.em ? <mark key={k}>{x.text}</mark> : <span key={k}>{x.text}</span>))}</p>)}</div>
-              ) : (
+              </div>
+              <div hidden={tab !== 1}>
                 <div className="woo-descbody"><h3>{oneLine(d.tools.heading)}</h3><ul className="woo-chips">{d.tools.items.map((t) => <li key={t}>{t}</li>)}</ul></div>
-              )}
-            </div>
-          )}
-          {cur === "info" && (
-            <div className="woo-pn"><p className="woo-eyebrow">Additional information</p><h2>{d.why.heading}</h2>
+              </div>
+            </div></div>
+          <div hidden={cur !== "info"}><div className="woo-pn"><p className="woo-eyebrow">Additional information</p><h2>{d.why.heading}</h2>
               <table className="woo-spec"><tbody>{d.why.items.map((w) => <tr key={w.title}><th>{w.title}</th><td>{w.description}</td></tr>)}</tbody></table>
-            </div>
-          )}
-          {cur === "qa" && (<div className="woo-pn"><p className="woo-eyebrow">Customer questions</p><h2>{"Questions We Often Hear"}</h2><Qa faq={d.faq} /></div>)}
-          {cur === "more" && (
-            <div className="woo-pn"><p className="woo-eyebrow">You may also like</p>
+            </div></div>
+          <div hidden={cur !== "qa"}><div className="woo-pn"><p className="woo-eyebrow">Customer questions</p><h2>{"Questions We Often Hear"}</h2><Qa faq={d.faq} /></div></div>
+          <div hidden={cur !== "more"}><div className="woo-pn"><p className="woo-eyebrow">You may also like</p>
               <ul className="woo-like">
                 {d.related.map((r) => (<li key={r.href}><SmartLink href={r.href}><i /><b>{oneLine(r.title)}</b><span>{r.description}</span><em>View service →</em></SmartLink></li>))}
               </ul>
-            </div>
-          )}
+            </div></div>
         </AppWindow>
       </div>
     </div>

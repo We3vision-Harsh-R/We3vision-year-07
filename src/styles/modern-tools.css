@@ -4,7 +4,7 @@
   gap: 40px;
 }
 .vt h3,
-.vt h4 {
+.vt :is(h4, .tw-h4) {
   margin: 0;
 }
 .vt [data-c="0"] { --ch: calc(var(--th) + 354); }
@@ -468,7 +468,7 @@
   gap: 18px;
   align-content: start;
 }
-.vt-dt-list h4 {
+.vt-dt-list :is(h4, .tw-h4) {
   margin-bottom: 8px;
   color: var(--a);
   font-size: 0.875rem;

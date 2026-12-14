@@ -36,7 +36,7 @@ export const ArchGallery: SectionComponent<"archGallery"> = ({ data, projects })
             {(item.title || item.text) && (
               <div className="arch-info">
                 {item.category && <span className="arch-cat">{item.category}</span>}
-                {item.title && <h3 className="arch-title">{item.title}</h3>}
+                {item.title && <p className="tw-h3 arch-title">{item.title}</p>}
                 {item.text && <p className="arch-text">{item.text}</p>}
               </div>
             )}

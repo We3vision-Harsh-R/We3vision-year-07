@@ -39,13 +39,13 @@
 .wpa-wbtn { display: flex; gap: 10px; }
 .wpa-welcome .wpa-btn { background: #fff; color: var(--tw-acd); border-color: #fff; }
 .wpa-welcome .wpa-btn-s { background: transparent; color: #fff; border-color: #fff; }
-.wpa-wcol h3 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 600; }
+.wpa-wcol :is(h3, .tw-h3) { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 600; }
 .wpa-wcol button { display: block; width: 100%; text-align: left; padding: 8px 0; background: none; border: 0; color: #fff; font: 400 1rem inherit; font-family: inherit; cursor: pointer; }
 .wpa-wcol button:hover { text-decoration: underline; }
 .wpa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .wpa-wide { grid-column: 1 / -1; }
 .wpa-box { background: #fff; border: 1px solid var(--wp-line); border-radius: 2px; padding: 4px 18px 18px; }
-.wpa-box h3 { margin: 0 -18px 14px; padding: 12px 18px; border-bottom: 1px solid var(--tw-ln2); font-size: 1.0625rem; font-weight: 600; color: var(--tw-dk); }
+.wpa-box :is(h3, .tw-h3) { margin: 0 -18px 14px; padding: 12px 18px; border-bottom: 1px solid var(--tw-ln2); font-size: 1.0625rem; font-weight: 600; color: var(--tw-dk); }
 .wpa-glance { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 1rem; }
 .wpa-glance b { color: var(--wp-blue); font-weight: 600; font-size: 1.125rem; margin-right: 4px; }
 .wpa-foot { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--tw-ln2); font-size: 1rem; }
@@ -79,7 +79,7 @@
 .wpa-table th input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--wp-blue); }
 .wpa-table tbody tr { cursor: pointer; }
 .wpa-quick { position: sticky; top: 14px; background: #fff; border: 1px solid var(--wp-line); padding: 4px 18px 20px; }
-.wpa-quick h3 { margin: 0 -18px 14px; padding: 12px 18px; border-bottom: 1px solid var(--tw-ln2); font-size: 1.0625rem; color: var(--tw-dk); }
+.wpa-quick :is(h3, .tw-h3) { margin: 0 -18px 14px; padding: 12px 18px; border-bottom: 1px solid var(--tw-ln2); font-size: 1.0625rem; color: var(--tw-dk); }
 .wpa-q-t { font-weight: 600; color: var(--tw-dk); font-size: 1.125rem; margin: 0 0 8px; }
 .wpa-quick p { font-size: 1rem; line-height: 1.65; margin: 0 0 16px; }
 .wpa-picked { font-size: 1rem !important; margin: 14px 0 0 !important; color: var(--tw-mu); }
@@ -93,7 +93,7 @@
 .wpa-theme span { padding: 0 14px 14px; font-size: 1rem; color: var(--tw-mu); }
 .wpa-custom { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; }
 .wpa-panel { background: #fff; border: 1px solid var(--wp-line); padding: 4px 18px 20px; align-self: start; }
-.wpa-panel h3 { margin: 0 -18px 14px; padding: 12px 18px; border-bottom: 1px solid var(--tw-ln2); font-size: 1.0625rem; color: var(--tw-dk); }
+.wpa-panel :is(h3, .tw-h3) { margin: 0 -18px 14px; padding: 12px 18px; border-bottom: 1px solid var(--tw-ln2); font-size: 1.0625rem; color: var(--tw-dk); }
 .wpa-panel label,
 .wpa-lab { display: block; font-size: 1rem; font-weight: 600; margin-bottom: 14px; color: var(--tw-dk); }
 .wpa-panel label input { margin-top: 6px; margin-bottom: 0; font-weight: 400; }
@@ -109,18 +109,18 @@
 .wpa-site { --c: var(--tw-ac); background: #fff; color: var(--tw-dk); min-height: 100%; font-size: 1rem; transition: font-family 0.2s; }
 .wpa-site-nav { display: flex; gap: 20px; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--tw-ln2); font-size: 1rem; }
 .wpa-site-nav b { margin-right: auto; font-size: 1.125rem; color: var(--c); }
-.wpa-site h5 { margin: 0 0 6px; font-size: 1.375rem; font-weight: 600; }
+.wpa-site :is(h5, .tw-h5) { margin: 0 0 6px; font-size: 1.375rem; font-weight: 600; }
 .wpa-site p { margin: 0; font-size: 1rem; color: var(--tw-mu); }
 .wpa-site u { display: block; background: color-mix(in srgb, var(--c) 22%, #fff); border-radius: 4px; text-decoration: none; }
 .wpa-site-hero { padding: 54px 28px; background: var(--c); color: #fff; }
-.wpa-site-hero h5 { font-size: 2.1rem; }
+.wpa-site-hero :is(h5, .tw-h5) { font-size: 2.1rem; }
 .wpa-site-hero p { color: #fffd; margin-bottom: 18px; }
 .wpa-site-hero i { display: inline-block; padding: 10px 20px; background: #fff; color: var(--c); border-radius: 4px; font-style: normal; font-weight: 600; }
 .wpa-site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 22px; }
 .wpa-site-cards u { height: 110px; }
 .wpa-site-posts { max-width: 520px; margin: 0 auto; padding: 22px; display: grid; gap: 22px; }
 .wpa-site-posts u { height: 90px; margin-bottom: 10px; }
-.wpa-site-posts h5 { color: var(--c); }
+.wpa-site-posts :is(h5, .tw-h5) { color: var(--c); }
 .wpa-site-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px; }
 .wpa-site-grid u { height: 120px; }
 .wpa-site-grid u:nth-child(3n+2) { background: color-mix(in srgb, var(--c) 45%, #fff); }

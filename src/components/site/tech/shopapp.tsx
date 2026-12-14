@@ -140,7 +140,7 @@ function Tests({ why }: { why: TechData["why"] }) {
         {why.items.map((w, n) => n < ran && (
           <li key={w.title} className={open === n ? "is-on" : ""}>
             <button type="button" onClick={() => setOpen(open === n ? -1 : n)}><span>✓</span>{w.title}</button>
-            {open === n && <p>{w.description}</p>}
+            <p hidden={open !== n}>{w.description}</p>
           </li>
         ))}
       </ul>
@@ -161,6 +161,7 @@ function Support({ faq }: { faq: TechData["faq"] }) {
           <div key={n}><p className="sha-me">{faq[n]?.question}</p><p className="sha-bot">{faq[n]?.answer}</p></div>
         ))}
         <div ref={end} />
+        {faq.map((f, n) => !asked.includes(n) && <div key={n} hidden><p>{f.question}</p><p>{f.answer}</p></div>)}
       </div>
       <div className="sha-quick">{faq.map((f, n) => !asked.includes(n) && <button key={f.question} type="button" onClick={() => ask(n)}>{f.question}</button>)}</div>
     </div>
@@ -186,8 +187,7 @@ export function ShopappPage({ d }: { d: TechData }) {
     <div className="sha tpin" ref={setOuter} style={stageStyle}>
       <div className="tpin-in" ref={setInner}>
         <AppWindow p="sha" title="shopify app · workbench" tabs={tabs.map((t) => t.label)} index={stageIndex} onPick={stageGoto}>
-          {cur === "builder" && (
-            <div className="sha-pn sha-hero">
+          <div hidden={cur !== "builder"}><div className="sha-pn sha-hero">
               <div className="sha-hero-t">
                 <p className="sha-chip">{d.hero.chip}</p>
                 <h1>{d.hero.heading}</h1>
@@ -198,18 +198,14 @@ export function ShopappPage({ d }: { d: TechData }) {
                 </div>
               </div>
               <Builder />
-            </div>
-          )}
-          {cur === "readme" && (
-            <div className="sha-pn"><p className="sha-file">README.md</p>
+            </div></div>
+          <div hidden={cur !== "readme"}><div className="sha-pn"><p className="sha-file">README.md</p>
               <div className="sha-readme-b">{parts.map((p, n) => <p key={n} className={n === 0 ? "sha-lead" : ""}>{p.map((x, k) => (x.em ? <code key={k}>{x.text}</code> : <span key={k}>{x.text}</span>))}</p>)}</div>
-            </div>
-          )}
-          {cur === "ext" && (<div className="sha-pn"><p className="sha-file">extensions/</p><h2>{d.services.heading}</h2><p className="sha-sub">{d.services.intro}</p><Rail cards={d.services.cards} /></div>)}
-          {cur === "pkg" && (<div className="sha-pn"><p className="sha-file">package.json</p><h2>{d.tools.heading}</h2><Install tools={d.tools.items} /></div>)}
-          {cur === "tests" && (<div className="sha-pn"><p className="sha-file">tests/</p><h2>{d.why.heading}</h2><Tests why={d.why} /></div>)}
-          {cur === "cat" && d.industries && (
-            <div className="sha-pn"><p className="sha-file">categories/</p><h2>{d.industries.heading}</h2><p className="sha-sub">{d.industries.intro}</p>
+            </div></div>
+          <div hidden={cur !== "ext"}><div className="sha-pn"><p className="sha-file">extensions/</p><h2>{d.services.heading}</h2><p className="sha-sub">{d.services.intro}</p><Rail cards={d.services.cards} /></div></div>
+          <div hidden={cur !== "pkg"}><div className="sha-pn"><p className="sha-file">package.json</p><h2>{d.tools.heading}</h2><Install tools={d.tools.items} /></div></div>
+          <div hidden={cur !== "tests"}><div className="sha-pn"><p className="sha-file">tests/</p><h2>{d.why.heading}</h2><Tests why={d.why} /></div></div>
+          {d.industries && <div hidden={cur !== "cat"}><div className="sha-pn"><p className="sha-file">categories/</p><h2>{d.industries.heading}</h2><p className="sha-sub">{d.industries.intro}</p>
               <ul className="sha-flip">
                 {d.industries.items.map((x, n) => (
                   <li key={x.name} tabIndex={0}>
@@ -218,14 +214,11 @@ export function ShopappPage({ d }: { d: TechData }) {
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
-          {cur === "support" && (<div className="sha-pn"><p className="sha-file">support/</p><h2>{"Questions We Often Hear"}</h2><Support faq={d.faq} /></div>)}
-          {cur === "next" && (
-            <div className="sha-pn"><p className="sha-file">next-steps.md</p>
+            </div></div>}
+          <div hidden={cur !== "support"}><div className="sha-pn"><p className="sha-file">support/</p><h2>{"Questions We Often Hear"}</h2><Support faq={d.faq} /></div></div>
+          <div hidden={cur !== "next"}><div className="sha-pn"><p className="sha-file">next-steps.md</p>
               <ul className="sha-next">{d.related.map((r, n) => <li key={r.href}><SmartLink href={r.href}><span>{n + 1}</span><b>{oneLine(r.title)}</b><em>{r.description}</em><u>→</u></SmartLink></li>)}</ul>
-            </div>
-          )}
+            </div></div>
         </AppWindow>
       </div>
     </div>
