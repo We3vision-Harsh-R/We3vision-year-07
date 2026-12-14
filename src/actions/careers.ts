@@ -11,7 +11,7 @@ import { getInterviewSchedule } from "@/lib/careers";
 import { alertFailure, notifyNewApplication } from "@/lib/alerts";
 import { db, hasDb } from "@/lib/db";
 import { cityProblem, fieldProblem, isValidEmail, isValidPhone, joinDateProblem, leadPhone, statusProblem } from "@/lib/contact-validation";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, siteLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 import type { Prisma } from "@/generated/prisma/client";
 import type { ActionResult } from "./types";
@@ -37,7 +37,7 @@ export type BookInput = {
 /** "Book your seat": creates the ticket (or updates it when the visitor changes their mind). Only the city is needed. */
 export async function bookSeat(input: BookInput): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   if (!hasDb) return { ok: false, error: "Booking is not available right now. Please email hr@we3vision.com." };
-  if (!rateLimit(`career-book:${await clientIp()}`, 12, 60 * 60_000)) return { ok: false, error: "Too many tries. Please wait a little and try again." };
+  if (!rateLimit(`career-book:${await clientIp()}`, 12, 60 * 60_000) || !siteLimit("career-book", 200, 60 * 60_000)) return { ok: false, error: "Too many tries. Please wait a little and try again." };
   // every answer of the seat is checked here too (the page checks the same rules): nothing more than the form can give is stored
   const city = line(input.city, 120);
   const cityBad = cityProblem(city);
@@ -101,7 +101,7 @@ const emailRule = z.email().max(200);
 export async function completeTicket(input: PassengerInput): Promise<ActionResult> {
   if (input.website) return { ok: true, message: "Your ticket is ready." }; // a bot filled the hidden field
   if (!hasDb) return { ok: false, error: "Booking is not available right now. Please email hr@we3vision.com." };
-  if (!rateLimit(`career-done:${await clientIp()}`, 8, 60 * 60_000)) return { ok: false, error: "Too many tries. Please wait a little and try again." };
+  if (!rateLimit(`career-done:${await clientIp()}`, 8, 60 * 60_000) || !siteLimit("career-done", 200, 60 * 60_000)) return { ok: false, error: "Too many tries. Please wait a little and try again." };
   if (typeof input.id !== "string" || !/^[a-z0-9]{10,40}$/i.test(input.id)) return { ok: false, error: "Please book your seat first." };
 
   const f = (k: string, max = 300) => line(input.fields?.[k], max);

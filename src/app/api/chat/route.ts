@@ -1,5 +1,5 @@
 import { callChatbot, chatConfigured, jsonError } from "@/lib/chat-upstream";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, siteLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 
 // A message to the chatbot, sent on by our own server (see lib/chat-upstream.ts): no CORS, a time limit, and a friendly error when the
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   if (!chatConfigured()) return jsonError(503, "The chatbot is not configured.");
   if (!(req.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) return jsonError(415, "Please send JSON.");
   if (Number(req.headers.get("content-length") ?? 0) > MAX) return jsonError(413, "That message is too long.");
-  if (!rateLimit(`chat:${await clientIp()}`, 30, 10 * 60_000)) return jsonError(429, "Too many messages. Please wait a little.");
+  if (!rateLimit(`chat:${await clientIp()}`, 30, 10 * 60_000) || !siteLimit("chat", 600, 10 * 60_000)) return jsonError(429, "Too many messages. Please wait a little.");
 
   let raw: string;
   try {

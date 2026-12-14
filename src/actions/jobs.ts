@@ -9,7 +9,7 @@ import { WORK_MODES, WORK_TYPES, slugify } from "@/lib/careers-shared";
 import { alertFailure, notifyNewApplication } from "@/lib/alerts";
 import { db, hasDb } from "@/lib/db";
 import { fieldProblem, isValidEmail, isValidPhone, leadPhone } from "@/lib/contact-validation";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, siteLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 import type { Prisma } from "@/generated/prisma/client";
 import { isId, type ActionResult } from "./types";
@@ -36,7 +36,7 @@ export type ApplyInput = {
 export async function applyForJob(input: ApplyInput): Promise<ActionResult> {
   if (input.website) return { ok: true, message: "Thank you. Your application is with our HR team." }; // a bot filled the hidden field
   if (!hasDb) return { ok: false, error: "Applications are not available right now. Please email hr@we3vision.com." };
-  if (!rateLimit(`career-apply:${await clientIp()}`, 6, 60 * 60_000)) return { ok: false, error: "Too many tries. Please wait a little and try again." };
+  if (!rateLimit(`career-apply:${await clientIp()}`, 6, 60 * 60_000) || !siteLimit("career-apply", 100, 60 * 60_000)) return { ok: false, error: "Too many tries. Please wait a little and try again." };
   if (typeof input.roleId !== "string" || !/^[a-z0-9]{10,40}$/i.test(input.roleId)) return { ok: false, error: "This position was not found." };
 
   const f = (k: string, max = 300) => line(input.fields?.[k], max);

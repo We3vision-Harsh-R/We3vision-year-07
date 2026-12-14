@@ -34,7 +34,7 @@ async function route(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
-  const stop = shield(pathname, request.nextUrl.search, request.headers.get("user-agent") ?? "", ip);
+  const stop = shield(pathname, request.nextUrl.search, request.headers.get("user-agent") ?? "", ip, Date.now(), request.headers.get("x-forwarded-for") || ip);
   const alerts = takeAlerts();
   if (alerts.length) event.waitUntil(import("@/lib/alerts").then(({ raiseAlert }) => Promise.all(alerts.map((a) => raiseAlert(a)))).catch(() => undefined));
   if (stop) {

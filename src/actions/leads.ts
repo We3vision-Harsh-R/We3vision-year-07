@@ -6,7 +6,7 @@ import { after } from "next/server";
 import { alertFailure, notifyNewLead } from "@/lib/alerts";
 import { requireArea } from "@/lib/auth";
 import { db, hasDb } from "@/lib/db";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, siteLimit } from "@/lib/rate-limit";
 import { cleanLeadName, leadPhone, leadProblems } from "@/lib/contact-validation";
 import { clientIp } from "@/lib/request";
 import { topicHeader } from "@/lib/contact-topics";
@@ -18,7 +18,7 @@ export type LeadState = { status: "idle" | "success" | "error"; message?: string
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
   if (formData.get("website")) return { status: "success", message: "Thank you! We will contact you soon." }; // bot filled the honeypot
 
-  if (!rateLimit(`lead:${await clientIp()}`, 5, 60 * 60_000)) {
+  if (!rateLimit(`lead:${await clientIp()}`, 5, 60 * 60_000) || !siteLimit("lead", 100, 60 * 60_000)) {
     return { status: "error", message: "Too many messages. Please try again later." };
   }
   const str = (k: string, max: number) => (typeof formData.get(k) === "string" ? String(formData.get(k)).slice(0, max) : "");

@@ -12,6 +12,8 @@ const ALERT_FOR: Record<string, string> = {
   "career-done": "The Careers ticket form is being flooded by one visitor",
   "career-apply": "The job application form is being flooded by one visitor",
   resume: "Too many resume uploads from one visitor",
+  "login-pair": "Too many wrong passwords from one visitor",
+  site: "A form of the website is being flooded (limit for all visitors reached)",
 };
 
 function warn(key: string, windowMs: number, now: number) {
@@ -43,6 +45,9 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   }
   return true;
 }
+
+/** One ceiling for ALL visitors together: the per-visitor limits trust the address the request says it comes from, this one does not. */
+export const siteLimit = (name: string, limit: number, windowMs: number) => rateLimit(`site:${name}`, limit, windowMs);
 
 /** true when the key already used its limit in the window (does not count as a new try) */
 export function isLimited(key: string, limit: number, windowMs: number): boolean {

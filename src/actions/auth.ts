@@ -32,19 +32,23 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   // only company e-mails can have a login (lib/admin-access.ts); any other address is refused before the database is asked
   if (!isCompanyEmail(parsed.data.email)) return { error: "This e-mail address cannot sign in to the admin panel. Use your own company account." };
   if (!hasDb || !process.env.SESSION_SECRET) return { error: "Server is not configured yet (DATABASE_URL / SESSION_SECRET)." };
-  // 5 wrong passwords for one account = that account is locked for 15 minutes (counted for every typed address, so it tells nothing about who exists)
+  // wrong passwords are counted for every typed address (so it tells nothing about who exists): 5 from one visitor = that visitor waits 15 minutes,
+  // 30 from all visitors together = the account waits (the address of a visitor can be forged, this second count can not be avoided)
   const emailKey = `login-email:${parsed.data.email}`;
-  if (isLimited(emailKey, 5, 15 * 60_000)) return { error: "This account is locked for 15 minutes after too many wrong passwords." };
+  const pairKey = `login-pair:${parsed.data.email}|${ip}`;
+  if (isLimited(pairKey, 5, 15 * 60_000) || isLimited(emailKey, 30, 15 * 60_000)) return { error: "This account is locked for 15 minutes after too many wrong passwords." };
 
   try {
     const user = await db.adminUser.findUnique({ where: { email: parsed.data.email } });
     dummyHash ??= bcrypt.hashSync("not-a-real-password", 12);
     const valid = await bcrypt.compare(parsed.data.password, user?.passwordHash ?? dummyHash);
     if (!user || !valid) {
-      rateLimit(emailKey, 5, 15 * 60_000);
+      rateLimit(pairKey, 5, 15 * 60_000);
+      rateLimit(emailKey, 30, 15 * 60_000);
       return { error: "Invalid email or password." };
     }
     resetLimit(emailKey);
+    resetLimit(pairKey);
     await db.adminUser.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
     await createSession(user.id, formData.get("remember") ? REMEMBER_MAX_AGE : SESSION_MAX_AGE, sessionVersion(user.passwordHash));
     // every sign-in reaches the owner's WhatsApp, so a stranger's login is seen at once (ALERT_LOGINS=off turns it off)

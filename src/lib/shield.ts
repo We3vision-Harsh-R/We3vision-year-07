@@ -53,9 +53,10 @@ function decode(s: string) {
 export type ShieldResult = { status: 403 | 404 | 429; text: string; retryAfter?: number } | null;
 
 /** null = let the request through; otherwise the answer to send instead. takeAlerts() gives what to report. */
-export function shield(pathname: string, search: string, userAgent: string, ip: string, now = Date.now()): ShieldResult {
+export function shield(pathname: string, search: string, userAgent: string, ip: string, now = Date.now(), chain = ip): ShieldResult {
   if (pathname.startsWith("/.well-known/")) return null; // SSL certificates, app links
-  const trusted = PRIVATE.test(ip);
+  // trusted only when EVERY address of the chain is private: a visitor can put "127.0.0.1" in front of X-Forwarded-For, the host adds the real one after it
+  const trusted = chain.split(",").every((a) => PRIVATE.test(a.trim()));
 
   const until = banned.get(ip);
   if (until) {

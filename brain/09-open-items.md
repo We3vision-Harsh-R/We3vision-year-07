@@ -423,3 +423,7 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - v219 (08:12 IST) and v220 (11:50 IST) went live only at about 12:07 IST. Cause not known (see hPanel > Deployments). After every push, check the live site itself before saying it is deployed.
 - Blog save error found and fixed in v221 (pushed 2026-12-03 on the owner's order, live about 3 minutes later). Save one article on the live admin to confirm. The owner still has to say which of the 5 copies of 6-Month College Internship Program 2026 stays. Projects (30) and job roles reorder with the same slow transaction (actions/projects.ts, actions/jobs.ts).
 - Branches (2026-12-03): site-static-hero merged into main on the owner's order, so every branch is inside main.
+
+## Security (2026-12-15)
+- URGENT: row level security is still OFF on the live DB for BlogPost, CareerApplication, CareerQuestion, CareerRole, Media, Project, TeamMember, _prisma_migrations (run prisma/migrations/20261204000000_enable_rls/migration.sql in the Supabase SQL editor).
+- Not done: two-step login for admins, CSP without unsafe-eval, server-side session revoke on logout, automatic deletion of old applications.

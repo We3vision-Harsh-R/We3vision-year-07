@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 229,
+    date: "2026-12-15",
+    title: "Security: stronger protection of the website",
+    notes: ["A resume file can now be opened only by a signed-in admin who has the Careers screen.", "Another person can no longer lock an admin account by typing wrong passwords, and faked visitor addresses no longer get past the protection.", "The forms, the chat and the uploads have a ceiling for all visitors together, so they cannot be flooded."],
+  },
+  {
     v: 228,
     date: "2026-12-14",
     title: "New page: software development for USA businesses",
