@@ -16,6 +16,17 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 224,
+    date: "2026-12-14",
+    title: "Faster site and admin, snow theme removed",
+    notes: [
+      "The snow theme is removed from the home page and the big menu.",
+      "Animations stop while they are off screen, and admin previews load only when they are opened.",
+      "Forms, chat, uploads and admin actions check their input more strictly.",
+      "Service pages use the same design as the AI development page.",
+    ],
+  },
+  {
     v: 223,
     date: "2026-12-04",
     title: "Database: row level security on every table",
