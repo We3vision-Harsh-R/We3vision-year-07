@@ -8,8 +8,19 @@ import { SHARE_IMAGE } from "@/lib/share-image";
 
 // Shared by the route files of the editable pages, so each route file only says which page it shows.
 
-// pages written for one country: they are not language copies of each other, so they carry only their own canonical address
-const COUNTRY_PAGES: string[] = ["usa", "uk", "australia", "canada", "germany", "france", "new-zealand"];
+// hreflang: only the country pages are versions of one another (same offer, written for one market). x-default is the neutral page for everybody
+// else. Every page of the set, the neutral one too, lists the whole set (search engines ignore a one-way link). No other page declares hreflang.
+const HREFLANG: Record<string, string> = {
+  "en-US": "/software-development-company-usa",
+  "en-GB": "/software-development-company-uk",
+  "en-CA": "/software-development-company-canada",
+  "en-AU": "/software-development-company-australia",
+  "en-NZ": "/software-development-company-new-zealand",
+  "en-DE": "/software-development-company-germany",
+  "en-FR": "/software-development-company-france",
+  "x-default": "/software-development-services",
+};
+const HREFLANG_PAGES = new Set(Object.values(HREFLANG));
 
 // the share card says which market a country page is written for; every other page is from India
 const OG_LOCALE: Record<string, string> = { usa: "en_US", uk: "en_GB", australia: "en_AU", canada: "en_CA", "new-zealand": "en_NZ" };
@@ -20,8 +31,7 @@ export async function pageMetadata(slug: PageSlug): Promise<Metadata> {
   return {
     title: page.title,
     description: page.description,
-    // one English page for every market: the same address is declared for India, USA, UK, Canada and Australia (valid hreflang)
-    alternates: COUNTRY_PAGES.includes(slug) ? { canonical: path } : { canonical: path, languages: { "en-IN": path, "en-US": path, "en-GB": path, "en-CA": path, "en-AU": path, "en-NZ": path, "x-default": path } },
+    alternates: { canonical: path, ...(HREFLANG_PAGES.has(path) ? { languages: HREFLANG } : {}) },
     openGraph: { type: "website", url: path, locale: OG_LOCALE[slug] ?? "en_IN", siteName: site.legalName || site.name, title: page.title, description: page.description, images: [SHARE_IMAGE] },
     twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [SHARE_IMAGE.url] },
   };
