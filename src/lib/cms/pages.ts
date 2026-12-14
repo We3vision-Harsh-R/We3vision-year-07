@@ -27,6 +27,7 @@ import {
 } from "./content/services";
 import { SHOPIFYPLUGIN_SECTIONS, SHOPIFYPLUGIN_SEO, SOFTWARE_SECTIONS, SOFTWARE_SEO, BRANDDEV_SECTIONS, BRANDDEV_SEO, BRANDKIT_SECTIONS, BRANDKIT_SEO, BRANDVIDEO_SECTIONS, BRANDVIDEO_SEO, ZERO_SECTIONS, ZERO_SEO, META_SECTIONS, META_SEO, PHYSICAL_SECTIONS, PHYSICAL_SEO } from "./content/new-services";
 import { SURAT_SECTIONS, SURAT_SEO } from "./content/surat";
+import { USA_SECTIONS, USA_SEO } from "./content/usa";
 import { INTERNSHIP_SECTIONS, INTERNSHIP_SEO } from "./content/internship";
 import { PRODUCTS_SECTIONS, PRODUCTS_SEO, WEBUGMATE_SECTIONS, WEBUGMATE_SEO, WEJOBS_SECTIONS, WEJOBS_SEO, WETHINK_SECTIONS, WETHINK_SEO, WEPRESENT_SECTIONS, WEPRESENT_SEO } from "./content/products";
 import { normalize } from "./fields";
@@ -129,6 +130,12 @@ export const PAGES = {
     path: "/software-company-in-surat",
     defaultSeo: SURAT_SEO,
     defaultContent: { sections: SURAT_SECTIONS } satisfies PageContent,
+  },
+  "usa": {
+    title: "Software Development for USA",
+    path: "/software-development-company-usa",
+    defaultSeo: USA_SEO,
+    defaultContent: { sections: USA_SECTIONS } satisfies PageContent,
   },
   "internship": {
     title: "Internship in Surat",

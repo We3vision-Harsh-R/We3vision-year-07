@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 228,
+    date: "2026-12-14",
+    title: "New page: software development for USA businesses",
+    notes: ["A new page at /software-development-company-usa for visitors and AI assistants looking for a development team from the USA. It says the team works remotely from Surat, India.", "Linked in the footer, the sitemap and llms.txt."],
+  },
+  {
     v: 227,
     date: "2026-12-14",
     title: "New Zealand and London added to search targeting",

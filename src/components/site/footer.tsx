@@ -31,6 +31,7 @@ const MORE_GROUPS = [
     items: [
       { label: "Software Development", href: "/software-development-services" },
       { label: "Software Company in Surat", href: "/software-company-in-surat" },
+      { label: "Software Development for USA", href: "/software-development-company-usa" },
       { label: "Internship in Surat", href: "/internship-in-surat" },
       { label: "Shopify Plugin Development", href: "/shopify-plugin-development-services" },
       { label: "WordPress Plugin Development", href: "/wordpress-plugin-development-company" },

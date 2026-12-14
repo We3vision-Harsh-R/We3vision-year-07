@@ -545,3 +545,4 @@ leaf-pattern hero backgrounds · human guide on About · panda on Home services 
 - 2026-12-14: v225 released (version history tidy-up after the winter theme removal).
 - 2026-12-14 v226: agent-readiness check (owner list of 6): Content-Signal, pricing link, Link header, WebMCP, MCP server card already live (v215); only Markdown failed on live with 502 (self-fetch of the request origin) and was fixed in src/app/api/markdown/route.ts.
 - 2026-12-14 v227: en-NZ hreflang and New Zealand + London in areaServed (owner wants US/UK/AU/NZ visitors). Country landing pages proposed, not built.
+- 2026-12-14 v228: /software-development-company-usa (src/lib/cms/content/usa.ts, pages.ts slug usa), footer + llms.txt + sitemap. No US office claimed. UK/AU/NZ pages not built yet.
