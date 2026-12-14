@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 230,
+    date: "2026-12-15",
+    title: "Pages for UK, Australia, Canada, Germany, France and New Zealand",
+    notes: ["Six new pages, each with its own text for that market, plus the USA page: listed in a new Countries group in the footer, the sitemap and llms.txt.", "The USA time difference was corrected to 9.5 to 13.5 hours."],
+  },
+  {
     v: 229,
     date: "2026-12-15",
     title: "Security: stronger protection of the website",

@@ -31,10 +31,21 @@ const MORE_GROUPS = [
     items: [
       { label: "Software Development", href: "/software-development-services" },
       { label: "Software Company in Surat", href: "/software-company-in-surat" },
-      { label: "Software Development for USA", href: "/software-development-company-usa" },
       { label: "Internship in Surat", href: "/internship-in-surat" },
       { label: "Shopify Plugin Development", href: "/shopify-plugin-development-services" },
       { label: "WordPress Plugin Development", href: "/wordpress-plugin-development-company" },
+    ],
+  },
+  {
+    label: "Countries",
+    items: [
+      { label: "USA", href: "/software-development-company-usa" },
+      { label: "UK", href: "/software-development-company-uk" },
+      { label: "Australia", href: "/software-development-company-australia" },
+      { label: "Canada", href: "/software-development-company-canada" },
+      { label: "Germany", href: "/software-development-company-germany" },
+      { label: "France", href: "/software-development-company-france" },
+      { label: "New Zealand", href: "/software-development-company-new-zealand" },
     ],
   },
   {
