@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: page.path === "/blog" || page.path === "/portfolio" ? ("weekly" as const) : ("monthly" as const),
     priority: page.path === "/" ? 1 : KEY_PAGES.has(page.path) ? 0.9 : 0.8,
   }));
-  return [
+  const all: MetadataRoute.Sitemap = [
     ...pages,
     { url: `${base}/services`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/pricing`, changeFrequency: "monthly", priority: 0.8 },
@@ -38,4 +38,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.map((post) => ({ url: `${base}/blog/${post.slug}`, lastModified: post.date, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...jobs.map((j) => ({ url: `${base}/careers/${j.slug}`, lastModified: j.postedAt, changeFrequency: "weekly" as const, priority: 0.6 })),
   ];
+  // an address listed by two sources (/internship-in-surat is a page and a training link) is written once
+  return [...new Map(all.map((e) => [e.url, e])).values()];
 }

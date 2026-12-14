@@ -50,3 +50,18 @@ All 178 URLs return 200; unknown address returns 404; no page is noindex; every 
 2. **Module 2:** one data file per country, one layout; reciprocal hreflang only between the country pages; footer switcher already exists.
 3. **Module 3:** rewrite the country pages from your drafts, after the open questions are answered.
 4. Modules 4-11 as written in the master prompt.
+
+## Module 1 result (branch seo-global, not pushed, not deployed)
+Done and checked on a local production build:
+- Page text is inside `<main>` again (`<Activity>` instead of `<Suspense>` in `lazy-hydrate.tsx`). Markdown copy of the USA page: 84 -> 1,091 words. Sections still hydrate only when scrolled to; no console errors on Germany, /webdev, /seo, home.
+- Old misspelled links are rewritten when the saved menus are read.
+- Sitemap lists each address once.
+- Country pages (US, UK, AU, CA, NZ) have their own `og:locale`.
+- 5 descriptions shortened to 160 characters or less.
+- The heading in the phone mockup of the services block is no longer an `<h4>` (same look).
+
+Still open:
+- Heading order in decorative mockups on /custom-wordpress-development-services, /shopify-development-services, /graphics, /seo, /brand-identity, /brand-video-production, /internship-in-surat.
+- LCP of /webdev (3.1 s) and the country pages (3.6 s): not improved and not re-measured on a comparable server.
+- `lastmod` stays only where the date is real (blog, jobs); no made-up dates.
+- https://we3vision.com without www: set `FORCE_WWW=1` in the Hostinger environment (owner).

@@ -20,7 +20,7 @@ const contact = (heading: string, text: string, button: string) => section("cont
 // ---- /products ----
 export const PRODUCTS_SEO = {
   title: "Software Products by We3vision | WeBugMate & More",
-  description: "Software products from We3vision, a software company in Surat, India: WeBugMate, an AI-powered project and task management tool, plus WeJobs, WeThink and WePresent.",
+  description: "Software products from We3vision in Surat, India: WeBugMate, an AI-powered project and task management tool, plus WeJobs, WeThink and WePresent.",
 };
 export const PRODUCTS_SECTIONS: PageSection[] = [
   section("pageHero", {

@@ -103,7 +103,7 @@ function Phone(b: B) {
         <div key={active} className="vz-ph-screen" aria-hidden>
           <span className="vz-ph-time">9:41</span>
           <IconTile index={active} large />
-          <h4>{plain(cur.title)}</h4>
+          <div className="vz-ph-title">{plain(cur.title)}</div>
           <p>{cur.description}</p>
           <span className="vz-ph-btn">Open</span>
         </div>

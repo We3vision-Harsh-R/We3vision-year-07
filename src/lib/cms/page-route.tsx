@@ -11,6 +11,9 @@ import { SHARE_IMAGE } from "@/lib/share-image";
 // pages written for one country: they are not language copies of each other, so they carry only their own canonical address
 const COUNTRY_PAGES: string[] = ["usa", "uk", "australia", "canada", "germany", "france", "new-zealand"];
 
+// the share card says which market a country page is written for; every other page is from India
+const OG_LOCALE: Record<string, string> = { usa: "en_US", uk: "en_GB", australia: "en_AU", canada: "en_CA", "new-zealand": "en_NZ" };
+
 export async function pageMetadata(slug: PageSlug): Promise<Metadata> {
   const [page, site] = await Promise.all([getPublishedPage(slug), getSiteSettings()]);
   const path = PAGES[slug].path;
@@ -19,7 +22,7 @@ export async function pageMetadata(slug: PageSlug): Promise<Metadata> {
     description: page.description,
     // one English page for every market: the same address is declared for India, USA, UK, Canada and Australia (valid hreflang)
     alternates: COUNTRY_PAGES.includes(slug) ? { canonical: path } : { canonical: path, languages: { "en-IN": path, "en-US": path, "en-GB": path, "en-CA": path, "en-AU": path, "en-NZ": path, "x-default": path } },
-    openGraph: { type: "website", url: path, locale: "en_IN", siteName: site.legalName || site.name, title: page.title, description: page.description, images: [SHARE_IMAGE] },
+    openGraph: { type: "website", url: path, locale: OG_LOCALE[slug] ?? "en_IN", siteName: site.legalName || site.name, title: page.title, description: page.description, images: [SHARE_IMAGE] },
     twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [SHARE_IMAGE.url] },
   };
 }

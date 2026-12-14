@@ -35,7 +35,7 @@ export const PROGRAMS: Program[] = [
     title: "3 Month Industrial Training",
     h1: "3 Month Industrial Training",
     seoTitle: "3 Month Industrial Training in Surat | We3vision",
-    seoDescription: "3 month industrial training at We3vision, Surat: learn the basics of a technology domain, build a guided mini project and see how a software team works. Ask for the fee.",
+    seoDescription: "3 month industrial training at We3vision, Surat: learn a technology domain, build a guided mini project and see how a software team works. Ask for the fee.",
     fit: "A first step into the industry: learn the basics of one domain and see how a real team works.",
     lede: "Three months to learn the foundations of one technology domain, the tools the industry uses, and how a software team works, ending with a small project you build yourself.",
     plan: [
@@ -74,7 +74,7 @@ export const PROGRAMS: Program[] = [
     title: "9 Month Industrial Training",
     h1: "9 Month Industrial Training",
     seoTitle: "9 Month Industrial Training in Surat | We3vision",
-    seoDescription: "9 month industrial training at We3vision, Surat: deep skills in your domain, a full SDLC cycle on a live project and ISO 9001 based quality practice. Ask for the fee.",
+    seoDescription: "9 month industrial training at We3vision, Surat: deep domain skills, a full SDLC cycle on a live project and ISO 9001 based quality practice. Ask for fee.",
     fit: "The most complete path: deep skills, a leading role on a real project and the contacts to start your career.",
     lede: "Nine months to go deep in your domain, take a leading part in a real-time project from the first requirement to the final release, and finish ready for the job market, with industry contacts.",
     plan: [

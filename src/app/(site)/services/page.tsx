@@ -14,7 +14,7 @@ import "@/styles/services-map.css";
 export const revalidate = 3600;
 
 const TITLE = "Our Services: Web, AI, Apps, Metaverse and Brand | We3vision";
-const DESCRIPTION = "Every service of We3vision in one place: web, apps, AI, CRM, metaverse, UI/UX, branding, e-commerce on Shopify and WordPress, SEO and marketing, from Surat, India.";
+const DESCRIPTION = "Every We3vision service in one place: web, apps, AI, CRM, metaverse, UI/UX, branding, Shopify, WordPress, SEO and marketing, from Surat, India.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

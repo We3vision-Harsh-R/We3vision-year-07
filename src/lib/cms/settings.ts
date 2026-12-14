@@ -186,10 +186,18 @@ export type SiteSettings = typeof SITE_DEFAULTS;
 /** the official LinkedIn company page of We3vision */
 export const LINKEDIN_URL = "https://www.linkedin.com/company/we3visionprivatelimited/";
 
+// menus saved in the admin panel can still carry the old mis-spelt addresses ("devlopment"): link straight to the real page, not to its redirect
+const OLD_HREFS: Record<string, string> = {
+  "/custom-wordpress-devlopment-services": "/custom-wordpress-development-services",
+  "/custom-woocommerce-devlopment": "/custom-woocommerce-development",
+  "/headless-CMS-devlopment-services": "/headless-cms-development-services",
+};
+
 export function normalizeSite(input: unknown): SiteSettings {
   const merged = { ...SITE_DEFAULTS, ...(typeof input === "object" && input !== null ? input : {}) };
   const site = normalize(SITE_FIELDS, merged) as SiteSettings;
   // the old LinkedIn page of the company is gone ("This LinkedIn Page isn't available"): a saved old address is replaced by the real one
   site.social = site.social.map((l) => (l.href.toLowerCase().includes("linkedin.com/company/we3visioninfotech") ? { ...l, href: LINKEDIN_URL } : l));
+  site.menus = site.menus.map((m) => ({ ...m, items: m.items.map((i) => ({ ...i, href: OLD_HREFS[i.href] ?? i.href })) }));
   return site;
 }

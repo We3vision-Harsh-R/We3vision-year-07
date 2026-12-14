@@ -9,7 +9,7 @@ import { build } from "./tech";
 
 export const INTERNSHIP_SEO = {
   title: "Internship & Industrial Training in Surat | We3vision",
-  description: "Internship and industrial training in Surat at We3vision: 3, 6 and 9 month fee-based training in web, app, AI, UI/UX and more, on real project work. Ask for the fee.",
+  description: "Internship and industrial training in Surat at We3vision: 3, 6 and 9 month fee-based training in web, app, AI and UI/UX on real projects. Ask for the fee.",
 };
 
 export const INTERNSHIP_SECTIONS: PageSection[] = build({
