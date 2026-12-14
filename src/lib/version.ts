@@ -16,7 +16,7 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
-    v: 230,
+    v: 231,
     date: "2026-12-15",
     title: "Two-step login for the admin panel",
     notes: ["Every admin can turn on a second step for signing in (Admin > Account security): a 6-digit code from the phone, with backup codes.", "Signing out now also ends a copied login cookie.", "Stricter browser security rules, and limits against blocking interview slots or filling the database."],
