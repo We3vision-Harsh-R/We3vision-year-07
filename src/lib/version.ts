@@ -16,11 +16,18 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 225,
+    date: "2026-12-14",
+    title: "Version history tidy-up",
+    notes: [
+      "Old notes about a removed feature were cleared from the version history.",
+    ],
+  },
+  {
     v: 224,
     date: "2026-12-14",
-    title: "Faster site and admin, snow theme removed",
+    title: "Faster site and admin",
     notes: [
-      "The snow theme is removed from the home page and the big menu.",
       "Animations stop while they are off screen, and admin previews load only when they are opened.",
       "Forms, chat, uploads and admin actions check their input more strictly.",
       "Service pages use the same design as the AI development page.",
@@ -232,7 +239,7 @@ export const VERSION_LOG: VersionEntry[] = [
     title: "Security headers, light mode for slow laptops, lighter loading",
     notes: [
       "Security: a content security policy and the usual safety headers on every page; resumes are never cached or indexed; admin pages are never cached.",
-      "Slow laptops: a light mode (fewer blurs, no snow or custom cursor, no smooth-scroll) switches on by itself, and animations pause when off-screen or the tab is hidden.",
+      "Slow laptops: a light mode (fewer blurs, no custom cursor, no smooth-scroll) switches on by itself, and animations pause when off-screen or the tab is hidden.",
       "Loading: long sections paint only when near the screen, images and static files are cached longer, and the team page updates on phones at once.",
     ],
   },
@@ -300,9 +307,8 @@ export const VERSION_LOG: VersionEntry[] = [
   {
     v: 195,
     date: "2026-11-27",
-    title: "Snow on the page floor, whole bottom bar in the services wheel",
+    title: "Whole bottom bar in the services wheel",
     notes: [
-      "The falling snow now lands on the bottom of the window: a thin snow line along the floor and a heap in each bottom corner (laptop).",
       "Phone and tablet: the bottom bar stays whole while the services wheel is open, and the Open button stands above it.",
     ],
   },
@@ -521,24 +527,10 @@ export const VERSION_LOG: VersionEntry[] = [
     ],
   },
   {
-    v: 171,
-    date: "2026-11-19",
-    title: "Winter menu: new floors, a thin still layer of snow and snowballs that bounce off each other",
-    notes: [
-      "In the big menu the floors are the line under every heading (Our Products, Explore and Industrial Training are now separate lines), the top edge of the Recognised by box and the bottom of the panel. The border of the menu is not touched.",
-      "Every floor has a thin layer of snow. It stays as it is: the snow that falls from above does not add to it.",
-      "Snowballs bounce off each other and push each other away. A ball that lands on top of another rolls off to the side, a ball that hits a snowman rebounds and the snowman rocks like a toy, and a ball held with the mouse pushes the others. The home page products grid has the same physics.",
-    ],
-  },
-  {
     v: 170,
     date: "2026-11-19",
-    title: "Winter theme: snow on the menu bar, a snow world in the big menu and in the products grid",
+    title: "Search engine verification tags, phone AI page intros",
     notes: [
-      "Soft snow falls over the site (laptop and desktop) and settles as a layer of snow on the floating menu bar. The flakes are blown by the mouse, and the snow slides off when the bar shrinks.",
-      "The big menu has a little snow world: the heading lines are floors, two snowmen and two snowballs stand on them and a snow house stands at the bottom. A snowman or snowball can be dragged anywhere and dropped: it falls, bounces and rolls. A click makes a snowman hop and wave.",
-      "The products grid of the home page has the same snow world: snow on the hairlines, three snowmen, four snowballs and a snow house. The cards are walls, and everything falls into place when the section comes into view.",
-      "One switch (WINTER_ON in src/lib/winter.ts) turns the whole winter theme off.",
       "Search Console and Bing Webmaster verification tags can be set with the environment variables GOOGLE_SITE_VERIFICATION and BING_SITE_VERIFICATION (nothing is written while they are empty). On the phone AI page the section intros show in full and the tool and model names look like the small chips of the home page.",
     ],
   },

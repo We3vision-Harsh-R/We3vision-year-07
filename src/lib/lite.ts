@@ -1,5 +1,5 @@
 // LIGHT MODE (one switch for weak laptops): <html data-lite="1"> turns off the expensive effects (backdrop blur, text glow, endless background loops,
-// snow, custom cursor, smooth-scroll lib); the CSS is the `lt-` block at the end of globals.css. Same design otherwise.
+// custom cursor, smooth-scroll lib); the CSS is the `lt-` block at the end of globals.css. Same design otherwise.
 // Set BEFORE the first paint by LITE_BOOT (low CPU cores / memory, data saver, reduced motion) or later when frames are measured to be slow.
 // Owner override: localStorage "we3.lite" = "1" (always light) or "0" (never light). A measured slow device is remembered for the tab session only.
 export const LITE_BOOT = `(function(){try{var n=navigator,c=n.connection||{},s=localStorage.getItem("we3.lite")||sessionStorage.getItem("we3.lite");if(s==="1"||(s!=="0"&&((n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=4||c.saveData||matchMedia("(prefers-reduced-motion: reduce)").matches)))document.documentElement.dataset.lite="1"}catch(e){}})();`;

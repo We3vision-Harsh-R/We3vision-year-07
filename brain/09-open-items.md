@@ -332,13 +332,8 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - Privacy policy: lawyer review of src/lib/privacy text; confirm retention periods (24m/12m/90d), grievance officer name, Marburg address in Impressum; add more countries in regions.ts.
 - Privacy translations (hi, es, de, fr, ar, zh): native-speaker check; add more languages in i18n/index.ts if needed.
 
-## Winter theme preview (task 152, 2026-11-19, NOT pushed)
-- Owner reference: macOS Finder windows with snow caps, snowballs, a snowman and soft falling snow. Built for the floating menu pill only (components/site/winter-snow.tsx). Switch off = `WINTER_ON = false` in components/site/late-extras.tsx.
-- Waiting for the owner's answer: keep / change the look? Ideas not built yet: snow caps on the big menu panel and on other glass cards, a switch in Admin (the Fest system was removed on 2026-11-11, so this one is a plain constant), a date range (only Dec-Jan), a puff of snow when the mouse touches the cap, a bigger snowman / more decoration, snow also on the phone dock (phone is not covered: desktop only).
-- Before a push: `npm run build`, check a real laptop for smoothness (headless numbers mean little); pill width is measured live so the cap fits any menu length.
-- Winter task 153 (not pushed): the owner marked 4 red boxes (2 snowmen + 2 balls) + 1 white box (house) + green floors on a screenshot; built as described in brain/08. Open ideas: more snowballs (a pile to take from), snowballs that collide/stack with each other, the house door/lights reacting to a click, items hidden behind the PANDA chat window when it opens, snow world only in Dec-Jan, phone menu (desktop only now).
-- Winter task 154 (not pushed): the home products grid has its own snow world (see brain/08). Open ideas: more/other places on the home page (e.g. the numbers strip, the footer), snowballs that collide, a real snowball throw (click-drag-release at a card), the house reacting to a click. Check on a real laptop for smoothness; run `npm run build` before any push.
-- Winter task 155 (not pushed): menu floors = the owner's red lines + thin still snow + ball collisions (brain/08). Open: snowman vs snowman (they pass through each other), the pill's own snow cap still grows as flakes land (only the floors in the menu are still), more balls to play with.
+## Winter theme: removed (v224, 2026-12-14)
+- The code is gone (tasks 152-155 are history only, brain/08); nothing is open for it.
 
 ## GTA-style theme (task 156, 2026-11-19, NOT pushed)
 - Switch everything off with `GTA_ON = false` in src/lib/gta.ts. It does not hide the winter theme: both can be on at once (the owner may want one at a time).
