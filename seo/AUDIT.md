@@ -8,7 +8,7 @@ Read-only. Method: all 178 unique sitemap URLs fetched from the live site (deskt
 - Phones get separate pages under `src/app/(m)/m/*` through a rewrite in `src/proxy.ts`. Sitemap: `src/app/sitemap.ts`; robots: `src/app/robots.txt/route.ts`; meta: `src/lib/cms/page-route.tsx`.
 
 ## What is fine
-All 178 URLs return 200; unknown address returns 404; no page is noindex; every page has a title (none over 60 characters), a description, exactly one H1 and a self canonical; no `<img>` without `alt`; Open Graph image everywhere; trailing slash and http redirect once; CSS 0 problems with layout shift.
+All 178 URLs return 200; unknown address returns 404; no page is noindex; every page has a title (none over 60 characters), a description, exactly one H1 and a self canonical; no `<img>` without `alt`; Open Graph image everywhere; trailing slash and http redirect once; layout shift is near zero.
 
 ## Speed (lab, phone, slow 4G). INP cannot be measured in a lab; PageSpeed API daily quota was used up.
 | Page | LCP | CLS | Blocking time |
