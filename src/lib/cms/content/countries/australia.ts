@@ -5,7 +5,7 @@ export default countryPage({
   chip: "For Australian businesses",
   heading: "Software Development\nFor Australian Businesses",
   text: "We3vision builds websites, apps and AI features for Australian businesses. India is 4.5 to 5.5 hours behind Sydney and 2.5 behind Perth, so your afternoon is our morning.",
-  story: "Australian owners often arrive with something that already exists: a site built years ago, an app nobody updates, or a booking system held together by hand. *We3vision Private Limited*, in Surat, India, since 2019, can start from what you have instead of insisting on a rebuild.\n\nBecause your afternoon is our morning, a call after lunch in Sydney or Brisbane reaches a team that has just started work, and Perth overlaps for most of the day.\n\nWe have *no Australian office*; the work is done remotely.",
+  story: "Australian owners often arrive with something that already exists: a site built years ago, an app nobody updates, or a booking system held together by hand. *We3vision Private Limited*, in Surat, India, since 2019, can start from what you have instead of insisting on a rebuild.\n\nBecause your afternoon is our morning, a call after lunch in Sydney or Brisbane reaches a team that has just started work, and Perth overlaps for most of the day.\n\nWe have *no Australian office*; the work is done remotely.\n\nIf there is an existing site or app, tell us its address, who built it, where it is hosted and what annoys you most. That is usually enough for us to say whether to repair, extend or rebuild.",
   services: { heading: "Build New Or\nRescue What You Have", intro: "For owners who need it working, not just launched.", cards: [
     ["web", "Redesigns and take-overs of existing sites, plus new web apps."],
     ["mobile", "New apps, or updates to an app your last developer left behind."],
@@ -39,6 +39,10 @@ export default countryPage({
     ["Do you have an office in Australia?", "No. We work from Surat, India."],
     ["How is personal information sent overseas handled?", "Our Privacy Policy for Australian clients covers the Australian Privacy Principles, including sending data overseas, and the notifiable data breach scheme."],
     ["Can you improve a slow website?", "Yes. We check images, scripts and hosting, then list what will make the biggest difference."],
+    ["What does it cost to take over an existing website?", "It depends on the state of the code and hosting. We first look and report, then quote the fixes separately from any new work."],
+    ["Will my search rankings survive a redesign?", "We keep the same page addresses where possible and redirect any that change, and we move titles and useful text with the design."],
+    ["What if the old developer will not hand over the code?", "Check your contract and hosting account first. A site can often be recovered from the hosting; if not, we rebuild from the content you own."],
   ],
   cta: ["Got Something That\nNeeds Fixing Or Building?", "Send the address of your site or a short description."],
+  privacy: "/privacy-policy-australia",
 });

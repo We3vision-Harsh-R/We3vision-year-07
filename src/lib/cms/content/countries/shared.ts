@@ -31,6 +31,8 @@ export type CountryData = {
   industries: { heading: string; intro: string; items: [string, string][] };
   faq: [string, string][];
   cta: [string, string];
+  /** the privacy policy page written for this market */
+  privacy: string;
 };
 
 export function countryPage(d: CountryData): { seo: CountryData["seo"]; sections: PageSection[] } {
@@ -45,7 +47,13 @@ export function countryPage(d: CountryData): { seo: CountryData["seo"]; sections
     why: { heading: d.why.heading, items: d.why.items.map(([title, description]) => ({ title, description })) },
     industries: { heading: d.industries.heading, intro: d.industries.intro, items: d.industries.items.map(([name, description]) => ({ name, description })) },
     faq: d.faq.map(([question, answer]) => ({ question, answer })),
-    related: [RELATED.web, RELATED.mobile, RELATED.ai],
+    // the people, the work and the privacy page of this market: what a buyer checks before writing
+    related: [
+      { title: "Meet The\nTeam", description: "Who we are, where we work and how the company started.", href: "/about" },
+      { title: "See Our\nWork", description: "Projects and design work from our portfolio.", href: "/portfolio" },
+      { title: "Privacy For\nYour Country", description: "How personal data is handled on your project.", href: d.privacy },
+      RELATED.software,
+    ],
     cta: { heading: d.cta[0], text: d.cta[1], button: "Get a written scope" },
   });
   // the cards of the first "services" block link to their pages (build() leaves the links of that block empty)

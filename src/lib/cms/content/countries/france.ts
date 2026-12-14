@@ -5,7 +5,7 @@ export default countryPage({
   chip: "For businesses in France",
   heading: "Software Development\nFor French Businesses",
   text: "We3vision works remotely with French businesses on websites, apps and 3D experiences. India is 3.5 hours ahead in French summer and 4.5 in winter, leaving a long shared working window.",
-  story: "A brand in Paris or Lyon that wants a product to be seen in 3D, or an app that looks as good as it works, needs designers and developers close to each other. At *We3vision Private Limited*, founded in Surat, India, in 2019, they are one team.\n\nThe project language is *English*. Your website or app can be in French: you provide or approve the wording.\n\nWe have *no office in France*; our European office is in Marburg, Germany.",
+  story: "A brand in Paris or Lyon that wants a product to be seen in 3D, or an app that looks as good as it works, needs designers and developers close to each other. At *We3vision Private Limited*, founded in Surat, India, in 2019, they are one team.\n\nThe project language is *English*. Your website or app can be in French: you provide or approve the wording.\n\nWe have *no office in France*; our European office is in Marburg, Germany.\n\nFor a French project, send the brand guidelines if you have them, photos or 3D files of the product, the languages the site needs and the moment it must be online, such as a season or a trade show.",
   services: { heading: "Design Led\nDigital Work", intro: "For products where the look matters.", cards: [
     ["vr", "AR previews, 3D product views and virtual showrooms."],
     ["uiux", "Research, prototypes and interface design with regular design reviews."],
@@ -39,6 +39,10 @@ export default countryPage({
     ["How do reviews work?", "We share a prototype or preview link and meet in your morning to go through it."],
     ["Do you have an office in France?", "No. The team is in Surat, India, and our European office is in Marburg, Germany."],
     ["Can you make AR or 3D product views for a website?", "Yes. Send photos or models of the product and we will say what is needed."],
+    ["What changes the effort for a 3D or AR project?", "The number of products, whether 3D models already exist, the level of realism and where it has to run: a website, a phone or a headset."],
+    ["How long does a design-led website take?", "The direction and prototype stages set the pace, because feedback shapes them. The plan lists each stage and its review date."],
+    ["Can you work with our own design agency?", "Yes. We can build from their design files, or design together with them."],
   ],
   cta: ["A Project In\nFrance?", "Write to us in English with your idea and timeline."],
+  privacy: "/privacy-policy-eu",
 });

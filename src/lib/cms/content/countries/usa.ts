@@ -5,7 +5,7 @@ export default countryPage({
   chip: "For US businesses",
   heading: "Software Development\nFor US Businesses",
   text: "We3vision builds websites, mobile apps, AI tools and CRM systems for US companies. Our team works from Surat, India, and delivers remotely. We agree the scope in writing, review work in short rounds and share written updates so work moves while you are offline.",
-  story: "A US company usually comes to an offshore team for one of three reasons: the in-house developers are fully booked, a product needs skills nobody on the team has, or a founder needs a first version built without hiring. *We3vision Private Limited*, founded in Surat, India, in 2019, takes on each of these.\n\nWe have *no office in the United States*. Instead, the scope is written down, work is shown in short rounds, and your questions of the evening are answered by the next morning.\n\nIndia is 9.5 to 10.5 hours ahead of Eastern time and 12.5 to 13.5 hours ahead of Pacific time, so calls are planned for your early morning or late evening.",
+  story: "A US company usually comes to an offshore team for one of three reasons: the in-house developers are fully booked, a product needs skills nobody on the team has, or a founder needs a first version built without hiring. *We3vision Private Limited*, founded in Surat, India, in 2019, takes on each of these.\n\nWe have *no office in the United States*. Instead, the scope is written down, work is shown in short rounds, and your questions of the evening are answered by the next morning.\n\nIndia is 9.5 to 10.5 hours ahead of Eastern time and 12.5 to 13.5 hours ahead of Pacific time, so calls are planned for your early morning or late evening.\n\nTo quote a US project we ask for four things: what the product should do, who will use it, which systems it must connect to (for example Stripe, Salesforce or QuickBooks) and the date that matters to you. A rough sketch or a spreadsheet of today's process is enough to start.",
   services: { heading: "What US Teams\nAsk Us For", intro: "The work a US start-up or small business most often needs.", cards: [
     ["software", "Portals, internal tools and integrations that replace spreadsheets and manual steps."],
     ["mobile", "A first iOS and Android version from one codebase, or native apps when the product needs them."],
@@ -40,6 +40,10 @@ export default countryPage({
     ["Can you take over a project another team started?", "Yes. Share the code and the current problems, and we will say what can be kept and what should be rebuilt."],
     ["How is personal data of US users handled?", "Our Privacy Policy for United States clients explains what we do, including state privacy laws and where data is seen from."],
     ["How much does a project cost?", "It depends on the scope. We send a written quote after the first call."],
+    ["What makes a project cost more or less?", "The number of different screens and user roles, the integrations, moving existing data, and whether web, iOS and Android are all needed. A smaller first release lowers both cost and risk."],
+    ["How long before we see something working?", "After the written scope, the first clickable build covers the most important flow. The full timeline is set out in stages in the scope, so you can see what arrives when."],
+    ["How should a US company check an offshore developer?", "Ask who will write the code, read a sample scope, ask where the code is stored and who has access, and start with a small paid stage before a large one."],
   ],
   cta: ["Have A US Project\nIn Mind?", "Tell us your goal. We reply with questions and then a written scope."],
+  privacy: "/privacy-policy-usa",
 });

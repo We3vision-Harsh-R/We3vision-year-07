@@ -5,7 +5,7 @@ export default countryPage({
   chip: "Office in Marburg",
   heading: "Software Development\nFor German Businesses",
   text: "We3vision offers German businesses an office in Marburg and a development team in Surat, India: websites, mobile apps, AI, custom software and AR/VR.",
-  story: "A German company that wants development capacity from India usually asks first about documentation and data protection. *We3vision Private Limited* answers with a written scope, a data processing contract before access to personal data, and an office at *Zum Lahnberg 64, 35037 Marburg*.\n\nThe team, founded in Surat in 2019, is 3.5 hours ahead of Germany in summer and 4.5 in winter, so most of the German morning is shared.\n\nOur privacy page for Germany is available in German and English.",
+  story: "A German company that wants development capacity from India usually asks first about documentation and data protection. *We3vision Private Limited* answers with a written scope, a data processing contract before access to personal data, and an office at *Zum Lahnberg 64, 35037 Marburg*.\n\nThe team, founded in Surat in 2019, is 3.5 hours ahead of Germany in summer and 4.5 in winter, so most of the German morning is shared.\n\nOur privacy page for Germany is available in German and English.\n\nFor an offer we need the goal of the system, the users, the interfaces to existing software, the data categories involved and any internal rules of your IT department. A first draft in bullet points is enough.",
   services: { heading: "Engineering For\nGerman Companies", intro: "Software, data and visualisation work.", cards: [
     ["software", "Internal systems and interfaces between the tools a company already runs."],
     ["vr", "3D visualisation, virtual showrooms and training in VR with Unity or Unreal Engine."],
@@ -39,6 +39,10 @@ export default countryPage({
     ["What is the time difference?", "India is 3.5 hours ahead in summer and 4.5 hours ahead in winter."],
     ["Can you build VR training or 3D showrooms?", "Yes, with Unity, Unreal Engine or in the browser."],
     ["How are requirements agreed?", "In a written specification with acceptance points, changed only by agreement."],
+    ["Which factors determine the effort?", "Interfaces to existing systems, roles and rights, data migration, documentation requirements and the depth of 3D content where VR or AR is involved."],
+    ["How is a project started?", "With a short requirements stage that ends in a specification, so that effort and acceptance are clear before development."],
+    ["Which documents do we receive at the end?", "The source code, a description of the setup and the interfaces, and the access data, as agreed in the specification."],
   ],
   cta: ["A Project For A\nGerman Company?", "Describe it in a few lines. We reply with our questions."],
+  privacy: "/privacy-policy-germany",
 });

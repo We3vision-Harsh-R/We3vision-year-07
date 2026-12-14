@@ -5,7 +5,7 @@ export default countryPage({
   chip: "For UK and London businesses",
   heading: "Software Development\nFor UK Businesses",
   text: "We3vision designs and builds websites, apps and AI tools for UK businesses and agencies. India is 4.5 hours ahead in British summer and 5.5 in winter, so UK mornings overlap with our working day.",
-  story: "A London agency with more design work than developers, or a shop owner in Manchester whose website can no longer keep up, needs the same thing from a remote team: clear answers during the working day. *We3vision Private Limited* has built digital products from Surat, India, since 2019.\n\nThe small time difference means a question asked at nine in the morning can usually be answered the same morning.\n\nWe have *no UK office*. If your product handles personal data, we put your UK GDPR requirements into the written scope before work starts.",
+  story: "A London agency with more design work than developers, or a shop owner in Manchester whose website can no longer keep up, needs the same thing from a remote team: clear answers during the working day. *We3vision Private Limited* has built digital products from Surat, India, since 2019.\n\nThe small time difference means a question asked at nine in the morning can usually be answered the same morning.\n\nWe have *no UK office*. If your product handles personal data, we put your UK GDPR requirements into the written scope before work starts.\n\nFor a UK proposal, send the brief, the addresses of two or three sites you like, your current platform and the launch date. Agencies can add how their client sign-off works, so our stages fit into yours.",
   services: { heading: "Services For UK\nCompanies And Agencies", intro: "From a new shop front to the system behind it.", cards: [
     ["web", "Business websites and web apps that agencies and owners can keep updating."],
     ["wordpress", "Custom themes, plugins and migrations for WordPress and WooCommerce."],
@@ -40,6 +40,10 @@ export default countryPage({
     ["Can you work from an agency's design files?", "Yes. Send the design files and notes, and we build from them."],
     ["How is UK personal data handled?", "Our Privacy Policy for United Kingdom clients describes the UK GDPR contract, transfers to India and breach steps."],
     ["Can you move our site from an old platform?", "Yes. Share the current site and we will list what has to move and what should change."],
+    ["What affects the price of a UK website or app?", "Page templates and features rather than page count, the integrations such as payment, stock or booking systems, content migration and the testing needed."],
+    ["How long does a UK business website project take?", "It depends mostly on how quickly content and feedback arrive. The proposal lists stages and what we need from you at each one."],
+    ["Can we start with a discovery stage only?", "Yes. A short discovery gives you a written scope and screens you can keep, whoever builds them."],
   ],
   cta: ["Planning A UK\nProject?", "Send the brief. We reply with questions and a staged proposal."],
+  privacy: "/privacy-policy-uk",
 });

@@ -5,7 +5,7 @@ export default countryPage({
   chip: "For Canadian businesses",
   heading: "Software Development\nFor Canadian Businesses",
   text: "We3vision helps Canadian businesses build online stores, apps and internal tools. Our India team agrees call slots before the project starts and sends written updates between calls.",
-  story: "A distributor in Toronto that still runs orders by e-mail, or a tour operator in Vancouver that needs bookings online, does not need a large software vendor. It needs a team that understands the process and builds exactly that. *We3vision Private Limited* does this from Surat, India, since 2019.\n\nIndia is 9.5 to 10.5 hours ahead of Toronto and 12.5 to 13.5 ahead of Vancouver. We pick call slots at the edges of your day and write everything else down.\n\nWe have *no office in Canada*. Quebec projects have extra privacy duties under Law 25, which we plan for when you tell us at the start.",
+  story: "A distributor in Toronto that still runs orders by e-mail, or a tour operator in Vancouver that needs bookings online, does not need a large software vendor. It needs a team that understands the process and builds exactly that. *We3vision Private Limited* does this from Surat, India, since 2019.\n\nIndia is 9.5 to 10.5 hours ahead of Toronto and 12.5 to 13.5 ahead of Vancouver. We pick call slots at the edges of your day and write everything else down.\n\nWe have *no office in Canada*. Quebec projects have extra privacy duties under Law 25, which we plan for when you tell us at the start.\n\nA useful first message from a Canadian business names the slow step, the tools around it (accounting, shipping, e-commerce), how many people use it and whether customers or staff need French.",
   services: { heading: "Stores, Apps And\nInternal Tools", intro: "Three kinds of work, and what supports them.", cards: [
     ["shopify", "Online stores on Shopify, with the features and integrations your catalogue needs."],
     ["software", "Order, booking and stock tools built around how your team already works."],
@@ -39,6 +39,10 @@ export default countryPage({
     ["How do you handle personal information under PIPEDA?", "Our Privacy Policy for Canadian clients explains the fair information principles we follow, Quebec Law 25 points and data processed outside Canada."],
     ["Can you connect a new tool to our accounting or shipping software?", "Usually yes, when that software offers an API. Name it in the first message so we can check."],
     ["What if requirements change?", "The change is written down with its effect on the plan, and you approve it before we build it."],
+    ["What drives the cost of an internal tool?", "The number of steps and user roles, how many other systems it must exchange data with, how much old data has to be cleaned and moved, and how many exceptions the process has."],
+    ["How soon can a first version be in use?", "When the first version is kept to the biggest problem, it can be tried by your team early. The stages are written into the plan."],
+    ["Do you help after the launch?", "Yes. Fixes and improvements are planned as small pieces of work, using what daily use shows."],
   ],
   cta: ["Something To Build\nIn Canada?", "Tell us which step of your work takes too long."],
+  privacy: "/privacy-policy-canada",
 });
