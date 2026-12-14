@@ -164,7 +164,7 @@ export function webPageNode(o: { url: string; type?: string; name: string; descr
 }
 
 /** A service of the company. The @id is the same on the home page and on the service page. */
-export function serviceNode(o: { path: string; name: string; description?: string; serviceType?: string }) {
+export function serviceNode(o: { path: string; name: string; description?: string; serviceType?: string; areaServed?: unknown }) {
   const base = siteBase();
   const url = `${base}${o.path}`;
   return {
@@ -175,7 +175,7 @@ export function serviceNode(o: { path: string; name: string; description?: strin
     ...(o.serviceType ? { serviceType: o.serviceType } : {}),
     ...(o.description ? { description: o.description } : {}),
     provider: orgRef(base),
-    areaServed: AREA_SERVED,
+    areaServed: o.areaServed ?? AREA_SERVED,
   };
 }
 
