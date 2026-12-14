@@ -16,7 +16,6 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/physical-marketing-services": "2026-12-15",
   "/meta-marketing-services": "2026-12-15",
   "/seo": "2026-12-15",
-  "/brand-identity": "2026-12-15",
   "/brand-video-production": "2026-12-15",
   "/graphics": "2026-12-15",
   "/mobile": "2026-12-15",

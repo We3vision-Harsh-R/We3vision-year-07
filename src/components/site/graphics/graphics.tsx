@@ -267,13 +267,13 @@ function Workspace({ d }: { d: TechData }) {
             </ul>
           </div>
           <div className="gfx-panel">
-            <h3>Swatches</h3>
+            <p className="tw-h3">Swatches</p>
             <div className="gfx-swatches" role="group" aria-label="Colours">
               {[...SW, 7].map((o, i) => <button key={i} type="button" className={color === i ? "is-on" : ""} style={{ "--o": o } as React.CSSProperties} data-ink={i === 7} aria-label={`Colour ${i + 1}`} onClick={() => { setColor(i); if (tool === "eraser") setTool("pen"); }} />)}
             </div>
           </div>
           <div className="gfx-panel">
-            <h3>Stroke</h3>
+            <p className="tw-h3">Stroke</p>
             <label className="gfx-weight">Weight<input type="range" min="2" max="14" value={size} onChange={(e) => setSize(parseInt(e.target.value, 10))} /><b>{size} pt</b></label>
           </div>
         </aside>
@@ -468,7 +468,7 @@ function Bubbles({ faq }: { faq: TechData["faq"] }) {
       {faq.map((f, i) => (
         <div key={f.question} className={`gfx-qa ${open === i ? "is-on" : ""}`}>
           <button type="button" className="gfx-q" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>{f.question}</button>
-          {open === i && <p className="gfx-a">{f.answer}</p>}
+          <p className="gfx-a" hidden={open !== i}>{f.answer}</p>
         </div>
       ))}
     </div>

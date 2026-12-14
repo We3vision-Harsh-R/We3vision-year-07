@@ -107,7 +107,7 @@
 .woo-status { padding: 28px 34px; border-radius: 20px; background: #fff; color: #2b2d2f; display: grid; grid-template-columns: 1.3fr 1fr; gap: 6px 40px; animation: woo-in 0.4s ease; }
 @keyframes woo-in { from { opacity: 0; transform: translateY(8px); } }
 .woo-status small { grid-column: 1 / -1; font-size: 0.875rem; color: var(--wo-d); font-weight: 600; }
-.woo-status h4 { grid-column: 1 / -1; margin: 0 0 6px; font-size: 1.6rem; }
+.woo-status :is(h4, .tw-h4) { grid-column: 1 / -1; margin: 0 0 6px; font-size: 1.6rem; }
 .woo-status p { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: #555; }
 .woo-status ul { margin: 0; padding: 0; list-style: none; font-size: 1.0625rem; }
 .woo-status li { padding: 8px 0 8px 26px; position: relative; }
@@ -159,7 +159,7 @@
     grid-template-columns: minmax(0, 1fr);
     padding: 20px;
   }
-  .woo-status h4 {
+  .woo-status :is(h4, .tw-h4) {
     font-size: 1.25rem;
   }
   .woo-spec th,

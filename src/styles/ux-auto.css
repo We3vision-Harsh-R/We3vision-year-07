@@ -17,7 +17,7 @@ html div.fx-chips > button > small { font-size: 14px; }
 html div.gfx-note > small { color: hsl(calc(var(--th) + 126.6) calc(44% * var(--ts)) 4%); }
 html div.gfx-step > ul > li { font-size: 16px; }
 html div.hl-v.hl-v-app > p { font-size: 16px; }
-html div.hl-v.hl-v-watch > h4 { font-size: 16px; }
+html div.hl-v.hl-v-watch > :is(h4, .tw-h4) { font-size: 16px; }
 html div.hl-v.hl-v-web > p { font-size: 16px; }
 html div.kwf-meter-h > span { font-size: 16px; }
 html div.kwf-serp > u { font-size: 16px; }

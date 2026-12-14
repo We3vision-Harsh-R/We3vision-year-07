@@ -76,6 +76,22 @@ function Cards({ chip, heading, intro, items }: P) {
   );
 }
 
+/** the answers that are not open: in the page too (the FAQ data names all of them), shown when their question is picked */
+function Rest({ items, active }: { items: Q[]; active: number }) {
+  return (
+    <>
+      {items.map((q, i) =>
+        i === active ? null : (
+          <div key={i} hidden>
+            <p>{q.question}</p>
+            <p><Linked text={q.answer} /></p>
+          </div>
+        ),
+      )}
+    </>
+  );
+}
+
 /** 3: a chat: the visitor picks a question and the answer is written back, with the three dots of someone who is typing */
 function Chat({ chip, heading, intro, items }: P) {
   const { active, pick, ref } = useCycle(items.length, 7200);
@@ -83,6 +99,7 @@ function Chat({ chip, heading, intro, items }: P) {
   return (
     <div ref={ref} className="md vf vf-chat">
       <Json items={items} />
+      <Rest items={items} active={active} />
       <VHead chip={chip} heading={heading} intro={intro} />
       <div className="vf-ch-grid">
         <ul className="vf-ch-list" role="tablist" aria-label={chip}>
@@ -129,6 +146,7 @@ function TabsFaq({ chip, heading, intro, items }: P) {
   return (
     <div ref={ref} className="md vf vf-tabs">
       <Json items={items} />
+      <Rest items={items} active={active} />
       <div className="vf-tb-list">
         <VHead chip={chip} heading={heading} intro={intro} />
         <ol role="tablist" aria-label={chip}>

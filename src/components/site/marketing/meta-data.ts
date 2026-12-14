@@ -86,6 +86,8 @@ export const MTA_FAQ = [
   { q: "Can you help generate leads?", a: "Yes. We can plan lead campaigns with instant forms or landing pages and help connect them to your team or CRM. We cannot promise a number of leads." },
   { q: "Is the advertising budget included in your service fee?", a: "No. Media spend is paid to the platform and our fee is separate, unless a proposal clearly says otherwise." },
   { q: "Can you set up Pixel and conversion tracking?", a: "Yes. We can support Meta Pixel and Conversions API set-up and check events, following privacy, consent and platform rules." },
+  { q: "Who is Meta marketing for?", a: "Businesses whose buyers spend time on Facebook and Instagram, such as shops, local services, education and consumer brands, and B2B firms that want to be seen again by people who visited their website." },
+  { q: "Which tools do you use for Meta campaigns?", a: "Meta Business Suite and Ads Manager for setup and reporting, the Meta Pixel and, where needed, the Conversions API for tracking, and design and video tools for the creatives." },
   { q: "Do you guarantee leads or sales?", a: "No. Results depend on the offer, audience, budget, creative, competition and your website, so we do not guarantee leads or sales." },
   { q: "Can you manage existing ad accounts?", a: "Yes. We can review an existing account and campaigns, then improve the structure, creative and tracking." },
 ];

@@ -86,5 +86,7 @@ export const PHY_FAQ = [
   { q: "Is printing included in your service?", a: "Design and artwork are ours. Printing and production depend on the approved scope and on vendor arrangements, and can be coordinated if included." },
   { q: "Can physical campaigns connect to digital marketing?", a: "Yes. QR codes, short URLs, dedicated landing pages and campaign tags can link a physical piece to an online action." },
   { q: "Can you coordinate production and installation?", a: "Where it is part of the scope, we coordinate with printers, fabricators and installers. This is agreed in the proposal." },
+  { q: "Who is physical marketing for?", a: "Businesses that meet customers in person: shops, showrooms, event and exhibition participants, local services and brands that are launching in a new area." },
+  { q: "How long does a physical campaign take?", a: "It depends on the number of items, approvals, printing and installation. Small print jobs move quickly; exhibition stands and outdoor work need more lead time. The schedule is agreed before production starts." },
   { q: "How is the cost of a physical campaign calculated?", a: "It depends on the formats, quantities, materials, locations, production and installation requirements. We prepare a tailored proposal after we understand the brief." },
 ];

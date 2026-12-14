@@ -96,22 +96,22 @@ function Studio() {
           {on.web && (
             <div className="hl-v hl-v-web">
               <div className={`hl-img hl-cov-${live.cover}`} />
-              <h4>{live.title}</h4>
+              <p className="tw-h4">{live.title}</p>
               <p>{live.body}</p>
             </div>
           )}
           {on.app && (
             <div className="hl-v hl-v-app">
               <div className={`hl-img hl-cov-${live.cover}`} />
-              <h4>{live.title}</h4>
+              <p className="tw-h4">{live.title}</p>
               <p>{live.body.slice(0, 54)}{live.body.length > 54 ? "…" : ""}</p>
             </div>
           )}
           {on.watch && (
-            <div className="hl-v hl-v-watch"><h4>{live.title.slice(0, 26)}{live.title.length > 26 ? "…" : ""}</h4></div>
+            <div className="hl-v hl-v-watch"><p className="tw-h4">{live.title.slice(0, 26)}{live.title.length > 26 ? "…" : ""}</p></div>
           )}
           {on.mail && (
-            <div className="hl-v hl-v-mail"><small>Subject</small><h4>{live.title}</h4><p>{live.body}</p></div>
+            <div className="hl-v hl-v-mail"><small>Subject</small><p className="tw-h4">{live.title}</p><p>{live.body}</p></div>
           )}
           {on.voice && (
             <div className="hl-v hl-v-voice"><span className="hl-eq"><i /><i /><i /><i /><i /></span><p>“{live.title}. {live.body}”</p></div>
@@ -171,7 +171,7 @@ function Pipeline({ flow }: { flow: NonNullable<TechData["process"]> }) {
       </div>
       {flow.items.map((it, n) => (
         <div className="hl-pipe-card" key={it.title} hidden={n !== i}>
-          <h4>{it.title}</h4>
+          <p className="tw-h4">{it.title}</p>
           <p>{it.text}</p>
           {it.points.length > 0 && <ul>{it.points.map((p) => <li key={p}>{p}</li>)}</ul>}
         </div>

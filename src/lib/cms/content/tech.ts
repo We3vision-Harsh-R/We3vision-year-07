@@ -162,6 +162,8 @@ export const HEADLESS_SECTIONS = build({
     ],
   },
   faq: [
+    { question: "Who is a headless CMS for?", answer: "It suits teams that publish the same content to more than one place, such as a website and an app, or that need a fast custom front end while editors keep a simple admin. A small site that changes rarely is usually better on a standard CMS." },
+    { question: "What do you get with a headless CMS project?", answer: "A content model, the configured CMS with editor roles, the front end connected through APIs, moved content where needed, and notes that show your team how to publish." },
     { question: "What is a headless CMS and how does it work?", answer: "A headless CMS is a content system that stores your text, images and videos but does not decide how they look. It sends that content through REST or GraphQL APIs to your website, app or any other channel, so you write it once and reuse it everywhere." },
     { question: "What is the difference between a headless and a traditional CMS?", answer: "A traditional CMS such as WordPress ties content and design together, while a headless CMS keeps them apart and connects them through an API. This gives you a faster, more flexible front end and one content source for many channels, though the setup needs more developer work at the start." },
     { question: "Which headless CMS should I choose?", answer: "It depends on your content, your team and your budget. Strapi is open-source and flexible, while Contentful and Sanity are hosted platforms, and we compare them with you before we recommend one." },

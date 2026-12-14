@@ -146,12 +146,10 @@ export function WordpressPage({ d }: { d: TechData }) {
             ))}
           </nav>
           <div className="wpa-main" ref={mainRef}>
-            {help && (
-              <div className="wpa-help">
+            <div className="wpa-help" hidden={!help}>
                 <ul>{faq.map((f, n) => <li key={f.question}><button type="button" className={helpTab === n ? "is-on" : ""} onClick={() => setHelpTab(n)}>{f.question}</button></li>)}</ul>
-                <div><h4>{faq[helpTab]?.question}</h4><p>{faq[helpTab]?.answer}</p></div>
+                {faq.map((f, n) => <div key={f.question} hidden={helpTab !== n}><p className="tw-h4">{f.question}</p><p>{f.answer}</p></div>)}
               </div>
-            )}
 
             {/* DASHBOARD */}
             <section hidden={menu !== "dash"}>

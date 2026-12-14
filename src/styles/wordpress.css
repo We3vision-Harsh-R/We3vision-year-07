@@ -31,7 +31,7 @@
 .wpa-help li button { width: 100%; text-align: left; padding: 10px 18px; background: none; border: 0; border-left: 4px solid transparent; font: 400 0.95rem/1.4 inherit; font-family: inherit; color: var(--wp-blue); cursor: pointer; }
 .wpa-help li button.is-on { border-left-color: var(--wp-blue); background: #fff; color: var(--tw-dk); font-weight: 600; }
 .wpa-help > div { padding: 20px 28px; }
-.wpa-help h4 { margin: 0 0 8px; font-size: 1.125rem; color: var(--tw-dk); }
+.wpa-help :is(h4, .tw-h4) { margin: 0 0 8px; font-size: 1.125rem; color: var(--tw-dk); }
 .wpa-help p { margin: 0; font-size: 1rem; line-height: 1.65; }
 .wpa-welcome { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 30px; padding: 30px 34px; border-radius: 4px; color: #fff; background: linear-gradient(120deg, var(--tw-acd), var(--tw-ac) 60%, var(--tw-ac2)); margin-bottom: 20px; }
 .wpa-welcome h1 { margin: 0 0 10px; font-size: 2.3rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: #fff; }

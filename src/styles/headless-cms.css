@@ -56,14 +56,14 @@
 .hl-views { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 16px; align-items: flex-start; }
 .hl-v { background: hsl(calc(var(--th) + 335) calc(40% * var(--ts)) 5%); border: 1px solid var(--hl-line); border-radius: 10px; padding: 12px; animation: hl-pop 0.4s ease; }
 @keyframes hl-pop { from { opacity: 0.2; transform: translateY(6px); } }
-.hl-v h4 { margin: 0 0 4px; font-size: 1rem; line-height: 1.3; color: #fff; }
+.hl-v :is(h4, .tw-h4) { margin: 0 0 4px; font-size: 1rem; line-height: 1.3; color: #fff; }
 .hl-v p { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--hl-mute); }
 .hl-v small { font-size: 0.875rem; color: var(--hl-mute); }
 .hl-img { height: 58px; border-radius: 6px; margin-bottom: 9px; }
 .hl-v-web { flex: 1 1 100%; }
 .hl-v-app { width: 128px; border-radius: 18px; }
 .hl-v-watch { width: 108px; height: 108px; border-radius: 28px; display: grid; place-items: center; text-align: center; border-width: 3px; }
-.hl-v-watch h4 { font-size: 0.875rem; }
+.hl-v-watch :is(h4, .tw-h4) { font-size: 0.875rem; }
 .hl-v-mail { flex: 1 1 100%; border-left: 3px solid var(--hl-a); }
 .hl-v-voice { flex: 1 1 100%; display: flex; gap: 12px; align-items: center; }
 .hl-eq { display: flex; gap: 4px; align-items: center; height: 26px; }
@@ -104,7 +104,7 @@
 .hl-pipe-line button.is-on { color: #fff; }
 .hl-pipe-line em { position: absolute; top: 17px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px #fff; transition: left 0.6s cubic-bezier(0.6, 0, 0.2, 1); pointer-events: none; z-index: 2; opacity: 0.0; }
 .hl-pipe-card { padding: 30px 34px; border: 1px solid var(--hl-line); border-radius: 14px; background: var(--hl-panel); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 40px; animation: hl-pop 0.45s ease; }
-.hl-pipe-card h4 { grid-column: 1 / -1; margin: 0 0 6px; font-size: 1.6rem; color: #fff; }
+.hl-pipe-card :is(h4, .tw-h4) { grid-column: 1 / -1; margin: 0 0 6px; font-size: 1.6rem; color: #fff; }
 .hl-pipe-card p { margin: 0; font-size: 1.125rem; line-height: 1.7; color: var(--hl-mute); }
 .hl-pipe-card ul { margin: 0; padding: 0; list-style: none; font-size: 1.0625rem; color: var(--hl-ink); }
 .hl-pipe-card li { padding: 8px 0 8px 26px; position: relative; }

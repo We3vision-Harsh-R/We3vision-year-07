@@ -113,5 +113,7 @@ export const SXO_FAQ = [
   { q: "Do you provide technical SEO and content SEO?", a: "Yes. Technical SEO, on-page work, keyword research, content strategy and optimization, local SEO and AEO are all part of our scope, depending on what your site needs." },
   { q: "Can you help improve AI search visibility?", a: "We can help you make your information clearer, more consistent and easier to crawl, which can make it more eligible to be used in AI-generated answers. No one can guarantee inclusion in them." },
   { q: "How is SEO progress measured?", a: "Where tracking is set up, we look at organic clicks and impressions, query performance, indexed pages, landing-page engagement and relevant conversions, and we keep activity metrics separate from business outcomes." },
+  { q: "How much do SEO and AEO services cost?", a: "The cost depends on the size and condition of the site, the number of markets and languages, the competition and how much content has to be written. We give a quote after looking at the site." },
+  { q: "Which tools do you use for SEO?", a: "Google Search Console and Google Analytics for real data, Lighthouse and PageSpeed Insights for speed and technical checks, and structured data testing for schema." },
   { q: "Do you guarantee search rankings?", a: "No. Rankings depend on competition, technical condition, content quality, authority and many other factors, some of which we do not control. We commit to careful, ethical work and clear reporting, not to a ranking position." },
 ];

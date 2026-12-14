@@ -90,6 +90,7 @@ export function ShopifyPage({ d }: { d: TechData }) {
     <div className="shp-wrap tpin" ref={setOuter} style={stageStyle}>
       <div className="tpin-in" ref={setInner}>
       <div className="shp">
+        {!sOpen && <div hidden>{d.faq.map((f) => <div key={f.question}><p>{f.question}</p><p>{f.answer}</p></div>)}</div>}
         <header className="shp-top">
           <span className="shp-mark">S</span>
           <div className="shp-search">
@@ -102,7 +103,7 @@ export function ShopifyPage({ d }: { d: TechData }) {
                   return (
                     <div key={f.question} className={faqOpen === n ? "is-on" : ""}>
                       <button type="button" onClick={() => setFaqOpen(faqOpen === n ? null : n)}>{f.question}<span>{faqOpen === n ? "−" : "+"}</span></button>
-                      {faqOpen === n && <em>{f.answer}</em>}
+                      <em hidden={faqOpen !== n}>{f.answer}</em>
                     </div>
                   );
                 })}

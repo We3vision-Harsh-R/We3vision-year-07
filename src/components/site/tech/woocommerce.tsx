@@ -143,7 +143,7 @@ function Tracker({ flow }: { flow: NonNullable<TechData["process"]> }) {
       {flow.items.map((it, k) => (
         <div className="woo-status" key={it.title} hidden={k !== i}>
           <small>Order status · step {k + 1} of {n}</small>
-          <h4>{it.title}</h4>
+          <p className="tw-h4">{it.title}</p>
           <p>{it.text}</p>
           {it.points.length > 0 && <ul>{it.points.map((p) => <li key={p}>{p}</li>)}</ul>}
         </div>

@@ -489,6 +489,7 @@ export function Palette({ items }: { items: { q: string; a: string }[] }) {
       <div className="sdv-pl-b">
         <ul role="listbox" aria-label="Questions">{res.length ? res.map((x, k) => <li key={x.q}><button type="button" role="option" aria-selected={k === sel} className={k === sel ? "is-on" : ""} onClick={() => setSel(k)}>{mark(x.q)}</button></li>) : <li className="none">No question found. Try another word.</li>}</ul>
         {cur && <div className="sdv-pl-a" key={cur.q}><b>{cur.q}</b><p>{cur.a}</p></div>}
+        {items.map((x) => x.q !== cur?.q && <div key={x.q} hidden><b>{x.q}</b><p>{x.a}</p></div>)}
       </div>
       <p className="sdv-pl-k"><kbd>↑</kbd><kbd>↓</kbd> to move · type to search</p>
     </div>
