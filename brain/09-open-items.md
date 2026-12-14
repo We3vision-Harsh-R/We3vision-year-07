@@ -425,5 +425,5 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - Branches (2026-12-03): site-static-hero merged into main on the owner's order, so every branch is inside main.
 
 ## Security (2026-12-15)
-- URGENT: row level security is still OFF on the live DB for BlogPost, CareerApplication, CareerQuestion, CareerRole, Media, Project, TeamMember, _prisma_migrations (run prisma/migrations/20261204000000_enable_rls/migration.sql in the Supabase SQL editor).
+- Done 2026-12-15: row level security is ON for all 18 public tables of the live DB, and the Prisma migration history is up to date (`npm run db:deploy` is safe again). `.mcp.json` (Supabase MCP, project scope) is local and not committed; it needs sign-in with `claude /mcp`.
 - Not done: two-step login for admins, CSP without unsafe-eval, server-side session revoke on logout, automatic deletion of old applications.
