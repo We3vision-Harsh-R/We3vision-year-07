@@ -52,6 +52,8 @@ export const AREA_SERVED = [
   { "@type": "Country", name: "United Kingdom" },
   { "@type": "Country", name: "Canada" },
   { "@type": "Country", name: "Australia" },
+  { "@type": "Country", name: "New Zealand" },
+  { "@type": "City", name: "London" },
   "Worldwide",
 ];
 export const logoUrl = (base: string) => `${base}/brand/logo-stacked.png`;

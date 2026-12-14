@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 227,
+    date: "2026-12-14",
+    title: "New Zealand and London added to search targeting",
+    notes: ["Search engines are told the site also serves New Zealand and London, next to India, the USA, the UK, Canada and Australia."],
+  },
+  {
     v: 226,
     date: "2026-12-14",
     title: "Markdown copy for AI agents works on the live site",

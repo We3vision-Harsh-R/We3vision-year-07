@@ -15,7 +15,7 @@ export async function pageMetadata(slug: PageSlug): Promise<Metadata> {
     title: page.title,
     description: page.description,
     // one English page for every market: the same address is declared for India, USA, UK, Canada and Australia (valid hreflang)
-    alternates: { canonical: path, languages: { "en-IN": path, "en-US": path, "en-GB": path, "en-CA": path, "en-AU": path, "x-default": path } },
+    alternates: { canonical: path, languages: { "en-IN": path, "en-US": path, "en-GB": path, "en-CA": path, "en-AU": path, "en-NZ": path, "x-default": path } },
     openGraph: { type: "website", url: path, locale: "en_IN", siteName: site.legalName || site.name, title: page.title, description: page.description, images: [SHARE_IMAGE] },
     twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [SHARE_IMAGE.url] },
   };
