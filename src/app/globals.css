@@ -3757,3 +3757,11 @@ html:has(.ads) .sb-track {
 
 /* tpin: a tab or answer that is closed stays in the page for search engines and screen readers to find when opened; it must not show */
 .tpin [hidden] { display: none !important; }
+
+/* rdg: the links of a topic cluster under a service page or an article (components/site/topic-links.tsx) */
+.rdg { position: relative; max-width: 1100px; margin: 40px auto; padding: 0 24px; text-align: center; }
+.rdg-t { font-size: 1.5rem; font-weight: 600; margin-bottom: 18px; }
+.rdg ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; padding: 0; }
+.rdg a { display: block; padding: 10px 18px; border-radius: 999px; border: 1px solid hsl(calc(var(--th) + 265) calc(60% * var(--ts)) 62% / 0.45); font-size: 16px; }
+.rdg a:hover, .rdg a:focus-visible { background: hsl(calc(var(--th) + 265) calc(80% * var(--ts)) 62% / 0.18); }
+.rdg-hint { display: block; margin-top: 4px; font-size: 14px; opacity: 0.75; }

@@ -169,7 +169,7 @@ export function HomeTalk({ lines }: { lines: string[] }) {
                     onBlur={() => leave("phone")}
                     maxLength={20}
                     autoComplete="tel"
-                    placeholder="+91"
+                    placeholder="+1, +44, +91 …"
                     aria-label="Your mobile number"
                     {...bad("phone")}
                   />,

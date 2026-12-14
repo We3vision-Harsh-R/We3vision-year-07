@@ -150,26 +150,26 @@ function Model({ cards }: { cards: TechData["services"]["cards"] }) {
   );
 }
 
-function Pipeline({ process }: { process: NonNullable<TechData["process"]> }) {
+function Pipeline({ flow }: { flow: NonNullable<TechData["process"]> }) {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
   useEffect(() => {
     if (!auto) return;
-    const t = setInterval(() => setI((x) => (x + 1) % process.items.length), 3000);
+    const t = setInterval(() => setI((x) => (x + 1) % flow.items.length), 3000);
     return () => clearInterval(t);
-  }, [auto, process.items.length]);
+  }, [auto, flow.items.length]);
   return (
     <div className="hl-pipe" onMouseEnter={() => setAuto(false)} onMouseLeave={() => setAuto(true)}>
       <div className="hl-pipe-line">
-        {process.items.map((p, n) => (
+        {flow.items.map((p, n) => (
           <button key={p.title} type="button" className={`${n === i ? "is-on" : ""} ${n < i ? "is-done" : ""}`} onClick={() => setI(n)}>
             <i>{n + 1}</i><span>{p.title}</span>
           </button>
         ))}
-        <b className="hl-pipe-fill" style={{ "--f": i / Math.max(1, process.items.length - 1) } as React.CSSProperties} />
-        <em style={{ "--f": i / Math.max(1, process.items.length - 1) } as React.CSSProperties} />
+        <b className="hl-pipe-fill" style={{ "--f": i / Math.max(1, flow.items.length - 1) } as React.CSSProperties} />
+        <em style={{ "--f": i / Math.max(1, flow.items.length - 1) } as React.CSSProperties} />
       </div>
-      {process.items.map((it, n) => (
+      {flow.items.map((it, n) => (
         <div className="hl-pipe-card" key={it.title} hidden={n !== i}>
           <h4>{it.title}</h4>
           <p>{it.text}</p>
@@ -304,7 +304,7 @@ export function HeadlessPage({ d }: { d: TechData }) {
             </div></div>
           <div hidden={cur !== "studio"}><div className="hl-pn"><p className="hl-kicker">/studio</p><h2>{"Write It Once, Show It Everywhere"}</h2><Studio /></div></div>
           <div hidden={cur !== "model"}><div className="hl-pn"><p className="hl-kicker">/content-model</p><h2>{d.services.heading}</h2><p className="hl-lead">{d.services.intro}</p><Model cards={d.services.cards} /></div></div>
-          {d.process && <div hidden={cur !== "pipe"}><div className="hl-pn"><p className="hl-kicker">/request-lifecycle</p><h2>{d.process.heading}</h2><p className="hl-lead">{d.process.intro}</p><Pipeline process={d.process} /></div></div>}
+          {d.process && <div hidden={cur !== "pipe"}><div className="hl-pn"><p className="hl-kicker">/request-lifecycle</p><h2>{d.process.heading}</h2><p className="hl-lead">{d.process.intro}</p><Pipeline flow={d.process} /></div></div>}
           <div hidden={cur !== "routes"}><div className="hl-pn"><p className="hl-kicker">/routes</p><h2>{d.tools.heading}</h2>
               <div className="hl-routes">{d.tools.items.map((t, n) => (<div key={t} style={{ "--i": n } as React.CSSProperties}><b>GET</b><span>/{t.toLowerCase().replace(/[^a-z0-9]+/g, "-")}</span><em>200</em></div>))}</div>
             </div></div>

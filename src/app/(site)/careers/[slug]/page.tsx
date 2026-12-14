@@ -2,6 +2,8 @@ import { clampTitle } from "@/lib/seo/title";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JobPage } from "@/components/site/career/job-page";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbNode, siteBase } from "@/lib/seo/schema";
 import { getCareerSetup, getOpenJob, getOpenJobs } from "@/lib/careers";
 import { SHARE_IMAGE } from "@/lib/share-image";
 
@@ -47,13 +49,14 @@ export default async function CareerJob({ params }: { params: Promise<{ slug: st
     ...(job.closesAt ? { validThrough: job.closesAt } : {}),
     employmentType: EMPLOYMENT[job.workType] ?? "FULL_TIME",
     hiringOrganization: { "@type": "Organization", name: "We3vision Private Limited" },
-    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location } },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location, ...(/surat/i.test(job.location) ? { addressCountry: "IN" } : {}) } },
   };
   // (the texts of the job come from the admin panel: the JSON is escaped so that no text can close the script tag or start HTML in it)
   const json = JSON.stringify(ld).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} /* safe: JSON.stringify output with <, >, & escaped, so it cannot leave the script tag */ />
+      <JsonLd graph={[breadcrumbNode(`${siteBase()}/careers/${job.slug}`, [{ name: "Home", url: `${siteBase()}/` }, { name: "Careers", url: `${siteBase()}/careers` }, { name: job.title, url: `${siteBase()}/careers/${job.slug}` }])]} />
       <JobPage job={job} questions={questions} />
     </>
   );

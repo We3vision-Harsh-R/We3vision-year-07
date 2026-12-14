@@ -80,7 +80,8 @@ export function HomeContact({ topic, courses = [], ticked = [] }: { topic?: Topi
       </label>
       <label>
         <span>Mobile number</span>
-        <input {...common("phone")} onChange={(e) => set("phone", limitPhone(e.target.value))} type="tel" inputMode="tel" maxLength={20} autoComplete="tel" placeholder="+91" />
+        <input {...common("phone")} onChange={(e) => set("phone", limitPhone(e.target.value))} type="tel" inputMode="tel" maxLength={20} autoComplete="tel" placeholder="+1, +44, +91 …" />
+        <small className="rdg-hint">Outside India, start with + and your country code.</small>
         {err("phone")}
       </label>
       {topic?.extras.map((x) => {

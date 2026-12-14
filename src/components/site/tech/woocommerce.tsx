@@ -123,24 +123,24 @@ function Shop({ d }: { d: TechData }) {
   );
 }
 
-function Tracker({ process }: { process: NonNullable<TechData["process"]> }) {
+function Tracker({ flow }: { flow: NonNullable<TechData["process"]> }) {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!auto) return;
-    const t = setInterval(() => setI((x) => (x + 1) % process.items.length), 3800);
+    const t = setInterval(() => setI((x) => (x + 1) % flow.items.length), 3800);
     return () => clearInterval(t);
-  }, [auto, process.items.length]);
-  const n = process.items.length;
+  }, [auto, flow.items.length]);
+  const n = flow.items.length;
   return (
     <div className="woo-track" ref={ref} onMouseEnter={() => setAuto(false)}>
       <div className="woo-rail">
         <span className="woo-rail-fill" style={{ width: `${(i / Math.max(1, n - 1)) * 100}%` }} />
         <span className="woo-van" style={{ left: `${(i / Math.max(1, n - 1)) * 100}%` }}>🚚</span>
-        {process.items.map((p, k) => <button key={p.title} type="button" className={`${k <= i ? "is-done" : ""} ${k === i ? "is-on" : ""}`} style={{ left: `${(k / Math.max(1, n - 1)) * 100}%` }} onClick={() => { setI(k); setAuto(false); }} aria-label={p.title}>{k + 1}</button>)}
+        {flow.items.map((p, k) => <button key={p.title} type="button" className={`${k <= i ? "is-done" : ""} ${k === i ? "is-on" : ""}`} style={{ left: `${(k / Math.max(1, n - 1)) * 100}%` }} onClick={() => { setI(k); setAuto(false); }} aria-label={p.title}>{k + 1}</button>)}
       </div>
-      {process.items.map((it, k) => (
+      {flow.items.map((it, k) => (
         <div className="woo-status" key={it.title} hidden={k !== i}>
           <small>Order status · step {k + 1} of {n}</small>
           <h4>{it.title}</h4>
@@ -199,7 +199,7 @@ export function WoocommercePage({ d }: { d: TechData }) {
               <Checkout />
             </div></div>
           <div hidden={cur !== "shop"}><div className="woo-pn"><p className="woo-eyebrow">Shop</p><h2>{d.services.heading}</h2><p className="woo-lead">{d.services.intro}</p><Shop d={d} /></div></div>
-          {d.process && <div hidden={cur !== "track"}><div className="woo-pn"><p className="woo-eyebrow">Track your order</p><h2>{d.process.heading}</h2><p className="woo-lead">{d.process.intro}</p><Tracker process={d.process} /></div></div>}
+          {d.process && <div hidden={cur !== "track"}><div className="woo-pn"><p className="woo-eyebrow">Track your order</p><h2>{d.process.heading}</h2><p className="woo-lead">{d.process.intro}</p><Tracker flow={d.process} /></div></div>}
           <div hidden={cur !== "about"}><div className="woo-pn">
               <div className="woo-tabs"><button type="button" className={tab === 0 ? "is-on" : ""} onClick={() => setTab(0)}>Description</button><button type="button" className={tab === 1 ? "is-on" : ""} onClick={() => setTab(1)}>Tech stack</button></div>
               <div hidden={tab !== 0}>

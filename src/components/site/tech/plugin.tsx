@@ -142,16 +142,16 @@ function Directory({ cards }: { cards: TechData["services"]["cards"] }) {
 
 const hash = (s: string) => { let h = 5381; for (const ch of s) h = (h * 33 + ch.charCodeAt(0)) >>> 0; return h.toString(16).padStart(7, "0").slice(0, 7); };
 
-function GitLog({ process }: { process: NonNullable<TechData["process"]> }) {
-  const [open, setOpen] = useState(process.items.length - 1);
+function GitLog({ flow }: { flow: NonNullable<TechData["process"]> }) {
+  const [open, setOpen] = useState(flow.items.length - 1);
   return (
     <ol className="wpp-git">
-      {[...process.items].reverse().map((p, ri) => {
-        const n = process.items.length - 1 - ri;
+      {[...flow.items].reverse().map((p, ri) => {
+        const n = flow.items.length - 1 - ri;
         return (
           <li key={p.title} className={open === n ? "is-on" : ""}>
             <span className="wpp-dot" />
-            <button type="button" onClick={() => setOpen(open === n ? -1 : n)}><code>{hash(p.title)}</code><b>{p.title}</b><em>{n === process.items.length - 1 ? "HEAD → main" : ""}</em></button>
+            <button type="button" onClick={() => setOpen(open === n ? -1 : n)}><code>{hash(p.title)}</code><b>{p.title}</b><em>{n === flow.items.length - 1 ? "HEAD → main" : ""}</em></button>
             <div hidden={open !== n}><p>{p.text}</p>{p.points.length > 0 && <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>}</div>
           </li>
         );
@@ -226,7 +226,7 @@ export function PluginPage({ d }: { d: TechData }) {
               </pre>
             </div></div>
           <div hidden={cur !== "dir"}><div className="wpp-pn"><p className="wpp-eyebrow">Plugin directory</p><h2>{d.services.heading}</h2><p className="wpp-sub">{d.services.intro}</p><Directory cards={d.services.cards} /></div></div>
-          {d.process && <div hidden={cur !== "git"}><div className="wpp-pn"><p className="wpp-eyebrow">git log --graph</p><h2>{d.process.heading}</h2><p className="wpp-sub">{d.process.intro}</p><GitLog process={d.process} /></div></div>}
+          {d.process && <div hidden={cur !== "git"}><div className="wpp-pn"><p className="wpp-eyebrow">git log --graph</p><h2>{d.process.heading}</h2><p className="wpp-sub">{d.process.intro}</p><GitLog flow={d.process} /></div></div>}
           <div hidden={cur !== "badges"}><div className="wpp-pn"><p className="wpp-eyebrow">README badges</p><h2>{d.tools.heading}</h2>
               <ul className="wpp-badges">{d.tools.items.map((t, n) => <li key={t}><span>{t}</span><b style={{ background: `hsl(calc(var(--th) + ${300 + n * 17}) calc(55% * var(--ts)) 42%)` }}>in use</b></li>)}</ul>
             </div></div>
