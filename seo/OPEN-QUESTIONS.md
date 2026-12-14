@@ -20,3 +20,5 @@
 16. A lawyer should read the privacy pages, including the new New Zealand page and the French note; confirm the company can really report a breach within 24 hours.
 17. Who writes blog posts (name, role, photo, bio) for the author box?
 18. Please read the new article: in-house developer vs agency vs freelancer (/blog/in-house-vs-agency-vs-freelancer).
+19. Please read the two new guides: /blog/rebuild-or-repair-an-old-website and /blog/native-or-cross-platform-app.
+20. The home and contact forms require a phone number. For foreign visitors, should phone be optional? (Now only a hint asks them to start with +.)

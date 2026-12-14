@@ -71,3 +71,17 @@ Still open:
 - Still failing: 4 copies of /blog/6-month-college-internship-program-2026 (same title). They are rows in the live database; merging needs the owner's yes and 301s.
 - Not measured again: Core Web Vitals and phone layout. Do it on the live site after deploy.
 - Unit tests 193 pass, build passes, security guard and size budget pass.
+
+## Re-check of all modules (2026-12-15, local production build, 178 pages)
+| Check | Live before | After |
+|---|---|---|
+| Pages with status 200, one H1, valid JSON-LD, OG/Twitter, image alt | all | all |
+| Heading level skips | 6 pages | 0 |
+| Pages whose FAQ schema answers were missing from the page | 6 or more | 0 |
+| Pages without BreadcrumbList | 12 (home + jobs) | home only |
+| Service pages whose tab text was not in the server HTML | 4 | 0 |
+| Country pages | 671-914 words | 797-1067 words, 20-25% shared |
+| seo-audit | 176 OK | 178 OK, 0 errors, 0 broken links |
+| Phone, slow 4G LCP (USA, web development, WooCommerce) | not measured | 1.68 s / 1.09 s / 1.13 s |
+
+Not checked: real-user Core Web Vitals (needs Search Console), a full accessibility audit, outside schema validators.

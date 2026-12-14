@@ -556,3 +556,6 @@ Country data files (src/lib/cms/content/countries), hreflang only between countr
 
 ## 2026-12-15 v234: 4 copies of the 6-month internship article redirect (301) to the first
 List: src/lib/blog-merged.json (next.config redirects + lib/blog.ts hides them). Database rows are untouched; remove the line to bring one back.
+
+## 2026-12-15 v235: SEO plan checked module by module and gaps closed
+Tab panels and closed FAQ answers are rendered with `hidden` (never leave them out of the HTML: FAQ schema must match visible text). Topic clusters: src/lib/topic-clusters.ts + topic-links.tsx. True lastmod dates: src/lib/seo/page-updated.ts (move a date only when words change). Never name a prop `process` (webpack replaces it with the env object and the build fails).
