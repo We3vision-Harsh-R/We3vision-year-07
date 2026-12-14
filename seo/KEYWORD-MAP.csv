@@ -1,0 +1,29 @@
+keyword,intent,country,target URL,priority,status
+custom software development company,buy,all,/software-development-services,high,page live
+hire software developers,buy,all,/software-development-services,medium,validate
+offshore software development company,buy,US,/software-development-company-usa,high,page rewritten
+software development company for UK business,buy,UK,/software-development-company-uk,high,page rewritten
+software development partner canada,buy,CA,/software-development-company-canada,medium,page rewritten
+app developers for australian business,buy,AU,/software-development-company-australia,medium,page rewritten
+web development for new zealand small business,buy,NZ,/software-development-company-new-zealand,medium,page rewritten
+software development germany marburg,buy,DE,/software-development-company-germany,medium,page rewritten
+web and app development partner france,buy,FR,/software-development-company-france,low,page rewritten
+web development company,buy,all,/webdev,high,page live
+business website development,buy,all,/webdev,medium,validate
+3D virtual showroom development,buy,all,/metaverse,high,validate; needs real demos
+AR VR development company,buy,all,/metaverse,medium,page live
+mobile app development company,buy,all,/mobile,high,page live
+React Native app development,buy,all,/mobile,medium,validate
+AI development services,buy,all,/ai,high,page live
+AI automation for small business,research,all,/ai,high,validate
+custom CRM development,buy,all,/crm,medium,page live
+custom CRM vs ready made CRM,research,all,/blog/custom-crm-vs-ready-made-crm-which-pays-off,medium,page live
+agency vs freelancer vs in-house developer,research,all,/blog/in-house-vs-agency-vs-freelancer,medium,new article
+Shopify app development company for small business,buy,all,/shopify-app-development-services,high,page live
+Shopify development agency,buy,all,/shopify-development-services,medium,page live
+WordPress plugin development company,buy,all,/wordpress-plugin-development-company,medium,page live
+custom WordPress development,buy,all,/custom-wordpress-development-services,medium,page live
+UI UX design agency,buy,all,/ui-ux-design,medium,page live
+logo and brand kit design,buy,all,/brand-kit-design,low,page live
+software company in Surat,buy,IN,/software-company-in-surat,high,page live
+internship in Surat,student,IN,/internship-in-surat,low,keep apart from buyer pages
