@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPost } from "@/components/site/blog-post";
 import { PageSections } from "@/components/site/sections";
+import { TopicLinks } from "@/components/site/topic-links";
 import { getBlogEntries, getBlogEntry } from "@/lib/blog";
 import { getSiteSettings } from "@/lib/cms/queries";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -45,6 +46,7 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug: 
   return (
     <>
       <BlogPost post={post} base={base} related={related} />
+      <TopicLinks slug={post.slug} />
       <PageSections
         sections={[{ id: "contact", type: "contact", data: { chip: "Let's talk", heading: "Want To Build\nSomething?", text: "Tell us about your project and the We3vision team will get back to you.", buttonLabel: "Send a message" } }]}
         site={site}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageSections } from "@/components/site/sections";
 import { TechPage, isTechPage } from "@/components/site/tech";
 import { PageJsonLd } from "@/components/site/page-jsonld";
+import { TopicLinks } from "@/components/site/topic-links";
 import { PAGES, type PageSlug } from "./pages";
 import { getPublishedPage, getSiteSettings } from "./queries";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -45,6 +46,7 @@ export const skinOf = (slug: string): "classic" | "modern" => ((MODERN as string
 export async function renderPage(slug: PageSlug) {
   const [page, site] = await Promise.all([getPublishedPage(slug), getSiteSettings()]);
   const jsonLd = <PageJsonLd slug={slug} title={page.title} description={page.description} />;
-  if (isTechPage(slug)) return <>{jsonLd}<TechPage slug={slug} sections={page.content.sections} site={site} /></>;
-  return <>{jsonLd}<PageSections sections={page.content.sections} site={site} skin={skinOf(slug)} page={slug} /></>;
+  const reading = <TopicLinks path={PAGES[slug].path} />;
+  if (isTechPage(slug)) return <>{jsonLd}<TechPage slug={slug} sections={page.content.sections} site={site} />{reading}</>;
+  return <>{jsonLd}<PageSections sections={page.content.sections} site={site} skin={skinOf(slug)} page={slug} />{reading}</>;
 }
