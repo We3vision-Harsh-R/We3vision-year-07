@@ -17,8 +17,8 @@ export type Region = {
   sections: Section[]; // the sections that are only for this region
 };
 
-export const POLICY_VERSION = "1.0";
-export const POLICY_UPDATED = "17 November 2026";
+export const POLICY_VERSION = "1.1";
+export const POLICY_UPDATED = "15 December 2026";
 export const POLICY_EMAIL = "info@we3vision.com";
 export const POLICY_PHONE = "+91 7383216096";
 
@@ -301,6 +301,13 @@ export const REGIONS: Region[] = [
         ],
       },
       {
+        id: "eu-france",
+        title: "Clients in France",
+        paras: [
+          "For French clients the GDPR applies together with the Loi Informatique et Libertés. The supervisory authority is the CNIL (cnil.fr). On a French website we build, cookies that are not strictly necessary start only after consent, and refusing is as easy as accepting.",
+        ],
+      },
+      {
         id: "eu-rights",
         title: "Your rights and complaints",
         list: [
@@ -471,6 +478,53 @@ export const REGIONS: Region[] = [
           "Deal with us without giving your name when that is practical (APP 2).",
           "Complain to us. If you are not satisfied after 30 days, you can complain to the OAIC (oaic.gov.au).",
         ],
+        note: `Use a right: ${dpo}`,
+      },
+    ],
+  },
+  {
+    slug: "new-zealand",
+    tag: "New Zealand",
+    code: "NZ",
+    name: "New Zealand",
+    title: "Privacy Policy for New Zealand clients",
+    intro:
+      "New Zealand's Privacy Act 2020 and its information privacy principles apply to organisations that collect and hold personal information. This page tells New Zealand clients and visitors what we do for a project there, including work done by our team in India.",
+    laws: ["Privacy Act 2020 and the Information Privacy Principles", "Unsolicited Electronic Messages Act 2007"],
+    keywords: "new zealand nz privacy act 2020 ipp auckland wellington christchurch",
+    sections: [
+      {
+        id: "nz-principles",
+        title: "The privacy principles we follow",
+        list: [
+          "We collect only the information the work needs, say why, and collect it from the person where that is practical.",
+          "We keep it secure, check that it is correct before using it, and do not keep it longer than needed.",
+          "We use and disclose it only for the purpose it was collected for.",
+        ],
+      },
+      {
+        id: "nz-overseas",
+        title: "Work done outside New Zealand",
+        paras: [
+          "Our team is in India. When we hold or process personal information for a New Zealand client we act on the client's behalf, under a written contract, and use it only for the client's purposes. The client remains responsible for it under the Act and tells its customers where their information is processed.",
+        ],
+      },
+      {
+        id: "nz-breach",
+        title: "Privacy breaches",
+        paras: [
+          "We tell the client without delay and within 24 hours of finding a breach, so the client can notify the Privacy Commissioner and the people affected as soon as practicable when the breach has caused or is likely to cause serious harm.",
+        ],
+      },
+      {
+        id: "nz-marketing",
+        title: "Marketing messages",
+        paras: ["On a New Zealand project we build consent, a clear sender and a working unsubscribe option into commercial electronic messages."],
+      },
+      {
+        id: "nz-rights",
+        title: "Your rights and complaints",
+        list: ["Ask for access to your personal information and for a correction.", "Complain to us first, and then to the Office of the Privacy Commissioner (privacy.org.nz)."],
         note: `Use a right: ${dpo}`,
       },
     ],
