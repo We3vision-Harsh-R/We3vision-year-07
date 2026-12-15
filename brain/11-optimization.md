@@ -158,3 +158,6 @@ Measured with local Lighthouse mobile (see Round 7). Before -> after on the home
 - Cache: next.config.ts headers for /icon.png and /apple-icon.png (immutable, their address has a content hash) and /manifest.webmanifest (1 day).
 - Proof: style-diff old build vs new build, 16 laptop pages and 10 phone pages: identical except the 3 logo <img> elements (a plain img instead of next/image) and 0.05 px in the height of the footer on some pages; the differences in element counts are the mega menu that loads on hover (noise). Lighthouse score is unchanged (83-85 locally: FCP 2.4 s, LCP 3.6 s) because the blocking CSS and fonts dominate; the audits above are what moved.
 - Not done: unused JS in the Next runtime; the first-paint blocking CSS (9 files); the lab score.
+
+## 2026-12-15: country pages, phone slow 4G (local production build)
+LCP element now the intro paragraph at about 1.3 s (USA, UK, Germany). Live before: 3.55-3.6 s (element: header wordmark).

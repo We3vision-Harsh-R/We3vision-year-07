@@ -559,3 +559,6 @@ List: src/lib/blog-merged.json (next.config redirects + lib/blog.ts hides them).
 
 ## 2026-12-15 v235: SEO plan checked module by module and gaps closed
 Tab panels and closed FAQ answers are rendered with `hidden` (never leave them out of the HTML: FAQ schema must match visible text). Topic clusters: src/lib/topic-clusters.ts + topic-links.tsx. True lastmod dates: src/lib/seo/page-updated.ts (move a date only when words change). Never name a prop `process` (webpack replaces it with the env object and the build fails).
+
+## 2026-12-15 v236: country pages readable sooner, phone hint colour
+LCP on the country pages was the header wordmark (3.6 s live) because the h1 and intro fade in from opacity 0. They now use .hlf (slide only). Forms paint every <small> as an error: give a hint its own rule.

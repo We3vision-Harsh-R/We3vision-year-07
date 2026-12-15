@@ -16,6 +16,12 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 236,
+    date: "2026-12-15",
+    title: "Country pages show their text sooner",
+    notes: ["On the country pages the heading and introduction can be read as soon as the page appears.", "The hint under the phone number no longer looks like an error."],
+  },
+  {
     v: 235,
     date: "2026-12-15",
     title: "All page text readable by search engines",

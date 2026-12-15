@@ -15,6 +15,9 @@ import type { SectionComponent } from "./shared";
 
 const rise = (ms: number) => ({ animationDelay: `${ms}ms` });
 
+// the country pages: the heading and the intro slide up but are readable from the first paint (a fade from nothing delayed them by about a second)
+const READ_FIRST = new Set(["usa", "uk", "australia", "canada", "germany", "france", "new-zealand"]);
+
 /** First screen of an inner page: small label, big heading, short text and two buttons, centred. */
 export const PageHero: SectionComponent<"pageHero"> = ({ data, skin, site, page }) => {
   // the contact page: a receptionist at the reception desk who asks what the visitor would like to know
@@ -39,6 +42,7 @@ export const PageHero: SectionComponent<"pageHero"> = ({ data, skin, site, page 
   if (page === "animation") return <AnimationHero data={data} site={site} />;
   // the 3D Modeling page: a sphere that fills with light and changes its material
   if (page === "3d-modeling") return <ModelingHero data={data} site={site} />;
+  const enter = READ_FIRST.has(page ?? "") ? "hlf" : "animate-rise";
   return (
   <section id="top" className="phz-hero relative flex min-h-screen items-center justify-center px-4 pb-32 pt-32 text-center">
     {/* the service pages: soft light in the colours of the theme behind the words, a different pattern on every page */}
@@ -69,13 +73,13 @@ export const PageHero: SectionComponent<"pageHero"> = ({ data, skin, site, page 
         </div>
       )}
       <h1
-        className="phz-h1 animate-rise mt-7 whitespace-pre-line bg-gradient-to-b from-white to-[hsl(calc(var(--th)_+_352.8)_calc(100%_*_var(--ts))_85.29%)] bg-clip-text pb-2 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.04em] text-transparent sm:text-6xl lg:text-[4.6rem]"
+        className={`phz-h1 ${enter} mt-7 whitespace-pre-line bg-gradient-to-b from-white to-[hsl(calc(var(--th)_+_352.8)_calc(100%_*_var(--ts))_85.29%)] bg-clip-text pb-2 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.04em] text-transparent sm:text-6xl lg:text-[4.6rem]`}
         style={rise(250)}
       >
         {data.heading}
       </h1>
       {data.text && (
-        <p className="animate-rise mx-auto mt-6 max-w-[640px] text-base leading-relaxed text-white sm:text-lg" style={rise(450)}>
+        <p className={`${enter} mx-auto mt-6 max-w-[640px] text-base leading-relaxed text-white sm:text-lg`} style={rise(450)}>
           {data.text}
         </p>
       )}
