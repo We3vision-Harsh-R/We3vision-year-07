@@ -72,8 +72,15 @@ export const Timeline: SectionComponent<"timeline"> = ({ data }) => {
     let idleT = 0;
     let lastY = -1;
     let lastS = -1;
+    let near = true; // the section is on or near the screen
+    let stageH = 0;
+    let stageW = 0;
+    let unit = 1;
 
     const measure = () => {
+      stageH = stage.clientHeight;
+      stageW = stage.clientWidth;
+      unit = parseFloat(getComputedStyle(office).getPropertyValue("--u")) || 1;
       const or = ol.getBoundingClientRect();
       ys = dots.map((d) => {
         const r = d.getBoundingClientRect();
@@ -180,9 +187,9 @@ export const Timeline: SectionComponent<"timeline"> = ({ data }) => {
       garden.forEach((el) => el.style.setProperty("--g", g.toFixed(3)));
 
       // the last screen: the two founders walk over the big year to the end of the line and sit down in their boss chairs
-      const H = stage.clientHeight || vh;
-      const W = stage.clientWidth || window.innerWidth;
-      const u = parseFloat(getComputedStyle(office).getPropertyValue("--u")) || 1;
+      const H = stageH || vh;
+      const W = stageW || window.innerWidth;
+      const u = unit;
       const s = er.top <= 0 ? clamp(-er.top / Math.max(1, er.height - vh)) : 0;
       const sp = clamp(s / 0.3);
       const cx = W / 2;
@@ -220,7 +227,7 @@ export const Timeline: SectionComponent<"timeline"> = ({ data }) => {
     };
 
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (near && !raf) raf = requestAnimationFrame(update);
     };
     const onResize = () => {
       measure();
@@ -228,6 +235,16 @@ export const Timeline: SectionComponent<"timeline"> = ({ data }) => {
     };
     measure();
     update();
+    // far from the screen the walk is not worked out at all: update() reads and writes the layout, and with the big office drawing that made
+    // the scroll of the whole page stutter. One last pass on leaving keeps everything in its end state.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        near = e.isIntersecting;
+        if (!raf) raf = requestAnimationFrame(update);
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(section);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     const ro = new ResizeObserver(onResize);
@@ -237,6 +254,7 @@ export const Timeline: SectionComponent<"timeline"> = ({ data }) => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       ro.disconnect();
+      io.disconnect();
       if (raf) cancelAnimationFrame(raf);
       window.clearTimeout(idleT);
     };
@@ -315,7 +333,7 @@ export const Timeline: SectionComponent<"timeline"> = ({ data }) => {
       </Wide>
 
       {/* the last screen: the office of the final year */}
-      <div className="tl-end">
+      <div className="tl-end" data-pause-off="">
         <div className="tl-stage">
           <OfficeStage teams={teams} finalYear={data.finalYear || "2027"} goalTitle={data.goalTitle} goalText={data.goalText} names={[names[1], partner]} />
         </div>
