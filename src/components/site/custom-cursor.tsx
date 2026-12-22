@@ -113,7 +113,7 @@ export function CustomCursor() {
       ref={rootRef}
       data-mode="default"
       aria-hidden
-      className="group pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 opacity-0 transition-opacity duration-200 data-[visible=true]:opacity-100"
+      className="group pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 opacity-0 transition-opacity duration-200 will-change-transform data-[visible=true]:opacity-100"
     >
       {/* Glow behind the cursor */}
       {/* (a plain soft gradient: a blurred, blended circle that follows the mouse makes the whole page repaint on every move) */}
