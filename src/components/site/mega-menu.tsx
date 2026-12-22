@@ -14,6 +14,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AiChat } from "./ai-chat";
+import { GlowEdge } from "./glow-edge";
+
+// TEMPORARY (owner, 2026-12-22): the glow that follows the pointer round the menu is switched off to test if it causes the load. Set to true to bring it back.
+const MENU_GLOW = false;
 import { EXPLORE_LINKS, MAIN_SERVICES, PRODUCT_LINKS, SERVICE_GROUPS, TRAINING_LINKS } from "../../lib/site-menu";
 import { SmartLink } from "./smart-link";
 
@@ -132,7 +136,9 @@ export function MegaMenu({
   return createPortal(
     <div className="mm" data-open={open} data-sticky={sticky}>
       <div className="mm-back" onClick={onClose} aria-hidden />
-      <div className="mm-pop" inert={!open} role="dialog" aria-label="Site menu" onPointerEnter={(e) => e.pointerType === "mouse" && onEnter()} onPointerLeave={(e) => e.pointerType === "mouse" && onLeave()}>
+      <div className="mm-pop bglow" inert={!open} role="dialog" aria-label="Site menu" onPointerEnter={(e) => e.pointerType === "mouse" && onEnter()} onPointerLeave={(e) => e.pointerType === "mouse" && onLeave()}>
+        {/* the border glow of the cards: it follows the pointer along the edge of the pop-up */}
+        {MENU_GLOW && <GlowEdge />}
         <span className="mm-bridge" aria-hidden />
         <div className="mm-in mm-in2" data-lenis-prevent>
           {/* the title and text of the menu stay in the page for search engines and screen readers; the design shows the links */}
