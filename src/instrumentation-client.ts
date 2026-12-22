@@ -10,7 +10,10 @@ function report(message: string, source: string, stack: string, where = "") {
     const key = message.slice(0, 120);
     if (seen.has(key)) return;
     seen.add(key);
-    const body = JSON.stringify({ message: message.slice(0, 300), source: source.slice(0, 300), stack: stack.slice(0, 1200), where: where.slice(0, 120), path: location.pathname.slice(0, 200) });
+    // React #418 (the page in the browser is not what the server sent): say if a translator had changed the page, the usual cause
+    const root = document.documentElement;
+    const context = /#418|hydrat/i.test(message) ? `Page translated: ${/translated-(ltr|rtl)/.test(root.className) || root.lang !== "en" ? "yes" : "no"} (page language "${root.lang.slice(0, 12)}")\n` : "";
+    const body = JSON.stringify({ message: message.slice(0, 300), source: source.slice(0, 300), stack: (context + stack).slice(0, 1200), where: where.slice(0, 120), path: location.pathname.slice(0, 200) });
     navigator.sendBeacon?.("/api/alerts/client", body);
   } catch {
     // never let the reporter itself break the page

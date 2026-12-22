@@ -16,6 +16,14 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 237,
+    date: "2026-12-15",
+    title: "Error alerts say if the page was translated",
+    notes: [
+      "When a visitor's browser shows a page mismatch error, the alert now says whether a translator had changed the page.",
+    ],
+  },
+  {
     v: 236,
     date: "2026-12-15",
     title: "Country pages show their text sooner",

@@ -562,3 +562,4 @@ Tab panels and closed FAQ answers are rendered with `hidden` (never leave them o
 
 ## 2026-12-15 v236: country pages readable sooner, phone hint colour
 LCP on the country pages was the header wordmark (3.6 s live) because the h1 and intro fade in from opacity 0. They now use .hlf (slide only). Forms paint every <small> as an error: give a hint its own rule.
+- 2026-12-15 v237: Hostinger log check (owner): only real error was React #418 in a visitor's browser; not reproduced on any live page (laptop + phone, scroll, returning visitor, US timezone). 'no request in 300 seconds, exit' is Hostinger's idle stop, not an error. The browser error report now adds 'Page translated: yes/no' for #418. All local and remote branches were checked: nothing outside main.
