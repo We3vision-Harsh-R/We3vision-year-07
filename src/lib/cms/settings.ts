@@ -121,7 +121,7 @@ export const SITE_DEFAULTS = {
   nav: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { label: "Services", href: "/#services" },
+    { label: "Services", href: "/services" },
   ],
   menus: [
     {
@@ -199,5 +199,7 @@ export function normalizeSite(input: unknown): SiteSettings {
   // the old LinkedIn page of the company is gone ("This LinkedIn Page isn't available"): a saved old address is replaced by the real one
   site.social = site.social.map((l) => (l.href.toLowerCase().includes("linkedin.com/company/we3visioninfotech") ? { ...l, href: LINKEDIN_URL } : l));
   site.menus = site.menus.map((m) => ({ ...m, items: m.items.map((i) => ({ ...i, href: OLD_HREFS[i.href] ?? i.href })) }));
+  // menus saved before the Services page existed point to the home section: send them to the page
+  site.nav = site.nav.map((i) => (i.href === "/#services" ? { ...i, href: "/services" } : i));
   return site;
 }

@@ -82,7 +82,7 @@ export const PRODUCT_LINKS: MenuLink[] = [
 export const EXPLORE_LINKS: MenuLink[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Products", href: "/products" },
   { label: "Blogs", href: "/blog" },

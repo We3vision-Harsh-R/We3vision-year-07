@@ -5,7 +5,7 @@
     --pop-bottom: calc(92px + env(safe-area-inset-bottom));
   }
   :root .mm-svc,
-  :root .mm li:has(> a[href="/#services"]) {
+  :root .mm li:has(> a[href="/services"]) {
     display: none;
   }
   :root .mm-back {
