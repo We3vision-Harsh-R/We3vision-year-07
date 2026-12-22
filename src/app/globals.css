@@ -3770,3 +3770,18 @@ html:has(.ads) .sb-track {
 .hlf { animation: hlf 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes hlf { from { transform: translateY(26px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hlf { animation: none; } }
+
+/* ---- lt2-: in light mode (above) these few small glass pieces keep their blur (owner 2026-12-22): the phone bottom bar, the Services header and its drop lists ---- */
+html[data-lite] .dk {
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+}
+html[data-lite] .svx-nav::before,
+html[data-lite] .svx-nav > div > ul::before {
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+}
+html[data-lite] .svx-dd > ul {
+  -webkit-backdrop-filter: blur(20px) !important;
+  backdrop-filter: blur(20px) !important;
+}

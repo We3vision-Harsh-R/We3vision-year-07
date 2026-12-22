@@ -7,8 +7,20 @@ import { Activity, use, useEffect, useRef, useState, type ReactNode } from "reac
 // is: the Gate below suspends while it hydrates, and an Activity boundary that suspends during hydration stays dehydrated (clicks on it are replayed
 // once it wakes up). It must be <Activity>, not <Suspense>: in a prerender React moves every large Suspense boundary to a hidden block after
 // </main>, so readers without JavaScript (many AI crawlers, the Markdown copy) saw only the first section. The sentinel is a 1 px absolute box just before the section; it takes no room, so `main > section` rules still match.
-function Gate({ wake, children }: { wake: Promise<void>; children: ReactNode }) {
-  if (typeof window !== "undefined") use(wake);
+// true once the first page is on the screen: from then on a section is new (a page change inside the site), there is no server HTML to keep, and
+// waiting here would hold the whole page change back for ever (the click then only worked after the 8 s page reload of page-fx.tsx)
+let firstPageDone = false;
+
+/** mounted once in the site layout */
+export function HydrationMark() {
+  useEffect(() => {
+    firstPageDone = true;
+  }, []);
+  return null;
+}
+
+function Gate({ wake, children }: { wake: Promise<void> | null; children: ReactNode }) {
+  if (wake && typeof window !== "undefined") use(wake);
   return children;
 }
 
@@ -18,6 +30,7 @@ export function LazyHydrate({ children }: { children: ReactNode }) {
     const promise = new Promise<void>((r) => (open = r));
     return { promise, open };
   });
+  const [wait] = useState(() => !firstPageDone);
   const sentinel = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = sentinel.current;
@@ -37,7 +50,7 @@ export function LazyHydrate({ children }: { children: ReactNode }) {
     <>
       <span ref={sentinel} data-lh aria-hidden style={{ position: "absolute", width: 1, height: 1, pointerEvents: "none" }} />
       <Activity>
-        <Gate wake={wake.promise}>{children}</Gate>
+        <Gate wake={wait ? wake.promise : null}>{children}</Gate>
       </Activity>
     </>
   );

@@ -17,12 +17,40 @@
   margin: 0 auto;
   padding: 8px;
   list-style: none;
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+}
+/* the glass is on ::before: a blur on the list itself would stop the blur of the drop lists inside it */
+.svx-nav > div > ul::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   border: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 70% / 0.22);
   border-radius: 999px;
-  background: hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 7% / 0.78);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  pointer-events: auto;
+  background: hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 7% / 0.6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+/* while the bar is stuck (data-stuck, set by stuck-mark.tsx) everything from the top of the screen down to it is blurred */
+.svx-nav::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  top: -96px;
+  height: calc(96px + 100% + 14px);
+  background: hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 6% / 0.45);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.svx-nav[data-stuck]::before {
+  opacity: 1;
 }
 .hb2 .svx-nav a {
   display: inline-flex;
@@ -321,9 +349,9 @@
   padding: 10px;
   border: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 70% / 0.3);
   border-radius: 18px;
-  background: hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 8% / 0.94);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 8% / 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
   box-shadow: 0 0 26px hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 60% / 0.18);
   list-style: none;
 }
@@ -341,4 +369,70 @@
 .hb2 .svx-nav .svx-dd a:hover {
   background: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 60% / 0.16);
   color: var(--v1);
+}
+
+/* ---- svm- (phone + tablet): one layout per group, so the page does not read as one long pile of the same card ---- */
+@media (max-width: 1023.98px) {
+  .svx-grp { padding-top: 64px; }
+  .svx-side h2, .svx-head h2 { font-size: 34px; }
+  .svx-cards, .svx-jr { counter-reset: svm; }
+  .svx-card:hover { transform: none; box-shadow: none; }
+
+  /* 1. Development: a timeline, a numbered rail and no boxes */
+  #development .svx-cards { gap: 0; }
+  #development .svx-card { counter-increment: svm; padding: 0 0 28px 54px; border: 0; border-radius: 0; background: none; }
+  #development .svx-card::before { content: counter(svm, decimal-leading-zero); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; font-size: 14px; border-radius: 50%; color: var(--ink); background: hsl(calc(var(--th) + 354) calc(55% * var(--ts)) 26%); }
+  #development .svx-card:not(:last-child)::after { content: ""; position: absolute; left: 18.5px; top: 38px; bottom: 0; width: 1px; background: linear-gradient(hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 70% / 0.7), hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 70% / 0.12)); }
+  #development .svx-go { top: 8px; right: 0; }
+
+  /* 2. Creatives: colour tiles */
+  #creatives .svx-side { text-align: center; justify-self: center; }
+  #creatives .svx-lede { margin-inline: auto; }
+  #creatives .svx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #creatives .svx-card { min-height: 180px; justify-content: flex-end; padding: 48px 18px 18px; border: 0; border-radius: 26px; background: linear-gradient(155deg, hsl(calc(var(--th) + var(--hue, 0)) calc(75% * var(--ts)) 42%), hsl(calc(var(--th) + var(--hue, 0) + 30) calc(60% * var(--ts)) 14%)); }
+  #creatives .svx-card:nth-child(2) { --hue: 320; }
+  #creatives .svx-card:nth-child(3) { --hue: 40; }
+  #creatives .svx-card:nth-child(4) { --hue: 290; }
+  #creatives .svx-card:nth-child(5) { --hue: 360; }
+  #creatives .svx-card h3 { padding: 0; font-size: 18px; }
+  #creatives .svx-card > p, #creatives .svx-card .svx-with { display: none; }
+  #creatives .svx-go { left: 18px; right: auto; top: 16px; color: var(--ink); }
+
+  /* 3. Branding: tall posters that are swiped sideways */
+  #branding .svx-cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 18px; scrollbar-width: none; }
+  #branding .svx-card { counter-increment: svm; flex: 0 0 min(78%, 320px); min-height: 380px; scroll-snap-align: center; border-radius: 30px; background: linear-gradient(180deg, hsl(calc(var(--th) + 354) calc(55% * var(--ts)) 24%), hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 8%) 62%); }
+  #branding .svx-card::before { content: counter(svm); font-size: 110px; line-height: 1; font-weight: 300; color: transparent; -webkit-text-stroke: 1px hsl(calc(var(--th) + 354) calc(90% * var(--ts)) 82% / 0.6); margin-bottom: auto; }
+
+  /* 4. E-commerce: a deck, each card slides over the one before */
+  #ecommerce .svx-cards { display: block; }
+  #ecommerce .svx-card { position: sticky; top: calc(84px + var(--n, 0) * 14px); margin-bottom: 22px; border-radius: 24px; background: hsl(calc(var(--th) + 350 + var(--n, 0) * 8) calc(45% * var(--ts)) calc(11% + var(--n, 0) * 1.2%)); box-shadow: 0 -10px 30px -12px rgb(0 0 0 / 0.65); }
+  #ecommerce .svx-card:hover { box-shadow: 0 -10px 30px -12px rgb(0 0 0 / 0.65); }
+  #ecommerce .svx-card:nth-child(2) { --n: 1; }
+  #ecommerce .svx-card:nth-child(3) { --n: 2; }
+  #ecommerce .svx-card:nth-child(4) { --n: 3; }
+  #ecommerce .svx-card:nth-child(5) { --n: 4; }
+  #ecommerce .svx-card:nth-child(6) { --n: 5; }
+
+  /* 5. Marketing: wide colour banners */
+  #marketing .svx-cards { gap: 14px; }
+  #marketing .svx-card { padding: 30px 24px; border: 0; border-radius: 0 34px 0 34px; background: linear-gradient(110deg, hsl(calc(var(--th) + var(--hue, 354)) calc(80% * var(--ts)) 36%), hsl(calc(var(--th) + var(--hue, 354) + 20) calc(55% * var(--ts)) 12%)); }
+  #marketing .svx-card:nth-child(2) { --hue: 310; border-radius: 34px 0 34px 0; }
+  #marketing .svx-card:nth-child(3) { --hue: 30; }
+  #marketing .svx-card h3 { font-size: 28px; }
+  #marketing .svx-card > p { color: var(--ink); }
+
+  /* 6. Together: each combination is a route, its steps in one flowing line */
+  .svx-j { padding: 24px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  .svx-j ol { display: flex; flex-wrap: wrap; gap: 10px; }
+  .svx-j ol li { gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 60% / 0.14); }
+  .svx-j ol li:not(:last-child)::after { display: none; }
+  .svx-j ol li span { width: 26px; height: 26px; }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  #development .svx-cards, #marketing .svx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  #marketing .svx-card:last-child { grid-column: 1 / -1; }
+  #creatives .svx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #creatives .svx-card:last-child:nth-child(odd) { grid-column: span 2; }
+  #creatives .svx-card > p { display: block; }
+  #creatives .svx-card h3 { font-size: 20px; }
 }

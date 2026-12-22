@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@/styles/office-timeline.css";
 import { PageJsonLd } from "@/components/site/page-jsonld";
 import { PageSections } from "@/components/site/sections";
 import { getPublishedPage, getSiteSettings } from "@/lib/cms/queries";

@@ -4,6 +4,7 @@ import { HomeCta, HomePageHero, HomeShell } from "@/components/site/home/home-ch
 import { ALL, GROUPS, JOURNEYS, nameOf } from "@/components/site/services/services-data";
 import { JsonLd } from "@/components/site/json-ld";
 import { SmartLink } from "@/components/site/smart-link";
+import { StuckMark } from "@/components/site/services/stuck-mark";
 import { breadcrumbNode, organizationRef, serviceNode, siteBase, webPageNode, websiteNode } from "@/lib/seo/schema";
 import { SHARE_IMAGE } from "@/lib/share-image";
 import "@/styles/home.css";
@@ -77,6 +78,7 @@ export default function ServicesPage() {
           </ul>
         </div>
       </nav>
+      <StuckMark selector=".svx-nav" top={96} />
 
       {GROUPS.map((g, gi) => (
         <section key={g.key} id={g.key} className="svx-grp" aria-labelledby={`svx-h-${g.key}`}>

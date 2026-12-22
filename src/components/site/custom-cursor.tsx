@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { NAME_KEY } from "@/lib/presence";
 import { THEME_EVENT, loadTheme } from "@/lib/theme";
-import { NAME_LIVE_EVENT, getLiveName } from "@/lib/visitor-name";
+import { NAME_KEY, NAME_LIVE_EVENT, getLiveName } from "@/lib/visitor-name";
 
 // Same structure as the template's cursor: one 8px box centred on the mouse that holds
 //  - a soft violet glow (56px circle, blurred, colour-dodge),
@@ -23,7 +22,7 @@ const subscribeName = (cb: () => void) => {
     window.removeEventListener(NAME_LIVE_EVENT, cb);
   };
 };
-// the name that is being typed on the Careers page, else the name of the picker, else the name given on the first visit (components/site/presence.tsx), else "You"
+// the name that is being typed on the Careers page, else the name of the picker, else the name kept from before, else "You"
 const readName = () => {
   let own = "";
   try {
@@ -81,6 +80,11 @@ export function CustomCursor() {
         root.dataset.visible = "true";
       }
       const target = e.target as Element | null;
+      if (target?.closest(".mm-pop")) {
+        cx = x; // in the big menu the cursor sits exactly on the mouse, without the soft follow
+        cy = y;
+        root.style.transform = `translate3d(${x - 4}px, ${y - 4}px, 0)`;
+      }
       root.dataset.mode = target?.closest(TEXT_FIELD) ? "text" : target?.closest(CLICKABLE) ? "pointer" : "default";
       wake();
     };

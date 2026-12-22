@@ -1,0 +1,97 @@
+/* cta2-: the closing "Ready to start your project?" panel (components/site/home/home-chrome.tsx HomeCta: Services, Portfolio, Pricing). Theme colours only. */
+.cta2 { padding: 80px 0 60px; }
+.cta2-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 72px 40px 44px;
+  text-align: center;
+  border: 1px solid hsl(calc(var(--th) + 354) calc(60% * var(--ts)) 75% / 0.3);
+  border-radius: 40px;
+  background:
+    radial-gradient(70% 90% at 50% -10%, hsl(calc(var(--th) + 354) calc(90% * var(--ts)) 62% / 0.42), transparent 70%),
+    radial-gradient(45% 60% at 0% 100%, hsl(calc(var(--th) + 310) calc(85% * var(--ts)) 55% / 0.3), transparent 70%),
+    radial-gradient(45% 60% at 100% 100%, hsl(calc(var(--th) + 40) calc(85% * var(--ts)) 55% / 0.24), transparent 70%),
+    hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 8%);
+}
+/* quiet rings behind the heading */
+.cta2-ring {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -310px;
+  width: 620px;
+  height: 620px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid hsl(calc(var(--th) + 354) calc(80% * var(--ts)) 80% / 0.22);
+  box-shadow: 0 0 0 70px hsl(calc(var(--th) + 354) calc(80% * var(--ts)) 80% / 0.045), 0 0 0 150px hsl(calc(var(--th) + 354) calc(80% * var(--ts)) 80% / 0.025);
+}
+.cta2-k {
+  margin: 0;
+  padding: 6px 16px;
+  font-size: 14px;
+  border: 1px solid hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 80% / 0.35);
+  border-radius: 999px;
+  color: var(--v1);
+}
+.cta2 h2 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(34px, 5.2vw, 64px);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.cta2 h2 em { display: block; font-style: italic; color: var(--v1); }
+.cta2-p { margin: 0; max-width: 56ch; font-size: 18px; line-height: 1.6; color: var(--mute); }
+.cta2-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
+.hb2 .cta2-btns a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
+  font-size: 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.25s, background-color 0.25s, border-color 0.25s;
+}
+.hb2 .cta2-go { background: var(--ink); color: hsl(calc(var(--th) + 350) calc(45% * var(--ts)) 9%); }
+.hb2 .cta2-alt { border: 1px solid hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 80% / 0.45); color: var(--ink); }
+.hb2 .cta2-btns a:hover { transform: translateY(-3px); }
+.cta2-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 780px;
+  margin: 30px 0 0;
+  padding: 24px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.cta2-steps li { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; color: var(--mute); }
+.cta2-steps b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 50%;
+  color: var(--v1);
+  border: 1px solid hsl(calc(var(--th) + 354) calc(70% * var(--ts)) 80% / 0.4);
+}
+@media (max-width: 699.98px) {
+  .cta2 { padding: 56px 0 36px; }
+  .cta2-box { padding: 48px 20px 28px; border-radius: 28px; }
+  .cta2-btns { width: 100%; flex-direction: column; }
+  .cta2-steps { grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: start; }
+  .cta2-steps li { justify-content: flex-start; }
+}

@@ -14,8 +14,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AiChat } from "./ai-chat";
-import { GlowEdge } from "./glow-edge";
-import { LiveNow } from "./live-now";
 import { EXPLORE_LINKS, MAIN_SERVICES, PRODUCT_LINKS, SERVICE_GROUPS, TRAINING_LINKS } from "../../lib/site-menu";
 import { SmartLink } from "./smart-link";
 
@@ -134,9 +132,7 @@ export function MegaMenu({
   return createPortal(
     <div className="mm" data-open={open} data-sticky={sticky}>
       <div className="mm-back" onClick={onClose} aria-hidden />
-      <div className="mm-pop bglow" inert={!open} role="dialog" aria-label="Site menu" onPointerEnter={(e) => e.pointerType === "mouse" && onEnter()} onPointerLeave={(e) => e.pointerType === "mouse" && onLeave()}>
-        {/* the border glow of the cards: it follows the pointer along the edge of the pop-up */}
-        <GlowEdge />
+      <div className="mm-pop" inert={!open} role="dialog" aria-label="Site menu" onPointerEnter={(e) => e.pointerType === "mouse" && onEnter()} onPointerLeave={(e) => e.pointerType === "mouse" && onLeave()}>
         <span className="mm-bridge" aria-hidden />
         <div className="mm-in mm-in2" data-lenis-prevent>
           {/* the title and text of the menu stay in the page for search engines and screen readers; the design shows the links */}
@@ -216,7 +212,6 @@ export function MegaMenu({
                 {group({ label: "Industrial Training", items: TRAINING_LINKS }, 3, "mm-col mm-list mm-train")}
               </div>
               <div className="mm-end mm-r" style={r()}>
-                <LiveNow />
                 {recognised}
                 {/* follow us, and on the same line (at its right end) the sign-in: the admin login (there is no public sign-up yet) */}
                 <div className="mm-follow">

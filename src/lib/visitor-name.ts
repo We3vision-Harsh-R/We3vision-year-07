@@ -1,14 +1,21 @@
 "use client";
 
-import { NAME_KEY, cleanName } from "@/lib/presence";
 import { loadTheme, saveTheme } from "@/lib/theme";
 
 // The first name of the visitor, as it is typed on the Careers page (career/journey.tsx). It is the label ("You") on the visitor's own cursor:
 // while it is typed the label changes with every letter (setLiveName, nothing is saved), and when the question is answered it is kept like the name
 // of the first visit (commitName: the same place, so the whole site knows it). An empty name goes back to "You".
 
+export const NAME_KEY = "w3v-name";
 export const NAME_LIVE_EVENT = "we3-name-live";
-const NAME_EVENT = "we3-name"; // (presence.tsx: tells the server and the visitor log)
+
+function cleanName(v: unknown): string {
+  return String(v ?? "")
+    .replace(/[\u0000-\u001f<>]/g, "")
+    .trim()
+    .slice(0, 16);
+}
+const NAME_EVENT = "we3-name"; // (the cursor label listens)
 
 let live = "";
 
@@ -30,7 +37,7 @@ export function setLiveName(v: string) {
   window.dispatchEvent(new Event(NAME_LIVE_EVENT));
 }
 
-/** the name is given: keep it (and tell the server), so that the label stays on every page and on the next visit */
+/** the name is given: keep it, so that the label stays on every page and on the next visit */
 export function commitName(v: string) {
   const n = cleanName(v);
   live = n;

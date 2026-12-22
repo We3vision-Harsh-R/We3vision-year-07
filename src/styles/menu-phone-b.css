@@ -458,10 +458,8 @@
   :root:root:root .mm .mm-svc7 .mm-li a {
     font-size: 16px;
   }
-  :root:root:root .mm .mm-live,
   :root:root:root .mm .mm-rec-t,
-  :root:root:root .mm .mm-follow-t,
-  :root:root:root .mm .mm-live b {
+  :root:root:root .mm .mm-follow-t {
     font-size: 14px;
   }
   :root:root:root .mm .pd-msg {

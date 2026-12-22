@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SmartLink } from "@/components/site/smart-link";
+import "@/styles/home-cta.css";
 import { getSiteSettings } from "@/lib/cms/queries";
 import { TopLink } from "@/components/site/footer-word";
 import { HomeFx } from "./home-fx";
@@ -163,31 +164,34 @@ export async function HomeFooter() {
 
 export function HomeCta() {
   return (
-    <section className="hb2-m-cta" aria-labelledby="hb2-tc" data-pause-off>
+    <section className="cta2" aria-labelledby="hb2-tc">
       <div className="hb2-wrap">
-        <div className="hb2-m-cc">
-          <div className="hb2-m-ct" data-r>
-            <h2 id="hb2-tc">
-              Ready to start <em>your project?</em>
-            </h2>
-            <p>Tell us about your idea and the We3vision team will get back to you. Web, AI, apps, VR and design: we are happy to help.</p>
-            <SmartLink href="/contact" className="hb2-m-btn">
-              Send a message
+        <div className="cta2-box" data-r>
+          <span className="cta2-ring" aria-hidden />
+          <p className="cta2-k">Let us build it</p>
+          <h2 id="hb2-tc">
+            Ready to start <em>your project?</em>
+          </h2>
+          <p className="cta2-p">Tell us about your idea and the We3vision team will get back to you. Web, AI, apps, VR and design: we are happy to help.</p>
+          <div className="cta2-btns">
+            <SmartLink href="/contact" className="cta2-go">
+              Send a message <span aria-hidden>→</span>
+            </SmartLink>
+            <SmartLink href="/portfolio" className="cta2-alt">
+              See our work
             </SmartLink>
           </div>
-          <div className="hb2-m-grid" aria-hidden>
-            <span className="hb2-m-beam hb2-m-bh" />
-            <span className="hb2-m-beam hb2-m-bv" />
-            {Array.from({ length: 9 }, (_, i) => (
-              <i key={i} className={i === 4 ? "hb2-m-lit" : undefined}>
-                {i === 4 && (
-                  <svg viewBox="0 0 24 24">
-                    <path d="M7 17 17 7M9 7h8v8" />
-                  </svg>
-                )}
-              </i>
-            ))}
-          </div>
+          <ol className="cta2-steps">
+            <li>
+              <b>1</b>Share your idea
+            </li>
+            <li>
+              <b>2</b>We talk it through
+            </li>
+            <li>
+              <b>3</b>We plan and build
+            </li>
+          </ol>
         </div>
       </div>
     </section>

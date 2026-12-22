@@ -12,7 +12,7 @@ import { isLite, sniffSlow, watchHidden } from "@/lib/lite"; // light mode for w
  * `picker` is what Admin > Settings > "Colour picker" says (when the card opens, which colours).
  */
 export function LateExtras({ picker }: { picker?: PickerConfig }) {
-  const [parts, setParts] = useState<{ Cursor: ComponentType; Theme: ComponentType<{ config?: PickerConfig }>; Pause: ComponentType; Presence: ComponentType; Chat: ComponentType | null; Fx: ComponentType } | null>(null);
+  const [parts, setParts] = useState<{ Cursor: ComponentType; Theme: ComponentType<{ config?: PickerConfig }>; Pause: ComponentType; Chat: ComponentType | null; Fx: ComponentType } | null>(null);
   const [lite, setLite] = useState(false);
   useEffect(() => {
     let off = false;
@@ -23,8 +23,8 @@ export function LateExtras({ picker }: { picker?: PickerConfig }) {
             const desk = window.matchMedia("(min-width: 1024px)").matches;
       // the full-screen chat (task 160): every chat box of the site opens its conversation in it
       const chat = CHAT_FULL_ON && desk ? import("./chat-overlay").then((m) => m.ChatOverlay) : Promise.resolve(null);
-      void Promise.all([import("./custom-cursor"), import("./theme-picker"), import("./pause-offscreen"), import("./presence"), chat, import("./page-fx")]).then(([cursor, theme, pause, presence, Chat, fx]) => {
-        if (!off) setParts({ Cursor: cursor.CustomCursor, Theme: theme.ThemeProvider, Pause: pause.PauseOffscreen, Presence: presence.PresenceLive, Chat, Fx: fx.PageFx });
+      void Promise.all([import("./custom-cursor"), import("./theme-picker"), import("./pause-offscreen"), chat, import("./page-fx")]).then(([cursor, theme, pause, Chat, fx]) => {
+        if (!off) setParts({ Cursor: cursor.CustomCursor, Theme: theme.ThemeProvider, Pause: pause.PauseOffscreen, Chat, Fx: fx.PageFx });
       });
     };
     const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
@@ -37,13 +37,12 @@ export function LateExtras({ picker }: { picker?: PickerConfig }) {
     };
   }, []);
   if (!parts) return null;
-  const { Cursor, Theme, Pause, Presence, Chat, Fx } = parts;
+  const { Cursor, Theme, Pause, Chat, Fx } = parts;
   return (
     <>
       {!lite && <Cursor />}
       <Theme config={picker} />
       <Pause />
-      <Presence />
       <Fx />
       {Chat && <Chat />}
     </>

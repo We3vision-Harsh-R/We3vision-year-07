@@ -49,7 +49,6 @@ const PATHS: Record<AdminIconKey | ExtraIcon, string> = {
   phone: "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z",
   chat: "M4 5h16v11H9l-5 4z",
   download: "M12 4v11M7 11l5 5 5-5M5 20h14",
-  visitors: "M16 11a3 3 0 100-6 3 3 0 000 6zM8 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2 6 5",
   versions: "M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 100 8 4 4 0 000-8z",
 };
 

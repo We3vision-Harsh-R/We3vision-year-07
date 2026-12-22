@@ -19,8 +19,8 @@ import { SiteScrollbar } from "@/components/site/site-scrollbar";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { WebMcp } from "@/components/site/web-mcp";
 import { HomeGlide } from "@/components/site/home/home-glide";
+import { HydrationMark } from "@/components/site/lazy-hydrate";
 import { getSiteSettings } from "@/lib/cms/queries";
-import { getPresenceConfig } from "@/lib/presence-server";
 import { LITE_BOOT } from "@/lib/lite";
 import { SERVICE_GROUPS } from "@/lib/site-menu";
 import { Tracking } from "@/components/site/tracking";
@@ -34,9 +34,9 @@ export const metadata = baseMetadata;
 const PICKER_OFF_BOOT = `(function(){var r=document.documentElement.style;r.removeProperty("--th");r.removeProperty("--ts");})();`;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [site, presence] = await Promise.all([getSiteSettings(), getPresenceConfig()]);
-  // a first-time visitor is asked for a name only (components/site/presence.tsx): the colour card then opens only from its small round button
-  const picker = presence.askName && site.picker.show !== "off" ? { ...site.picker, show: "button" } : site.picker;
+  const site = await getSiteSettings();
+  // the colour card opens only from its small round button, it does not pop up by itself
+  const picker = site.picker.show !== "off" ? { ...site.picker, show: "button" } : site.picker;
   return (
     <RootShell htmlClass="sb-pre" boot={LITE_BOOT + (site.picker.show === "off" ? PICKER_OFF_BOOT : "")}>
       <div className="relative overflow-x-clip">
@@ -47,6 +47,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <WebMcp services={SERVICE_GROUPS.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href })))} contact={site.contactCards.map((c) => ({ title: c.title, lines: c.lines }))} />
         <HomeGlide />
         <SiteScrollbar />
+        <HydrationMark />
         <LateExtras picker={picker} />
         <Background />
         <LogoMark name={site.name} />
