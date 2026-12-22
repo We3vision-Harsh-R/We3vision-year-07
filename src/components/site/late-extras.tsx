@@ -4,7 +4,7 @@ import { useEffect, useState, type ComponentType } from "react";
 import type { PickerConfig } from "./theme-picker";
 
 import { CHAT_FULL_ON } from "@/lib/chat-overlay"; // the full-screen chat (task 160)
-import { isLite, sniffSlow, watchHidden } from "@/lib/lite"; // light mode for weak laptops (see lib/lite.ts)
+import { isLite, sniffBusyLag, sniffSlow, watchHidden } from "@/lib/lite"; // light mode for weak laptops (see lib/lite.ts)
 
 /**
  * The extras that are not needed to see and use the first screen: the custom mouse cursor, the colour picker and the pause of off-screen
@@ -16,7 +16,7 @@ export function LateExtras({ picker }: { picker?: PickerConfig }) {
   const [lite, setLite] = useState(false);
   useEffect(() => {
     let off = false;
-    const stop = [watchHidden(), sniffSlow(() => setLite(true))];
+    const stop = [watchHidden(), sniffSlow(() => setLite(true)), sniffBusyLag(() => setLite(true))];
     const load = () => {
       setLite(isLite());
       // (task 162: the full-screen chat is for laptop and desktop screens only, so phones and tablets do not even fetch it)
