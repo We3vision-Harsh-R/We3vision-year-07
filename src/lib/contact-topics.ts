@@ -57,7 +57,7 @@ export const TOPICS: Topic[] = [
       { key: "country", label: "Country", kind: "select", options: ["Prefer not to say", "United States", "United Kingdom", "Canada", "Australia", "Germany", "New Zealand", "France", "United Arab Emirates", "Singapore", "India", "Other"] },
       { key: "budget", label: "Budget", kind: "select", options: ["Not sure yet", "Under USD 5,000", "USD 5,000 to 15,000", "USD 15,000 to 50,000", "Over USD 50,000"] },
     ],
-    links: [{ label: "See our services", href: "/#services" }],
+    links: [{ label: "See our services", href: "/services" }],
     icon: "M12 3l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L12 15.6 7 18.4l1.1-5.6L4 8.9l5.6-.7z",
   },
   {

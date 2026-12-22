@@ -62,7 +62,7 @@ const MORE_GROUPS = [
   {
     label: "Home",
     items: [
-      { label: "Services", href: "/#services" },
+      { label: "Services", href: "/services" },
       { label: "Industries", href: "/#industries" },
       { label: "Tools & Technologies", href: "/#tools" },
       { label: "Global Reach", href: "/#reach" },

@@ -26,7 +26,7 @@ const CHOICES: Choice[] = [
     label: "Our services",
     say: "We build websites, mobile apps, AI, VR and metaverse, brand design and CRM. Have a look at everything we do.",
     cta: "See our services",
-    href: "/#services",
+    href: "/services",
   },
   {
     id: "work",
