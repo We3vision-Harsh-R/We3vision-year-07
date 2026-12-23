@@ -2,9 +2,7 @@ import "@/styles/hero-web.css";
 import "@/styles/hero-crm.css";
 import type { CSSProperties } from "react";
 import type { SectionProps } from "../sections/shared";
-import { HeroBadges } from "../hero-badges";
-import { ButtonLink, Chip } from "../ui";
-import { HeroGradient } from "./hero-gradient";
+import { ServiceHero } from "./service-hero";
 
 // First screen of the CRM page: the words on the left (same layout as the Web Development screen, .wdh-*), and on the right one customer card in the
 // middle with four tool tiles (email, WhatsApp, ERP, web form) round it. Every few seconds a pulse runs from a tile into the card and that line of the
@@ -12,7 +10,6 @@ import { HeroGradient } from "./hero-gradient";
 // "reduce motion" the card stands there with its history already filled in.
 type Props = SectionProps<"pageHero">;
 
-const rise = (ms: number) => ({ animationDelay: `${ms}ms` });
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 // the tiles and the way each one's line runs into the card (px inside the 540 x 420 stage)
@@ -33,67 +30,41 @@ function Glyph({ k }: { k: number }) {
 
 export function CrmHero({ data, site }: Pick<Props, "data" | "site">) {
   return (
-    <section id="top" className="phz-hero wdh-root relative flex min-h-screen items-center justify-center px-4 pb-32 pt-32">
-      <HeroGradient page="crm" />
-      <HeroBadges badges={site.badges} />
-      <div className="wdh">
-        <div className="wdh-copy">
-          {data.chip && (
-            <div className="animate-rise" style={rise(100)}>
-              <Chip>{data.chip}</Chip>
-            </div>
-          )}
-          <h1 className="wdh-h1 animate-rise" style={rise(250)}>
-            {data.heading.replace(/\n/g, " ")}
-          </h1>
-          {data.text && (
-            <p className="wdh-p animate-rise" style={rise(450)}>
-              {data.text}
-            </p>
-          )}
-          <div className="wdh-cta animate-rise" style={rise(650)}>
-            <ButtonLink href={data.primaryHref}>{data.primaryLabel}</ButtonLink>
-            <ButtonLink href={data.secondaryHref} variant="ghost">
-              {data.secondaryLabel}
-            </ButtonLink>
+    <ServiceHero page="crm" data={data} site={site}>
+      <div className="crh" aria-hidden>
+        <svg className="crh-wires" viewBox="0 0 540 420" fill="none">
+          {CHANNELS.map((c) => (
+            <path key={c.name} d={c.path} />
+          ))}
+        </svg>
+        {CHANNELS.map((c, i) => (
+          <span key={c.name} className="crh-dot" style={{ offsetPath: `path("${c.path}")`, ...at(i) }} />
+        ))}
+        {CHANNELS.map((c, i) => (
+          <div key={c.name} className={`crh-tile ${c.cls}`} style={at(i)}>
+            <Glyph k={i} />
+            <span>{c.name}</span>
           </div>
-        </div>
-
-        <div className="crh" aria-hidden>
-          <svg className="crh-wires" viewBox="0 0 540 420" fill="none">
-            {CHANNELS.map((c) => (
-              <path key={c.name} d={c.path} />
+        ))}
+        <div className="crh-card">
+          <div className="crh-who">
+            <span className="crh-av" />
+            <span className="crh-nm">
+              <i />
+              <i />
+            </span>
+            <span className="crh-badge">One customer</span>
+          </div>
+          <ul className="crh-hist">
+            {CHANNELS.map((c, i) => (
+              <li key={c.name} style={at(i)}>
+                <span className="crh-ic" />
+                <span className="crh-bar" />
+              </li>
             ))}
-          </svg>
-          {CHANNELS.map((c, i) => (
-            <span key={c.name} className="crh-dot" style={{ offsetPath: `path("${c.path}")`, ...at(i) }} />
-          ))}
-          {CHANNELS.map((c, i) => (
-            <div key={c.name} className={`crh-tile ${c.cls}`} style={at(i)}>
-              <Glyph k={i} />
-              <span>{c.name}</span>
-            </div>
-          ))}
-          <div className="crh-card">
-            <div className="crh-who">
-              <span className="crh-av" />
-              <span className="crh-nm">
-                <i />
-                <i />
-              </span>
-              <span className="crh-badge">One customer</span>
-            </div>
-            <ul className="crh-hist">
-              {CHANNELS.map((c, i) => (
-                <li key={c.name} style={at(i)}>
-                  <span className="crh-ic" />
-                  <span className="crh-bar" />
-                </li>
-              ))}
-            </ul>
-          </div>
+          </ul>
         </div>
       </div>
-    </section>
+    </ServiceHero>
   );
 }
