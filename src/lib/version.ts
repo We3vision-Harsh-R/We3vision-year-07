@@ -21,7 +21,7 @@ export const VERSION_LOG: VersionEntry[] = [
     title: "Website and admin panel can be installed on a phone",
     notes: [
       "The website installs on a phone as an app (We3vision icon).",
-      "The admin panel installs as its own app (We3 Admin, light icon) and opens on the admin page.",
+      "The admin panel installs as its own app (W3V Admin, light icon) and opens on the admin page.",
     ],
   },
   {

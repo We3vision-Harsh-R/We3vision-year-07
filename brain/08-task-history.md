@@ -585,7 +585,7 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 
 ## v246 (2026-12-23) Install on phone (website + admin)
 - Cause of "can't install": the manifest said display "browser" and had no 192px icon.
-- public/manifest.webmanifest (website) and public/admin.webmanifest (scope /admin), icons in public/pwa. src/app/manifest.ts removed: the file convention overrides a layout's own manifest. baseMetadata links the website file; admin/layout.tsx links its own.
+- public/manifest.webmanifest (website, name "We3vision") and public/admin.webmanifest (scope /admin, name "W3V Admin": owner 2026-12-23), icons in public/pwa. src/app/manifest.ts removed: the file convention overrides a layout's own manifest. baseMetadata links the website file; admin/layout.tsx links its own.
 - iPhone status bar "black" (was black-translucent; env(safe-area-inset-top) is 0 without viewport-fit=cover).
 - Headless Chrome (Android) Page.getInstallabilityErrors: none on / and /admin/login. No service worker.
 - Open: the admin panel is not laid out for phone screens (login page is cramped).

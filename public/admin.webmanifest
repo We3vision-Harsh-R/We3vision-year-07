@@ -1,7 +1,7 @@
 {
   "id": "/admin",
-  "name": "We3vision Admin",
-  "short_name": "We3 Admin",
+  "name": "W3V Admin",
+  "short_name": "W3V Admin",
   "description": "Admin panel of the We3vision website.",
   "start_url": "/admin",
   "scope": "/admin",
