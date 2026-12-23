@@ -3,11 +3,12 @@ import Link from "next/link";
 import { logout } from "@/actions/auth";
 import { AdminIcon } from "@/components/admin/admin-icons";
 import { AdminNav } from "@/components/admin/admin-nav";
-import { AdminTopbar } from "@/components/admin/admin-topbar";
+import { AdminSideToggle } from "@/components/admin/admin-side-toggle";
 import type { AdminBadges } from "@/lib/admin-badges";
 import { SITE_VERSION } from "@/lib/version";
 
-// The frame of every admin screen: a floating glass sidebar (brand, menu, the signed-in admin, sign out), the top bar and the place for the screen.
+// The frame of every admin screen: a floating glass sidebar (brand, alerts bell, date, menu, the signed-in admin, sign out) and the place for the screen.
+// There is no top bar: the sidebar holds its details and can be folded into a narrow rail of icons (admin-side-toggle.tsx).
 // The panel layout (app/admin/(panel)/layout.tsx) fills it with the real admin; the design sandbox fills it with sample data.
 // The look is in styles/admin-shell.css (.ads-*).
 
@@ -41,20 +42,33 @@ export function AdminShell({
 }) {
   const { weekday, date } = todayIst();
   const access = { isSuper: admin.isSuper ?? true, areas: admin.areas ?? [] };
+  const alerts = access.isSuper || access.areas.includes("alerts") ? badges.alerts : 0;
   return (
     <div className="ads-app">
       <aside className="ads-side">
-        <Link href="/admin" className="ads-brand">
-          <Image src="/brand/logo-mark.webp" alt="" width={480} height={395} className="ads-brand-mark" />
-          <span>
-            <b>{siteName}</b>
-            <small>Admin panel · v{SITE_VERSION}</small>
-          </span>
-        </Link>
+        <div className="ads-head">
+          <Link href="/admin" className="ads-brand">
+            <Image src="/brand/logo-mark.webp" alt="" width={480} height={395} className="ads-brand-mark" />
+            <span>
+              <b>{siteName}</b>
+              <small>Admin panel · v{SITE_VERSION}</small>
+            </span>
+          </Link>
+          <p className="ads-date">
+            {weekday}, {date}
+          </p>
+          <div className="ads-tools">
+            <AdminSideToggle />
+            <Link href="/admin/alerts" className="ads-bell" aria-label={alerts > 0 ? `${alerts} unread alerts` : "Alerts"} title="Alerts" data-hot={alerts > 0}>
+              <AdminIcon name="bell" size={18} />
+              {alerts > 0 && <span className="ads-bell-dot">{alerts > 99 ? "99+" : alerts}</span>}
+            </Link>
+          </div>
+        </div>
         <AdminNav badges={badges} pathOverride={pathOverride} access={access} />
         <div className="ads-side-foot">
-          <a href="/" target="_blank" rel="noreferrer" className="ads-site-link">
-            View website
+          <a href="/" target="_blank" rel="noreferrer" className="ads-site-link ads-view" title="View website">
+            <span>View website</span>
             <AdminIcon name="external" size={15} />
           </a>
           <div className="ads-who" title={admin.email}>
@@ -66,11 +80,11 @@ export function AdminShell({
               <small>{access.isSuper ? "Master admin" : "Team member"}</small>
             </span>
           </div>
-          <Link href="/admin/security" className="ads-site-link">
+          <Link href="/admin/security" className="ads-site-link ads-account">
             Account security
           </Link>
           <form action={logout}>
-            <button className="ads-logout">
+            <button className="ads-logout" title="Sign out">
               <span>Sign out</span>
               <AdminIcon name="logout" size={18} />
             </button>
@@ -78,7 +92,6 @@ export function AdminShell({
         </div>
       </aside>
       <div className="ads-main">
-        <AdminTopbar weekday={weekday} date={date} alerts={access.isSuper || access.areas.includes("alerts") ? badges.alerts : 0} siteName={siteName} pathOverride={pathOverride} />
         <div className="ads-content">{children}</div>
       </div>
     </div>

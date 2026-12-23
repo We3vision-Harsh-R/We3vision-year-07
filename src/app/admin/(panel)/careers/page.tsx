@@ -48,15 +48,9 @@ export default async function CareersAdminPage({ searchParams }: { searchParams:
     meta: metas.get(r.id) ?? EMPTY_META,
   }));
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">Careers: applications</h1>
-          <p className="mt-1 max-w-2xl text-sm text-zinc-500">
-            Every application that comes from a job page or the ticket office of the Careers page. Move it through the steps, rate it, tag it, plan the interview, send a ready
-            message and keep notes; the timeline remembers who did what.
-          </p>
-        </div>
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Careers: applications</h1>
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/careers/interviews" className={btnSecondary}>
             Interview schedule

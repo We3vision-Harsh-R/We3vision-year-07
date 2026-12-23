@@ -46,7 +46,7 @@ export function AdminNav({ badges, pathOverride, access }: { badges: AdminBadges
                   const active = isItemActive(item, pathname);
                   const count = item.badge ? badges[item.badge.key] : 0;
                   return (
-                    <Link key={item.href} href={item.href} className="ads-link" aria-current={active ? "page" : undefined} tabIndex={single || open ? 0 : -1}>
+                    <Link key={item.href} href={item.href} className="ads-link" title={item.label} aria-current={active ? "page" : undefined} tabIndex={single || open ? 0 : -1}>
                       <AdminIcon name={item.icon} size={20} />
                       <span className="ads-link-name">{item.label}</span>
                       {item.badge && count > 0 && (

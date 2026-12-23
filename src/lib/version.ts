@@ -16,6 +16,16 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 245,
+    date: "2026-12-23",
+    title: "Admin: compact Careers page, menu that folds, no top bar",
+    notes: [
+      "The admin top bar is gone: the date, the alerts bell and the version sit in the left menu.",
+      "The left menu can be folded into a narrow strip of icons and opened again.",
+      "Careers: numbers and next interviews in one line, job tags in one scrolling line, the long description removed.",
+    ],
+  },
+  {
     v: 237,
     date: "2026-12-15",
     title: "Error alerts say if the page was translated",

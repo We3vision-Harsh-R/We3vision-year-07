@@ -10,6 +10,7 @@ import { AdminSelect } from "../admin-select";
 import { btnSecondary, card, inputClass } from "../ui";
 import type { Dock } from "./application-drawer";
 import { BoardStrip } from "./board-strip";
+import { LineStrip } from "./line-strip";
 
 // its own chunk: the page's controls do not wait for it
 const ApplicationDrawer = dynamic(() => import("./application-drawer").then((m) => m.ApplicationDrawer));
@@ -319,82 +320,69 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   const split = Boolean(cur) && dock !== "popup";
   return (
     <div className="hdk-root" data-dock={dock} data-split={split ? "true" : "false"}>
-      <div className="hdk-main space-y-5">
-      {/* numbers: one slim strip */}
-      <div className={`${card} !p-0 grid grid-cols-2 overflow-hidden xl:grid-cols-4 xl:divide-x xl:divide-zinc-200`}>
-        <div className="px-5 py-3.5">
-          <p className="text-sm text-zinc-500">Applications</p>
-          <p className="mt-0.5 flex items-baseline gap-2">
-            <span className="text-2xl font-bold">{base.length}</span>
-            <span className="text-xs text-zinc-400">{thisWeek} this week</span>
+      <div className="hdk-main space-y-3">
+      {/* numbers and the next interviews: one slim line */}
+      <div className="hdk-top">
+        <div className={`${card} !p-0 hdk-stats`}>
+          <p className="hdk-stat" title={`${thisWeek} this week`}>
+            <b>{base.length}</b>
+            <span>Applications</span>
+            <small>+{thisWeek} week</small>
+          </p>
+          <button
+            type="button"
+            className="hdk-stat"
+            title="Step “New”: show them"
+            onClick={() => {
+              setView("list");
+              setStep("new");
+            }}
+          >
+            <b className="text-brand">{count("new")}</b>
+            <span>Waiting</span>
+          </button>
+          <p className="hdk-stat" title="Contacted → offer">
+            <b>{base.filter((r) => isActiveStage(r.status) && r.status !== "new").length}</b>
+            <span>In process</span>
+          </p>
+          <p className="hdk-stat" title={`${count("rejected")} not now`}>
+            <b className="text-emerald-700">{count("hired")}</b>
+            <span>Hired</span>
+            <small>{count("rejected")} not now</small>
           </p>
         </div>
-        <button
-          type="button"
-          className="px-5 py-3.5 text-left transition hover:bg-brand/5"
-          onClick={() => {
-            setView("list");
-            setStep("new");
-          }}
-        >
-          <p className="text-sm text-zinc-500">Waiting for a reply</p>
-          <p className="mt-0.5 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-brand">{count("new")}</span>
-            <span className="text-xs text-zinc-400">step “New”</span>
-          </p>
-        </button>
-        <div className="px-5 py-3.5">
-          <p className="text-sm text-zinc-500">In process</p>
-          <p className="mt-0.5 flex items-baseline gap-2">
-            <span className="text-2xl font-bold">{base.filter((r) => isActiveStage(r.status) && r.status !== "new").length}</span>
-            <span className="text-xs text-zinc-400">contacted → offer</span>
-          </p>
-        </div>
-        <div className="px-5 py-3.5">
-          <p className="text-sm text-zinc-500">Hired</p>
-          <p className="mt-0.5 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-emerald-700">{count("hired")}</span>
-            <span className="text-xs text-zinc-400">{count("rejected")} not now</span>
-          </p>
-        </div>
-      </div>
-
-      {interviews.length > 0 && (
-        <section className={`${card} !py-4`}>
-          <h2 className="text-sm font-semibold">Next interviews</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
+        {interviews.length > 0 && (
+          <LineStrip label="Next interviews" className="hdk-next">
             {interviews.slice(0, 8).map((r) => (
-              <li key={r.id}>
-                <button type="button" className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm text-amber-900 hover:bg-amber-100" onClick={() => setOpen(r.id)}>
-                  <b>{interviewLabel(r.meta.interview?.at ?? "")}</b> · {r.name} · {jobTitle(r)}
-                </button>
-              </li>
+              <button key={r.id} type="button" className="shrink-0 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm text-amber-900 hover:bg-amber-100" title={`Next interview · ${jobTitle(r)}`} onClick={() => setOpen(r.id)}>
+                <b>{interviewLabel(r.meta.interview?.at ?? "")}</b> · {r.name} · {jobTitle(r)}
+              </button>
             ))}
-          </ul>
-        </section>
-      )}
+          </LineStrip>
+        )}
+      </div>
 
       {/* the jobs as tags: tap one to see only the people who applied for it */}
       {jobs.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by job">
-          <button type="button" aria-pressed={job === ""} onClick={() => setJob("")} className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${job === "" ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700 hover:bg-zinc-100"}`}>
+        <LineStrip label="Filter by job">
+          <button type="button" aria-pressed={job === ""} onClick={() => setJob("")} className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${job === "" ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700 hover:bg-zinc-100"}`}>
             All jobs <span className="opacity-70">{perJob.total}</span>
           </button>
           {jobs.map((j, i) => {
             const on = job === j.id;
             const h = (i * 47 + 20) % 360;
             return (
-              <button key={j.id} type="button" aria-pressed={on} onClick={() => setJob(on ? "" : j.id)} className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition hover:brightness-125 ${on ? "ring-2 ring-white/70" : ""}`} style={jobStyle(h)}>
+              <button key={j.id} type="button" aria-pressed={on} onClick={() => setJob(on ? "" : j.id)} className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition hover:brightness-125 ${on ? "ring-2 ring-white/70" : ""}`} style={jobStyle(h)}>
                 {j.title}
                 {j.active ? "" : " (closed)"} <span className="opacity-70">{perJob.n.get(j.id) ?? 0}</span>
               </button>
             );
           })}
-        </div>
+        </LineStrip>
       )}
 
       {/* tools */}
-      <section className={`${card} !p-4 space-y-3`}>
+      <section className={`${card} !p-2.5 space-y-2`}>
         <div className="flex flex-wrap items-center gap-2">
           <input className={`${inputClass} !mt-0 !w-72`} type="search" placeholder="Search name, e-mail, phone, skills, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
           <AdminSelect variant="inline" label="Came from" value={source} onChange={(e) => setSource(e.target.value as typeof source)}>

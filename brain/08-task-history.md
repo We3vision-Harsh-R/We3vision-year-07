@@ -577,3 +577,8 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - 2026-12-22: CI SEO step would fail next (24 links to articles that exist only in the database, CI has none): TopicLinks now links only to articles that exist.
 - 2026-12-22: About page scroll stutter: the timeline scroll handler (sections/timeline.tsx) worked out the walk on every scroll of the whole page (layout reads with the ~3300 node office drawing). Now only near the screen; the office animations pause off screen (data-pause-off). Measured 51 ms -> 36 ms a frame.
 - 2026-12-22: CI SEO step hung for ever (next start on port 1010 = EACCES on the Linux runner): moved to port 3000 with a wait timeout.
+
+## v245 (2026-12-23) Admin compact Careers (branch admin-app)
+- Top bar removed (admin-topbar.tsx deleted): date, bell and fold button are in the sidebar head. Sidebar folds into an icon rail (admin-side-toggle.tsx, html[data-ads-side="rail"], saved in localStorage "we3.admin.side").
+- Careers: description removed; numbers + next interviews in one line; job tags in one line with blurred edges (hiring/line-strip.tsx, hdk-line-).
+- Checked with sample data only (temporary page, removed); not checked on a real admin login.
