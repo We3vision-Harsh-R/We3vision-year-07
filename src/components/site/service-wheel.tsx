@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { SERVICE_GROUPS } from "../../lib/site-menu";
@@ -8,13 +8,15 @@ import { SmartLink } from "./smart-link";
 
 // The service wheel of phone + tablet (owner 2026-10-29, after a picker of a phone app): every service on an arc at the right edge. It does not use the
 // browser's scroll: a finger drag (up / down only, sideways does nothing), the mouse wheel and the arrow keys move one number, `pos` (which row is in the
-// middle), with momentum and a spring that settles on a row; one animation loop places every row on the arc. The row in the middle is lit
+// middle); a flick glides on like a phone list and stops on a row. One animation loop places every row on the arc and writes only transform and
+// opacity (no blur, no mask, no layout for the far rows), so it stays smooth on a phone. The row in the middle is lit
 // continuously (the nearer to the middle, the more lit), so nothing jumps. Tap the lit row (or the button) to open it, tap another row to bring it to the
 // middle. The group buttons at the top jump to a group. It opens from the Services tab. Looks: styles/nav-bar.css (sw-).
 const ITEM = 46; // px, the height of one row (the same number is in the CSS)
 const R = 420; // px, the radius of the arc
 const STIFF = 170; // spring: critically damped (26 * 26 = 4 * 170)
 const DAMP = 26;
+const TAU = 0.325; // s, how long a flick glides (the decay of a phone list)
 
 const GLYPH: Record<string, string> = {
   Development: "M9 8 5 12l4 4M15 8l4 4-4 4M13 6l-2 12",
@@ -25,7 +27,23 @@ const GLYPH: Record<string, string> = {
 };
 
 type Row = { label: string; href: string; group: string };
-type Mode = "idle" | "drag" | "spring" | "free";
+type Mode = "idle" | "drag" | "spring" | "glide" | "free";
+
+// one row; re-drawn only when it becomes (or stops being) the middle one
+const WheelRow = memo(function WheelRow({ r, i, on, setEl, pick }: { r: Row; i: number; on: boolean; setEl: (i: number, el: HTMLLIElement | null) => void; pick: (i: number, e: React.MouseEvent) => void }) {
+  return (
+    <li ref={(el) => setEl(i, el)} className="sw-li" data-on={on}>
+      <SmartLink href={r.href} draggable={false} tabIndex={on ? 0 : -1} onClick={(e) => pick(i, e)}>
+        <span className="sw-t">{r.label}</span>
+        <span className="sw-ic">
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d={GLYPH[r.group]} />
+          </svg>
+        </span>
+      </SmartLink>
+    </li>
+  );
+});
 
 export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const rows = useMemo<Row[]>(() => {
@@ -37,7 +55,9 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
   const [sel, setSel] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const els = useRef<(HTMLLIElement | null)[]>([]);
-  const s = useRef({ pos: 0, vel: 0, target: 0, mode: "idle" as Mode, raf: 0, last: 0, shown: -1, openedAt: 0, down: false, moved: 0, lastY: 0, lastT: 0, wheel: 0, open });
+  const s = useRef({ pos: 0, vel: 0, target: 0, tau: TAU, mode: "idle" as Mode, raf: 0, last: 0, shown: -1, openedAt: 0, down: false, moved: 0, lastY: 0, half: 0, wheel: 0, open });
+  const trail = useRef<{ t: number; y: number }[]>([]); // the finger in the last 100ms: its speed at the moment it lifts
+  const drawn = useRef<{ t: string; o: string; h: string }[]>([]); // what each row shows now, so nothing is written twice
   const last = rows.length - 1;
   const clamp = (v: number, a = 0, b = last) => Math.min(b, Math.max(a, v));
 
@@ -49,16 +69,23 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
       const d = (i - st.pos) * ITEM;
       const ad = Math.abs(d);
       const a = Math.min(ad, R - 1);
-      // the far rows lean to the right a little (at most 36px), so no icon leaves the screen
       // entrance: the rows slide in along the arc from the right, the ones nearest the middle first
       const p = Math.min(1, Math.max(0, (now - st.openedAt - Math.abs(i - st.pos) * 38) / 640));
       const e = 1 - (1 - p) * (1 - p) * (1 - p);
-      li.style.transform = `translate3d(${(Math.min(36, (R - Math.sqrt(R * R - a * a)) * 0.4) + (1 - e) * 90).toFixed(1)}px,${d.toFixed(1)}px,0) scale(${Math.max(0.88, 1 - ad / 1500).toFixed(3)})`;
-      li.style.opacity = String((Math.max(0.42, 1 - ad / (ITEM * 8.5)) * e).toFixed(3));
-      li.style.setProperty("--h", Math.max(0, 1 - ad / ITEM).toFixed(3));
-      // the rows far from the middle go soft (a little blur), the ones near it stay sharp
-      const bl = ad > ITEM * 3 ? Math.min(3, (ad - ITEM * 3) / ITEM * 0.8) : 0;
-      li.style.filter = bl > 0.05 ? `blur(${bl.toFixed(1)}px)` : "";
+      // the top and the bottom of the list melt away (computed here: a mask over moving rows costs a phone a lot)
+      const edge = st.half ? Math.min(1, Math.max(0, (st.half - ad) / (st.half * 0.4))) : 1;
+      const o = (Math.max(0.42, 1 - ad / (ITEM * 8.5)) * e * edge).toFixed(3);
+      const was = (drawn.current[i] ??= { t: "", o: "", h: "" });
+      if (o !== was.o) {
+        li.style.opacity = was.o = o;
+        li.style.visibility = o === "0.000" ? "hidden" : "";
+      }
+      if (o === "0.000") continue; // out of sight: nothing else to do for it
+      // the far rows lean to the right a little (at most 36px), so no icon leaves the screen
+      const t = `translate3d(${(Math.min(36, (R - Math.sqrt(R * R - a * a)) * 0.4) + (1 - e) * 90).toFixed(1)}px,${d.toFixed(1)}px,0) scale(${Math.max(0.88, 1 - ad / 1500).toFixed(3)})`;
+      if (t !== was.t) li.style.transform = was.t = t;
+      const h = (Math.round(Math.max(0, 1 - ad / ITEM) * 50) / 50).toString(); // only the rows next to the middle change
+      if (h !== was.h) li.style.setProperty("--h", (was.h = h));
     }
     const near = Math.round(clamp(st.pos));
     if (near !== st.shown) {
@@ -77,6 +104,12 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
       if (Math.abs(st.target - st.pos) < 0.0008 && Math.abs(st.vel) < 0.01) {
         st.pos = st.target;
         st.vel = 0;
+        st.mode = "idle";
+      }
+    } else if (st.mode === "glide") {
+      st.pos += (st.target - st.pos) * (1 - Math.exp(-dt / st.tau));
+      if (Math.abs(st.target - st.pos) < 0.01) {
+        st.pos = st.target;
         st.mode = "idle";
       }
     }
@@ -113,8 +146,13 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
     st.mode = "idle";
     st.shown = -1;
     st.openedAt = performance.now();
-    run();
     const el = box.current;
+    const measure = () => {
+      st.half = (el?.clientHeight ?? 0) / 2;
+      run();
+    };
+    measure();
+    window.addEventListener("resize", measure);
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       st.pos = clamp(st.pos + (e.deltaY / ITEM) * 0.8, -0.35, last + 0.35);
@@ -133,6 +171,7 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
     window.addEventListener("keydown", onKey);
     return () => {
       el?.removeEventListener("wheel", onWheel);
+      window.removeEventListener("resize", measure);
       window.removeEventListener("keydown", onKey);
       window.clearTimeout(st.wheel);
       cancelAnimationFrame(st.raf);
@@ -144,10 +183,12 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
   // the finger: up / down moves the wheel, sideways does nothing (the box has touch-action: none)
   const down = (e: React.PointerEvent) => {
     const st = s.current;
+    // a touch on a moving list only stops it (it must not open the row under the finger)
+    const moving = st.mode === "glide" && Math.abs(st.target - st.pos) > 0.5;
     st.down = true;
-    st.moved = 0;
+    st.moved = moving ? 7 : 0;
     st.lastY = e.clientY;
-    st.lastT = performance.now();
+    trail.current = [{ t: performance.now(), y: e.clientY }];
     st.vel = 0;
     st.mode = "drag";
     run();
@@ -161,19 +202,43 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
     if (st.moved > 6 && !e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
     const out = st.pos < 0 || st.pos > last; // past the first / last row it pulls back (rubber band)
     st.pos -= (dy / ITEM) * (out ? 0.35 : 1);
-    const dt = Math.max(1, now - st.lastT) / 1000;
-    st.vel = st.vel * 0.7 + ((-dy / ITEM) / dt) * 0.3;
     st.lastY = e.clientY;
-    st.lastT = now;
+    const q = trail.current;
+    q.push({ t: now, y: e.clientY });
+    while (q.length > 2 && now - q[0].t > 100) q.shift();
   };
   const up = () => {
     const st = s.current;
     if (!st.down) return;
     st.down = false;
     if (st.moved <= 6) return springTo(st.pos, 0);
-    const v = Math.max(-30, Math.min(30, performance.now() - st.lastT > 90 ? 0 : st.vel));
-    springTo(st.pos + v * 0.3, v * 0.25);
+    const q = trail.current;
+    const a = q[0];
+    const b = q[q.length - 1];
+    // rows per second; a finger that rested before lifting gives no flick
+    const v = performance.now() - b.t > 80 || b.t - a.t < 8 ? 0 : Math.max(-40, Math.min(40, ((a.y - b.y) / ITEM) / ((b.t - a.t) / 1000)));
+    if (st.pos < 0 || st.pos > last) return springTo(st.pos, 0);
+    st.target = clamp(Math.round(st.pos + v * TAU));
+    // the same speed as the finger at the start of the glide, also when the end of the list shortens the way
+    st.tau = Math.min(TAU, Math.max(0.09, Math.abs(v) > 0.5 ? Math.abs((st.target - st.pos) / v) : 0.09));
+    st.mode = "glide";
+    run();
   };
+
+  // one stable click handler, so a row is not re-drawn just because the list moved
+  const act = useRef({ springTo, onClose });
+  useEffect(() => {
+    act.current = { springTo, onClose };
+  });
+  const pick = useCallback((i: number, e: React.MouseEvent) => {
+    if (i !== s.current.shown) {
+      e.preventDefault();
+      act.current.springTo(i, 0);
+    } else act.current.onClose();
+  }, []);
+  const setEl = useCallback((i: number, el: HTMLLIElement | null) => {
+    els.current[i] = el;
+  }, []);
 
   const cur = rows[sel];
   return createPortal(
@@ -201,25 +266,7 @@ export function ServiceWheel({ open, onClose }: { open: boolean; onClose: () => 
           <span className="sw-mark" aria-hidden />
           <ul>
             {rows.map((r, i) => (
-              <li key={r.href} ref={(el) => void (els.current[i] = el)} className="sw-li" data-on={i === sel}>
-                <SmartLink
-                  href={r.href}
-                  draggable={false}
-                  tabIndex={i === sel ? 0 : -1}
-                  onClick={(e) => {
-                    if (i !== sel) {
-                      e.preventDefault();
-                      springTo(i, 0);
-                    } else onClose();
-                  }}>
-                  <span className="sw-t">{r.label}</span>
-                  <span className="sw-ic">
-                    <svg viewBox="0 0 24 24" aria-hidden>
-                      <path d={GLYPH[r.group]} />
-                    </svg>
-                  </span>
-                </SmartLink>
-              </li>
+              <WheelRow key={r.href} r={r} i={i} on={i === sel} setEl={setEl} pick={pick} />
             ))}
           </ul>
         </div>

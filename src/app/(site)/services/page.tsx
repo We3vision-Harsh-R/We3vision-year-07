@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { HomeCta, HomePageHero, HomeShell } from "@/components/site/home/home-chrome";
-import { ALL, GROUPS, JOURNEYS, nameOf } from "@/components/site/services/services-data";
+import { GROUPS, JOURNEYS, nameOf } from "@/components/site/services/services-data";
+import { ServicesList } from "@/components/site/services/services-list";
+import { servicesGraph, servicesMetadata } from "@/components/site/services/services-seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { SmartLink } from "@/components/site/smart-link";
 import { StuckMark } from "@/components/site/services/stuck-mark";
-import { breadcrumbNode, organizationRef, serviceNode, siteBase, webPageNode, websiteNode } from "@/lib/seo/schema";
-import { SHARE_IMAGE } from "@/lib/share-image";
 import "@/styles/home.css";
 import "@/styles/services-map.css";
 
@@ -14,40 +13,21 @@ import "@/styles/services-map.css";
 // and the usual combinations. The words are in components/site/services/services-data.ts; the look is styles/services-map.css (svx-).
 export const revalidate = 3600;
 
-const TITLE = "Our Services: Web, AI, Apps, Metaverse and Brand | We3vision";
-const DESCRIPTION = "Every We3vision service in one place: web, apps, AI, CRM, metaverse, UI/UX, branding, Shopify, WordPress, SEO and marketing, from Surat, India.";
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/services" },
-  openGraph: { type: "website", url: "/services", locale: "en_IN", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
-};
+export const metadata = servicesMetadata;
 
 const no = (n: number) => String(n).padStart(2, "0");
 
 export default function ServicesPage() {
-  // structured data: the page, its trail, and the list of all services (same @id as on each service page)
-  const base = siteBase();
-  const url = `${base}/services`;
-  const list = {
-    "@type": "ItemList",
-    "@id": `${url}#services`,
-    name: "Services of We3vision",
-    numberOfItems: ALL.length,
-    itemListElement: ALL.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: serviceNode({ path: s.href, name: s.name }) })),
-  };
   return (
     <HomeShell>
-      <JsonLd
-        graph={[
-          organizationRef(),
-          websiteNode(),
-          breadcrumbNode(url, [{ name: "Home", url: `${base}/` }, { name: "Services", url }]),
-          webPageNode({ url, type: "CollectionPage", name: TITLE, description: DESCRIPTION, mainEntityId: list["@id"] }),
-          list,
-        ]}
-      />
+      <JsonLd graph={servicesGraph()} />
+      {/* phone + tablet: only the list (the round service list opens over it, floating-nav.tsx) */}
+      <div className="svx-narrow">
+        <h1>Our Services</h1>
+        <ServicesList />
+      </div>
+      {/* laptop + desktop: the big Services page */}
+      <div className="svx-desk">
       <HomePageHero label="Services" line="Websites, apps, AI, brands, online stores and marketing. Pick a group to see what we do, or look at how the services work together.">
         <em>Every service,</em> one connected team
       </HomePageHero>
@@ -147,6 +127,7 @@ export default function ServicesPage() {
       </section>
 
       <HomeCta />
+      </div>
     </HomeShell>
   );
 }

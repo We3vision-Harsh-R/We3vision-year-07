@@ -589,3 +589,9 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - iPhone status bar "black" (was black-translucent; env(safe-area-inset-top) is 0 without viewport-fit=cover).
 - Headless Chrome (Android) Page.getInstallabilityErrors: none on / and /admin/login. No service worker.
 - Open: the admin panel is not laid out for phone screens (login page is cramped).
+
+## v249 (2026-12-23) Services: big page only for laptop/desktop; phone/tablet get the round list, smoother
+- Owner: the new /services page is for laptop + desktop only; below 1024px show the round service list (service-wheel.tsx) as before. The svm- phone redesign is removed.
+- Phone: new src/app/(m)/m/services (light phone layout, plain list svl- under the wheel). Below 1024px on the laptop site: the same plain list, desktop content hidden. The wheel opens by itself (use-services-wheel.ts).
+- Wheel smoothness: no backdrop blur, no row blur, no CSS mask (edge fade computed), only changed styles written, rows memoised, flick = exponential glide. Headless Chrome, normal speed: ~30ms -> ~18.5ms a frame. Not measured on a real phone.
+- mobile-dock: usePathname has /m stripped (the lit tab was wrong after loading on phone pages).

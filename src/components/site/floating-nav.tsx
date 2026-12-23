@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useServicesWheel } from "./use-services-wheel";
 import type { MegaData } from "./mega-menu";
 import { MobileDock } from "./mobile-dock";
 import { SmartLink } from "./smart-link";
@@ -97,6 +98,14 @@ export function FloatingNav({ items, mega }: { items: Item[]; mega: MegaData }) 
   const listRef = useRef<HTMLUListElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  useServicesWheel(
+    pathname,
+    () => {
+      loadWheel();
+      setWheel(true);
+    },
+    () => setWheel(false),
+  );
   const [away, setAway] = useState(false);
   // on an article, project or job page the menu goes away while the visitor scrolls down (it would lie on the text); scrolling up or a Tab brings it back
   const reading = /^\/(blog|portfolio|careers)\/[^/]+/.test(pathname);

@@ -153,9 +153,7 @@
   .sw-back {
     position: absolute;
     inset: 0;
-    background: rgba(8, 6, 16, 0.62);
-    -webkit-backdrop-filter: blur(26px) saturate(1.6);
-    backdrop-filter: blur(26px) saturate(1.6);
+    background: rgb(9, 7, 18);
     opacity: 0;
     transition: opacity 0.45s var(--ap);
   }
@@ -258,8 +256,6 @@
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
   }
   .sw-list ul {
     margin: 0;
@@ -297,6 +293,7 @@
     height: 52px;
     transform-origin: 100% 50%;
     will-change: transform, opacity;
+    contain: layout style;
     opacity: 0;
   }
   .sw-li a {
@@ -397,11 +394,9 @@
 
 /* ---------- the service wheel, taller, blurred edges, smaller names (owner 2026-10-30) ---------- */
 @media (max-width: 1023.98px) {
-  /* the page behind is blurred (it stands still while the wheel is open, so one blur costs nothing) */
+  /* no blur behind the list: a phone would redo it on every frame of the scroll (owner 2026-12-23: the list must be smooth) */
   :root .sw .sw-back {
-    -webkit-backdrop-filter: blur(22px) saturate(1.5);
-    backdrop-filter: blur(22px) saturate(1.5);
-    background: rgba(8, 6, 16, 0.58);
+    background: rgb(9, 7, 18);
   }
   /* taller: the list runs down to the bottom bar, and the top gap is smaller */
   :root .sw-panel {
@@ -409,11 +404,6 @@
   }
   :root .sw-head {
     padding-top: max(14px, env(safe-area-inset-top));
-  }
-  /* the top and the bottom of the list melt away */
-  :root .sw-list {
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 80%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 80%, transparent 100%);
   }
   /* the names of the services: smaller */
   :root .sw-t {
