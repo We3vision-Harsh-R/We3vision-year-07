@@ -466,19 +466,7 @@ html.theme-anim {
     transform: rotate(360deg);
   }
 }
-@keyframes orb-beat {
-  0%,
-  100% {
-    box-shadow:
-      0 0 18px 4px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.7),
-      0 0 0 8px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.14);
-  }
-  50% {
-    box-shadow:
-      0 0 26px 8px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.85),
-      0 0 0 16px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.05);
-  }
-}
+
 @keyframes orb-in {
   from {
     opacity: 0;
@@ -537,15 +525,7 @@ html.theme-anim {
 
 
 
-@keyframes flow-breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 0 hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0);
-  }
-  50% {
-    box-shadow: 0 0 36px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.4);
-  }
-}
+
 @media (max-width: 899px) {
 
 

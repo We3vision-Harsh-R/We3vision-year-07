@@ -589,3 +589,9 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 
 ## 2026-12-23 v248 performance pass
 - PauseOffscreen now pauses every main section + footer when off screen; phone/tablet: backdrop blur in content off while scrolling (html[data-scrolling]); home-metaverse glow blur removed; img decoding attrs. Not done (per-effect design risk): paint keyframes to transform/opacity, CSS split, shared timers.
+
+## v249 (2026-12-23) — leftover performance items
+- Two timers (SEO/AEO search bar, Headless CMS pipeline) now run only while on screen and tab visible (`useVisible`); the other self-running timers were already gated.
+- Removed two unused keyframes (`orb-beat`, `flow-breathe`) from globals.css (no element used them: no visual change).
+- Checked and left on purpose: paint keyframes (small buttons/orbs, now paused off screen by v248; converting each would change the glow), `home-mobile.css` split (`hb2-` classes are used by contact, portfolio, pricing and services pages), scroll listeners (all already passive or rAF-coalesced), `force-dynamic` (API routes only), `cities.json` (already lazy).
+- Headless phone scroll test (390 px, 4x CPU) in dev mode was too noisy to compare variants (JS compile dominates); a real-device check is still open.
