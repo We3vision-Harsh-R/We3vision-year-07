@@ -98,7 +98,7 @@ export function GovOutside({ title, projects }: { title: string; projects: GovPr
                 <span className="vfo-emblem" aria-hidden>
                   {pr.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={pr.logo} alt="" />
+                    <img src={pr.logo} alt="" loading="lazy" decoding="async" />
                   ) : (
                     <b>{pr.mark || pr.org.slice(0, 3)}</b>
                   )}

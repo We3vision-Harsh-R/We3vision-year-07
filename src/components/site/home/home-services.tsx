@@ -37,8 +37,8 @@ export function HomeServices({ stats }: { stats: Stats }) {
         <SmartLink
           href={s.href}
           className={`hb2-sv-card hb2-sv-${s.key}`}
-          onMouseEnter={() => setOn(i)}
-          onFocus={() => setOn(i)}
+          onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)}
+          onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOn(i)}
           onBlur={() => setOn(null)}
         >
           <span className="hb2-sv-kick">

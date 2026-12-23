@@ -161,3 +161,10 @@ Measured with local Lighthouse mobile (see Round 7). Before -> after on the home
 
 ## 2026-12-15: country pages, phone slow 4G (local production build)
 LCP element now the intro paragraph at about 1.3 s (USA, UK, Germany). Live before: 3.55-3.6 s (element: header wordmark).
+
+## Home CSS round (2026-12-23, branch optimize)
+- Finding: 18 of the 31 CSS files on Home were not Home's: next/link prefetched every link on screen (About, Services, and more while scrolling) with its CSS.
+- Change: `src/components/site/smart-link.tsx` prefetches only on hover, keyboard focus or touch. It is shared, so all pages get it.
+- Home, local production build, before -> after: CSS 125 KB / 31 files -> 71 KB / 14 on load (146 KB / 37 -> 71 KB / 14 after a full scroll); JS 209 -> 197 KB on load; 206 KB of page prefetch after a scroll -> none.
+- Look: style-diff old vs new on /, /about, /services, /contact, /webdev: 0 elements differ.
+- Trade-off: a phone or a quick click has no prefetch head start, so that first navigation can be a little slower.

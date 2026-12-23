@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useServicesWheel } from "@/components/site/use-services-wheel";
 import { MobileDock } from "@/components/site/mobile-dock";
 import type { MegaData } from "@/components/site/mega-menu";
 import { PageFx } from "@/components/site/page-fx";
@@ -22,6 +24,14 @@ export function PhoneDock({ mega }: { mega: MegaData }) {
   const loadWheel = () => {
     if (!Wheel) void import("@/components/site/service-wheel").then((m) => setWheelC(() => m.ServiceWheel));
   };
+  useServicesWheel(
+    usePathname(),
+    () => {
+      loadWheel();
+      setWheel(true);
+    },
+    () => setWheel(false),
+  );
   return (
     <>
       <PageFx />

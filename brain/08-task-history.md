@@ -583,8 +583,38 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Careers: description removed; numbers + next interviews in one line; job tags in one line with blurred edges (hiring/line-strip.tsx, hdk-line-).
 - Checked with sample data only (temporary page, removed); not checked on a real admin login.
 
-## v246 (2026-12-23) Admin panel as a phone app (branch admin-app; plan brain/29)
+- 2026-12-23: /metaverse: 3D office section (vrFloor) removed, new hero "one room, AR/VR/XR/MR" (modern/metaverse-hero.tsx, styles/hero-metaverse.css, prefix mvh-). Government project cards and industry lists left the page with it. Owner rejected graphics in the hero (2026-12-23): type only; owner disliked the four-lines list too: now centred, huge lit word "Metaverse" with reflection, then subheading, text, buttons, four reality names. Owner approved: pushed to main 2026-12-23 together with v246-v249 and the optimize prefetch change.
+
+## 2026-12-23 v246-v247
+- v246: home Services cards on a phone (no tap-stuck hover blur, lighter glow, own layers).
+- v247: the visitor colour picker (button + card, theme-picker.tsx/css, Admin > Settings "Colour picker") removed at owner request; --th/--ts variables stay; saved visitor colour is cleared at boot. Cursor name now "You" unless typed on Careers.
+
+## 2026-12-23 v248 performance pass
+- PauseOffscreen now pauses every main section + footer when off screen; phone/tablet: backdrop blur in content off while scrolling (html[data-scrolling]); home-metaverse glow blur removed; img decoding attrs. Not done (per-effect design risk): paint keyframes to transform/opacity, CSS split, shared timers.
+
+## v249 (2026-12-23) — leftover performance items
+- Two timers (SEO/AEO search bar, Headless CMS pipeline) now run only while on screen and tab visible (`useVisible`); the other self-running timers were already gated.
+- Removed two unused keyframes (`orb-beat`, `flow-breathe`) from globals.css (no element used them: no visual change).
+- Checked and left on purpose: paint keyframes (small buttons/orbs, now paused off screen by v248; converting each would change the glow), `home-mobile.css` split (`hb2-` classes are used by contact, portfolio, pricing and services pages), scroll listeners (all already passive or rAF-coalesced), `force-dynamic` (API routes only), `cities.json` (already lazy).
+- Headless phone scroll test (390 px, 4x CPU) in dev mode was too noisy to compare variants (JS compile dominates); a real-device check is still open.
+
+## v246 (2026-12-23) Install on phone (website + admin)
+- Cause of "can't install": the manifest said display "browser" and had no 192px icon.
+- public/manifest.webmanifest (website, name "We3vision") and public/admin.webmanifest (scope /admin, name "W3V Admin": owner 2026-12-23), icons in public/pwa. src/app/manifest.ts removed: the file convention overrides a layout's own manifest. baseMetadata links the website file; admin/layout.tsx links its own.
+- iPhone status bar "black" (was black-translucent; env(safe-area-inset-top) is 0 without viewport-fit=cover).
+- Headless Chrome (Android) Page.getInstallabilityErrors: none on / and /admin/login. No service worker.
+- Open: the admin panel is not laid out for phone screens (login page is cramped).
+
+## v249 (2026-12-23) Services: big page only for laptop/desktop; phone/tablet get the round list, smoother
+- Owner: the new /services page is for laptop + desktop only; below 1024px show the round service list (service-wheel.tsx) as before. The svm- phone redesign is removed.
+- Phone: new src/app/(m)/m/services (light phone layout, plain list svl- under the wheel). Below 1024px on the laptop site: the same plain list, desktop content hidden. The wheel opens by itself (use-services-wheel.ts).
+- Wheel smoothness: no backdrop blur, no row blur, no CSS mask (edge fade computed), only changed styles written, rows memoised, flick = exponential glide. Headless Chrome, normal speed: ~30ms -> ~18.5ms a frame. Not measured on a real phone.
+- mobile-dock: usePathname has /m stripped (the lit tab was wrong after loading on phone pages).
+
+- 2026-12-23: branch optimize: links prefetch on hover/focus/touch only (smart-link.tsx); Home CSS 125 -> 71 KB on load. Details brain/11. Not merged to main.
+
+## v250 (2026-12-23) Admin panel as a phone app (branch admin-app; plan brain/29)
 - Same URLs and actions. Phone query: (max-width: 900px), (max-height: 500px) and (pointer: coarse). All styles in styles/admin-app.css (aap-); components in components/admin/app/.
-- App bar, bottom tabs, menu sheet (native dialog), phone tabs for long screens, sticky Save (.aap-save), Android back closes an application, install manifest in public/app/.
+- App bar, bottom tabs, menu sheet (native dialog), phone tabs for long screens, sticky Save (.aap-save), Android back closes an application, install files are the ones main already had (public/admin.webmanifest).
 - Checked on a local throwaway database with sample data at 360, 390, 820 and 1440 px in headless Chrome. NOT checked on a real phone or with the live data.
 - Left: M30 (phone notifications) waits for the owner's yes.

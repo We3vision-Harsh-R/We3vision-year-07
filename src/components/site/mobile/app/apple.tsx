@@ -414,7 +414,7 @@ export function PhotoViewer({
               {photos.map((p) => (
                 <figure key={p.id} className="ma-ap-frame">
                   {p.src ? (
-                    <img src={p.src} alt={p.title} decoding="async" />
+                    <img src={p.src} alt={p.title} loading="lazy" decoding="async" />
                   ) : (
                     <span className="ma-ap-noimg">
                       {p.title.charAt(0).toUpperCase()}

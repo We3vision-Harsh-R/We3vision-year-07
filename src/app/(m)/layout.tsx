@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // the page keeps the same public address as its desktop twin (one URL for Google)
   alternates: { canonical: "/" },
   other: { "mobile-web-app-capable": "yes" },
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "We3vision" },
+  appleWebApp: { capable: true, statusBarStyle: "black", title: "We3vision" },
 };
 
 // A laptop must never stay in the phone app (a shared cache can hand the phone page to anybody, an old cookie can too): a browser with a mouse, a wide window and a desktop user agent

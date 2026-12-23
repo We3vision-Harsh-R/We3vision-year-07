@@ -1,6 +1,5 @@
 import type { PageSection } from "../pages";
 import type { SectionData, SectionType } from "../sections";
-import { GOV_PROJECTS, GOV_TITLE } from "./gov-projects";
 import { DEVICES, QUIZ } from "./metaverse-extra";
 import { detailFor } from "./service-details";
 
@@ -375,7 +374,7 @@ export const METAVERSE_FULL_SECTIONS = build({
     { question: "Which businesses can use metaverse solutions?", answer: "Metaverse experiences can be explored for education and training, retail and e-commerce, gaming, real estate and construction, marketing and corporate use, and events and communities. Examples are virtual showrooms, training spaces, property walkthroughs and virtual events. We discuss whether a use case suits your business before building." },
     { question: "What devices do metaverse and AR/VR experiences run on?", answer: "They can run on phones, tablets, VR headsets and the web browser, depending on the experience. AR usually works on a phone or tablet, VR needs a headset, and WebGL, Three.js and WebXR can bring 3D to the browser. We choose the devices with you during planning." },
     { question: "Can my existing website or product become 3D or virtual?", answer: "Often yes, we can discuss turning a product, space or website idea into 3D, AR or a virtual world. We use 3D modeling, 3D development and interactive 3D experiences, and browser technology like WebGL, Three.js and WebXR where it fits. The right approach depends on your content and goals." },
-    { question: "Which metaverse projects have you built?", answer: "Our metaverse projects shown on this page include Metaverse Roadwork Digitization and VR Digitalization of Heavy Industries. Both are described on this page with the team that worked on them. Ask us about them when you share your idea." },
+    { question: "Which metaverse projects have you built?", answer: "Our metaverse projects include Metaverse Roadwork Digitization and VR Digitalization of Heavy Industries. Ask us about them when you share your idea." },
     { question: "How much does metaverse development cost and how long does it take?", answer: "Cost and timeline depend on the type of experience, virtual environment complexity, features, 3D assets, integrations and deployment environment. We review your requirements first and then share a clear plan and quote. We do not give fixed figures before understanding the project." },
     { question: "How do I start a metaverse project with We3vision?", answer: "Contact We3vision with your idea, business objectives and preferred virtual experience, and we review your requirements together. We then follow a clear process: goals, experience definition, environment planning, development, testing and deployment with support. You see the plan agreed before development starts." },
   ],
@@ -388,24 +387,11 @@ export const METAVERSE_FULL_SECTIONS = build({
   cta: { heading: "Ready To Build Your\nVirtual Experience?", text: "Discuss your metaverse idea with We3vision in Surat, India: AR, VR and XR experiences, virtual worlds and applications for clients in India, the USA, UK, Canada and Australia.", button: "Discuss your metaverse project" },
 });
 
-// The Metaverse page: the 3D office walk (the visitor puts on a headset), the floor with Rutvi and the four cabins, the glass windows,
-// a soft fade out of the black and then the sections of a normal service page (without its hero, story and guide, which the scenes replace).
+// The Metaverse page: the hero (one room in four realities), then the sections of a normal service page (without its story and guide).
 export const METAVERSE_SECTIONS: PageSection[] = [
   // the normal service hero (same words as before)
   ...METAVERSE_FULL_SECTIONS.slice(0, 1),
-  // after the black screen: the office seen from above: Rutvi sits down and the four teams (AR, VR, XR, MR) work in the corners
-  section("vrFloor", {
-    heading: "Tech services\nwe offer in\nthe metaverse",
-    hint: "Scroll to follow Rutvi",
-    name: "Rutvi",
-    tipTitle: "Which team is for you?",
-    tipText: "Point at one of the four teams (AR, VR, XR, MR) to see what it builds and which industries it can help. On a phone, tap a team.",
-    industriesTitle: "If you work in one of these industries, this tech service is possible for you",
-    ctaLabel: "Talk to us",
-    govTitle: GOV_TITLE,
-    projects: GOV_PROJECTS,
-    cabins: [{"code":"AR","name":"Augmented Reality","text":"Digital layers on top of the real world: product previews, interactive guides and try-ons on a phone or tablet, the base of augmented reality app development.","industries":"Retail & e-commerce\nReal estate\nFurniture & interiors\nEducation\nHealthcare\nTourism & hospitality"},{"code":"VR","name":"Virtual Reality","text":"Fully immersive virtual worlds, showrooms and training that people step into with a headset: VR development for real needs.","industries":"Real estate\nEducation & training\nGaming & entertainment\nManufacturing\nHealthcare\nEvents & exhibitions"},{"code":"XR","name":"Extended Reality","text":"The umbrella for AR, VR and MR: XR solutions planned across devices and platforms, with one clear roadmap.","industries":"Retail & fashion\nAutomotive\nEducation\nHealthcare\nCorporate & HR\nMedia & events"},{"code":"MR","name":"Mixed Reality","text":"Virtual objects that sit in the real space around you and respond to it: demos, visualisation and teamwork, as mixed reality solutions for business.","industries":"Architecture & construction\nManufacturing\nHealthcare\nEngineering & design\nAutomotive\nCorporate teams"}],
-  }),
+  // (the 3D office "vrFloor" was taken off the page on request, 2026-12-23; the hero now shows AR, VR, XR and MR. The section type stays.)
   // (the glass windows scene "vrSpace" was taken off the page on request; the section type is still available in the admin panel)
   // Rutvi walks back into the office as the stage scrolls away: the sections of a normal service page follow at once (what we build, process, devices ...)
   // the page of a normal service, with the device wall in place of the tools cloud and the quiz before the contact form

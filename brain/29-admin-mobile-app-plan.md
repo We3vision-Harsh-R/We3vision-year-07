@@ -158,7 +158,7 @@ Files: `alerts/page.tsx`, `alert-copy.tsx`, `alert-recheck.tsx`. Level chips, na
 ### Phase 7 — Sachi app
 
 **[x] M28. Home screen par install**
-Files: `public/app/admin.webmanifest` (`start_url` ane `scope` = `/admin`, `display: standalone`), 192 / 512 / maskable icons (logo mathi), admin layout ma link, Menu ma "Install app" (iPhone mate 2 step ni samjan).
+Files: `public/admin.webmanifest` + `public/pwa/` icons (main par bija session e pehla j banavyu, v246), Menu ma "Install app" / "Add to home screen".
 Puru: icon dabavo to browser bar vagar khule. iPhone par app ma ek var pharithi login karvu pade ("Remember for 30 days" tick karvu).
 
 **[x] M29. App jevo anubhav**

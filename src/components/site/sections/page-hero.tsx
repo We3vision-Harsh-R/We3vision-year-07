@@ -4,6 +4,7 @@ import { HeroBadges } from "../hero-badges";
 import { AiHeroBg } from "../modern/ai-hero-bg";
 import { CursorGrid } from "../lazy";
 import { HeroGradient } from "../modern/hero-gradient";
+import { MetaverseHero } from "../modern/metaverse-hero";
 import { AnimationHero } from "../modern/animation-hero";
 import { CrmHero } from "../modern/crm-hero";
 import { MobileHero } from "../modern/mobile-hero";
@@ -28,6 +29,8 @@ export const PageHero: SectionComponent<"pageHero"> = ({ data, skin, site, page 
     ].filter((l) => l.label && l.href);
     return <ContactReception chip={data.chip} heading={data.heading} text={data.text} links={links} badges={<HeroBadges badges={site.badges} />} />;
   }
+  // the Metaverse page: one room shown in AR, VR, XR and MR
+  if (page === "metaverse") return <MetaverseHero data={data} site={site} />;
   // the AI page: the heading and a small AI lab (core, five kinds of AI, a fan of jobs, a panel with a sample question)
   if (page === "ai") return <AiHero data={data} site={site} />;
   // the Web Development page has its own first screen: a website that builds itself in a browser window

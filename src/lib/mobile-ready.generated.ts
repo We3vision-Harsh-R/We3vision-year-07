@@ -26,6 +26,7 @@ export const MOBILE_PAGES: string[] = [
   "/products/wepresent",
   "/products/wethink",
   "/seo",
+  "/services",
   "/shopify-app-development-services",
   "/shopify-development-services",
   "/shopify-plugin-development-services",

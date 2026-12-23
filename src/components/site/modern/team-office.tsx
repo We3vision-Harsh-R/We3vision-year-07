@@ -426,7 +426,7 @@ export function TeamOffice({ people, chip = "The office", heading = "Meet The Te
         <span className="to2-badge" style={{ left: bx, top: by }}>
           {p.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.photo} alt="" loading="lazy" />
+            <img src={p.photo} alt="" loading="lazy" decoding="async" />
           ) : (
             <b>{initials(p.name)}</b>
           )}
@@ -605,7 +605,7 @@ export function TeamOffice({ people, chip = "The office", heading = "Meet The Te
               <span className="to2-badge to2-badge-l" style={{ "--tone": hot.tone } as React.CSSProperties}>
                 {hot.p.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={hot.p.photo} alt="" />
+                  <img src={hot.p.photo} alt="" decoding="async" />
                 ) : (
                   <b>{initials(hot.p.name)}</b>
                 )}

@@ -9,9 +9,10 @@ export const metadata: Metadata = {
   ...baseMetadata,
   title: { default: "Admin", template: "%s · Admin" },
   robots: { index: false, follow: false },
-  // "Add to home screen" opens the panel as its own app (public/app/admin.webmanifest)
-  manifest: "/app/admin.webmanifest",
-  appleWebApp: { capable: true, title: "We3 Admin", statusBarStyle: "black" },
+  // the panel installs on a phone as its own app, apart from the website (own name, icon and start page)
+  manifest: "/admin.webmanifest",
+  icons: { icon: "/pwa/admin-192.png", apple: "/pwa/admin-apple-180.png" },
+  appleWebApp: { capable: true, statusBarStyle: "black", title: "W3V Admin" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0d0316" };

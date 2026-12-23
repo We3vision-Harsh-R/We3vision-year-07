@@ -466,19 +466,7 @@ html.theme-anim {
     transform: rotate(360deg);
   }
 }
-@keyframes orb-beat {
-  0%,
-  100% {
-    box-shadow:
-      0 0 18px 4px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.7),
-      0 0 0 8px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.14);
-  }
-  50% {
-    box-shadow:
-      0 0 26px 8px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.85),
-      0 0 0 16px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.05);
-  }
-}
+
 @keyframes orb-in {
   from {
     opacity: 0;
@@ -537,15 +525,7 @@ html.theme-anim {
 
 
 
-@keyframes flow-breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 0 hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0);
-  }
-  50% {
-    box-shadow: 0 0 36px hsl(calc(var(--th) + 354) calc(100% * var(--ts)) 76.47% / 0.4);
-  }
-}
+
 @media (max-width: 899px) {
 
 
@@ -3784,4 +3764,30 @@ html[data-lite] .svx-nav > div > ul::before {
 html[data-lite] .svx-dd > ul {
   -webkit-backdrop-filter: blur(20px) !important;
   backdrop-filter: blur(20px) !important;
+}
+
+/* svm-: the home Services cards on a PHONE / touch screen (owner 2026-12-23: the background of the cards looked wrong and the scroll was not smooth).
+   No tap-stuck hover (blur / zoom of the other cards), no blur on the tags, a smaller glow that is not cut at the edge, no endless breathing glow;
+   every card is its own layer so the page scroll only moves it and never repaints it. */
+@media (max-width: 1023px), (hover: none) {
+  .hb2-sv-card { transform: translateZ(0); backface-visibility: hidden; transition: none; }
+  .hb2-sv-grid[data-active] .hb2-sv-cell:not([data-on]) .hb2-sv-card { filter: none; opacity: 1; }
+  .hb2-sv-cell[data-on] .hb2-sv-card { transform: translateZ(0); }
+  .hb2-sv-cell[data-on] .hb2-sv-a { transform: scale(var(--as, 0.8)); }
+  .hb2-sv-card { box-shadow: none; }
+  .hb2-sv-brand { box-shadow: 0 0 36px hsl(calc(var(--th) + 0) calc(95% * var(--ts)) 62% / 0.32); }
+  .hb2-sv-cell[data-on] .hb2-sv-brand { box-shadow: 0 0 36px hsl(calc(var(--th) + 0) calc(95% * var(--ts)) 62% / 0.32); }
+  html .hb2 .hb2-sv-tags b { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hb2-sv[data-live] .hb2-sv-brand::after { animation: none; opacity: 0.55; }
+}
+
+/* pfx- (v248, performance): sections that are off the screen are paused by pause-offscreen.tsx (the rule above); and on a phone / tablet the frosted-glass
+   blur inside the page content is off while the page is being scrolled and returns when it stops (the bars outside <main> keep their blur). */
+@media (max-width: 1023.98px) {
+  html[data-scrolling] main *,
+  html[data-scrolling] main *::before,
+  html[data-scrolling] main *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }

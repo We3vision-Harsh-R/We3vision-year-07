@@ -16,14 +16,33 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
-    v: 246,
+    v: 250,
     date: "2026-12-23",
     title: "Admin panel works as an app on phones and tablets",
     notes: [
       "On a phone the admin panel has an app bar on top, tabs at the bottom and a menu sheet with every screen. The laptop panel looks as before.",
       "Careers: one step at a time with a Move to list; an application opens full screen with Call, WhatsApp, Email and Resume buttons.",
       "Long screens (application, article editor, AI draft) are split into tabs; Save stays above the bottom tabs.",
-      "The panel can be added to the home screen and opens like its own app. The login page fits phones.",
+      "The login page fits phones and tablets.",
+    ],
+  },
+  {
+    v: 249,
+    date: "2026-12-23",
+    title: "Services on phone and tablet: the round list, smoother",
+    notes: [
+      "The big Services page is for laptop and desktop only.",
+      "On a phone or tablet /services opens the round list of services, with a plain list under it.",
+      "The round list scrolls much more smoothly and a flick glides like a phone list.",
+    ],
+  },
+  {
+    v: 246,
+    date: "2026-12-23",
+    title: "Website and admin panel can be installed on a phone",
+    notes: [
+      "The website installs on a phone as an app (We3vision icon).",
+      "The admin panel installs as its own app (W3V Admin, light icon) and opens on the admin page.",
     ],
   },
   {
