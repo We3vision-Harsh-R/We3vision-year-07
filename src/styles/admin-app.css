@@ -6,6 +6,21 @@
   display: none;
 }
 
+/* two small overlap fixes for EVERY screen size */
+/* the hint of the last round button of a row opens to the left, so it never widens the page */
+.ads-content .ads-ib:last-child::after {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+/* the empty picture of the Blog wall preview keeps its words above the caption */
+.ads-content .bm-empty {
+  align-content: start;
+  padding-top: 10px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 @media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
   /* ---------- foundation ---------- */
   html {
@@ -742,6 +757,21 @@
 @media (max-width: 359px) {
   .hdk-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* a phone held sideways is short: the whole application scrolls, only its tabs stay */
+@media (max-height: 500px) and (pointer: coarse) {
+  .hdk-pane {
+    display: block !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  .hdk-pane .hdk-body {
+    overflow: visible;
+  }
+  .hdk-pane .aap-ptabs {
+    top: 0;
   }
 }
 

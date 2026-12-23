@@ -24,6 +24,7 @@ export const VERSION_LOG: VersionEntry[] = [
       "Careers: one step at a time with a Move to list; an application opens full screen with Call, WhatsApp, Email and Resume buttons.",
       "Long screens (application, article editor, AI draft) are split into tabs; Save stays above the bottom tabs.",
       "The login page fits phones and tablets.",
+      "Long names, addresses and titles wrap inside their boxes; buttons are bigger; the tabs of a long screen stay on top while scrolling.",
     ],
   },
   {
