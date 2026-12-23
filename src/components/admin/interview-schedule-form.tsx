@@ -188,7 +188,7 @@ export function InterviewScheduleForm({ initial }: { initial: InterviewSchedule 
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="aap-save flex flex-wrap items-center gap-3 rounded-2xl">
         <button type="button" className={btnPrimary} disabled={pending || Boolean(invalid)} onClick={save}>
           {pending ? "Saving…" : "Save the schedule"}
         </button>

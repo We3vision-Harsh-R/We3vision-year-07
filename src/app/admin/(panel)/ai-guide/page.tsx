@@ -59,7 +59,7 @@ export default async function AiGuidePage() {
         <p className="mt-1 text-sm text-zinc-500">
           How to let an AI tool (Claude, Claude Code, Cursor, ChatGPT …) write blog articles and job posts for the website, and where to manage everything in this admin panel.
         </p>
-        <nav className="mt-3 flex flex-wrap gap-2 text-sm" aria-label="On this page">
+        <nav className="aap-scroll mt-3 flex flex-wrap gap-2 text-sm" aria-label="On this page">
           {[
             ["how", "How it works"],
             ["where", "Where to do what"],

@@ -21,6 +21,7 @@ const uid = () => `new-${Date.now().toString(36)}-${Math.random().toString(36).s
 
 export function TeamManager({ initial }: { initial: TeamPerson[] }) {
   const [people, setPeople] = useState<TeamPerson[]>(initial);
+  const [office, setOffice] = useState(false);
   const [sel, setSel] = useState<string>(initial[0]?.id ?? "");
   const [dirty, setDirty] = useState(false);
   const [result, setResult] = useState<ActionResult | null>(null);
@@ -110,7 +111,12 @@ export function TeamManager({ initial }: { initial: TeamPerson[] }) {
           </div>
           <span className={`rounded-full px-3 py-1 text-xs font-medium ${dirty ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>{dirty ? "Not saved yet" : "Saved"}</span>
         </div>
-        <TeamOffice people={people} preview highlightId={sel} chip="The office" heading="Meet The Team" id="admin-preview" />
+        <button type="button" className={`${btnSecondary} aap-only w-full justify-center`} aria-expanded={office} onClick={() => setOffice((v) => !v)}>
+          {office ? "Hide the preview" : "Show the preview"}
+        </button>
+        <div className="aap-fold" data-open={office}>
+          <TeamOffice people={people} preview highlightId={sel} chip="The office" heading="Meet The Team" id="admin-preview" />
+        </div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -149,7 +155,11 @@ export function TeamManager({ initial }: { initial: TeamPerson[] }) {
               <ul className="divide-y divide-zinc-100">
                 {g.people.map((p, pi) => (
                   <li key={p.id} className={`flex items-center gap-2 px-3 py-2 ${p.id === sel ? "bg-brand/5" : ""}`}>
-                    <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setSel(p.id)}>
+                    <button type="button" className="min-w-0 flex-1 text-left" onClick={(e) => {
+                      setSel(p.id);
+                      const root = e.currentTarget.closest("section")?.nextElementSibling;
+                      if (window.matchMedia("(max-width: 900px)").matches) requestAnimationFrame(() => root?.scrollIntoView({ block: "start", behavior: "smooth" }));
+                    }}>
                       <span className="block truncate text-sm font-medium">{p.name}</span>
                       <span className="block truncate text-xs text-zinc-500">{p.role || "no role yet"}</span>
                     </button>
@@ -211,7 +221,7 @@ export function TeamManager({ initial }: { initial: TeamPerson[] }) {
         </section>
       </div>
 
-      <div className={`${card} flex flex-wrap items-center gap-3`}>
+      <div className={`${card} aap-save flex flex-wrap items-center gap-3`}>
         <button type="button" className={btnPrimary} disabled={pending || !dirty} onClick={save}>
           {pending ? "Saving…" : "Save team"}
         </button>

@@ -39,6 +39,7 @@ These are standing instructions. They override defaults. When a rule and a task 
   `/metaverse` or bring back the human guide on `/about` unless asked.
 
 ## D. Design rules
+- **Exception (owner, 2026-12-23): the ADMIN panel is also a phone/tablet app** (see [29](29-admin-mobile-app-plan.md)); keep every new admin screen working on a phone.
 - **Desktop/laptop only** (since 2026-10-11): no `@media (max-width…)`, phone/tablet rules or responsive effort. Do not remove or rewrite
   existing responsive code either. Test at 1280–1920 px wide (1440×900 default).
 - **Readability**: paragraphs ≥ 16 px, chips/labels ≥ 14 px, good contrast and line height — also on every new section.

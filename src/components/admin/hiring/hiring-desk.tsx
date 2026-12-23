@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition, useRef } from "react";
 import dynamic from "next/dynamic";
 import { bulkApplications, moveApplication } from "@/actions/hiring";
 import { GlassSuggest } from "@/components/site/glass-select";
@@ -42,8 +42,37 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
   const [trainingOnly, setTrainingOnly] = useState(false);
   const [withResume, setWithResume] = useState(false);
   const [open, setOpen] = useState(initialOpen && rows.some((r) => r.id === initialOpen) ? initialOpen : "");
+  // phone only: the Android back button closes the open application instead of leaving the screen
+  const pushed = useRef(false);
+  const unpush = useRef(0);
+  const sheetOpen = Boolean(open);
+  useEffect(() => {
+    if (!sheetOpen || !window.matchMedia("(max-width: 900px), (max-height: 500px) and (pointer: coarse)").matches) return;
+    window.clearTimeout(unpush.current);
+    if (!pushed.current) {
+      window.history.pushState({ ...window.history.state, aapSheet: true }, "");
+      pushed.current = true;
+    }
+    const pop = () => {
+      pushed.current = false;
+      setOpen("");
+    };
+    window.addEventListener("popstate", pop);
+    return () => {
+      window.removeEventListener("popstate", pop);
+      // closed by its own button: take the extra history entry away again
+      unpush.current = window.setTimeout(() => {
+        if (!pushed.current) return;
+        pushed.current = false;
+        window.history.back();
+      }, 0);
+    };
+  }, [sheetOpen]);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [drag, setDrag] = useState("");
+  // phone only: the board shows one step at a time, and the filters are folded behind a button
+  const [mstep, setMstep] = useState("new");
+  const [mfilters, setMfilters] = useState(false);
   const [over, setOver] = useState("");
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
   const [bulkTag, setBulkTag] = useState("");
@@ -313,6 +342,16 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
             </button>
           )}
         </div>
+        {/* a phone cannot drag a card: the step is chosen here */}
+        <div className="aap-only mt-2" onClick={stop} onKeyDown={stop}>
+          <AdminSelect variant="inline" label="Move to" value={r.status} disabled={pending} onChange={(e) => move(r.id, e.target.value)}>
+            {PIPELINE.map((p) => (
+              <option key={p.value} value={p.value}>
+                {p.label}
+              </option>
+            ))}
+          </AdminSelect>
+        </div>
       </div>
     );
   };
@@ -382,9 +421,12 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       )}
 
       {/* tools */}
-      <section className={`${card} !p-2.5 space-y-2`}>
+      <section className={`${card} hdk-tools !p-2.5 space-y-2`} data-open={mfilters}>
         <div className="flex flex-wrap items-center gap-2">
-          <input className={`${inputClass} !mt-0 !w-72`} type="search" placeholder="Search name, e-mail, phone, skills, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
+          <input className={`${inputClass} !mt-0 !w-full sm:!w-72`} type="search" placeholder="Search name, e-mail, phone, skills, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
+          <button type="button" className={`${btnSecondary} aap-only aap-filterbtn w-full justify-center`} aria-expanded={mfilters} onClick={() => setMfilters((v) => !v)}>
+            {mfilters ? "Hide filters" : "Filters and view"}
+          </button>
           <AdminSelect variant="inline" label="Came from" value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
             <option value="all">Job page + ticket office</option>
             <option value="job">Job page</option>
@@ -452,6 +494,14 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       </section>
 
       {view === "board" ? (
+        <>
+        <div className="aap-only aap-scroll" role="group" aria-label="Step">
+          {PIPELINE.map((s) => (
+            <button key={s.value} type="button" aria-pressed={mstep === s.value} onClick={() => setMstep(s.value)} className={`rounded-full border px-4 text-sm font-semibold ${mstep === s.value ? "border-brand bg-brand text-white" : "border-zinc-300 text-zinc-700"}`}>
+              {s.label} {count(s.value)}
+            </button>
+          ))}
+        </div>
         <BoardStrip>
           {PIPELINE.map((s) => {
             const col = base.filter((r) => r.status === s.value);
@@ -459,6 +509,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
               <section
                 key={s.value}
                 aria-label={s.label}
+                data-mon={mstep === s.value}
                 onDragOver={(e) => {
                   e.preventDefault();
                   e.dataTransfer.dropEffect = "move";
@@ -481,12 +532,13 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
                 </h3>
                 <div className="hdk-list -m-3 flex min-h-20 flex-1 flex-col gap-3 overflow-y-auto p-3">
                   {col.map(renderCard)}
-                  {col.length === 0 && <p className="py-6 text-center text-sm text-zinc-400">Drop here</p>}
+                  {col.length === 0 && <p className="py-6 text-center text-sm text-zinc-400">No one here</p>}
                 </div>
               </section>
             );
           })}
         </BoardStrip>
+        </>
       ) : (
         <section className={`${card} !p-0 overflow-hidden`}>
           <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 px-4 py-3">
@@ -615,7 +667,7 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       )}
       {pending && <span className="sr-only">Saving…</span>}
       {!list.length && <p className={`${card} text-sm text-zinc-500`}>No applications yet. They come here when visitors apply on a job page or book a seat on the Careers page.</p>}
-      <p className="text-xs text-zinc-400">
+      <p className="aap-hide text-xs text-zinc-400">
         Tip: drag a card to another column to move it. In an open application, ← and → go to the previous / next one, Esc closes it. The Layout button in the corner of the profile puts it on the right, on the left, below the board or in a popup.
       </p>
       </div>

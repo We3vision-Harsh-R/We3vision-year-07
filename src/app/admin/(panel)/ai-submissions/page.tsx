@@ -43,7 +43,7 @@ export default async function AiSubmissionsPage({ searchParams }: { searchParams
           .
         </p>
       </div>
-      <nav className="flex flex-wrap gap-2" aria-label="Status">
+      <nav className="aap-scroll flex flex-wrap gap-2" aria-label="Status">
         {TABS.map((t) => (
           <Link
             key={t.key}

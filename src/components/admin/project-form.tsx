@@ -111,7 +111,7 @@ export function ProjectForm({ id, initial, slug, onSave, backHref }: { id?: stri
         <GalleryField label="More pictures of the project" hint="Shown on the project page, in this order." value={v.images} onChange={(x) => set("images", x)} />
       </div>
 
-      <div className={`${card} flex flex-wrap items-center justify-between gap-4`}>
+      <div className={`${card} aap-save flex flex-wrap items-center justify-between gap-4`}>
         <label className="flex items-center gap-2.5 text-sm font-medium text-zinc-700">
           <input type="checkbox" checked={v.published} onChange={(e) => set("published", e.target.checked)} className="size-4 accent-[var(--color-brand)]" />
           Show this project on the website

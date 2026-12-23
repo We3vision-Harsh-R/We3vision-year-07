@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneTabs } from "@/components/admin/app/phone-tabs";
 import { useEffect, useRef, useState, useTransition } from "react";
 import {
   type HireResult,
@@ -269,8 +270,16 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           </div>
         </header>
 
+        <div className="aap-only hdk-contact">
+          {row.phone && <a href={`tel:${row.phone.replace(/[^\d+]/g, "")}`} className={btnSecondary}>Call</a>}
+          {waDigits(row.phone) && <a href={`https://wa.me/${waDigits(row.phone)}`} target="_blank" rel="noreferrer" className={btnSecondary}>WhatsApp</a>}
+          {row.email && <a href={`mailto:${row.email}`} className={btnSecondary}>Email</a>}
+          {row.resume && <a href={row.resume} target="_blank" rel="noreferrer" className={btnSecondary}>Resume</a>}
+        </div>
+
         <div className="hdk-body">
           <div className="hdk-cols">
+          <PhoneTabs tabs={[["details", "Details"], ["interview", "Interview"], ["message", "Message"], ["log", "Notes"]]} />
           {/* step, star, rating */}
           <section className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-sm font-medium text-zinc-700">
@@ -321,7 +330,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           </section>
 
           {/* the resume (a Google Drive link the candidate shared): preview here, open or download */}
-          <section className="space-y-3 rounded-xl border border-zinc-200 p-3">
+          <section data-ptab="details" className="space-y-3 rounded-xl border border-zinc-200 p-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-1 text-sm font-semibold text-zinc-800">Resume</span>
               {row.resume ? (
@@ -351,7 +360,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           </section>
 
           {/* contact */}
-          <section className="flex flex-wrap gap-2">
+          <section data-ptab="details" className="flex flex-wrap gap-2">
             {row.email && (
               <IconBtn icon="mail" label={`E-mail ${row.email}`} href={`mailto:${row.email}`} native />
             )}
@@ -367,7 +376,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           </section>
 
           {/* tags */}
-          <section>
+          <section data-ptab="details">
             <h3 className="text-sm font-semibold text-zinc-800">Tags</h3>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {row.meta.tags.map((x) => (
@@ -396,7 +405,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           </section>
 
           {/* interview */}
-          <section className="rounded-xl border border-zinc-200 p-4">
+          <section data-ptab="interview" className="rounded-xl border border-zinc-200 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-zinc-800">Interview</h3>
               {iv && (
@@ -455,7 +464,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           </section>
 
           {/* ready messages */}
-          <section className="rounded-xl border border-zinc-200 p-4">
+          <section data-ptab="message" className="rounded-xl border border-zinc-200 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-zinc-800">Send a message</h3>
               <AdminSelect variant="inline" label="Message" value={tpl} onChange={(e) => pickTemplate(e.target.value)}>
@@ -491,7 +500,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           </section>
 
           {/* what the visitor sent */}
-          <section>
+          <section data-ptab="details">
             <h3 className="text-sm font-semibold text-zinc-800">What they sent</h3>
             <dl className="mt-2">
               <Row k="Position" v={row.roleTitle} />
@@ -513,12 +522,12 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
             </dl>
           </section>
 
-          <section className="border-t border-zinc-100 pt-4">
+          <section data-ptab="details" className="border-t border-zinc-100 pt-4">
             <IconBtn icon="trash" label="Remove this application" tone="danger" disabled={pending} onClick={remove} />
           </section>
 
           {/* the activity log: notes and the timeline of everything done on this application, the very last block of the profile */}
-          <section>
+          <section data-ptab="log">
             <h3 className="text-sm font-semibold text-zinc-800">Activity log</h3>
             <div className="mt-2 flex gap-2">
               <textarea className={`${inputClass} !mt-0 min-h-16`} placeholder="A note for HR (only seen here)" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} />

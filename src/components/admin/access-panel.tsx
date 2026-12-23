@@ -203,7 +203,7 @@ export function AccountsCard({ masters, members, blocked, domain }: { masters: M
             The new user is a team member: they see only the dashboard until you tick screens for them in &quot;Who can open what&quot; below. Give them the e-mail and the password.
           </p>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <label className="text-sm font-medium text-zinc-700">
             Name
             <input className={inputClass} type="text" autoComplete="off" maxLength={60} value={fresh.name} onChange={(e) => setFresh((f) => ({ ...f, name: e.target.value }))} />
@@ -350,7 +350,7 @@ export function AccessMatrix({ members, initial }: { members: { email: string; n
 
       <Notice result={result} />
       {members.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="aap-save flex flex-wrap items-center gap-3 rounded-2xl">
           <button type="button" className={btnPrimary} disabled={pending || !dirty} onClick={save}>
             {pending ? "Saving…" : "Save access"}
           </button>

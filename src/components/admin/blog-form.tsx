@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneTabs } from "@/components/admin/app/phone-tabs";
 import "@/styles/admin.css";
 
 
@@ -117,7 +118,8 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
 
   return (
     <div className="space-y-6">
-      <div className={`${card} space-y-5`}>
+      <PhoneTabs tabs={[["write", "Write"], ["picture", "Picture"], ["preview", "Preview"]]} />
+      <div data-ptab="write" className={`${card} space-y-5`}>
         <label className={labelClass}>
           Title of the article
           <input type="text" value={v.title} maxLength={140} onChange={(e) => set("title", e.target.value)} className={inputClass} placeholder="e.g. How AI can automate business processes" />
@@ -138,7 +140,7 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
         </div>
       </div>
 
-      <div className={`${card} space-y-6`}>
+      <div data-ptab="picture" className={`${card} space-y-6`}>
         <div>
           <p className={labelClass}>Shape of the picture on the Blog page</p>
           <p className="mt-1 text-xs text-zinc-500">The Blog page is a wall of pictures of different shapes. Choose the shape this article should have, then upload a picture of that size (it is cropped to fill the shape).</p>
@@ -168,13 +170,13 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
         </label>
       </div>
 
-      <div className={card}>
+      <div data-ptab="preview" className={card}>
         <p className={labelClass}>Preview of the Blog page</p>
         <p className="mb-3 mt-1 text-xs text-zinc-500">How the pictures lie on a laptop, a desktop and a large screen. The article you are editing has a coloured frame.</p>
         <BlogPreview items={previewItems} highlightId={v.published ? (id ?? "__new") : undefined} />
       </div>
 
-      <div className={`${card} space-y-5`}>
+      <div data-ptab="write" className={`${card} space-y-5`}>
         <label className={labelClass}>
           The article
           <textarea rows={18} value={v.content} onChange={(e) => set("content", e.target.value)} className={`${inputClass} resize-y font-mono`} placeholder={CONTENT_PLACEHOLDER} />
@@ -194,7 +196,7 @@ export function BlogForm({ id, slug, initial, others, onSave, backHref }: { id?:
         </label>
       </div>
 
-      <div className={`${card} flex flex-wrap items-center justify-between gap-4`}>
+      <div className={`${card} aap-save flex flex-wrap items-center justify-between gap-4`}>
         {onSave ? (
           <span className="text-sm text-zinc-500">Saved into the submission. It goes live only when you press Approve.</span>
         ) : (

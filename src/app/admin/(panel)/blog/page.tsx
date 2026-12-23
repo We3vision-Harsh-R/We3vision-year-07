@@ -29,7 +29,7 @@ export default async function BlogAdminPage() {
             order of the pictures.
           </p>
         </div>
-        <Link href="/admin/blog/new" className={btnPrimary}>
+        <Link href="/admin/blog/new" className={`${btnPrimary} aap-hide`}>
           + Add article
         </Link>
       </div>

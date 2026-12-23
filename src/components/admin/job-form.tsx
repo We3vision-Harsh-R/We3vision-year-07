@@ -192,7 +192,7 @@ export function JobForm({ initial, onSave, backHref }: { initial: JobFormValue; 
         </div>
       </section>
 
-      <div className={`${card} flex flex-wrap items-center gap-3`}>
+      <div className={`${card} aap-save flex flex-wrap items-center gap-3`}>
         <button type="button" className={btnPrimary} disabled={pending || !v.title.trim() || (!dirty && (Boolean(v.id) || Boolean(onSave)))} onClick={save}>
           {pending ? "Saving…" : onSave ? "Save changes" : v.id ? "Save the job" : "Create the job"}
         </button>

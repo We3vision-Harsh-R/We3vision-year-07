@@ -117,7 +117,7 @@ export function AiInstructionsForm({ general: initialGeneral, blocks, limits }: 
         );
       })}
 
-      <div className={`${card} flex flex-wrap items-center gap-3`}>
+      <div className={`${card} aap-save flex flex-wrap items-center gap-3`}>
         <button type="button" className={btnPrimary} disabled={pending || !dirty} onClick={save}>
           {pending ? "Saving…" : "Save instructions"}
         </button>

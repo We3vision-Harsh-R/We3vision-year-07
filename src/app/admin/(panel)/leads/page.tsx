@@ -5,6 +5,8 @@ import { db } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 import { IconBtn } from "@/components/admin/icon-btn";
 
+import { ConfirmOnPhone } from "@/components/admin/app/confirm-on-phone";
+
 export const metadata = { title: "Leads" };
 
 export default async function LeadsPage() {
@@ -54,7 +56,9 @@ export default async function LeadsPage() {
               )}
               <form action={deleteLead}>
                 <input type="hidden" name="id" value={lead.id} />
-                <IconBtn icon="trash" label="Delete" tone="danger" type="submit" />
+                <ConfirmOnPhone message={`Delete the message of ${lead.name}? This cannot be undone.`}>
+                  <IconBtn icon="trash" label="Delete" tone="danger" type="submit" />
+                </ConfirmOnPhone>
               </form>
             </div>
           </article>

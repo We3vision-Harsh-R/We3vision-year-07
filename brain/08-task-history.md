@@ -612,3 +612,9 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - mobile-dock: usePathname has /m stripped (the lit tab was wrong after loading on phone pages).
 
 - 2026-12-23: branch optimize: links prefetch on hover/focus/touch only (smart-link.tsx); Home CSS 125 -> 71 KB on load. Details brain/11. Not merged to main.
+
+## v250 (2026-12-23) Admin panel as a phone app (branch admin-app; plan brain/29)
+- Same URLs and actions. Phone query: (max-width: 900px), (max-height: 500px) and (pointer: coarse). All styles in styles/admin-app.css (aap-); components in components/admin/app/.
+- App bar, bottom tabs, menu sheet (native dialog), phone tabs for long screens, sticky Save (.aap-save), Android back closes an application, install files are the ones main already had (public/admin.webmanifest).
+- Checked on a local throwaway database with sample data at 360, 390, 820 and 1440 px in headless Chrome. NOT checked on a real phone or with the live data.
+- Left: M30 (phone notifications) waits for the owner's yes.

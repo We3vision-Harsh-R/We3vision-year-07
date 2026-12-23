@@ -16,7 +16,10 @@ export default async function VersionsPage() {
           in the sidebar of this panel. Each version is also a git tag (v{SITE_VERSION}), so an older one can be found or restored.
         </p>
       </div>
-      <ol className="space-y-4">
+      <label className="aap-only aap-older">
+        <input type="checkbox" /> Show all older versions
+      </label>
+      <ol className="aap-versions space-y-4">
         {VERSION_LOG.map((e, i) => (
           <li key={e.v} className={card}>
             <div className="flex flex-wrap items-center gap-3">
