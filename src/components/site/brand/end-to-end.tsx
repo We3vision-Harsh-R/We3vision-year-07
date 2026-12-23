@@ -59,7 +59,8 @@ export function E2EPage({ d }: { d: TechData }) {
       { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
     );
     el.querySelectorAll(".e2e-rv").forEach((n) => io.observe(n));
-    // scroll progress (0..1 over the ruler) goes into a CSS variable; one passive listener, one write per frame
+    // scroll progress (0..1 over the ruler) goes into a CSS variable on the ruler only (on the page root it restyled the whole page every frame)
+    const ruler = el.querySelector<HTMLElement>(".e2e-ruler");
     let raf = 0;
     const onScroll = () => {
       if (raf) return;
@@ -69,7 +70,7 @@ export function E2EPage({ d }: { d: TechData }) {
         const start = window.innerHeight; // the ruler starts under the hero
         const total = r.height - start;
         const p = Math.min(1, Math.max(0, (window.innerHeight * 0.5 - (r.top + start)) / Math.max(1, total)));
-        el.style.setProperty("--p", p.toFixed(4));
+        ruler?.style.setProperty("--p", p.toFixed(4));
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });

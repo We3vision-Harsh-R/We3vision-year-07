@@ -21,6 +21,8 @@ export function useMkt(root: RefObject<HTMLElement | null>) {
     el.querySelectorAll(".mkt-sec").forEach((n) => so.observe(n));
     let raf = 0;
     let lastP = "";
+    // the progress goes on the ruler only: written on the page root it made the browser recalculate the styles of the whole page on every scroll frame
+    const ruler = el.querySelector<HTMLElement>(".mkt-ruler");
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
@@ -28,7 +30,7 @@ export function useMkt(root: RefObject<HTMLElement | null>) {
         const r = el.getBoundingClientRect();
         const total = Math.max(1, r.height - window.innerHeight);
         const p = Math.min(1, Math.max(0, -r.top / total)).toFixed(4);
-        if (p !== lastP) { lastP = p; el.style.setProperty("--p", p); } // no style write (and no style recalc of the page) when the value is the same
+        if (p !== lastP) { lastP = p; ruler?.style.setProperty("--p", p); } // no style write (and no style recalc of the page) when the value is the same
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
