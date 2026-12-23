@@ -27,7 +27,7 @@
   }
   .ads-content {
     animation: aap-in 0.22s ease-out;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .ads-content > div {
     max-width: 100%;
@@ -78,7 +78,8 @@
   .ads-content :where(a[class*="rounded"][class*="flex"]) {
     display: flex;
   }
-  .ads-ib {
+  .ads-app .ads-ib {
+    flex: none;
     min-width: 44px;
     min-height: 44px;
   }
@@ -153,6 +154,23 @@
   .aap-save > button:last-child {
     flex: 1;
   }
+  /* a short Save bar: the app bar already has Back */
+  .ads-content .aap-save {
+    gap: 6px;
+    padding-block: 8px !important;
+  }
+  .aap-save [aria-label="Back to the list"] {
+    display: none;
+  }
+  /* the head of an open application takes less of the screen */
+  .hdk-pane > header h2 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+  .hdk-pane > header p {
+    margin-top: 0;
+    line-height: 1.4;
+  }
 
   /* ---------- dashboard ---------- */
   .ads-hero-grid {
@@ -167,6 +185,28 @@
   }
   .ads-dash-head {
     flex-wrap: wrap;
+  }
+
+  /* quick links of the dashboard: two in a row, icon above the words */
+  .ads-cats {
+    display: block;
+  }
+  .ads-cat {
+    margin-bottom: 22px;
+  }
+  .ads-app .ads-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ads-tile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+  .ads-tile-text {
+    flex: none;
+    width: 100%;
   }
 
   /* ---------- careers ---------- */
@@ -223,6 +263,17 @@
   .hdk-list {
     max-height: none !important;
   }
+  /* the job of a card gets a whole line, so it is not squeezed beside the chips */
+  .hdk-card .hdk-line {
+    flex-wrap: wrap;
+  }
+  .hdk-card .hdk-line > .truncate {
+    flex: 1 1 calc(100% - 20px);
+  }
+  .ads-content label.min-w-64 {
+    min-width: 0;
+    flex-basis: 100%;
+  }
   .hdk-card input[type="checkbox"] {
     opacity: 1 !important;
   }
@@ -257,14 +308,18 @@
     display: none;
   }
   .hdk-contact {
-    gap: 8px;
+    display: grid !important;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 6px;
     padding: 8px 12px;
     border-bottom: 1px solid var(--ads-glass-line);
   }
   .hdk-contact > a {
-    flex: 1;
     justify-content: center;
-    padding-inline: 6px;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 2px;
   }
   .hdk-body {
     flex: 1;
@@ -359,6 +414,82 @@
   .ads-content section,
   .ads-content section[id] {
     scroll-margin-top: 70px;
+  }
+
+  /* ---------- nothing spills, nothing hides ---------- */
+  /* a finger needs 40px both ways (arrows, stars, small crosses) */
+  .ads-content button:not([role="switch"]) {
+    min-width: 40px;
+  }
+  .ads-content button,
+  .ads-content a[class*="rounded"] {
+    overflow-wrap: normal;
+  }
+  /* long titles, names and addresses go to the next line instead of being cut */
+  .ads-content .truncate,
+  .ads-content .gsel-val,
+  .ads-row-top b,
+  .ads-row-text small {
+    min-width: 0;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  .ads-row-top {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .ads-tile {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ads-content textarea {
+    min-height: 120px;
+  }
+  .ads-content a[href^="mailto:"],
+  .ads-content a[href^="http"]:not([class*="rounded"]) {
+    overflow-wrap: anywhere;
+  }
+  /* interview schedule: the people of a slot go under its time */
+  .ads-content li > span.w-44 + .flex-1 {
+    flex-basis: 100%;
+  }
+  /* picture shapes: two in a row, so their names are not cut */
+  .ads-content .adb-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ads-content .adb-tile {
+    min-width: 0;
+  }
+  /* the small picture of the Blog wall shows shapes; its captions cannot be read this small */
+  .ads-content .bm-cap {
+    display: none;
+  }
+  .ads-content .bm-empty {
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  /* switching tabs and steps stays in reach while scrolling */
+  .ads-content .aap-ptabs,
+  .hdk-pane .aap-ptabs {
+    position: sticky;
+    top: calc(56px + env(safe-area-inset-top));
+    z-index: 19;
+    padding-block: 6px;
+    background: var(--ads-side);
+  }
+  .hdk-pane .aap-ptabs {
+    top: -14px;
+  }
+  .ads-content .aap-ptabs > button,
+  .hdk-pane .aap-ptabs > button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
   }
 
   /* ---------- app bar, tab bar ---------- */
@@ -582,6 +713,35 @@
     border-bottom: 0;
     color: hsl(350 88% 72%);
     font-weight: 600;
+  }
+}
+
+@media (max-width: 420px) {
+  .ads-content .grid[class~="grid-cols-3"],
+  .ads-content .grid[class~="grid-cols-4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hdk-stats .hdk-stat {
+    font-size: 0.875rem;
+  }
+  .aap-tabs > * {
+    font-size: 0.8125rem;
+  }
+  .hdk-contact {
+    padding-inline: 8px !important;
+  }
+  .hdk-contact > a,
+  .hdk-pane .aap-ptabs > button,
+  .ads-content .aap-ptabs > button {
+    padding-inline: 2px !important;
+    font-size: 0.8125rem !important;
+  }
+}
+
+/* the smallest phones: four numbers do not fit in one line */
+@media (max-width: 359px) {
+  .hdk-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
