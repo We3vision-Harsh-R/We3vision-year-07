@@ -91,7 +91,6 @@
 .bdv-rail-fill { display: block; height: 100%; background: var(--b-a); transform: scaleX(0); transform-origin: 0 50%; }
 .bdv-rail-ticks { display: flex; justify-content: space-between; margin-top: -8px; }
 .bdv-rail-ticks i { width: 13px; height: 13px; border-radius: 50%; background: hsl(calc(var(--th) + 312) 45% 8%); border: 2px solid var(--b-line); transition: color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s, fill 0.3s, stroke 0.3s, filter 0.3s; }
-.bdv-rail-ticks i.is-on { background: var(--b-a); border-color: var(--b-a); }
 .bdv-packs { display: flex; justify-content: center; gap: 12px; margin-bottom: 34px; }
 .bdv-packs button { min-height: 54px; padding: 0 30px; border-radius: 999px; border: 1.5px solid var(--b-line); background: none; color: var(--b-ink); font: 600 1.05rem inherit; font-family: inherit; cursor: pointer; transition: color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s, fill 0.3s, stroke 0.3s, filter 0.3s; }
 .bdv-packs button:hover { border-color: var(--b-a); }

@@ -148,8 +148,6 @@
   width: clamp(150px, 14vw, 190px);
   height: auto;
 }
-@media (min-width: 640px) {
-}
 .mm-col-t {
   display: flex;
   align-items: baseline;
@@ -220,8 +218,6 @@
 }
 .mm-li li:has(a[aria-current="page"])::before {
   background: var(--a);
-}
-@media (min-width: 640px) {
 }
 .mm-follow {
   display: flex;

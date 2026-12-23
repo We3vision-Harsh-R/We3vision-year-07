@@ -197,67 +197,6 @@
   stroke-width: 2;
 }
 
-.hbm-mag {
-  flex: none;
-  display: grid;
-  place-items: center;
-  color: hsl(calc(var(--th) + 350) calc(30% * var(--ts)) 78%);
-}
-.hbm-bar input {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  font: inherit;
-  font-size: 22px;
-  font-weight: 300;
-  color: var(--ink);
-  background: transparent;
-  border: 0;
-  outline: 0;
-}
-.hbm-bar input::placeholder {
-  color: hsl(calc(var(--th) + 350) calc(20% * var(--ts)) 68%);
-}
-.hbm-bar button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  color: hsl(calc(var(--th) + 350) calc(40% * var(--ts)) 92%);
-  border: 1px solid hsl(calc(var(--th) + 0) calc(50% * var(--ts)) 88% / 0.22);
-  border-radius: 16px;
-  background: linear-gradient(160deg, hsl(calc(var(--th) + 0) calc(40% * var(--ts)) 90% / 0.16), hsl(calc(var(--th) + 0) calc(40% * var(--ts)) 90% / 0.04));
-  box-shadow: inset 0 1px 0 hsl(calc(var(--th) + 0) calc(60% * var(--ts)) 96% / 0.2);
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s, border-color 0.3s;
-}
-.hbm-bar button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-.hbm-bar button:not(:disabled):hover {
-  border-color: hsl(calc(var(--th) + 0) calc(80% * var(--ts)) 90% / 0.6);
-  transform: translate3d(0, -2px, 0);
-}
-.hbm-bar svg {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.hbm-bar button svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 2;
-}
-
 /* the ideas under the bar, and the answer */
 .hbm-ideas {
   display: flex;

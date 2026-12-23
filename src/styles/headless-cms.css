@@ -188,7 +188,6 @@
 .hl-pipe-card > * { animation: tw-rise 0.5s ease both; }
 .hl-pipe-card > :nth-child(2) { animation-delay: 0.08s; }
 .hl-pipe-card > :nth-child(3) { animation-delay: 0.16s; }
-.hl-routes > div { animation: hl-sweep 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.45s); }
 .hl-routes > div em { animation: hl-ok 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.45s); }
 @keyframes hl-sweep { 0%, 14%, 100% { border-color: var(--hl-line); box-shadow: none; transform: none; } 5% { border-color: var(--hl-a); box-shadow: 0 0 24px hsl(calc(var(--th) + 342) calc(90% * var(--ts)) 70% / 0.35); transform: translateY(-3px); } }
 @keyframes hl-ok { 0%, 14%, 100% { opacity: 0.5; transform: none; } 5% { opacity: 1; transform: scale(1.35); } }

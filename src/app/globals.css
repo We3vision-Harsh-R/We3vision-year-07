@@ -837,11 +837,6 @@ html.theme-anim {
     opacity: 1;
   }
 }
-@keyframes ob-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 .tk-kw { color: #ff7ab2; }
 .tk-str { color: #a6e3a1; }
 .tk-com { color: #6c7086; font-style: italic; }

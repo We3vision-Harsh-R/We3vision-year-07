@@ -380,18 +380,6 @@
 
 /* ---------- the big menu on a phone, version 2 (owner 2026-10-30): tiles for the products, two columns of pills for the pages, a glass strip at the end.
    Only below 1024px; same markup as the laptop menu (mega-menu.tsx), so the laptop does not change. Prefix: mm2 (animation names). ---------- */
-@media (max-width: 1023.98px) {
-  /* the Panda search bar: a rounded glass field */
-
-  /* the products: four tiles, each with its own colour, the name at the bottom, an arrow at the top right */
-
-  /* the pages: two columns of rounded pills */
-
-  /* the end: recognitions, follow us and login in one glass strip */
-
-  /* the tiles and pills rise one after the other when the sheet opens (transform + opacity only) */
-}
-
 /* ---------- the service wheel, taller, blurred edges, smaller names (owner 2026-10-30) ---------- */
 @media (max-width: 1023.98px) {
   /* no blur behind the list: a phone would redo it on every frame of the scroll (owner 2026-12-23: the list must be smooth) */
@@ -576,13 +564,6 @@
 /* mm3- (2026-11-07, owner: "the phone menu: very attractive, solid, different from all the others"): a solid dark sheet with the same 22px curve as the first
    screen box and the bottom bar; the products are a row of tall cards you swipe (a big ghost number, the name low), the pages are one editorial list
    (a number, a big name, a thin line between, an arrow). Only below 1024px; same markup as the laptop menu. */
-@media (max-width: 1023.98px) {
-
-  /* products: a row of tall cards */
-
-  /* pages: one editorial list */
-}
-
 /* dk3- / mm4- (2026-11-10, owner): phone + tablet only.
    1. the lit tab of the bottom bar is a SOLID pill in the colour of the theme (2026-11-21, owner: no rainbow ring on any button);
    2. in the big menu the seven main services are the tiles at the top (where the products were), the products are a list under Explore. */

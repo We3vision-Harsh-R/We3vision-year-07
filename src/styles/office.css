@@ -2301,11 +2301,6 @@
   right: 20.4%;
   left: 20.4%;
 }
-.ob-ctl {
-  right: 20%;
-  bottom: 1.8%;
-  left: 20%;
-}
 .ob[data-phase="coding"] .pb-0 .pb-head {
   animation: pb-look-a 2.6s ease-in-out infinite alternate;
 }
