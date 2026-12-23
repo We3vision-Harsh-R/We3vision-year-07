@@ -100,6 +100,8 @@ function push() {
   say("security guard on the new code (secrets, eval, unsafe HTML, bad packages)");
   const g = run("node", ["tools/security-guard.mjs"]);
   if (g.status !== 0) stop("The security guard found a problem in the new code, so nothing was pushed. Fix it (see above), then run push again.");
+  const h = run("node", ["tools/code-health.mjs"]);
+  if (h.status !== 0) stop("The code health check found repeated styles or a file nothing imports, so nothing was pushed. Fix it (see above), then run push again.");
   say("checking the types before the push (a push deploys the site)");
   const t = run("npx", ["tsc", "--noEmit"]);
   if (t.status !== 0) stop("The type check failed, so nothing was pushed. Fix the errors above, then run push again.");

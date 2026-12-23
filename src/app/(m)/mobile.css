@@ -134,15 +134,6 @@
    LAUNCHER v3: the iPhone look. Every app has its own colour, the corner is the continuous (squircle) iOS curve, the names are one line under the icons,
    the dock has no names, no fake status bar, library tiles and spaces measured like iOS 26.
    =================================================================================================================================== */
-@media (max-width: 99999px) {
-  /* the real iOS curve: a continuous corner, where the browser can draw it */
-  /* a colour that is full and glassy: light at the top, deep at the bottom, a bright body light inside */
-  /* the names: one line, 12 points, like iOS */
-  /* the dock: four icons, no names, a glass pill */
-  /* the library: two tiles a row, the icons inside are as big as on the home screen */
-}
-
-
 /* ===================================================================================================================================
    LAUNCHER v4: the iOS 26 "liquid glass" icon. Two kinds of tile, as in the Apple set: a full colour tile with a white glass picture, and a light frosted-glass
    tile with a coloured glass picture (the picture is three layers: a soft back layer, the body, and a bright edge). Rim light on every tile.
@@ -202,18 +193,6 @@
    LAUNCHER v6: the icon looks, as on the iPhone ("Customize"): Default (the colourful glass icons), Dark, Clear (see-through glass) and Tinted (one
    colour for all, any hue). The root has the class ics-<look>; the Customize panel shows the same classes on its small previews.
    =================================================================================================================================== */
-@media (max-width: 99999px) {
-  /* ---- Dark: a dark glass tile, a glowing coloured picture ---- */
-
-  /* ---- Clear: see-through glass with a white picture ---- */
-
-  /* ---- Tinted: every icon in one colour (the theme colour moved by the slider) ---- */
-
-  /* ---- the Customize panel: it sits at the bottom and leaves the screen visible, so the new look can be seen at once ---- */
-  /* the small pictures of the four looks (their own rules, so the look of the screen behind does not change them) */
-}
-
-
 /* ===================================================================================================================================
    LAUNCHER v7: the icons in the style of the Apple icons. A clean tile (a smooth light-to-deep colour, a hairline of light on the rim, a soft shadow; no blobs of
    gloss), and a bold solid picture with a few thin cut-outs (glyph.tsx: .g-f the shape, .g-c the cut-outs, .g-s lines). --gf is the colour of the picture,
@@ -234,47 +213,15 @@
    LAUNCHER v8: the All Apps screen (every page as an icon), the "+" sheet with an Apps tab (put any service or page on the Home screen), the new widgets
    that help a visitor to reach us (WhatsApp, Visit, Follow, Our services, Send a message), and the font of the whole launcher (Customize > Font).
    =================================================================================================================================== */
-@media (max-width: 99999px) {
-  /* ---- the font: the class fnt-<id> on the root; every text of the launcher inherits it ---- */
-
-  /* ---- the "+" sheet: the Apps tab ---- */
-
-  /* ---- the new widgets ---- */
-
-  /* ---- the message widget: a real form (it uses the same lead action as the contact page) ---- */
-
-  /* ---- Customize: the font row ---- */
-}
-
-
 /* ===================================================================================================================================
    LAUNCHER v9: the bottom of the iPhone as in iOS 26. The dock is one wide pane of liquid glass (a faint fill, a hairline rim that is bright at the top, no
    heavy shadow). The Search pill is a small glass capsule; when the screen changes it turns into the page dots for a moment and then comes back.
    The Customize panel is the same glass. The Clear look has see-through tiles that blur what is behind them.
    =================================================================================================================================== */
-@media (max-width: 99999px) {
-  /* ---- the Search pill and the page dots share one place ---- */
-
-  /* ---- the dock: one pane of glass ---- */
-
-  /* ---- the Clear look: the tiles are glass that blurs the wallpaper behind them ---- */
-
-  /* ---- the Customize panel: the same glass ---- */
-}
-
 /* ===================================================================================================================================
    LAUNCHER v10 (2026-10-17): the geometry of the iPhone 17 (402 x 874 pt: icons 60 pt, 27 pt side margin, 36 pt between icons), the new dock
    (Phone, Messages, Services folder, App Library), glass folder icons and a folder that scrolls. Comes last, so it wins over v1-v9.
    =================================================================================================================================== */
-@media (max-width: 99999px) {
-
-  /* the dock: one glass capsule, the four icons on the same columns as the grid above (60 pt, 14 pt inside the capsule, 18 pt above and below) */
-
-  /* the icon of a folder / the Library: a frosted square with small icons inside (as the folders of iOS) */
-
-  /* a folder with many pages (Services) scrolls inside its panel */
-}
-
 /* ---- v10: widgets. One design for all of them: the same glass, radius, padding, label (12 pt, capitals), title (17 pt) and body (13 pt),
         a soft theme-colour light in the corner. Sizes in "u" (one iPhone 17 point) so a phone and a tablet look the same, only bigger. ---- */
 @media (max-width: 99999px) {

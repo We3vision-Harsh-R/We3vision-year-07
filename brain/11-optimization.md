@@ -168,3 +168,9 @@ LCP element now the intro paragraph at about 1.3 s (USA, UK, Germany). Live befo
 - Home, local production build, before -> after: CSS 125 KB / 31 files -> 71 KB / 14 on load (146 KB / 37 -> 71 KB / 14 after a full scroll); JS 209 -> 197 KB on load; 206 KB of page prefetch after a scroll -> none.
 - Look: style-diff old vs new on /, /about, /services, /contact, /webdev: 0 elements differ.
 - Trade-off: a phone or a quick click has no prefetch head start, so that first navigation can be a little slower.
+
+## Code cleanup round (2026-12-23, branch optimize)
+- Dead files removed (fields-editor, camera-tuner + its CSS, phone custom/mobile sections). Six service heroes share modern/service-hero.tsx. 3D / UI-UX / Animation phone pages share custom/_shared/service-sections.tsx. About 700 lines of word-for-word repeated CSS removed.
+- Scroll: marketing pages wrote --p on the page root each frame (whole page restyled). Now on the ruler. /seo 12 -> 54 fps (headless, CPU 2x, one run, relative only).
+- New: tools/code-health.mjs (repeated CSS blocks, files nothing imports), part of npm run guard and git:push.
+- Still slow in the same test: /webdev ~28-30 fps (animated SVG, sticky layers), /about ~30 fps (style recalculation).

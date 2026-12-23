@@ -612,3 +612,6 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - mobile-dock: usePathname has /m stripped (the lit tab was wrong after loading on phone pages).
 
 - 2026-12-23: branch optimize: links prefetch on hover/focus/touch only (smart-link.tsx); Home CSS 125 -> 71 KB on load. Details brain/11. Not merged to main.
+
+## 2026-12-23 code cleanup round (branch optimize)
+- Six phases done (see brain/11). Laptop and phone style-diff: no design change. Not merged into main; owner to approve.

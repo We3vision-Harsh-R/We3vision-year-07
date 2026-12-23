@@ -424,8 +424,6 @@ textarea.ma-input { min-height: 92px; }
 .ma-card p { line-height: 1.66; }
 .ma-prose p { line-height: 1.74; }
 .ma-prose p + p { margin-top: 18px; }
-.ma-pts { gap: 10px; margin-top: 14px; }
-
 /* the hero card */
 .ma-hero { padding: 30px 24px 28px; }
 .ma-hero .ma-title2 { margin-top: 16px; }
@@ -542,7 +540,6 @@ details.ma-acc > summary:active, .mp-wd-fold > summary:active, .ma-dg > summary:
 }
 .ma-btn-tinted { color: var(--ma-tint); }
 .ma-btn-glass, .ma-btn-plain { color: var(--ma-text); }
-.ma-btn-plain { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; min-height: 44px; }
 .ma-root:is([data-page="webdev"], [data-page="mobile"]) .mp-wd-hero .ma-btn { min-height: 46px; font-size: 15px; font-weight: 500; }
 .ma-root:is([data-page="webdev"], [data-page="mobile"]) .mp-wd-hero .ma-btn-fill { font-weight: 600; }
 .ma-collapse > .ma-more { min-height: 48px; font-size: 16px; color: var(--ma-tint); }

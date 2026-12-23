@@ -431,3 +431,5 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - Performance (2026-12-23): v246-v249 are only in local main, not pushed (owner said push later). Real-device scroll check on a phone is still open; paint keyframes (box-shadow pulses on small buttons/orbs) were left because converting them changes the glow.
 
 - DONE 2026-12-23 (merged into main) (owner, 2026-12-23): merge branch optimize (hover prefetch) into main to make it live; then check Home on a real laptop.
+
+- OPEN (2026-12-23): owner to approve merging optimize (code cleanup round) into main. After that: /webdev and /about scroll smoothness.
