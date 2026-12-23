@@ -427,3 +427,5 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 ## Security (2026-12-15)
 - Done 2026-12-15: row level security is ON for all 18 public tables of the live DB, and the Prisma migration history is up to date (`npm run db:deploy` is safe again). `.mcp.json` (Supabase MCP, project scope) is local and not committed; it needs sign-in with `claude /mcp`.
 - Not done: two-step login for admins, CSP without unsafe-eval, server-side session revoke on logout, automatic deletion of old applications.
+
+- OPEN (owner, 2026-12-23): merge branch optimize (hover prefetch) into main to make it live; then check Home on a real laptop.
