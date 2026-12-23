@@ -1,4 +1,5 @@
 import { pageMetadata, renderPage } from "@/lib/cms/page-route";
+import "@/styles/hero-metaverse.css";
 
 // Metaverse Solutions page. Served from cache; Publish in the admin panel refreshes it instantly.
 export const revalidate = 600;

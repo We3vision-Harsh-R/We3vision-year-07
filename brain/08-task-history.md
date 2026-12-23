@@ -582,3 +582,5 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Top bar removed (admin-topbar.tsx deleted): date, bell and fold button are in the sidebar head. Sidebar folds into an icon rail (admin-side-toggle.tsx, html[data-ads-side="rail"], saved in localStorage "we3.admin.side").
 - Careers: description removed; numbers + next interviews in one line; job tags in one line with blurred edges (hiring/line-strip.tsx, hdk-line-).
 - Checked with sample data only (temporary page, removed); not checked on a real admin login.
+
+- 2026-12-23: /metaverse: 3D office section (vrFloor) removed, new hero "one room, AR/VR/XR/MR" (modern/metaverse-hero.tsx, styles/hero-metaverse.css, prefix mvh-). Government project cards and industry lists left the page with it. Waiting for owner to approve before push.
