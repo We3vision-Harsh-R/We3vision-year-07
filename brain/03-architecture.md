@@ -17,7 +17,7 @@ src/
   actions/                  server actions = backend: auth, pages, settings, leads, projects, blog, team, careers, jobs, admin-access
   components/
     site/                   public UI. sections/ = one renderer per section type. modern/ = redesigned look + variants. about/, metaverse/, career/ = feature folders
-    admin/                  admin UI (page-editor, fields-editor, project-form, team-manager, seat-picker, careers-*, blog-form…)
+    admin/                  admin UI (page-editor, project-form, team-manager, seat-picker, careers-*, blog-form…)
   lib/
     cms/                    sections.ts, pages.ts, fields.ts, settings.ts, queries.ts, page-route.tsx, content/*.ts (default content)
     auth.ts session-token.ts db.ts rate-limit.ts request.ts format.ts theme.ts
