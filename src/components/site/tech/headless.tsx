@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { SmartLink } from "../smart-link";
 import { oneLine, storyParts, type TechData } from "./data";
 import { AppWindow, useStage } from "./stage";
+import { useVisible } from "../brand/use-visible";
 
 // The AI box (react-markdown + remark-gfm + the chat client) is shown only on the last tab ("refs"), so its code is downloaded when that tab
 // opens, not with the page. Called through a helper so the build adds no <link rel="preload"> for the chunk (same trick as `late` in lazy.tsx).
@@ -153,13 +154,15 @@ function Model({ cards }: { cards: TechData["services"]["cards"] }) {
 function Pipeline({ flow }: { flow: NonNullable<TechData["process"]> }) {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
+  const pipeRef = useRef<HTMLDivElement>(null);
+  const shown = useVisible(pipeRef);
   useEffect(() => {
-    if (!auto) return;
+    if (!auto || !shown) return;
     const t = setInterval(() => setI((x) => (x + 1) % flow.items.length), 3000);
     return () => clearInterval(t);
-  }, [auto, flow.items.length]);
+  }, [auto, shown, flow.items.length]);
   return (
-    <div className="hl-pipe" onMouseEnter={() => setAuto(false)} onMouseLeave={() => setAuto(true)}>
+    <div ref={pipeRef} className="hl-pipe" onMouseEnter={() => setAuto(false)} onMouseLeave={() => setAuto(true)}>
       <div className="hl-pipe-line">
         {flow.items.map((p, n) => (
           <button key={p.title} type="button" className={`${n === i ? "is-on" : ""} ${n < i ? "is-done" : ""}`} onClick={() => setI(n)}>

@@ -584,3 +584,16 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Checked with sample data only (temporary page, removed); not checked on a real admin login.
 
 - 2026-12-23: /metaverse: 3D office section (vrFloor) removed, new hero "one room, AR/VR/XR/MR" (modern/metaverse-hero.tsx, styles/hero-metaverse.css, prefix mvh-). Government project cards and industry lists left the page with it. Owner rejected graphics in the hero (2026-12-23): type only; owner disliked the four-lines list too: now centred, huge lit word "Metaverse" with reflection, then subheading, text, buttons, four reality names. Waiting for owner to approve before push.
+
+## 2026-12-23 v246-v247
+- v246: home Services cards on a phone (no tap-stuck hover blur, lighter glow, own layers).
+- v247: the visitor colour picker (button + card, theme-picker.tsx/css, Admin > Settings "Colour picker") removed at owner request; --th/--ts variables stay; saved visitor colour is cleared at boot. Cursor name now "You" unless typed on Careers.
+
+## 2026-12-23 v248 performance pass
+- PauseOffscreen now pauses every main section + footer when off screen; phone/tablet: backdrop blur in content off while scrolling (html[data-scrolling]); home-metaverse glow blur removed; img decoding attrs. Not done (per-effect design risk): paint keyframes to transform/opacity, CSS split, shared timers.
+
+## v249 (2026-12-23) — leftover performance items
+- Two timers (SEO/AEO search bar, Headless CMS pipeline) now run only while on screen and tab visible (`useVisible`); the other self-running timers were already gated.
+- Removed two unused keyframes (`orb-beat`, `flow-breathe`) from globals.css (no element used them: no visual change).
+- Checked and left on purpose: paint keyframes (small buttons/orbs, now paused off screen by v248; converting each would change the glow), `home-mobile.css` split (`hb2-` classes are used by contact, portfolio, pricing and services pages), scroll listeners (all already passive or rAF-coalesced), `force-dynamic` (API routes only), `cities.json` (already lazy).
+- Headless phone scroll test (390 px, 4x CPU) in dev mode was too noisy to compare variants (JS compile dominates); a real-device check is still open.

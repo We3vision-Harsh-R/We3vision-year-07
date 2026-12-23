@@ -27,18 +27,16 @@ import { Tracking } from "@/components/site/tracking";
 import { RootShell, baseMetadata } from "@/lib/root-shell";
 
 // ROOT LAYOUT of the laptop website (see src/lib/root-shell.tsx): the only one that loads globals.css and the desktop scenes.
-// LateExtras (cursor, colour picker, pause of off-screen figures) is loaded after the first paint (optimize branch).
+// LateExtras (cursor, pause of off-screen figures) is loaded after the first paint (optimize branch).
 export const metadata = baseMetadata;
 
-// the colour picker is switched off in Admin > Settings: a colour a visitor saved earlier is not put on the page before the first paint
+// the visitor colour picker is gone (owner 2026-12-23): a colour a visitor saved earlier is removed before the first paint, so everybody sees the normal colour
 const PICKER_OFF_BOOT = `(function(){var r=document.documentElement.style;r.removeProperty("--th");r.removeProperty("--ts");})();`;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const site = await getSiteSettings();
-  // the colour card opens only from its small round button, it does not pop up by itself
-  const picker = site.picker.show !== "off" ? { ...site.picker, show: "button" } : site.picker;
   return (
-    <RootShell htmlClass="sb-pre" boot={LITE_BOOT + (site.picker.show === "off" ? PICKER_OFF_BOOT : "")}>
+    <RootShell htmlClass="sb-pre" boot={LITE_BOOT + PICKER_OFF_BOOT}>
       <div className="relative overflow-x-clip">
         <a href="#main-content" className="skp-link">
           Skip to content
@@ -48,7 +46,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <HomeGlide />
         <SiteScrollbar />
         <HydrationMark />
-        <LateExtras picker={picker} />
+        <LateExtras />
         <Background />
         <LogoMark name={site.name} />
         <main id="main-content" tabIndex={-1}>

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { LazyHydrate } from "../lazy-hydrate";
+import { useVisible } from "../brand/use-visible";
 import type { TechData } from "../tech/data";
 import { Btn, EndCta, Faq, Note, Sec, Tabs, useMkt, v } from "./kit";
 import { SXO_AUDIT, SXO_AUDIT_FIELDS, SXO_FAQ, SXO_FLOW, SXO_JOURNEY, SXO_METRICS, SXO_MODES, SXO_NODES, SXO_SERVICES, SXO_SHARED } from "./seo-data";
@@ -24,11 +25,14 @@ const KeywordFinder = late(() => import("./keyword-puzzle").then((m) => m.Keywor
 /** the hero search bar: its own state, so the query that changes every 4.2 s re-renders only this bar, not the whole page */
 function QueryBar() {
   const [qi, setQi] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useVisible(ref);
   useEffect(() => {
+    if (!shown) return;
     const t = setInterval(() => setQi((q) => (q + 1) % QUERIES.length), 4200);
     return () => clearInterval(t);
-  }, []);
-  return <div className="sxo-bar" aria-hidden="true"><i /><span key={qi} className="sxo-type">{QUERIES[qi]}</span><u /></div>;
+  }, [shown]);
+  return <div ref={ref} className="sxo-bar" aria-hidden="true"><i /><span key={qi} className="sxo-type">{QUERIES[qi]}</span><u /></div>;
 }
 
 /** the Search Visibility Lab band (hovering a node re-renders only this band) */

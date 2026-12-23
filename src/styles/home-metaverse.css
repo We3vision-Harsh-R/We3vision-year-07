@@ -19,7 +19,7 @@
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(closest-side, hsl(calc(var(--th) + 0) calc(90% * var(--ts)) 55% / 0.2), transparent);
-  filter: blur(30px);
+  /* (v248: the blur is gone, the radial gradient is already soft) */
   pointer-events: none;
 }
 

@@ -25,12 +25,14 @@ export function PauseOffscreen() {
     let waiting = false;
     const scan = () => {
       waiting = false;
-      document.querySelectorAll(".ch, [data-pause-off]").forEach((el) => {
+      // every section of the page and the footer count as a "big animated section" too (v248): what is off the screen costs nothing
+      document.querySelectorAll(".ch, [data-pause-off], main section, footer").forEach((el) => {
         if (seen.has(el)) return;
         if (!hydrated(el)) {
           waiting = true;
           return;
         }
+        if (!el.hasAttribute("data-pause-off") && !el.classList.contains("ch")) el.setAttribute("data-pause-off", "");
         seen.add(el);
         io.observe(el);
       });
@@ -48,7 +50,20 @@ export function PauseOffscreen() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
     // a lazily hydrated section wakes up on scroll without changing the DOM, so while some figures still wait, scroll looks again (throttled too)
+    // phone / tablet (v248): while the page is being scrolled the frosted-glass blur of the content is switched off (globals.css, pfx-) and comes
+    // back 140 ms after the scroll stops, so a scroll frame never has to blur a screen full of cards (the blur is the most expensive thing to draw)
+    const root = document.documentElement;
+    const narrow = window.matchMedia("(max-width: 1023.98px)");
+    let calm = 0;
     const onScroll = () => {
+      if (narrow.matches) {
+        if (!calm) root.setAttribute("data-scrolling", "");
+        window.clearTimeout(calm);
+        calm = window.setTimeout(() => {
+          calm = 0;
+          root.removeAttribute("data-scrolling");
+        }, 140);
+      }
       if (waiting && !timer) {
         timer = window.setTimeout(() => {
           timer = 0;
@@ -62,6 +77,8 @@ export function PauseOffscreen() {
       mo.disconnect();
       io.disconnect();
       if (timer) window.clearTimeout(timer);
+      window.clearTimeout(calm);
+      root.removeAttribute("data-scrolling");
     };
   }, []);
 
