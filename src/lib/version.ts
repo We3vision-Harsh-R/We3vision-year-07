@@ -16,6 +16,15 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 246,
+    date: "2026-12-23",
+    title: "Website and admin panel can be installed on a phone",
+    notes: [
+      "The website installs on a phone as an app (We3vision icon).",
+      "The admin panel installs as its own app (We3 Admin, light icon) and opens on the admin page.",
+    ],
+  },
+  {
     v: 245,
     date: "2026-12-23",
     title: "Admin: compact Careers page, menu that folds, no top bar",

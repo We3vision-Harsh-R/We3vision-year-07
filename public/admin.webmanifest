@@ -1,0 +1,30 @@
+{
+  "id": "/admin",
+  "name": "We3vision Admin",
+  "short_name": "We3 Admin",
+  "description": "Admin panel of the We3vision website.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "lang": "en-IN",
+  "background_color": "#0d0316",
+  "theme_color": "#0d0316",
+  "icons": [
+    {
+      "src": "/pwa/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa/admin-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

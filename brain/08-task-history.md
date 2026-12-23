@@ -582,3 +582,10 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Top bar removed (admin-topbar.tsx deleted): date, bell and fold button are in the sidebar head. Sidebar folds into an icon rail (admin-side-toggle.tsx, html[data-ads-side="rail"], saved in localStorage "we3.admin.side").
 - Careers: description removed; numbers + next interviews in one line; job tags in one line with blurred edges (hiring/line-strip.tsx, hdk-line-).
 - Checked with sample data only (temporary page, removed); not checked on a real admin login.
+
+## v246 (2026-12-23) Install on phone (website + admin)
+- Cause of "can't install": the manifest said display "browser" and had no 192px icon.
+- public/manifest.webmanifest (website) and public/admin.webmanifest (scope /admin), icons in public/pwa. src/app/manifest.ts removed: the file convention overrides a layout's own manifest. baseMetadata links the website file; admin/layout.tsx links its own.
+- iPhone status bar "black" (was black-translucent; env(safe-area-inset-top) is 0 without viewport-fit=cover).
+- Headless Chrome (Android) Page.getInstallabilityErrors: none on / and /admin/login. No service worker.
+- Open: the admin panel is not laid out for phone screens (login page is cramped).

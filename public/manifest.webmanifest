@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "We3vision Private Limited",
+  "short_name": "We3vision",
+  "description": "We3vision Private Limited is a software and digital company in Surat, India: web, AI, apps, AR/VR and metaverse, UI/UX, CRM and brand design.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en-IN",
+  "background_color": "#0d0316",
+  "theme_color": "#0d0316",
+  "icons": [
+    {
+      "src": "/pwa/site-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa/site-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa/site-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
