@@ -429,3 +429,5 @@ Rules: only inside max-width 1023.98px (laptop untouched); change no other code;
 - Not done: two-step login for admins, CSP without unsafe-eval, server-side session revoke on logout, automatic deletion of old applications.
 
 - Performance (2026-12-23): v246-v249 are only in local main, not pushed (owner said push later). Real-device scroll check on a phone is still open; paint keyframes (box-shadow pulses on small buttons/orbs) were left because converting them changes the glow.
+
+- OPEN (owner, 2026-12-23): merge branch optimize (hover prefetch) into main to make it live; then check Home on a real laptop.

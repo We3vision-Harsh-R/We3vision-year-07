@@ -610,3 +610,5 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Phone: new src/app/(m)/m/services (light phone layout, plain list svl- under the wheel). Below 1024px on the laptop site: the same plain list, desktop content hidden. The wheel opens by itself (use-services-wheel.ts).
 - Wheel smoothness: no backdrop blur, no row blur, no CSS mask (edge fade computed), only changed styles written, rows memoised, flick = exponential glide. Headless Chrome, normal speed: ~30ms -> ~18.5ms a frame. Not measured on a real phone.
 - mobile-dock: usePathname has /m stripped (the lit tab was wrong after loading on phone pages).
+
+- 2026-12-23: branch optimize: links prefetch on hover/focus/touch only (smart-link.tsx); Home CSS 125 -> 71 KB on load. Details brain/11. Not merged to main.
