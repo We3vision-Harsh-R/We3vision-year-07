@@ -3785,3 +3785,18 @@ html[data-lite] .svx-dd > ul {
   -webkit-backdrop-filter: blur(20px) !important;
   backdrop-filter: blur(20px) !important;
 }
+
+/* svm-: the home Services cards on a PHONE / touch screen (owner 2026-12-23: the background of the cards looked wrong and the scroll was not smooth).
+   No tap-stuck hover (blur / zoom of the other cards), no blur on the tags, a smaller glow that is not cut at the edge, no endless breathing glow;
+   every card is its own layer so the page scroll only moves it and never repaints it. */
+@media (max-width: 1023px), (hover: none) {
+  .hb2-sv-card { transform: translateZ(0); backface-visibility: hidden; transition: none; }
+  .hb2-sv-grid[data-active] .hb2-sv-cell:not([data-on]) .hb2-sv-card { filter: none; opacity: 1; }
+  .hb2-sv-cell[data-on] .hb2-sv-card { transform: translateZ(0); }
+  .hb2-sv-cell[data-on] .hb2-sv-a { transform: scale(var(--as, 0.8)); }
+  .hb2-sv-card { box-shadow: none; }
+  .hb2-sv-brand { box-shadow: 0 0 36px hsl(calc(var(--th) + 0) calc(95% * var(--ts)) 62% / 0.32); }
+  .hb2-sv-cell[data-on] .hb2-sv-brand { box-shadow: 0 0 36px hsl(calc(var(--th) + 0) calc(95% * var(--ts)) 62% / 0.32); }
+  html .hb2 .hb2-sv-tags b { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hb2-sv[data-live] .hb2-sv-brand::after { animation: none; opacity: 0.55; }
+}
