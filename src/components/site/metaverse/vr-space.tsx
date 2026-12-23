@@ -149,7 +149,7 @@ export function VrSpace({ windows }: { windows: SpaceWindow[] }) {
                 <div className="vs-hero">
                   {w.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={w.image} alt="" className="vs-art" loading="lazy" />
+                    <img src={w.image} alt="" className="vs-art" loading="lazy" decoding="async" />
                   ) : (
                     <Art />
                   )}

@@ -586,3 +586,6 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 ## 2026-12-23 v246-v247
 - v246: home Services cards on a phone (no tap-stuck hover blur, lighter glow, own layers).
 - v247: the visitor colour picker (button + card, theme-picker.tsx/css, Admin > Settings "Colour picker") removed at owner request; --th/--ts variables stay; saved visitor colour is cleared at boot. Cursor name now "You" unless typed on Careers.
+
+## 2026-12-23 v248 performance pass
+- PauseOffscreen now pauses every main section + footer when off screen; phone/tablet: backdrop blur in content off while scrolling (html[data-scrolling]); home-metaverse glow blur removed; img decoding attrs. Not done (per-effect design risk): paint keyframes to transform/opacity, CSS split, shared timers.

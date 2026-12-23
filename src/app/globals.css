@@ -3800,3 +3800,14 @@ html[data-lite] .svx-dd > ul {
   html .hb2 .hb2-sv-tags b { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .hb2-sv[data-live] .hb2-sv-brand::after { animation: none; opacity: 0.55; }
 }
+
+/* pfx- (v248, performance): sections that are off the screen are paused by pause-offscreen.tsx (the rule above); and on a phone / tablet the frosted-glass
+   blur inside the page content is off while the page is being scrolled and returns when it stops (the bars outside <main> keep their blur). */
+@media (max-width: 1023.98px) {
+  html[data-scrolling] main *,
+  html[data-scrolling] main *::before,
+  html[data-scrolling] main *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
