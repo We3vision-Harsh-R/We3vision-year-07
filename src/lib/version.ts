@@ -16,6 +16,25 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 249,
+    date: "2026-12-23",
+    title: "Services on phone and tablet: the round list, smoother",
+    notes: [
+      "The big Services page is for laptop and desktop only.",
+      "On a phone or tablet /services opens the round list of services, with a plain list under it.",
+      "The round list scrolls much more smoothly and a flick glides like a phone list.",
+    ],
+  },
+  {
+    v: 246,
+    date: "2026-12-23",
+    title: "Website and admin panel can be installed on a phone",
+    notes: [
+      "The website installs on a phone as an app (We3vision icon).",
+      "The admin panel installs as its own app (W3V Admin, light icon) and opens on the admin page.",
+    ],
+  },
+  {
     v: 245,
     date: "2026-12-23",
     title: "Admin: compact Careers page, menu that folds, no top bar",

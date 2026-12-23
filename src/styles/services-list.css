@@ -1,0 +1,12 @@
+/* ---- svl- (phone + tablet): the plain list of services under the round list; open rows with hairlines, no boxes ---- */
+.svl { display: grid; gap: 34px; }
+.svl h2 { margin: 0 0 6px; font-size: 22px; font-weight: 600; line-height: 1.25; color: #fff; }
+.svl ul { margin: 0; padding: 0; list-style: none; }
+.svl li + li { border-top: 0.5px solid rgb(255 255 255 / 0.14); }
+.svl a { display: grid; gap: 4px; padding: 14px 0; -webkit-tap-highlight-color: transparent; }
+.svl a:active { opacity: 0.6; }
+.svl b { font-size: 17px; font-weight: 500; color: #fff; }
+.svl span { font-size: 16px; line-height: 1.5; color: rgb(255 255 255 / 0.66); }
+@media (min-width: 700px) {
+  .svl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+}

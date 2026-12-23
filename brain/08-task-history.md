@@ -597,3 +597,16 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Removed two unused keyframes (`orb-beat`, `flow-breathe`) from globals.css (no element used them: no visual change).
 - Checked and left on purpose: paint keyframes (small buttons/orbs, now paused off screen by v248; converting each would change the glow), `home-mobile.css` split (`hb2-` classes are used by contact, portfolio, pricing and services pages), scroll listeners (all already passive or rAF-coalesced), `force-dynamic` (API routes only), `cities.json` (already lazy).
 - Headless phone scroll test (390 px, 4x CPU) in dev mode was too noisy to compare variants (JS compile dominates); a real-device check is still open.
+
+## v246 (2026-12-23) Install on phone (website + admin)
+- Cause of "can't install": the manifest said display "browser" and had no 192px icon.
+- public/manifest.webmanifest (website, name "We3vision") and public/admin.webmanifest (scope /admin, name "W3V Admin": owner 2026-12-23), icons in public/pwa. src/app/manifest.ts removed: the file convention overrides a layout's own manifest. baseMetadata links the website file; admin/layout.tsx links its own.
+- iPhone status bar "black" (was black-translucent; env(safe-area-inset-top) is 0 without viewport-fit=cover).
+- Headless Chrome (Android) Page.getInstallabilityErrors: none on / and /admin/login. No service worker.
+- Open: the admin panel is not laid out for phone screens (login page is cramped).
+
+## v249 (2026-12-23) Services: big page only for laptop/desktop; phone/tablet get the round list, smoother
+- Owner: the new /services page is for laptop + desktop only; below 1024px show the round service list (service-wheel.tsx) as before. The svm- phone redesign is removed.
+- Phone: new src/app/(m)/m/services (light phone layout, plain list svl- under the wheel). Below 1024px on the laptop site: the same plain list, desktop content hidden. The wheel opens by itself (use-services-wheel.ts).
+- Wheel smoothness: no backdrop blur, no row blur, no CSS mask (edge fade computed), only changed styles written, rows memoised, flick = exponential glide. Headless Chrome, normal speed: ~30ms -> ~18.5ms a frame. Not measured on a real phone.
+- mobile-dock: usePathname has /m stripped (the lit tab was wrong after loading on phone pages).

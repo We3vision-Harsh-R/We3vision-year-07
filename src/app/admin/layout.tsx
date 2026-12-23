@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   ...baseMetadata,
   title: { default: "Admin", template: "%s · Admin" },
   robots: { index: false, follow: false },
+  // the panel installs on a phone as its own app, apart from the website (own name, icon and start page)
+  manifest: "/admin.webmanifest",
+  icons: { icon: "/pwa/admin-192.png", apple: "/pwa/admin-apple-180.png" },
+  appleWebApp: { capable: true, statusBarStyle: "black", title: "W3V Admin" },
 };
 
 // ROOT LAYOUT of the admin panel (see src/lib/root-shell.tsx). ".ads" = the admin dress in the colours of the website (styles/admin-shell.css).

@@ -38,6 +38,8 @@ export const baseMetadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:1010"),
   title: "We3vision",
   description: "We3vision Private Limited",
+  // installable on a phone (public/manifest.webmanifest + public/pwa icons); the admin layout names its own file (public/admin.webmanifest)
+  manifest: "/manifest.webmanifest",
   ...(Object.keys(verification).length ? { verification } : {}),
 };
 
