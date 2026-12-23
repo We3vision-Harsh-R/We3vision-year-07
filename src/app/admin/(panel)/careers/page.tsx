@@ -51,7 +51,7 @@ export default async function CareersAdminPage({ searchParams }: { searchParams:
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Careers: applications</h1>
-        <div className="aap-scroll flex max-w-full flex-wrap gap-2">
+        <div className="aap-hide flex max-w-full flex-wrap gap-2">
           <Link href="/admin/careers/interviews" className={btnSecondary}>
             Interview schedule
           </Link>
@@ -61,7 +61,7 @@ export default async function CareersAdminPage({ searchParams }: { searchParams:
           <Link href="/admin/careers/jobs" className={btnSecondary}>
             Jobs
           </Link>
-          <Link href="/admin/careers/jobs/new" className={`${btnPrimary} aap-hide`}>
+          <Link href="/admin/careers/jobs/new" className={btnPrimary}>
             + Post a job
           </Link>
         </div>

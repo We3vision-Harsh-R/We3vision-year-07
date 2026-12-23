@@ -619,3 +619,7 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Checked on a local throwaway database with sample data at 360, 390, 820 and 1440 px in headless Chrome. NOT checked on a real phone or with the live data.
 - Left: M30 (phone notifications) waits for the owner's yes.
 - v250 polish: overlap check on every admin screen (long sample names/e-mails) at 320-820 px and 1280/1440 px; fixed spilling text, broken words, small buttons, short Save bar, sideways phone, two laptop tooltip/preview items. Old, not fixed: dev-only hydration warning from the 'x min ago' text of the hiring board.
+
+## v251 (2026-12-23) Admin phone design, second pass (branch admin-app)
+- Phone only (admin-app.css): intro paragraphs hidden on main screens, compact stat cards, careers stats hidden (step chips have the counts), search+Filters in one line (Interview schedule inside Filters), no column box, compact drawer head, reply buttons on Leads.
+- Checked with sample data at 320, 390 and 1280 px in headless Chrome; not on a real phone.

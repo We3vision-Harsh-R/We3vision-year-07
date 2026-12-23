@@ -16,6 +16,16 @@ export type VersionEntry = {
 
 export const VERSION_LOG: VersionEntry[] = [
   {
+    v: 251,
+    date: "2026-12-23",
+    title: "Admin on a phone: lighter screens, the work comes first",
+    notes: [
+      "Main screens start with the work: no paragraph, no second heading, smaller dashboard cards.",
+      "Careers: search and filters on one line, the cards use the whole width, the open application shows more.",
+      "Every enquiry has Call, WhatsApp and Email buttons.",
+    ],
+  },
+  {
     v: 250,
     date: "2026-12-23",
     title: "Admin panel works as an app on phones and tablets",

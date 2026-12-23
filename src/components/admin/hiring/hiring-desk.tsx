@@ -424,9 +424,13 @@ export function HiringDesk({ rows, jobs, admins, me, initialJob = "", initialOpe
       <section className={`${card} hdk-tools !p-2.5 space-y-2`} data-open={mfilters}>
         <div className="flex flex-wrap items-center gap-2">
           <input className={`${inputClass} !mt-0 !w-full sm:!w-72`} type="search" placeholder="Search name, e-mail, phone, skills, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-          <button type="button" className={`${btnSecondary} aap-only aap-filterbtn w-full justify-center`} aria-expanded={mfilters} onClick={() => setMfilters((v) => !v)}>
-            {mfilters ? "Hide filters" : "Filters and view"}
+          <button type="button" className={`${btnSecondary} aap-only aap-filterbtn justify-center`} aria-expanded={mfilters} onClick={() => setMfilters((v) => !v)}>
+            {mfilters ? "Close" : "Filters"}
           </button>
+          {/* phone: the other Careers screens are in the menu, the schedule is here */}
+          <a href="/admin/careers/interviews" className={`${btnSecondary} aap-only w-full justify-center`}>
+            Interview schedule
+          </a>
           <AdminSelect variant="inline" label="Came from" value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
             <option value="all">Job page + ticket office</option>
             <option value="job">Job page</option>

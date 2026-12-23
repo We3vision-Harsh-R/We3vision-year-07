@@ -1,7 +1,8 @@
 import { deleteLead, markLeadRead } from "@/actions/leads";
-import { card } from "@/components/admin/ui";
+import { btnSecondary, card } from "@/components/admin/ui";
 import { requireArea } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { waDigits } from "@/lib/hiring-shared";
 import { formatDate } from "@/lib/format";
 import { IconBtn } from "@/components/admin/icon-btn";
 
@@ -47,7 +48,13 @@ export default async function LeadsPage() {
               <time className="text-xs text-zinc-400">{formatDate(lead.createdAt)}</time>
             </div>
             <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-zinc-700">{lead.message}</p>
-            <div className="mt-4 flex gap-2">
+            <div className="mt-4 flex flex-wrap gap-2">
+              {/* phone: answer the enquiry with one tap */}
+              <div className="aap-only aap-reply">
+                {lead.phone && <a className={btnSecondary} href={`tel:${lead.phone.replace(/[^\d+]/g, "")}`}>Call</a>}
+                {waDigits(lead.phone ?? "") && <a className={btnSecondary} href={`https://wa.me/${waDigits(lead.phone ?? "")}`} target="_blank" rel="noreferrer">WhatsApp</a>}
+                <a className={btnSecondary} href={`mailto:${lead.email}`}>Email</a>
+              </div>
               {!lead.isRead && (
                 <form action={markLeadRead}>
                   <input type="hidden" name="id" value={lead.id} />

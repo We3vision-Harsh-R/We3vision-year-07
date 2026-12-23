@@ -66,6 +66,10 @@
   .ads-content h1 + p[data-open] {
     display: block;
   }
+  /* a main screen starts with its work, not with a paragraph about it */
+  .ads-app:has(.aap[data-root="true"]) .ads-content h1 + p {
+    display: none;
+  }
   /* the app bar already says the name of a main screen */
   .ads-app:has(.aap[data-root="true"]) .ads-content h1 {
     position: absolute;
@@ -195,6 +199,34 @@
   .ads-hero-grid > * {
     padding: 14px;
   }
+  .ads-hero-grid .ads-stat {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "value chip"
+      "label label";
+    align-items: center;
+  }
+  .ads-hero-grid .ads-stat-value {
+    font-size: 2.25rem;
+  }
+  .ads-hero-grid .ads-stat-chip {
+    justify-self: end;
+    width: 40px;
+    height: 40px;
+  }
+  .ads-hero-grid .ads-stat-label {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .ads-hero-grid .ads-stat-hint,
+  .ads-dash-head p,
+  .ads-card-sub {
+    display: none;
+  }
+  .ads-dash .ads-card {
+    padding: 16px 14px;
+  }
   .ads-duo {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -236,21 +268,33 @@
   .hdk-top {
     display: block;
   }
+  /* the step chips already carry the counts */
   .hdk-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-bottom: 8px;
-  }
-  .hdk-stats .hdk-stat {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-    min-width: 0;
-    padding: 8px 2px;
-    text-align: center;
-  }
-  .hdk-stats small {
     display: none;
+  }
+  .hdk-tools {
+    padding: 8px !important;
+  }
+  .hdk-tools > div:first-child > input[type="search"] {
+    flex: 1;
+    width: 0 !important;
+    min-width: 0;
+  }
+  /* one column at a time: no box around it and no second heading, the cards use the whole width */
+  .ads-content .hdk-col {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .ads-content .hdk-col > h3 {
+    display: none;
+  }
+  .ads-content .hdk-list {
+    margin: 0;
+    padding: 0;
+  }
+  .ads-content .hdk-card {
+    padding: 14px;
   }
   .hdk-tools > div > * {
     width: auto;
@@ -309,6 +353,7 @@
     background: var(--ads-side) !important;
   }
   .hdk-pane > header {
+    position: relative;
     flex-wrap: wrap;
     padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
   }
@@ -316,8 +361,30 @@
     flex: 1 1 100%;
     order: 2;
   }
+  /* previous, next and close sit on the line of "1 of 14", not on a row of their own */
   .hdk-pane > header > div:last-child {
-    margin-left: auto;
+    position: absolute;
+    top: calc(8px + env(safe-area-inset-top));
+    right: 8px;
+  }
+  .hdk-pane > header > div:first-child > p:first-child {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 140px;
+  }
+  /* the contact row above already has Call, WhatsApp and Email */
+  .hdk-pane .hdk-body .ads-ib:is([aria-label="WhatsApp"], [aria-label^="Call "], [aria-label^="E-mail "]) {
+    display: none;
+  }
+  .hdk-pane .hdk-quick {
+    gap: 8px;
+  }
+  .hdk-pane .hdk-quick [role="group"] button {
+    min-width: 34px;
+  }
+  .hdk-pane .hdk-quick > label:last-child {
+    gap: 6px;
   }
   .hdk-dock {
     display: none;
@@ -365,6 +432,22 @@
   }
 
   /* ---------- lists ---------- */
+  /* enquiry: the reply buttons take a line of their own, equal widths */
+  .aap-reply {
+    gap: 8px;
+    width: 100%;
+  }
+  .aap-reply > a {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+  /* job rows: the two order arrows go side by side under the text, so the title has the whole width */
+  .ads-content li > div.flex-col.gap-1 {
+    flex-direction: row;
+    order: 2;
+  }
   .ads-content li:has(> .aap-acts) {
     flex-wrap: wrap;
   }
@@ -505,6 +588,38 @@
     min-width: 0;
     min-height: 44px;
     padding: 0 8px;
+  }
+
+  /* ---------- a lighter screen ---------- */
+  .hdk-tools > div > a.aap-only {
+    flex: 1 0 100%;
+  }
+  /* the chips of a card are small; the whole card is the thing to tap */
+  .ads-content .hdk-card a[class*="rounded"] {
+    min-height: 32px;
+  }
+  .ads-content .hdk-card .aap-only select,
+  .ads-content .hdk-card .aap-only button {
+    min-height: 40px;
+  }
+  .hdk-pane .hdk-quick > label:last-child {
+    margin-left: 0;
+  }
+  .ads-dash-head .ads-cta {
+    justify-content: center;
+    width: 100%;
+  }
+  /* two lines of a message are enough on the dashboard; the Leads screen has it all */
+  .ads-content .ads-dash .ads-row-text small {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  /* a main screen has nothing to go back to (the menu is below) */
+  .ads-app:has(.aap[data-root="true"]) .ads-content .ads-ib[aria-label^="Back"] {
+    display: none;
   }
 
   /* ---------- app bar, tab bar ---------- */

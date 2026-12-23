@@ -281,7 +281,7 @@ export function ApplicationDrawer({ row, admins, allTags, duplicates, training, 
           <div className="hdk-cols">
           <PhoneTabs tabs={[["details", "Details"], ["interview", "Interview"], ["message", "Message"], ["log", "Notes"]]} />
           {/* step, star, rating */}
-          <section className="flex flex-wrap items-center gap-3">
+          <section className="hdk-quick flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-sm font-medium text-zinc-700">
               <span className={`size-2.5 rounded-full ${stage.dot}`} aria-hidden="true" />
               <AdminSelect variant="inline" label="Step" value={row.status} disabled={pending} onChange={(e) => run(() => moveApplication(row.id, e.target.value))}>
