@@ -582,3 +582,7 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Top bar removed (admin-topbar.tsx deleted): date, bell and fold button are in the sidebar head. Sidebar folds into an icon rail (admin-side-toggle.tsx, html[data-ads-side="rail"], saved in localStorage "we3.admin.side").
 - Careers: description removed; numbers + next interviews in one line; job tags in one line with blurred edges (hiring/line-strip.tsx, hdk-line-).
 - Checked with sample data only (temporary page, removed); not checked on a real admin login.
+
+## 2026-12-23 v246-v247
+- v246: home Services cards on a phone (no tap-stuck hover blur, lighter glow, own layers).
+- v247: the visitor colour picker (button + card, theme-picker.tsx/css, Admin > Settings "Colour picker") removed at owner request; --th/--ts variables stay; saved visitor colour is cleared at boot. Cursor name now "You" unless typed on Careers.

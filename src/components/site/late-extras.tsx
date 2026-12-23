@@ -1,18 +1,16 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
-import type { PickerConfig } from "./theme-picker";
 
 import { CHAT_FULL_ON } from "@/lib/chat-overlay"; // the full-screen chat (task 160)
 import { isLite, sniffBusyLag, sniffSlow, watchHidden } from "@/lib/lite"; // light mode for weak laptops (see lib/lite.ts)
 
 /**
- * The extras that are not needed to see and use the first screen: the custom mouse cursor, the colour picker and the pause of off-screen
+ * The extras that are not needed to see and use the first screen: the custom mouse cursor and the pause of off-screen
  * figures. Their code is a separate chunk that the browser fetches when it is idle, right after the first paint, instead of with every page.
- * `picker` is what Admin > Settings > "Colour picker" says (when the card opens, which colours).
  */
-export function LateExtras({ picker }: { picker?: PickerConfig }) {
-  const [parts, setParts] = useState<{ Cursor: ComponentType; Theme: ComponentType<{ config?: PickerConfig }>; Pause: ComponentType; Chat: ComponentType | null; Fx: ComponentType } | null>(null);
+export function LateExtras() {
+  const [parts, setParts] = useState<{ Cursor: ComponentType; Pause: ComponentType; Chat: ComponentType | null; Fx: ComponentType } | null>(null);
   const [lite, setLite] = useState(false);
   useEffect(() => {
     let off = false;
@@ -23,8 +21,8 @@ export function LateExtras({ picker }: { picker?: PickerConfig }) {
             const desk = window.matchMedia("(min-width: 1024px)").matches;
       // the full-screen chat (task 160): every chat box of the site opens its conversation in it
       const chat = CHAT_FULL_ON && desk ? import("./chat-overlay").then((m) => m.ChatOverlay) : Promise.resolve(null);
-      void Promise.all([import("./custom-cursor"), import("./theme-picker"), import("./pause-offscreen"), chat, import("./page-fx")]).then(([cursor, theme, pause, Chat, fx]) => {
-        if (!off) setParts({ Cursor: cursor.CustomCursor, Theme: theme.ThemeProvider, Pause: pause.PauseOffscreen, Chat, Fx: fx.PageFx });
+      void Promise.all([import("./custom-cursor"), import("./pause-offscreen"), chat, import("./page-fx")]).then(([cursor, pause, Chat, fx]) => {
+        if (!off) setParts({ Cursor: cursor.CustomCursor, Pause: pause.PauseOffscreen, Chat, Fx: fx.PageFx });
       });
     };
     const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
@@ -37,11 +35,10 @@ export function LateExtras({ picker }: { picker?: PickerConfig }) {
     };
   }, []);
   if (!parts) return null;
-  const { Cursor, Theme, Pause, Chat, Fx } = parts;
+  const { Cursor, Pause, Chat, Fx } = parts;
   return (
     <>
       {!lite && <Cursor />}
-      <Theme config={picker} />
       <Pause />
       <Fx />
       {Chat && <Chat />}
