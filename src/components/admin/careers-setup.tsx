@@ -63,7 +63,7 @@ export function CareersSetup({ initialQuestions }: { initialQuestions: QuestionI
   return (
     <div className="space-y-6">
       <section className={`${card} space-y-4`}>
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
           <div>
             <h2 className="text-lg font-semibold">Questions of HR</h2>
             <p className="text-sm text-zinc-500">
@@ -121,7 +121,7 @@ export function CareersSetup({ initialQuestions }: { initialQuestions: QuestionI
         </ul>
       </section>
 
-      <div className={`${card} flex flex-wrap items-center gap-3`}>
+      <div className={`${card} aap-save flex flex-wrap items-center gap-3`}>
         <button type="button" className={btnPrimary} disabled={pending || !dirty} onClick={save}>
           {pending ? "Saving…" : "Save the questions"}
         </button>

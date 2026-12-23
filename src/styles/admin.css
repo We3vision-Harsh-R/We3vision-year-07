@@ -486,3 +486,32 @@
   font-size: 1.5rem;
   letter-spacing: 0.12em;
 }
+
+/* ---- login on phones and tablets (owner asked, 2026-12-23): one column, the form only; the picture card is for wide screens ---- */
+.al-row {
+  flex-wrap: wrap;
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .al-quote {
+    padding: 24px;
+  }
+  .al-quote blockquote {
+    font-size: 1.375rem;
+  }
+}
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  .al {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: safe center;
+  }
+  .al-side {
+    padding: 32px max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+  .al-art {
+    display: none;
+  }
+  .al-check,
+  .al-link {
+    min-height: 44px;
+  }
+}

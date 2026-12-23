@@ -4,6 +4,7 @@ import { logout } from "@/actions/auth";
 import { AdminIcon } from "@/components/admin/admin-icons";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { AdminSideToggle } from "@/components/admin/admin-side-toggle";
+import { MobileChrome } from "@/components/admin/app/mobile-chrome";
 import type { AdminBadges } from "@/lib/admin-badges";
 import { SITE_VERSION } from "@/lib/version";
 
@@ -45,6 +46,7 @@ export function AdminShell({
   const alerts = access.isSuper || access.areas.includes("alerts") ? badges.alerts : 0;
   return (
     <div className="ads-app">
+      <MobileChrome admin={{ name: admin.name, email: admin.email }} badges={badges} access={access} />
       <aside className="ads-side">
         <div className="ads-head">
           <Link href="/admin" className="ads-brand">

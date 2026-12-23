@@ -105,7 +105,7 @@ export function LoginScreen({ image, next = "" }: { image: string; next?: string
 
       <aside className="al-art" aria-label="About the admin console">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt="" className="al-photo" />
+        <img src={image} alt="" className="al-photo" loading="lazy" decoding="async" />
         <div className="al-quote">
           <blockquote key={n}>“{slide.quote}”</blockquote>
           <div className="al-who">

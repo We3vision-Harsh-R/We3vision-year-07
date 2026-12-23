@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
             the order on the website.
           </p>
         </div>
-        <Link href="/admin/projects/new" className={btnPrimary}>
+        <Link href="/admin/projects/new" className={`${btnPrimary} aap-hide`}>
           + Add project
         </Link>
       </div>

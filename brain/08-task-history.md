@@ -582,3 +582,9 @@ Cause: backdrop blurs (glass) over a page that keeps moving are redone every fra
 - Top bar removed (admin-topbar.tsx deleted): date, bell and fold button are in the sidebar head. Sidebar folds into an icon rail (admin-side-toggle.tsx, html[data-ads-side="rail"], saved in localStorage "we3.admin.side").
 - Careers: description removed; numbers + next interviews in one line; job tags in one line with blurred edges (hiring/line-strip.tsx, hdk-line-).
 - Checked with sample data only (temporary page, removed); not checked on a real admin login.
+
+## v246 (2026-12-23) Admin panel as a phone app (branch admin-app; plan brain/29)
+- Same URLs and actions. Phone query: (max-width: 900px), (max-height: 500px) and (pointer: coarse). All styles in styles/admin-app.css (aap-); components in components/admin/app/.
+- App bar, bottom tabs, menu sheet (native dialog), phone tabs for long screens, sticky Save (.aap-save), Android back closes an application, install manifest in public/app/.
+- Checked on a local throwaway database with sample data at 360, 390, 820 and 1440 px in headless Chrome. NOT checked on a real phone or with the live data.
+- Left: M30 (phone notifications) waits for the owner's yes.

@@ -44,7 +44,7 @@ export default async function CareersJobsPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <IconBtn icon="back" label="Back to the applications" href="/admin/careers" />
-          <Link href="/admin/careers/jobs/new" className={btnPrimary}>
+          <Link href="/admin/careers/jobs/new" className={`${btnPrimary} aap-hide`}>
             + Post a job
           </Link>
         </div>

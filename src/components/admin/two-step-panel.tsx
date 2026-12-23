@@ -4,7 +4,7 @@ import "@/styles/admin.css";
 
 import { useState, useTransition } from "react";
 import { beginTwoStep, finishTwoStep, turnOffTwoStep } from "@/actions/two-step";
-import { btnDanger, btnPrimary, card, inputClass, labelClass } from "./ui";
+import { btnDanger, btnPrimary, card, inputClass, labelClass, btnSecondary } from "./ui";
 
 /** Admin > Account security: turn the two-step login on or off for your own account. */
 export function TwoStepPanel({ on, since, codesLeft }: { on: boolean; since: string; codesLeft: number }) {
@@ -61,6 +61,14 @@ export function TwoStepPanel({ on, since, codesLeft }: { on: boolean; since: str
             In Google Authenticator or Microsoft Authenticator choose <b>Add account</b>, then <b>Enter a setup key</b>. Account: We3vision. Key (time based):
           </p>
           <p className="max-w-md break-all rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-base">{setup.secret.match(/.{1,4}/g)?.join(" ")}</p>
+          <div className="aap-only gap-2">
+            <button type="button" className={btnSecondary} onClick={() => navigator.clipboard?.writeText(setup.secret)}>
+              Copy key
+            </button>
+            <a className={btnSecondary} href={setup.uri}>
+              Open in authenticator
+            </a>
+          </div>
           <a className="text-sm font-medium text-brand underline" href={setup.uri}>
             Open in the authenticator app (on the phone)
           </a>

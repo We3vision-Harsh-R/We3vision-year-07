@@ -93,7 +93,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Filter alerts" className="flex flex-wrap gap-2 text-sm">
+        <nav aria-label="Filter alerts" className="aap-scroll flex w-full flex-wrap gap-2 text-sm sm:w-auto">
           <Link href="/admin/alerts" className={`rounded-full border px-3 py-1.5 ${!level ? "border-zinc-800 bg-zinc-800 text-white" : "border-zinc-300 text-zinc-700"}`}>
             All ({all.length})
           </Link>

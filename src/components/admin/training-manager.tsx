@@ -44,7 +44,7 @@ export function TrainingManager({ initial }: { initial: Course[] }) {
 
   return (
     <div className="space-y-5">
-      <div className="sticky top-2 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200 bg-white/95 px-5 py-3 shadow-sm backdrop-blur">
+      <div className="aap-save sticky top-2 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200 bg-white/95 px-5 py-3 shadow-sm backdrop-blur">
         <button type="button" className={btnPrimary} disabled={pending || !dirty} onClick={save}>
           {pending ? "Saving..." : "Save"}
         </button>

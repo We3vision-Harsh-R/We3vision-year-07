@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PhoneTabs } from "@/components/admin/app/phone-tabs";
 import { notFound } from "next/navigation";
 import { DeleteRecord, SubmissionActions } from "@/components/admin/submission-actions";
 import { SubmissionFrame } from "@/components/admin/submission-frame";
@@ -65,9 +66,14 @@ export default async function SubmissionPage({ params }: { params: Promise<{ id:
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <PhoneTabs tabs={[["preview", "Preview"], ["fields", "Fields"], ["history", "History"]]} />
         <div className="min-w-0 space-y-6">
-          {checked.ok && <SubmissionFrame id={sub.id} />}
-          <section className={card}>
+          {checked.ok && (
+            <div data-ptab="preview">
+              <SubmissionFrame id={sub.id} />
+            </div>
+          )}
+          <section data-ptab="fields" className={card}>
             <h2 className="text-lg font-semibold">Field by field</h2>
             <p className="mb-2 text-sm text-zinc-500">The same fields as the admin form.</p>
             <FieldList def={def} data={checked.ok ? checked.data : (sub.data as Record<string, unknown>)} />
@@ -76,7 +82,7 @@ export default async function SubmissionPage({ params }: { params: Promise<{ id:
         <aside className="space-y-6">
           {waiting && <SubmissionActions id={sub.id} liveLabel={`"${sub.title}"`} />}
           {!waiting && sub.status !== "publishing" && <DeleteRecord id={sub.id} />}
-          <section className={`${card} space-y-3`}>
+          <section data-ptab="history" className={`${card} space-y-3`}>
             <h2 className="text-lg font-semibold">History</h2>
             <ol className="space-y-3">
               {sub.events.map((e) => (

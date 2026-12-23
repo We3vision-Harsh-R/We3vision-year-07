@@ -41,7 +41,7 @@ export function BlogList({ rows }: { rows: BlogRow[] }) {
 
   return (
     <div className="space-y-8">
-      <div className={card}>
+      <div className={`${card} aap-hide`}>
         <p className="text-sm font-semibold text-zinc-700">The Blog page now</p>
         <p className="mb-3 mt-1 text-xs text-zinc-500">Switch the screen size to see how many columns it has. The order below is the order of the pictures.</p>
         <BlogPreview items={shown} />
@@ -69,7 +69,7 @@ export function BlogList({ rows }: { rows: BlogRow[] }) {
                   {!r.published && " · hidden"}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-1">
+              <div className="aap-acts flex shrink-0 items-center gap-1">
                 <IconBtn icon="up" label="Move up" disabled={pending || i === 0} onClick={() => run(() => moveBlogPost(r.id, "up"))} />
                 <IconBtn icon="down" label="Move down" disabled={pending || i === rows.length - 1} onClick={() => run(() => moveBlogPost(r.id, "down"))} />
                 <IconBtn icon={r.published ? "eye" : "eyeoff"} label={r.published ? "Shown: click to hide" : "Hidden: click to show"} tone={r.published ? "plain" : "accent"} disabled={pending} onClick={() => run(() => setBlogPostPublished(r.id, !r.published))} />

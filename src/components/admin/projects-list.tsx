@@ -62,7 +62,7 @@ export function ProjectsList({ rows }: { rows: ProjectRow[] }) {
                       {!r.published && " · hidden"}
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1">
+                  <div className="aap-acts flex shrink-0 items-center gap-1">
                     <IconBtn icon="up" label="Move up" disabled={pending || i === 0} onClick={() => run(() => moveProject(r.id, "up"))} />
                     <IconBtn icon="down" label="Move down" disabled={pending || i === list.length - 1} onClick={() => run(() => moveProject(r.id, "down"))} />
                     <IconBtn icon={r.published ? "eye" : "eyeoff"} label={r.published ? "Shown: click to hide" : "Hidden: click to show"} tone={r.published ? "plain" : "accent"} disabled={pending} onClick={() => run(() => setProjectPublished(r.id, !r.published))} />

@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import "@/styles/admin-shell.css";
+import "@/styles/admin-app.css";
 import { SiteScrollbar } from "@/components/site/site-scrollbar";
 import { RootShell, baseMetadata } from "@/lib/root-shell";
 
@@ -8,7 +9,12 @@ export const metadata: Metadata = {
   ...baseMetadata,
   title: { default: "Admin", template: "%s · Admin" },
   robots: { index: false, follow: false },
+  // "Add to home screen" opens the panel as its own app (public/app/admin.webmanifest)
+  manifest: "/app/admin.webmanifest",
+  appleWebApp: { capable: true, title: "We3 Admin", statusBarStyle: "black" },
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0d0316" };
 
 // ROOT LAYOUT of the admin panel (see src/lib/root-shell.tsx). ".ads" = the admin dress in the colours of the website (styles/admin-shell.css).
 // The page scroll bar is the glass one of the website (SiteScrollbar; "sb-pre" hides the native bar from the first paint so the page does not jump).

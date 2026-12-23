@@ -89,7 +89,7 @@ export function CareersJobs({ rows }: { rows: JobRow[] }) {
 
   return (
     <section className={`${card} space-y-4`}>
-      <div className="inline-flex rounded-lg border border-zinc-300 p-0.5" role="group" aria-label="Show">
+      <div className="aap-scroll inline-flex max-w-full rounded-lg border border-zinc-300 p-0.5" role="group" aria-label="Show">
         {tabs.map((t) => (
           <button key={t.v} type="button" aria-pressed={tab === t.v} onClick={() => setTab(t.v)} className={`rounded-md px-3 py-1.5 text-sm font-medium ${tab === t.v ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-100"}`}>
             {t.label} ({t.n})
@@ -135,7 +135,7 @@ export function CareersJobs({ rows }: { rows: JobRow[] }) {
                   {r.hired} of {r.openings} hired
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-1">
+              <div className="aap-acts flex flex-wrap items-center gap-1">
                 <IconBtn icon="external" label="View on the website" href={`/careers/${r.slug}`} external />
                 <IconBtn icon="copy" label="Copy link" onClick={() => share(r)} />
                 <IconBtn icon="duplicate" label="Duplicate" disabled={pending} onClick={() => copy(r)} />
